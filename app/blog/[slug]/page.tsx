@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -5,15 +7,22 @@ import {
   SITE_NAME,
   SITE_URL,
   extractFaq,
+  extractToc,
   formatDate,
   getAllArticles,
   getArticleBySlug,
 } from "@/lib/articles";
 import { ArticleCard } from "@/components/ArticleCard";
+import { ArticleBody, ShareBar } from "@/components/ArticleBody";
 import { NewsletterForm } from "@/components/NewsletterForm";
 
 export async function generateStaticParams() {
   return getAllArticles().map((a) => ({ slug: a.slug }));
+}
+
+function featuredImageUrl(slug: string): string | null {
+  const file = path.join(process.cwd(), "public", "images", `${slug}.svg`);
+  return fs.existsSync(file) ? `${SITE_URL}/images/${slug}.svg` : null;
 }
 
 export async function generateMetadata({
@@ -25,6 +34,7 @@ export async function generateMetadata({
   const article = getArticleBySlug(slug);
   if (!article) return { title: "Article not found" };
   const url = `${SITE_URL}/blog/${article.slug}`;
+  const image = featuredImageUrl(article.slug);
   return {
     title: article.title,
     description: article.description,
@@ -35,13 +45,16 @@ export async function generateMetadata({
       title: article.title,
       description: article.description,
       publishedTime: article.date,
+      modifiedTime: article.updated,
       authors: [article.author],
       tags: [article.category],
+      ...(image ? { images: [{ url: image, alt: article.title }] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: article.title,
       description: article.description,
+      ...(image ? { images: [image] } : {}),
     },
   };
 }
@@ -56,14 +69,25 @@ export default async function ArticlePage({
   if (!article) notFound();
 
   const faq = extractFaq(article.content);
+  const toc = extractToc(article.content);
+  const image = featuredImageUrl(article.slug);
+  const url = `${SITE_URL}/blog/${article.slug}`;
   const all = getAllArticles();
-  const related = all
-    .filter((a) => a.slug !== article.slug && a.category === article.category)
-    .slice(0, 3);
-  const relatedFallback = all
-    .filter((a) => a.slug !== article.slug && !related.includes(a))
-    .slice(0, 3 - related.length);
-  const relatedList = [...related, ...relatedFallback].slice(0, 3);
+
+  // Related: same category first, then the rest — never the article itself,
+  // and never a duplicate.
+  const sameCategory = all.filter(
+    (a) => a.slug !== article.slug && a.category === article.category,
+  );
+  const others = all.filter(
+    (a) => a.slug !== article.slug && a.category !== article.category,
+  );
+  const relatedList = [...sameCategory, ...others].slice(0, 3);
+
+  // Previous / next in the newest-first list: previous = older, next = newer.
+  const idx = all.findIndex((a) => a.slug === article.slug);
+  const previous = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : undefined;
+  const next = idx > 0 ? all[idx - 1] : undefined;
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -71,15 +95,16 @@ export default async function ArticlePage({
     headline: article.title,
     description: article.description,
     datePublished: article.date,
-    dateModified: article.date,
+    dateModified: article.updated,
     author: { "@type": "Organization", name: article.author, url: SITE_URL },
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,
       url: SITE_URL,
     },
-    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/blog/${article.slug}` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
     articleSection: article.category,
+    ...(image ? { image } : {}),
   };
   const faqJsonLd =
     faq.length > 0
@@ -107,9 +132,13 @@ export default async function ArticlePage({
         />
       )}
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-blue-600">Home</Link>
+        <Link href="/" className="hover:text-blue-600">
+          Home
+        </Link>
         {" / "}
-        <Link href="/blog" className="hover:text-blue-600">Blog</Link>
+        <Link href="/blog" className="hover:text-blue-600">
+          Blog
+        </Link>
         {" / "}
         <Link
           href={`/blog?category=${encodeURIComponent(article.category)}`}
@@ -117,38 +146,123 @@ export default async function ArticlePage({
         >
           {article.category}
         </Link>
+        {" / "}
+        <span aria-current="page" className="text-slate-700">
+          {article.title}
+        </span>
       </nav>
 
       <header className="mt-4">
-        <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
+        <Link
+          href={`/blog?category=${encodeURIComponent(article.category)}`}
+          className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 hover:bg-blue-100"
+        >
           {article.category}
-        </span>
+        </Link>
         <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl">
           {article.title}
         </h1>
         <p className="mt-3 text-lg leading-relaxed text-slate-600">{article.excerpt}</p>
         <p className="mt-4 text-sm font-medium text-slate-500">
-          By {article.author} · {formatDate(article.date)} · {article.readingTime} min read
+          By{" "}
+          <Link href="/author" className="font-bold text-slate-700 hover:text-blue-600">
+            {article.author}
+          </Link>
+          {" · "}Published {formatDate(article.date)}
+          {" · "}Last updated {formatDate(article.updated)}
+          {" · "}{article.readingTime} min read
         </p>
       </header>
 
-      <article
-        className="article-body mt-8 border-t border-slate-200 pt-6"
-        dangerouslySetInnerHTML={{ __html: article.html }}
-      />
+      {image && (
+        <figure className="mt-8">
+          <img
+            src={`/images/${article.slug}.svg`}
+            alt={article.title}
+            className="w-full rounded-2xl border border-slate-200"
+          />
+        </figure>
+      )}
 
-      <section className="mt-12 rounded-2xl bg-slate-50 p-6">
+      {toc.length > 0 && (
+        <nav
+          aria-label="Table of contents"
+          className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5"
+        >
+          <p className="text-sm font-extrabold tracking-wide text-slate-900">
+            In this article
+          </p>
+          <ul className="mt-3 space-y-2 text-sm">
+            {toc.map((item) => (
+              <li key={item.id} className={item.level === 3 ? "pl-5" : ""}>
+                <a href={`#${item.id}`} className="text-blue-700 hover:underline">
+                  {item.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+
+      <ArticleBody html={article.html} />
+
+      <ShareBar url={url} title={article.title} />
+
+      <section className="mt-10 rounded-2xl bg-slate-50 p-6">
         <h2 className="text-xl font-extrabold text-slate-900">Enjoyed this guide?</h2>
         <p className="mt-2 text-sm text-slate-600">
           Get one practical AI and tech guide in your inbox every week.
         </p>
-        <div className="mt-4"><NewsletterForm /></div>
+        <div className="mt-4">
+          <NewsletterForm />
+        </div>
       </section>
+
+      {(previous || next) && (
+        <nav aria-label="Previous and next articles" className="mt-10 grid gap-4 sm:grid-cols-2">
+          {previous ? (
+            <Link
+              href={`/blog/${previous.slug}`}
+              className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-blue-600 hover:shadow-sm"
+            >
+              <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                ← Previous article
+              </span>
+              <span className="mt-2 block font-bold leading-snug text-slate-900">
+                {previous.title}
+              </span>
+              <span className="mt-1 block text-xs font-medium text-slate-500">
+                {previous.category} · {previous.readingTime} min read
+              </span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <Link
+              href={`/blog/${next.slug}`}
+              className="rounded-2xl border border-slate-200 bg-white p-5 text-right transition hover:border-blue-600 hover:shadow-sm"
+            >
+              <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                Next article →
+              </span>
+              <span className="mt-2 block font-bold leading-snug text-slate-900">
+                {next.title}
+              </span>
+              <span className="mt-1 block text-xs font-medium text-slate-500">
+                {next.category} · {next.readingTime} min read
+              </span>
+            </Link>
+          )}
+        </nav>
+      )}
 
       {relatedList.length > 0 && (
         <section className="mt-12">
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">Related articles</h2>
-          <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
+            Related articles
+          </h2>
+          <div className="mt-5 grid gap-6 sm:grid-cols-2">
             {relatedList.map((a) => (
               <ArticleCard key={a.slug} article={a} />
             ))}
