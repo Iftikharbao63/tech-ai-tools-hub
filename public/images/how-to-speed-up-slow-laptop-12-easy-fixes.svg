@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="How to Speed Up a Slow Laptop: 12 Easy Fixes">
+  <rect width="1200" height="630" fill="#0A2540"/>
+  <rect x="880" y="0" width="320" height="630" fill="#0E2F52"/>
+  <circle cx="1060" cy="180" r="120" fill="none" stroke="#2563EB" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="1060" cy="180" r="78" fill="none" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="1060" cy="180" r="10" fill="#60A5FA"/>
+  <rect x="80" y="86" width="56" height="6" fill="#2563EB"/>
+  <rect x="80" y="118" width="171" height="38" rx="19" fill="#2563EB"/>
+  <text x="94" y="144" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" letter-spacing="2" fill="#FFFFFF">TECH GUIDES</text>
+  <text font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="bold" fill="#FFFFFF" letter-spacing="-1"><tspan x="80" y="261">How to Speed Up a Slow Laptop:</tspan><tspan x="80" dy="71">12 Easy Fixes</tspan>
+  </text>
+  <rect x="80" y="520" width="120" height="4" fill="#60A5FA"/>
+  <text x="80" y="566" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" letter-spacing="4" fill="#60A5FA">TECH &amp; AI TOOLS HUB</text>
+  <text x="1120" y="566" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#94A3B8">techaitools.blog</text>
+</svg>
