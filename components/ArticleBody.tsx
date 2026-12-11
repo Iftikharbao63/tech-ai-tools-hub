@@ -74,13 +74,22 @@ export function ArticleBody({ html }: { html: string }) {
       <style>{`
         /* Refined article-body typography (light mode). */
         .article-body { font-size: 1.075rem; }
+        /* Drop cap on the opening paragraph. */
+        .article-body > p:first-child::first-letter {
+          float: left;
+          font-size: 3.6em;
+          line-height: 0.8;
+          padding: 0.08em 0.14em 0 0;
+          font-weight: 800;
+          color: #2563eb;
+        }
         .article-body h2 {
           font-size: 1.75rem;
           line-height: 1.25;
           font-weight: 800;
           letter-spacing: -0.02em;
-          margin: 2.75rem 0 0.875rem;
-          padding-top: 1.75rem;
+          margin: 3.25rem 0 1rem;
+          padding-top: 2rem;
           border-top: 1px solid #f1f5f9;
           color: #111827;
           scroll-margin-top: 5rem;
@@ -91,12 +100,12 @@ export function ArticleBody({ html }: { html: string }) {
           line-height: 1.35;
           font-weight: 700;
           letter-spacing: -0.01em;
-          margin: 2rem 0 0.625rem;
+          margin: 2.5rem 0 0.75rem;
           color: #111827;
           scroll-margin-top: 5rem;
         }
-        .article-body p { margin: 0 0 1.25rem; line-height: 1.85; color: #334155; }
-        .article-body ul, .article-body ol { margin: 0 0 1.25rem 1.25rem; line-height: 1.8; color: #334155; }
+        .article-body p { margin: 0 0 1.35rem; line-height: 1.85; color: #334155; }
+        .article-body ul, .article-body ol { margin: 0 0 1.35rem 1.25rem; line-height: 1.8; color: #334155; }
         .article-body li { margin-bottom: 0.5rem; }
         .article-body li::marker { color: #2563eb; font-weight: 700; }
         .article-body strong { color: #111827; font-weight: 700; }
@@ -134,6 +143,7 @@ export function ArticleBody({ html }: { html: string }) {
         .article-body tbody tr:last-child td { border-bottom: 0; }
         /* Dark reading mode (scoped to the article body only). */
         .reading-dark { background-color: #111827; }
+        .reading-dark .article-body > p:first-child::first-letter { color: #93c5fd; }
         .reading-dark .article-body h2,
         .reading-dark .article-body h3 { color: #f1f5f9; border-top-color: #1e293b; }
         .reading-dark .article-body p,
@@ -187,14 +197,14 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
   return (
     <nav
       aria-label="Table of contents"
-      className="mt-8 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/80"
+      className="mt-10 border-y border-slate-200"
     >
       <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
-        <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 [&::-webkit-details-marker]:hidden">
-          <span className="flex items-center gap-2.5 text-sm font-extrabold tracking-wide text-[#111827]">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-blue-600" />
-            In this article
-            <span className="rounded-full bg-blue-50 px-2 py-0.5 text-xs font-bold text-blue-700">
+        <summary className="flex cursor-pointer list-none items-center justify-between py-4 transition hover:bg-slate-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 [&::-webkit-details-marker]:hidden">
+          <span className="flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#111827]">
+            <span aria-hidden="true" className="inline-block h-2 w-2 bg-blue-600" />
+            Contents
+            <span className="rounded-full bg-blue-50 px-2 py-0.5 font-sans text-xs font-bold normal-case tracking-normal text-blue-700">
               {items.length} sections
             </span>
           </span>
@@ -205,7 +215,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
             ⌄
           </span>
         </summary>
-        <ul className="space-y-1 border-t border-slate-100 px-3 py-3 text-sm">
+        <ul className="space-y-1 pb-4 text-sm">
           {items.map((item) => (
             <li key={item.id} className={item.level === 3 ? "pl-6" : ""}>
               <a
@@ -243,9 +253,11 @@ export function ShareBar({ url, title }: { url: string; title: string }) {
     "rounded-full border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-blue-600 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2";
 
   return (
-    <div className="mt-10 rounded-2xl bg-[#f1f5f9] px-5 py-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="mr-1 text-sm font-bold text-[#111827]">Share this article</span>
+    <div className="mt-12 border-t border-slate-200 pt-8">
+      <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-400">
+        Share this article
+      </p>
+      <div className="mt-4 flex flex-wrap items-center gap-2">
         <a
           href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
           target="_blank"
