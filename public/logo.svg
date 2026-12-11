@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 96" role="img" aria-label="Tech &amp; AI Tools Hub">
+  <title>Tech &amp; AI Tools Hub</title>
+  <!-- Mark: hexagonal circuit node -->
+  <g transform="translate(0,0)">
+    <polygon points="88,48 68,83 28,83 8,48 28,13 68,13" fill="#111827" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round"/>
+    <g stroke="#2563EB" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M48 72 L48 32"/>
+      <path d="M29 32 L67 32"/>
+    </g>
+    <polygon points="48,19 56,32 40,32" fill="#2563EB"/>
+    <circle cx="29" cy="32" r="5.5" fill="#2563EB" stroke="#FAFBFD" stroke-width="2"/>
+    <circle cx="67" cy="32" r="5.5" fill="#2563EB" stroke="#FAFBFD" stroke-width="2"/>
+    <circle cx="48" cy="72" r="5.5" fill="#FAFBFD" stroke="#2563EB" stroke-width="2"/>
+    <circle cx="48" cy="51" r="4" fill="#2563EB" stroke="#FAFBFD" stroke-width="1.5"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="112" y="50" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="bold" fill="#111827" letter-spacing="-0.5">Tech &amp; AI Tools Hub</text>
+  <text x="112" y="76" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#2563EB" letter-spacing="3">PRACTICAL AI &amp; TECH GUIDES</text>
+</svg>

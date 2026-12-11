@@ -1,15 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Tech &amp; AI Tools Hub">
-  <rect width="1200" height="630" fill="#0A2540"/>
-  <rect x="880" y="0" width="320" height="630" fill="#0E2F52"/>
-  <circle cx="1060" cy="180" r="120" fill="none" stroke="#2563EB" stroke-opacity="0.35" stroke-width="2"/>
-  <circle cx="1060" cy="180" r="78" fill="none" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="2"/>
-  <circle cx="1060" cy="180" r="10" fill="#60A5FA"/>
-  <rect x="80" y="86" width="56" height="6" fill="#2563EB"/>
-  <rect x="80" y="118" width="275" height="38" rx="19" fill="#2563EB"/>
-  <text x="94" y="144" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" letter-spacing="2" fill="#FFFFFF">TECH &amp; AI TOOLS</text>
-  <text font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="bold" fill="#FFFFFF" letter-spacing="-1"><tspan x="80" y="297">Tech &amp; AI Tools Hub</tspan>
-  </text>
-  <rect x="80" y="520" width="120" height="4" fill="#60A5FA"/>
-  <text x="80" y="566" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" letter-spacing="4" fill="#60A5FA">PRACTICAL AI TOOLS  ·  TECH GUIDES  ·  REVIEWS</text>
-  <text x="80" y="606" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#94A3B8">Practical guides, honest reviews and simple explanations — techaitools.blog</text>
+  <title>Tech &amp; AI Tools Hub — Practical AI tools, tech guides &amp; reviews</title>
+  <rect width="1200" height="630" fill="#111827"/>
+  <!-- Subtle circuit dots -->
+  <g fill="#2563EB" fill-opacity="0.25">
+    <circle cx="1040" cy="90" r="6"/><circle cx="1100" cy="150" r="6"/><circle cx="980" cy="200" r="6"/>
+    <circle cx="1100" cy="280" r="6"/><circle cx="1020" cy="360" r="6"/><circle cx="1120" cy="430" r="6"/>
+  </g>
+  <g stroke="#2563EB" stroke-opacity="0.25" stroke-width="2" fill="none">
+    <path d="M1040 90 L1100 150 L980 200 L1100 280 L1020 360 L1120 430"/>
+  </g>
+  <!-- Mark, large, right side -->
+  <g transform="translate(880,120) scale(2.2)">
+    <polygon points="112,60 86,105 34,105 8,60 34,15 86,15" fill="#FAFBFD" stroke="#2563EB" stroke-width="3" stroke-linejoin="round"/>
+    <g stroke="#2563EB" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M60 90 L60 40"/>
+      <path d="M36 40 L84 40"/>
+    </g>
+    <polygon points="60,24 70,40 50,40" fill="#2563EB"/>
+    <circle cx="36" cy="40" r="7" fill="#2563EB" stroke="#FAFBFD" stroke-width="2.5"/>
+    <circle cx="84" cy="40" r="7" fill="#2563EB" stroke="#FAFBFD" stroke-width="2.5"/>
+    <circle cx="60" cy="90" r="7" fill="#2563EB" stroke="#FAFBFD" stroke-width="2.5"/>
+    <circle cx="60" cy="64" r="5" fill="#2563EB" stroke="#FAFBFD" stroke-width="2"/>
+  </g>
+  <!-- Wordmark -->
+  <rect x="80" y="150" width="56" height="6" fill="#2563EB"/>
+  <text x="80" y="250" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="bold" fill="#FAFBFD" letter-spacing="-1">Tech &amp; AI Tools Hub</text>
+  <text x="80" y="310" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#93C5FD">Practical AI tools, tech guides &amp; reviews</text>
+  <rect x="80" y="470" width="120" height="4" fill="#2563EB"/>
+  <text x="80" y="520" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" letter-spacing="4" fill="#60A5FA">TECH &amp; AI TOOLS</text>
+  <text x="80" y="560" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#94A3B8">techaitools.blog</text>
 </svg>

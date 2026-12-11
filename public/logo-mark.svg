@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Tech &amp; AI Tools Hub logo mark">
+  <title>Tech &amp; AI Tools Hub — circuit node mark</title>
+  <!-- Rounded hexagon, deep navy -->
+  <polygon points="112,60 86,105 34,105 8,60 34,15 86,15" fill="#111827" stroke="#2563EB" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Circuit traces forming an abstract T / upward arrow, electric blue -->
+  <g stroke="#2563EB" stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M60 90 L60 40"/>
+    <path d="M36 40 L84 40"/>
+  </g>
+  <!-- Arrowhead at the top of the stem -->
+  <polygon points="60,24 70,40 50,40" fill="#2563EB"/>
+  <!-- Circuit nodes -->
+  <circle cx="36" cy="40" r="7" fill="#2563EB" stroke="#FAFBFD" stroke-width="2.5"/>
+  <circle cx="84" cy="40" r="7" fill="#2563EB" stroke="#FAFBFD" stroke-width="2.5"/>
+  <circle cx="60" cy="90" r="7" fill="#FAFBFD" stroke="#2563EB" stroke-width="2.5"/>
+  <circle cx="60" cy="64" r="5" fill="#2563EB" stroke="#FAFBFD" stroke-width="2"/>
+</svg>
