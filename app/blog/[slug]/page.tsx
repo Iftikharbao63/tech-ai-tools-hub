@@ -96,7 +96,14 @@ export default async function ArticlePage({
     description: article.description,
     datePublished: article.date,
     dateModified: article.updated,
-    author: { "@type": "Organization", name: article.author, url: SITE_URL },
+    // Author is the site's editorial team byline (see /author). Typed as
+    // Person per the site's author schema; no job title, degree, or other
+    // credential is claimed anywhere.
+    author: {
+      "@type": "Person",
+      name: article.author,
+      url: `${SITE_URL}/author`,
+    },
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,
@@ -105,6 +112,21 @@ export default async function ArticlePage({
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     articleSection: article.category,
     ...(image ? { image } : {}),
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: article.category,
+        item: `${SITE_URL}/blog?category=${encodeURIComponent(article.category)}`,
+      },
+      { "@type": "ListItem", position: 4, name: article.title, item: url },
+    ],
   };
   const faqJsonLd =
     faq.length > 0
@@ -124,6 +146,10 @@ export default async function ArticlePage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       {faqJsonLd && (
         <script
