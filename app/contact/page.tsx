@@ -21,9 +21,11 @@ export default function ContactPage() {
     <div className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">Contact us</h1>
       <p className="mt-3 leading-relaxed text-slate-600">
-        Have a question about an article, spotted a mistake, or want us to cover
-        a tool or topic? Send us a message using the form below. We read every
-        message and aim to reply within a few working days.
+        Have a question about an article, spotted a mistake, or want us to
+        cover a tool or topic? Fill in the form below and it will open a
+        ready-written draft in your email app — you send it from your own
+        email account. This site has no mail server of its own, so nothing
+        is sent or stored until you send the email yourself.
       </p>
       <div className="mt-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <ContactForm />
