@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_NAME, SITE_URL } from "@/lib/articles";
+import { CATEGORIES, SITE_NAME, SITE_URL, formatDate, getAllArticles } from "@/lib/articles";
 
 export const metadata: Metadata = {
   title: "About the Author",
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function AuthorPage() {
+  const articles = getAllArticles();
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">About the Author</h1>
@@ -67,6 +68,31 @@ export default function AuthorPage() {
           You can also learn more about the site on our{" "}
           <a href="/about">About page</a>.
         </p>
+        <h2>Articles by the Editorial Team</h2>
+        <p>
+          Every article on this site is written by the Editorial Team. The
+          full archive is listed below, grouped by category — {articles.length}{" "}
+          articles in total.
+        </p>
+        {CATEGORIES.map((category) => {
+          const inCategory = articles.filter((a) => a.category === category);
+          if (inCategory.length === 0) return null;
+          return (
+            <div key={category}>
+              <h3>
+                {category} ({inCategory.length})
+              </h3>
+              <ul>
+                {inCategory.map((article) => (
+                  <li key={article.slug}>
+                    <a href={`/blog/${article.slug}`}>{article.title}</a> —{" "}
+                    {formatDate(article.date)} · {article.readingTime} min read
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
