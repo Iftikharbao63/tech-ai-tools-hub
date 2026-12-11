@@ -17,16 +17,34 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">Privacy Policy</h1>
-      <p className="mt-3 text-sm text-slate-500">Last updated: 11 December 2026</p>
-      <div className="article-body mt-6">
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+      <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2563EB]">Legal · Privacy</p>
+      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">Privacy Policy</h1>
+      <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
+        Last updated: 11 December 2026
+      </p>
+      <nav aria-label="On this page" className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-4 shadow-sm sm:px-6">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">On this page</p>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          <li><a href="#information-we-collect" className="text-sm font-medium text-[#2563EB] hover:underline">Information we collect</a></li>
+          <li><a href="#cookies-and-advertising" className="text-sm font-medium text-[#2563EB] hover:underline">Cookies and advertising</a></li>
+          <li><a href="#consent" className="text-sm font-medium text-[#2563EB] hover:underline">Consent</a></li>
+          <li><a href="#analytics" className="text-sm font-medium text-[#2563EB] hover:underline">Analytics</a></li>
+          <li><a href="#links-to-other-websites" className="text-sm font-medium text-[#2563EB] hover:underline">Links to other websites</a></li>
+          <li><a href="#children-s-privacy" className="text-sm font-medium text-[#2563EB] hover:underline">Children’s privacy</a></li>
+          <li><a href="#your-choices" className="text-sm font-medium text-[#2563EB] hover:underline">Your choices</a></li>
+          <li><a href="#changes-to-this-policy" className="text-sm font-medium text-[#2563EB] hover:underline">Changes to this policy</a></li>
+          <li><a href="#contact" className="text-sm font-medium text-[#2563EB] hover:underline">Contact</a></li>
+        </ul>
+      </nav>
+      <div className="article-body mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-6 shadow-sm sm:px-8 sm:py-8">
         <p>
           Tech &amp; AI Tools Hub (“we”, “us”, “our”) operates this website.
           This Privacy Policy explains what information we collect, how we use
           it, and the choices you have. By using this site, you agree to this policy.
         </p>
-        <h2>Information we collect</h2>
+        <h2 id="information-we-collect" className="scroll-mt-24">Information we collect</h2>
         <p>
           We collect very little information directly. Our contact form does
           not send or store anything itself: it opens a draft in your own
@@ -42,12 +60,14 @@ export default function PrivacyPage() {
           We do not ask for passwords, payment details or government ID, and we
           do not sell personal information to anyone.
         </p>
-        <h2>Cookies and advertising</h2>
-        <p>
-          This website itself currently sets no cookies, runs no analytics,
-          and displays no advertising. There is nothing to opt out of while
-          that is the case.
-        </p>
+        <h2 id="cookies-and-advertising" className="scroll-mt-24">Cookies and advertising</h2>
+        <div className="mb-4 rounded-xl border border-blue-100 bg-blue-50 px-4 py-4">
+          <p>
+            This website itself currently sets no cookies, runs no analytics,
+            and displays no advertising. There is nothing to opt out of while
+            that is the case.
+          </p>
+        </div>
         <p>
           In the future, this site may display ads through Google AdSense.
           If and when that happens, Google and its partners may use cookies
@@ -65,7 +85,7 @@ export default function PrivacyPage() {
           advertising by visiting aboutads.info/choices. You can learn more in
           Google’s Privacy &amp; Terms at policies.google.com/technologies/ads.
         </p>
-        <h2>Consent</h2>
+        <h2 id="consent" className="scroll-mt-24">Consent</h2>
         <p>
           No tracking consent banner is shown on this site, because no
           tracking currently runs — we set no cookies, use no analytics, and
@@ -78,40 +98,48 @@ export default function PrivacyPage() {
           remove advertising from the site, but the ads you see will no
           longer be personalised.
         </p>
-        <h2>Analytics</h2>
+        <h2 id="analytics" className="scroll-mt-24">Analytics</h2>
         <p>
           We currently use no analytics tool on this site. We do not track
           individual readers, and we do not record which articles you read.
           If we add analytics in the future, this policy will be updated to
           name the tool and explain what aggregate information it collects.
         </p>
-        <h2>Links to other websites</h2>
+        <h2 id="links-to-other-websites" className="scroll-mt-24">Links to other websites</h2>
         <p>
           Our articles may link to other websites, such as the official websites
           of tools we review. We are not responsible for the privacy practices
           of those websites. Please read their privacy policies when you visit them.
         </p>
-        <h2>Children’s privacy</h2>
+        <h2 id="children-s-privacy" className="scroll-mt-24">Children’s privacy</h2>
         <p>
           This site is intended for readers aged 16 and over. We do not knowingly
           collect personal information from children under 16.
         </p>
-        <h2>Your choices</h2>
+        <h2 id="your-choices" className="scroll-mt-24">Your choices</h2>
         <p>
           You can disable cookies in your browser settings and ask us to
           delete a message you sent us by contacting us through the contact page.
         </p>
-        <h2>Changes to this policy</h2>
+        <h2 id="changes-to-this-policy" className="scroll-mt-24">Changes to this policy</h2>
         <p>
           We may update this Privacy Policy from time to time. The “last updated”
           date at the top of this page will change when we do, and the new
           policy will apply from that date.
         </p>
-        <h2>Contact</h2>
+        <h2 id="contact" className="scroll-mt-24">Contact</h2>
         <p>
           If you have any questions about this Privacy Policy, please contact us
           through our <a href="/contact">contact page</a>.
         </p>
+      </div>
+      <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-[#F1F5F9] px-5 py-5 sm:px-6">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">More from Tech &amp; AI Tools Hub</p>
+        <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+          <a href="/terms" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Terms of Service</a>
+          <a href="/disclaimer" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Disclaimer</a>
+          <a href="/contact" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Contact us</a>
+        </div>
       </div>
     </div>
   );
