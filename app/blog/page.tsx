@@ -15,12 +15,33 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/blog`,
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `Blog — All Articles | ${SITE_NAME}`,
+    description:
+      "Browse every article on Tech & AI Tools Hub: AI tools, tech guides, software reviews, how-to tutorials and tech news.",
+  },
 };
+
+const PAGE_SIZE = 9;
+
+function pageHref(
+  page: number,
+  q: string,
+  category: string,
+): string {
+  const params = new URLSearchParams();
+  if (q) params.set("q", q);
+  if (category) params.set("category", category);
+  if (page > 1) params.set("page", String(page));
+  const query = params.toString();
+  return query ? `/blog?${query}` : "/blog";
+}
 
 export default async function BlogPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; category?: string }>;
+  searchParams: Promise<{ q?: string; category?: string; page?: string }>;
 }) {
   const params = await searchParams;
   const q = (params.q || "").trim().toLowerCase();
@@ -36,6 +57,17 @@ export default async function BlogPage({
       a.category.toLowerCase().includes(q);
     return matchesCategory && matchesQuery;
   });
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const requestedPage = parseInt(params.page || "1", 10);
+  const currentPage = Math.min(
+    totalPages,
+    Math.max(1, Number.isNaN(requestedPage) ? 1 : requestedPage),
+  );
+  const pageArticles = filtered.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  );
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -86,11 +118,52 @@ export default async function BlogPage({
       </p>
 
       {filtered.length > 0 ? (
-        <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((a) => (
-            <ArticleCard key={a.slug} article={a} />
-          ))}
-        </div>
+        <>
+          <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {pageArticles.map((a) => (
+              <ArticleCard key={a.slug} article={a} />
+            ))}
+          </div>
+          {totalPages > 1 && (
+            <nav aria-label="Blog pages" className="mt-10 flex items-center justify-center gap-2">
+              {currentPage > 1 && (
+                <Link
+                  href={pageHref(currentPage - 1, params.q || "", category)}
+                  className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-100"
+                >
+                  ← Previous
+                </Link>
+              )}
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+                <Link
+                  key={p}
+                  href={pageHref(p, params.q || "", category)}
+                  aria-current={p === currentPage ? "page" : undefined}
+                  className={
+                    p === currentPage
+                      ? "rounded-lg bg-blue-600 px-4 py-2 text-sm font-bold text-white"
+                      : "rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-100"
+                  }
+                >
+                  {p}
+                </Link>
+              ))}
+              {currentPage < totalPages && (
+                <Link
+                  href={pageHref(currentPage + 1, params.q || "", category)}
+                  className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-100"
+                >
+                  Next →
+                </Link>
+              )}
+            </nav>
+          )}
+          {totalPages > 1 && (
+            <p className="mt-4 text-center text-sm text-slate-500">
+              Page {currentPage} of {totalPages}
+            </p>
+          )}
+        </>
       ) : (
         <div className="mt-4 rounded-xl border border-slate-200 bg-white p-8 text-center">
           <p className="text-lg font-bold text-slate-900">No articles found</p>
