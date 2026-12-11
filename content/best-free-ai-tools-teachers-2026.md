@@ -1,0 +1,144 @@
+---
+title: "Best Free AI Tools for Teachers in 2026"
+slug: "best-free-ai-tools-teachers-2026"
+image: "/images/best-free-ai-tools-teachers-2026.jpg"
+description: "The best free AI tools for teachers in 2026 — lesson plans, grading help, leveled reading, and safe student AI, with honest free-plan limits."
+category: "AI Tools"
+date: "2026-12-12"
+author: "Tech & AI Tools Hub Editorial Team"
+readingTime: 7
+excerpt: "Lesson plans, faster feedback, leveled reading, and safe student AI — these free tools help teachers save hours each week, as long as you know their free-plan limits."
+featured: false
+---
+
+Teaching already fills every hour, and the paperwork follows teachers home. AI tools built for classrooms can take some of that load off — drafting a lesson plan, leveling one reading three ways, or giving every student a first round of writing feedback in minutes.
+
+Every tool below is built for teachers and has a genuine free option — with limits this guide spells out, so you can pick tools that fit your week.
+
+## Before You Pick a Tool
+
+Check your school or district's policy on AI tools and student data first — some schools approve a short list. And never paste student names, grades, or personal details into any AI tool unless your school has approved it. Most tools below are designed so students never need accounts.
+
+## 1. MagicSchool
+
+MagicSchool is the broadest teacher AI platform available, with more than 80 single-purpose tools: lesson plans, rubrics, quizzes, IEP goals, text leveling, and parent emails. Its Raina chatbot answers teaching questions in plain language. The free plan includes all 80-plus tools, but generations are capped (the cap resets automatically).
+
+**Best for:** Everyday planning, differentiation, and admin in one place.
+
+**Tip:** Start with the lesson plan generator and the text leveler.
+
+## 2. Brisk Teaching
+
+Brisk is a free Chrome and Edge extension that lives inside Google Docs, Slides, Classroom, and YouTube. Open a student's essay and Brisk can draft targeted feedback, adjust a document's reading level, or turn a YouTube video into a quiz — without copying and pasting between tabs. The free plan includes more than 20 tools.
+
+**Best for:** Feedback and grading inside the apps you already use.
+
+**Tip:** Try the Glow & Grow feedback style first — one strength plus one next step.
+
+## 3. Diffit
+
+Diffit does one job and does it well: give it any topic, text, PDF, link, or YouTube video, and it returns a passage rewritten at the grade level you choose, plus vocabulary and comprehension questions. The free Basic tier covers the core workflow with PDF download, but keeps your resources only 90 days — export anything you want to reuse next term.
+
+**Best for:** Mixed-ability classes where one textbook fits almost nobody.
+
+**Tip:** Generate the same passage at two or three levels in one sitting.
+
+## 4. Khanmigo for Teachers
+
+Khanmigo is Khan Academy's AI teaching assistant, and its teacher tools are free in most countries. It offers more than 25 educator tools — lesson planning tied to Khan Academy's content library, rubrics, exit tickets, and summaries of recent student work. One limit: the free teacher tools do not give your students access to the Khanmigo tutor — that needs a school or district arrangement.
+
+**Best for:** Teachers already using Khan Academy who want planning help in the same place.
+
+**Tip:** Use the student-work summary to spot which misconceptions are class-wide.
+
+## 5. Curipod
+
+Curipod turns a topic into a live, interactive lesson — polls, word clouds, drawing prompts, and writing activities where every student responds at once. Students join with a code, need no accounts, and the AI writing feedback is moderated by the teacher before the class sees it. The free plan includes two teaching sessions per week, renewing every Sunday.
+
+**Best for:** Live lessons where you want to hear from the whole room, not just the same four hands.
+
+**Tip:** Save your two free sessions for the lessons where discussion matters most.
+
+## 6. SchoolAI
+
+SchoolAI lets students chat with AI safely inside boundaries you set. You create a "Space" — a tutor, a debate partner, a character from a novel — with guardrails on what the AI may and may not do, and you can watch every student conversation live. The free trial includes five Space sessions per year, while Chat with Dot and the teacher planning tools stay unrestricted.
+
+**Best for:** Letting students use AI directly, under your control.
+
+**Tip:** Five launches a year goes fast, so spend them where guided conversation is the point — a debate, an interview with a historical figure.
+
+## 7. Canva Magic Write
+
+Canva's free account includes Magic Write, its AI text generator, inside the design tool teachers already use for worksheets, posters, and presentations. Draft a parent newsletter or worksheet introduction, then design it in the same place. It will not plan a unit or grade work, but for anything that needs to look good as well as read well, it is hard to beat.
+
+**Best for:** Worksheets, presentations, and parent communication that need to look polished.
+
+**Tip:** Generate the text first, then let Canva's templates do the layout.
+
+## 8. Google Gemini
+
+Gemini is free and lives inside Google Docs, Gmail, and Drive, so it suits schools already on Google Workspace. Summarise a long reading, draft an email to a parent, or turn your notes into a revision sheet — all without leaving the app you are in.
+
+**Best for:** Schools that already live in Google Workspace.
+
+**Tip:** In Google Docs, ask Gemini to summarise a document into a one-page handout.
+
+## At a Glance: Which Tool for Which Job?
+
+| Tool | Best for | Free plan to know about |
+| --- | --- | --- |
+| MagicSchool | All-round planning and admin | Free, generation limits apply |
+| Brisk Teaching | Feedback inside Google Docs | Free, Chrome/Edge extension |
+| Diffit | Leveled reading passages | Free, 90-day history, PDF export |
+| Khanmigo | Planning with Khan Academy | Free, no student tutor access |
+| Curipod | Live interactive lessons | 2 teaching sessions per week |
+| SchoolAI | Safe student-facing AI chats | 5 Space sessions per year |
+| Canva Magic Write | Designed handouts and slides | In free Canva account |
+| Google Gemini | Help inside Google Workspace | Free, in Docs, Gmail, Drive |
+
+## A Simple Weekly Workflow
+
+You do not need all eight tools — two or three, used in order, cover most of a teacher's week. Plan on Sunday with MagicSchool or Khanmigo. On Monday, run the main reading through Diffit at two levels and let Brisk work on last week's essays. Midweek, run one Curipod session or launch a SchoolAI Space for the discussion lesson. On Friday, draft parent emails and handouts with Gemini or Canva Magic Write.
+
+Free plans change, so check the pricing page before building a whole term's workflow around one free tier, and keep your best materials saved outside the tool.
+
+## Using AI Safely in the Classroom
+
+Check every AI-generated fact before it reaches students — AI tools can state wrong dates and facts with total confidence. Keep student data out of general-purpose chatbots; use teacher-built tools designed around classroom privacy, and follow your school's policy. Be open with students about when AI helped make a worksheet — modelling honest AI use teaches more than any policy document.
+
+## Sources & Further Reading
+
+- MagicSchool
+  - [magicschool.ai](https://magicschool.ai)
+- Brisk Teaching
+  - [briskteaching.com](https://www.briskteaching.com)
+- Diffit
+  - [diffit.me](https://web.diffit.me)
+- Khanmigo
+  - [khanmigo.ai](https://www.khanmigo.ai)
+- Curipod
+  - [curipod.com](https://curipod.com)
+- SchoolAI
+  - [schoolai.com](https://schoolai.com)
+- Canva
+  - [canva.com](https://www.canva.com)
+- Google Gemini
+  - [gemini.google.com](https://gemini.google.com)
+
+## Frequently Asked Questions
+
+**Are these AI tools really free for teachers?**
+
+Yes — every tool here has a genuine free option with no credit card required. The limits differ: MagicSchool caps generations, Curipod allows two sessions a week, SchoolAI allows five Space sessions a year. Check the pricing page before you rely on one.
+
+**Can my students use these tools directly?**
+
+Most are teacher tools for preparing lessons and feedback. Curipod and SchoolAI are the exceptions: students join Curipod with a code and no account, and SchoolAI Spaces let students chat with AI inside guardrails you set, while you watch.
+
+**Is it safe to put student work into AI tools?**
+
+Do not paste student names, grades, or personal details into a general chatbot. Teacher-built tools like MagicSchool, Brisk, and Diffit are designed for classroom use, but your school's policy is the final word.
+
+**Which free AI tool should a teacher try first?**
+
+Start with MagicSchool — its free plan covers lesson planning, rubrics, quizzes, and parent emails in one place. Then add Brisk if you grade in Google Docs, or Diffit if your class has a wide range of reading levels.
