@@ -359,6 +359,32 @@ export function getArticleBySlug(slug: string): Article | undefined {
   return getAllArticles().find((a) => a.slug === slug);
 }
 
+/**
+ * Resolve an article's featured image to a site-relative path that
+ * actually exists under public/images/.
+ * Preference order: the frontmatter `image` field (the new .jpg files),
+ * then the per-article .svg, then the per-article .jpg. Returns null
+ * when no file exists, so callers can omit the image instead of
+ * linking a broken one. Only site-relative /images/ paths are accepted.
+ */
+export function resolveFeaturedImage(article: Article): string | null {
+  const candidates = [
+    article.image,
+    `/images/${article.slug}.svg`,
+    `/images/${article.slug}.jpg`,
+  ];
+  const seen = new Set<string>();
+  for (const candidate of candidates) {
+    if (!candidate || seen.has(candidate)) continue;
+    seen.add(candidate);
+    if (!/^\/images\/[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp|svg)$/i.test(candidate)) continue;
+    if (fs.existsSync(path.join(process.cwd(), "public", candidate))) {
+      return candidate;
+    }
+  }
+  return null;
+}
+
 export function formatDate(dateStr: string): string {
   const d = new Date(dateStr + "T00:00:00Z");
   return d.toLocaleDateString("en-US", {
