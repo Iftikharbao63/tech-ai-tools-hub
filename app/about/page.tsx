@@ -17,16 +17,30 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">About Tech &amp; AI Tools Hub</h1>
-      <p className="mt-3 text-sm text-slate-500">Last updated: 11 December 2026</p>
-      <div className="article-body mt-6">
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+      <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2563EB]">About</p>
+      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">About Tech &amp; AI Tools Hub</h1>
+      <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
+        Last updated: 11 December 2026
+      </p>
+      <nav aria-label="On this page" className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-4 shadow-sm sm:px-6">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">On this page</p>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          <li><a href="#what-we-write-about" className="text-sm font-medium text-[#2563EB] hover:underline">What we write about</a></li>
+          <li><a href="#how-we-work" className="text-sm font-medium text-[#2563EB] hover:underline">How we work</a></li>
+          <li><a href="#editorial-standards" className="text-sm font-medium text-[#2563EB] hover:underline">Editorial standards</a></li>
+          <li><a href="#what-we-do-not-do" className="text-sm font-medium text-[#2563EB] hover:underline">What we do not do</a></li>
+          <li><a href="#contact-us" className="text-sm font-medium text-[#2563EB] hover:underline">Contact us</a></li>
+        </ul>
+      </nav>
+      <div className="article-body mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-6 shadow-sm sm:px-8 sm:py-8">
         <p>
           Tech &amp; AI Tools Hub is an independent blog about practical technology.
           We write clear, honest guides about AI tools, software, and everyday
           tech — for beginners and busy professionals, not just experts.
         </p>
-        <h2>What we write about</h2>
+        <h2 id="what-we-write-about" className="scroll-mt-24">What we write about</h2>
         <ul>
           <li><strong>AI Tools:</strong> what the most useful AI assistants and apps can actually do, and how to use them well.</li>
           <li><strong>Tech Guides:</strong> simple explanations of technology, from artificial intelligence to online safety.</li>
@@ -35,14 +49,14 @@ export default function AboutPage() {
           <li><strong>Reviews:</strong> honest comparisons that focus on real use, not hype.</li>
           <li><strong>Tech News:</strong> what is changing in technology, and what it means for everyday work.</li>
         </ul>
-        <h2>How we work</h2>
+        <h2 id="how-we-work" className="scroll-mt-24">How we work</h2>
         <p>
           Every article is written to be genuinely useful. We explain things in
           plain English, show practical steps, and say clearly when a tool has
           limits. Where a tool offers a free plan, we say so. We do not publish
           copied content, and we update articles when tools and features change.
         </p>
-        <h2>Editorial standards</h2>
+        <h2 id="editorial-standards" className="scroll-mt-24">Editorial standards</h2>
         <p>
           Articles are written by the{" "}
           <a href="/author">Tech &amp; AI Tools Hub Editorial Team</a> and
@@ -52,17 +66,25 @@ export default function AboutPage() {
           mistakes — are set out in our{" "}
           <a href="/editorial-policy">Editorial Policy</a>.
         </p>
-        <h2>What we do not do</h2>
+        <h2 id="what-we-do-not-do" className="scroll-mt-24">What we do not do</h2>
         <p>
           This is a publishing site only. We do not sell products, accounts or
           services, and we do not offer financial advice. Any mention of a tool
           is editorial, not a recommendation to buy it.
         </p>
-        <h2>Contact us</h2>
+        <h2 id="contact-us" className="scroll-mt-24">Contact us</h2>
         <p>
           Questions, corrections or suggestions for a future guide? Please use
           our <a href="/contact">contact page</a>. We read every message.
         </p>
+      </div>
+      <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-[#F1F5F9] px-5 py-5 sm:px-6">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">More from Tech &amp; AI Tools Hub</p>
+        <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+          <a href="/author" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the author</a>
+          <a href="/editorial-policy" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Editorial Policy</a>
+          <a href="/contact" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Contact us</a>
+        </div>
       </div>
     </div>
   );
