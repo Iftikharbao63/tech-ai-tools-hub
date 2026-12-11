@@ -303,6 +303,126 @@ export function markdownToHtml(md: string): string {
   return out.join("\n");
 }
 
+/** Split a paragraph into sentences (a terminator followed by a capital
+    starts a new sentence, so "e.g." mid-sentence does not split). */
+function splitSentences(text: string): string[] {
+  return text
+    .split(/(?<=[.!?])\s+(?=[A-Z0-9"“])/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/** Lead-in openers that introduce a section instead of stating a point. */
+const LEAD_IN =
+  /^(before you|first,|here is|here are|let'?s|in this|below is|below are|this section|this guide)/i;
+
+/** First substantive sentence in a section body: at least 50 characters,
+    not ending in a colon, and not a lead-in. Paragraphs are scanned in
+    order; tables, lists, headings, quotes, code and bold-only lines are
+    skipped. */
+function firstSectionSentence(body: string[]): string | null {
+  const paras: string[] = [];
+  let cur: string[] = [];
+  const flush = () => {
+    if (cur.length) {
+      paras.push(cur.join(" "));
+      cur = [];
+    }
+  };
+  for (const line of body) {
+    if (!line) {
+      flush();
+      continue;
+    }
+    if (/^(#|\||[-*]\s|\d+\.\s|>|```|!\[)/.test(line)) {
+      flush();
+      continue;
+    }
+    if (/^\*\*.+\*\*$/.test(line)) {
+      flush();
+      continue;
+    }
+    cur.push(line);
+  }
+  flush();
+  for (const para of paras) {
+    const plain = stripInlineMd(para).trim();
+    for (const sentence of splitSentences(plain)) {
+      if (sentence.length < 50) continue;
+      if (sentence.endsWith(":")) continue;
+      if (LEAD_IN.test(sentence)) continue;
+      // Skip example prompts and sentences with an unbalanced quote —
+      // both read as fragments outside their paragraph.
+      if (/^(example prompt|for example|e\.g\.)/i.test(sentence)) continue;
+      if (((sentence.match(/"/g) || []).length % 2) === 1) continue;
+      // Skip first-person anecdote/example sentences. A worked example
+      // ("We met Tuesday about the website redesign, and I will send
+      // the revised quote by Friday.") recounts one specific episode,
+      // not a general point. General guidance is written in second
+      // person or impersonal voice, so a first-person sentence is only
+      // skipped when it also reads as an anecdote: a past-tense verb,
+      // or a weekday anchoring it to a specific occasion. Present-tense
+      // first-person sentences ("We recommend…") still pass.
+      if (
+        /^(i|we|my)\b/i.test(sentence) &&
+        (/\b(met|sent|wrote|tried|used|asked|told|said|did|went|bought|saw|found|noticed|decided|changed|finished|started|moved|paid|chose|picked|booked|called|emailed|drafted|edited|submitted)\b/i.test(
+          sentence,
+        ) ||
+          /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i.test(sentence))
+      )
+        continue;
+      return sentence.length > 200
+        ? sentence.slice(0, 197).replace(/\s+\S*$/, "") + "…"
+        : sentence;
+    }
+  }
+  return null;
+}
+
+/**
+ * Key takeaways: up to 3 short points derived ONLY from the article's
+ * own words — the first substantive sentence of the first paragraph
+ * under each of the first qualifying H2 sections. The FAQ, Sources and
+ * methodology sections are skipped. Numbered sections (e.g. "1. Use
+ * Strong Passwords") are skipped on the first pass and only used if
+ * fewer than 2 takeaways were found, so list-style articles still get
+ * a box. Returns [] when fewer than 2 usable points exist, so the box
+ * is only shown when it is meaningful.
+ */
+export function extractKeyTakeaways(md: string): string[] {
+  const SKIP =
+    /frequently asked questions|sources|further reading|how we compare|review methodology/i;
+  const sections: { heading: string; body: string[] }[] = [];
+  let current: { heading: string; body: string[] } | null = null;
+  for (const rawLine of md.split("\n")) {
+    const line = rawLine.trim();
+    const h = line.match(/^##\s+(.*)$/);
+    if (h) {
+      if (current) sections.push(current);
+      current = { heading: stripInlineMd(h[1]).trim(), body: [] };
+    } else if (current) {
+      current.body.push(line);
+    }
+  }
+  if (current) sections.push(current);
+
+  const collect = (includeNumbered: boolean): string[] => {
+    const out: string[] = [];
+    for (const section of sections) {
+      if (out.length >= 3) break;
+      if (SKIP.test(section.heading)) continue;
+      if (!includeNumbered && /^\d+\.\s/.test(section.heading)) continue;
+      const sentence = firstSectionSentence(section.body);
+      if (sentence) out.push(sentence);
+    }
+    return out;
+  };
+
+  let takeaways = collect(false);
+  if (takeaways.length < 2) takeaways = collect(true);
+  return takeaways.length >= 2 ? takeaways : [];
+}
+
 /** Extract FAQ pairs from a "## Frequently Asked Questions" section. */
 export function extractFaq(md: string): { question: string; answer: string }[] {
   const faq: { question: string; answer: string }[] = [];
