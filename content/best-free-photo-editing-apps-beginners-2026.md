@@ -1,7 +1,7 @@
 ---
 title: "7 Best Free Photo Editing Apps for Beginners in 2026"
 slug: "best-free-photo-editing-apps-beginners-2026"
-image: "/images/best-free-photo-editing-apps-beginners-2026.svg"
+image: "/images/best-free-photo-editing-apps-beginners-2026.jpg"
 description: "Discover the 7 best free photo editing apps for beginners in 2026, from quick phone fixes to full desktop editing, with no experience needed."
 category: "Software & Apps"
 date: "2026-12-11"

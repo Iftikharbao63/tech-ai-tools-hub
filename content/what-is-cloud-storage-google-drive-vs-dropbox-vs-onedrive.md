@@ -1,7 +1,7 @@
 ---
 title: "What Is Cloud Storage? Drive vs Dropbox vs OneDrive"
 slug: "what-is-cloud-storage-google-drive-vs-dropbox-vs-onedrive"
-image: "/images/what-is-cloud-storage-google-drive-vs-dropbox-vs-onedrive.svg"
+image: "/images/what-is-cloud-storage-google-drive-vs-dropbox-vs-onedrive.jpg"
 description: "What is cloud storage, and how do Google Drive, Dropbox, and OneDrive compare? Free storage, apps, sharing, and who each service suits best."
 category: "Tech Guides"
 date: "2026-12-11"

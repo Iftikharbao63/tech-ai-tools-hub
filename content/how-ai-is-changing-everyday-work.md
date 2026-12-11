@@ -1,7 +1,7 @@
 ---
 title: "How AI Is Changing Everyday Work in 2026"
 slug: "how-ai-is-changing-everyday-work"
-image: "/images/how-ai-is-changing-everyday-work.svg"
+image: "/images/how-ai-is-changing-everyday-work.jpg"
 description: "Discover how AI tools are changing everyday work in 2026, from writing and meetings to design and data, with practical tips and examples you can use."
 category: "Tech News"
 date: "2026-12-11"

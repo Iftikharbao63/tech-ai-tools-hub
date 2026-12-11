@@ -1,7 +1,7 @@
 ---
 title: "How to Use AI Tools to Write Better Emails"
 slug: "ai-tools-write-better-emails"
-image: "/images/ai-tools-write-better-emails.svg"
+image: "/images/ai-tools-write-better-emails.jpg"
 description: "Learn how to use AI tools to write clearer, more professional emails in less time, with a simple step-by-step workflow that anyone can follow."
 category: "How-To"
 date: "2026-12-11"

@@ -1,7 +1,7 @@
 ---
 title: "How to Use Google Gemini for Everyday Tasks"
 slug: "how-to-use-google-gemini-everyday-tasks-beginners-guide"
-image: "/images/how-to-use-google-gemini-everyday-tasks-beginners-guide.svg"
+image: "/images/how-to-use-google-gemini-everyday-tasks-beginners-guide.jpg"
 description: "A beginner's guide to Google Gemini — what it is, where to find it, and how to use it for emails, planning, learning, and everyday tasks."
 category: "How-To"
 date: "2026-12-11"

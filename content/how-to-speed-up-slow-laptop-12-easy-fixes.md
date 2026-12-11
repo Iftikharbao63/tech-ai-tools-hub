@@ -1,7 +1,7 @@
 ---
 title: "How to Speed Up a Slow Laptop: 12 Easy Fixes"
 slug: "how-to-speed-up-slow-laptop-12-easy-fixes"
-image: "/images/how-to-speed-up-slow-laptop-12-easy-fixes.svg"
+image: "/images/how-to-speed-up-slow-laptop-12-easy-fixes.jpg"
 description: "A slow laptop is usually fixable in under an hour. These 12 easy fixes, ordered simplest first, will make your Windows or Mac feel fast again."
 category: "Tech Guides"
 date: "2026-12-11"

@@ -1,7 +1,7 @@
 ---
 title: "How to Stay Safe Online: 10 Cybersecurity Tips for 2026"
 slug: "stay-safe-online-cybersecurity-tips-2026"
-image: "/images/stay-safe-online-cybersecurity-tips-2026.svg"
+image: "/images/stay-safe-online-cybersecurity-tips-2026.jpg"
 description: "Protect yourself from scams, phishing, and hackers in 2026 with 10 practical cybersecurity tips — from strong passwords to safe Wi-Fi and smart privacy habits."
 category: "Tech Guides"
 date: "2026-12-11"
