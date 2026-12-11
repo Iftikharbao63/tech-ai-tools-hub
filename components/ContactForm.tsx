@@ -69,7 +69,7 @@ export function ContactForm() {
   if (draftReady) {
     return (
       <div>
-        <p role="status" className="rounded-lg bg-blue-50 px-4 py-4 text-sm font-semibold text-blue-900">
+        <p role="status" className="rounded-2xl border border-blue-100 bg-blue-50 px-5 py-4 text-sm font-semibold text-blue-900">
           Your message is ready as a draft in your email app. Please send it
           from there — nothing has been sent yet, and this site has not
           received or stored your message.
@@ -78,14 +78,14 @@ export function ContactForm() {
           If your email app didn&apos;t open, you can copy the message below
           and paste it into an email yourself.
         </p>
-        <pre className="mt-3 max-h-64 overflow-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-700">
+        <pre className="mt-3 max-h-64 overflow-auto whitespace-pre-wrap rounded-xl border border-[#E5E7EB] bg-[#F1F5F9] px-4 py-3 text-xs leading-relaxed text-slate-700">
           {composed}
         </pre>
         <div className="mt-4 flex flex-wrap gap-2">
           <button
             type="button"
             onClick={copyMessage}
-            className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700"
+            className="rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#1d4ed8]"
           >
             {copied ? "Copied" : "Copy message"}
           </button>
@@ -96,7 +96,7 @@ export function ContactForm() {
               setCopied(false);
               setMessage("");
             }}
-            className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50"
+            className="rounded-xl border border-[#E5E7EB] bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:bg-[#F1F5F9]"
           >
             Write another message
           </button>
@@ -107,20 +107,20 @@ export function ContactForm() {
   }
 
   const inputCls =
-    "w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100";
+    "w-full rounded-xl border border-[#E5E7EB] bg-[#FAFBFD] px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#2563EB] focus:bg-white focus:ring-4 focus:ring-blue-100";
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-4">
+    <form onSubmit={submit} noValidate className="space-y-5">
       <div>
-        <label htmlFor="contact-name" className="mb-1 block text-sm font-bold text-slate-900">Your name</label>
+        <label htmlFor="contact-name" className="mb-1.5 block text-sm font-semibold text-[#111827]">Your name</label>
         <input id="contact-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className={inputCls} />
       </div>
       <div>
-        <label htmlFor="contact-email" className="mb-1 block text-sm font-bold text-slate-900">Email address</label>
+        <label htmlFor="contact-email" className="mb-1.5 block text-sm font-semibold text-[#111827]">Email address</label>
         <input id="contact-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={inputCls} />
       </div>
       <div>
-        <label htmlFor="contact-topic" className="mb-1 block text-sm font-bold text-slate-900">Topic</label>
+        <label htmlFor="contact-topic" className="mb-1.5 block text-sm font-semibold text-[#111827]">Topic</label>
         <select id="contact-topic" value={topic} onChange={(e) => setTopic(e.target.value)} className={inputCls}>
           {TOPICS.map((t) => (
             <option key={t} value={t}>{t}</option>
@@ -128,11 +128,11 @@ export function ContactForm() {
         </select>
       </div>
       <div>
-        <label htmlFor="contact-message" className="mb-1 block text-sm font-bold text-slate-900">Message</label>
+        <label htmlFor="contact-message" className="mb-1.5 block text-sm font-semibold text-[#111827]">Message</label>
         <textarea id="contact-message" rows={6} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="How can we help?" className={inputCls} />
       </div>
-      {error && <p className="text-sm font-medium text-red-600">{error}</p>}
-      <button type="submit" className="rounded-lg bg-blue-600 px-6 py-2.5 text-sm font-bold text-white hover:bg-blue-700">
+      {error && <p role="alert" className="text-sm font-medium text-red-600">{error}</p>}
+      <button type="submit" className="rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1d4ed8]">
         Open in my email app
       </button>
       <p className="text-xs leading-relaxed text-slate-500">
