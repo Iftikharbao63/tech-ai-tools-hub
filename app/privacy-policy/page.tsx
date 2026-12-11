@@ -1,0 +1,100 @@
+import type { Metadata } from "next";
+import { SITE_NAME, SITE_URL } from "@/lib/articles";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "Privacy Policy for Tech & AI Tools Hub: what data we collect, how cookies and Google AdSense advertising work on this site, and your choices.",
+  alternates: { canonical: `${SITE_URL}/privacy-policy` },
+  openGraph: {
+    title: `Privacy Policy | ${SITE_NAME}`,
+    description:
+      "Privacy Policy for Tech & AI Tools Hub: what data we collect, how cookies and Google AdSense advertising work on this site, and your choices.",
+    url: `${SITE_URL}/privacy-policy`,
+    type: "website",
+  },
+};
+
+export default function PrivacyPage() {
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-10">
+      <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">Privacy Policy</h1>
+      <p className="mt-3 text-sm text-slate-500">Last updated: 11 December 2026</p>
+      <div className="article-body mt-6">
+        <p>
+          Tech &amp; AI Tools Hub (“we”, “us”, “our”) operates this website.
+          This Privacy Policy explains what information we collect, how we use
+          it, and the choices you have. By using this site, you agree to this policy.
+        </p>
+        <h2>Information we collect</h2>
+        <p>
+          We collect very little information directly. If you contact us through
+          the contact form, we receive the name, email address and message you
+          provide, and we use them only to reply to you. If you subscribe to
+          our newsletter, we receive the email address you provide, and we use
+          it only to send the newsletter you requested.
+        </p>
+        <p>
+          We do not ask for passwords, payment details or government ID, and we
+          do not sell personal information to anyone.
+        </p>
+        <h2>Cookies and advertising</h2>
+        <p>
+          We use cookies to keep the site working and to understand, in aggregate,
+          which articles readers find useful. Third-party vendors, including
+          Google, use cookies to serve ads based on your prior visits to this
+          website or other websites.
+        </p>
+        <p>
+          Google’s use of advertising cookies enables it and its partners to
+          serve ads to you based on your visit to this site and/or other sites
+          on the internet. You may opt out of personalised advertising by
+          visiting Google Ads Settings at adssettings.google.com. You may also
+          opt out of a third-party vendor’s use of cookies for personalised
+          advertising by visiting aboutads.info/choices.
+        </p>
+        <p>
+          In the future, this site may display ads through Google AdSense. When
+          AdSense is enabled, Google and its partners may use cookies and
+          similar technologies to show ads that are relevant to you, to measure
+          ad performance, and to prevent fraud. You can learn more in Google’s
+          Privacy &amp; Terms at policies.google.com/technologies/ads.
+        </p>
+        <h2>Analytics</h2>
+        <p>
+          We may use privacy-respecting analytics to see aggregate information
+          such as which pages are popular and which countries our readers are
+          in. This information does not identify individual readers.
+        </p>
+        <h2>Links to other websites</h2>
+        <p>
+          Our articles may link to other websites, such as the official websites
+          of tools we review. We are not responsible for the privacy practices
+          of those websites. Please read their privacy policies when you visit them.
+        </p>
+        <h2>Children’s privacy</h2>
+        <p>
+          This site is intended for readers aged 16 and over. We do not knowingly
+          collect personal information from children under 16.
+        </p>
+        <h2>Your choices</h2>
+        <p>
+          You can disable cookies in your browser settings, unsubscribe from
+          our newsletter at any time using the link in any email, and ask us to
+          delete a message you sent us by contacting us through the contact page.
+        </p>
+        <h2>Changes to this policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time. The “last updated”
+          date at the top of this page will change when we do, and the new
+          policy will apply from that date.
+        </p>
+        <h2>Contact</h2>
+        <p>
+          If you have any questions about this Privacy Policy, please contact us
+          through our <a href="/contact">contact page</a>.
+        </p>
+      </div>
+    </div>
+  );
+}
