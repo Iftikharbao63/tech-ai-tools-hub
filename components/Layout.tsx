@@ -42,15 +42,15 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-[#e5e7eb] bg-[#fafbfd]/95 shadow-[0_1px_0_rgba(17,24,39,0.02)] backdrop-blur">
       {/* Brand bar */}
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link href="/" className="flex items-center gap-2.5" aria-label="Tech & AI Tools Hub — home">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0a2540] text-lg font-black text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#111827] text-lg font-black text-white" aria-hidden="true">
             T
           </span>
           <span className="leading-none">
-            <span className="block text-lg font-extrabold tracking-tight text-[#0a2540]">
+            <span className="block text-lg font-extrabold tracking-tight text-[#111827]">
               Tech &amp; AI Tools Hub
             </span>
             <span className="mt-0.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
@@ -62,7 +62,7 @@ export function Header() {
         {/* Desktop search shortcut */}
         <Link
           href="/blog"
-          className="hidden rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-600 hover:border-blue-300 hover:text-blue-700 md:block"
+          className="hidden rounded-full border border-[#e5e7eb] bg-white px-4 py-2 text-sm font-semibold text-slate-600 hover:border-blue-300 hover:text-blue-700 md:block"
         >
           Search articles →
         </Link>
@@ -88,13 +88,13 @@ export function Header() {
       </div>
 
       {/* Desktop nav */}
-      <nav aria-label="Main navigation" className="hidden border-t border-slate-100 lg:block">
+      <nav aria-label="Main navigation" className="hidden border-t border-[#eef0f3] lg:block">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-1 px-4">
           {NAV.map((item) => (
             <Link
               key={item.label}
               href={item.href}
-              className="rounded-md px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#0a2540]"
+              className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[#f1f5f9] hover:text-[#111827]"
             >
               {item.label}
             </Link>
@@ -104,14 +104,14 @@ export function Header() {
 
       {/* Mobile nav */}
       {open && (
-        <nav id="main-nav" aria-label="Mobile navigation" className="border-t border-slate-100 lg:hidden">
+        <nav id="main-nav" aria-label="Mobile navigation" className="border-t border-[#eef0f3] lg:hidden">
           <ul className="mx-auto max-w-6xl px-4 py-2">
             {NAV.map((item) => (
               <li key={item.label}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-[#0a2540]"
+                  className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[#f1f5f9] hover:text-[#111827]"
                 >
                   {item.label}
                 </Link>
@@ -126,7 +126,7 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-slate-200 bg-[#0a2540] text-slate-300">
+    <footer className="mt-16 border-t border-[#111827] bg-[#111827] text-slate-300">
       <div className="mx-auto max-w-6xl px-4 py-12">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>

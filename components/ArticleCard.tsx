@@ -11,9 +11,9 @@ function featuredImagePath(slug: string): string | null {
 export function ArticleCard({ article }: { article: Article }) {
   const image = featuredImagePath(article.slug);
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg">
       {image ? (
-        <Link href={`/blog/${article.slug}`} aria-label={article.title}>
+        <Link href={`/blog/${article.slug}`} aria-label={article.title} className="block overflow-hidden">
           <img
             src={image}
             alt={article.title}
@@ -21,7 +21,7 @@ export function ArticleCard({ article }: { article: Article }) {
             height={630}
             loading="lazy"
             decoding="async"
-            className="h-44 w-full object-cover"
+            className="h-44 w-full object-cover transition duration-300 group-hover:scale-[1.03]"
           />
         </Link>
       ) : (
@@ -35,7 +35,7 @@ export function ArticleCard({ article }: { article: Article }) {
         <div className="flex items-center gap-2 text-xs font-bold">
           <Link
             href={`/blog?category=${encodeURIComponent(article.category)}`}
-            className="rounded-full bg-blue-50 px-2.5 py-1 text-blue-700 hover:bg-blue-100"
+            className="rounded-full bg-blue-50 px-2.5 py-1 text-blue-700 transition hover:bg-blue-100"
           >
             {article.category}
           </Link>
@@ -44,15 +44,15 @@ export function ArticleCard({ article }: { article: Article }) {
           </span>
         </div>
         <h3 className="mt-3 text-lg font-bold leading-snug text-slate-900">
-          <Link href={`/blog/${article.slug}`} className="hover:text-blue-600">
+          <Link href={`/blog/${article.slug}`} className="transition group-hover:text-blue-700">
             {article.title}
           </Link>
         </h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
           {article.excerpt}
         </p>
         <p className="mt-4 text-xs font-medium text-slate-500">
-          {formatDate(article.date)} ·{" "}
+          {formatDate(article.date)} · By{" "}
           <Link href="/author" className="hover:text-blue-600">
             {article.author}
           </Link>
