@@ -65,17 +65,64 @@ function escapeHtml(s: string): string {
     .replace(/>/g, "&gt;");
 }
 
+/** Only http(s), site-relative, or anchor URLs are rendered as links/images. */
+function isSafeHref(href: string): boolean {
+  return /^(https?:\/\/|\/|#)/.test(href) && !/[\s<>"]/.test(href);
+}
+
+/** Strip link/image Markdown down to its visible text (for headings/TOC). */
+function stripInlineMd(s: string): string {
+  return s
+    .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/[*_]/g, "");
+}
+
+/**
+ * Inline formatting for already-escaped text: `code`, images, links,
+ * **bold**, *italic*. External links open in a new tab with noopener;
+ * internal links (site-relative or anchor) stay in the same tab.
+ */
+function formatEscaped(text: string): string {
+  const codeSpans: string[] = [];
+  let out = text.replace(/`([^`]+)`/g, (_m, code: string) => {
+    codeSpans.push(`<code>${code}</code>`);
+    return `\u0000${codeSpans.length - 1}\u0000`;
+  });
+  out = out.replace(
+    /!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g,
+    (_m, alt: string, src: string) =>
+      isSafeHref(src)
+        ? `<img src="${src}" alt="${alt}" loading="lazy" decoding="async" />`
+        : alt,
+  );
+  out = out.replace(
+    /\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g,
+    (_m, label: string, href: string) => {
+      if (!isSafeHref(href)) return label;
+      const inner = formatEscaped(label);
+      const external =
+        /^https?:\/\//.test(href) && !href.startsWith(SITE_URL);
+      return external
+        ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+        : `<a href="${href}">${inner}</a>`;
+    },
+  );
+  out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  out = out.replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
+  out = out.replace(/\u0000(\d+)\u0000/g, (_m, i: string) => codeSpans[Number(i)]);
+  return out;
+}
+
 function inlineMd(s: string): string {
-  // **bold** only — links are not used in article bodies by design.
-  return escapeHtml(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  return formatEscaped(escapeHtml(s));
 }
 
 /** Base slug for a heading, before de-duplication. Strips Markdown emphasis. */
 function slugifyHeadingText(text: string): string {
-  const plain = text
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/[*`_]/g, "")
-    .trim();
+  const plain = stripInlineMd(text).trim();
   return (
     plain
       .toLowerCase()
@@ -103,10 +150,7 @@ export function extractToc(md: string): TocItem[] {
     const line = rawLine.trim();
     const m = line.match(/^(#{2,3})\s+(.*)$/);
     if (!m) continue;
-    const text = m[2]
-      .replace(/\*\*([^*]+)\*\*/g, "$1")
-      .replace(/[*`_]/g, "")
-      .trim();
+    const text = stripInlineMd(m[2]).trim();
     if (!text) continue;
     items.push({
       id: uniqueHeadingId(slugifyHeadingText(text), used),
@@ -117,7 +161,40 @@ export function extractToc(md: string): TocItem[] {
   return items;
 }
 
-/** Minimal, safe Markdown renderer: ## / ### headings, paragraphs, - and 1. lists, **bold**. */
+/** Split a Markdown table row (`| a | b |`) into trimmed cells. */
+function splitTableRow(line: string): string[] {
+  const trimmed = line.trim().replace(/^\||\|$/g, "");
+  return trimmed.split("|").map((c) => c.trim());
+}
+
+/**
+ * Parse a Markdown table separator row (`| --- | :---: | ---: |`).
+ * Returns per-column alignment, or null when the line is not a separator.
+ */
+function parseTableSep(line: string): ("left" | "center" | "right")[] | null {
+  const cells = splitTableRow(line);
+  if (cells.length === 0) return null;
+  const aligns: ("left" | "center" | "right")[] = [];
+  for (const cell of cells) {
+    if (/^:?-+:?$/.test(cell)) {
+      aligns.push(
+        cell.startsWith(":") && cell.endsWith(":")
+          ? "center"
+          : cell.endsWith(":")
+            ? "right"
+            : "left",
+      );
+    } else {
+      return null;
+    }
+  }
+  return aligns;
+}
+
+/**
+ * Minimal, safe Markdown renderer: ## / ### headings, paragraphs, - and 1.
+ * lists, `code`, images, links, **bold**, *italic*, and | tables |.
+ */
 export function markdownToHtml(md: string): string {
   const lines = md.split("\n");
   const out: string[] = [];
@@ -138,8 +215,54 @@ export function markdownToHtml(md: string): string {
     }
   };
 
-  for (const rawLine of lines) {
+  for (let i = 0; i < lines.length; i++) {
+    const rawLine = lines[i];
     const line = rawLine.trim();
+
+    // Table: header row followed by a separator row.
+    if (line.startsWith("|")) {
+      const sep = parseTableSep((lines[i + 1] ?? "").trim());
+      if (sep) {
+        flushPara();
+        closeList();
+        const headerCells = splitTableRow(line);
+        const align = (j: number) => sep[j] ?? "left";
+        out.push(
+          '<div class="table-wrap overflow-x-auto rounded-xl border border-slate-200">',
+        );
+        out.push('<table class="w-full border-collapse text-sm">');
+        out.push(
+          "<thead><tr>" +
+            headerCells
+              .map(
+                (c, j) =>
+                  `<th class="border-b border-slate-200 bg-slate-50 px-3 py-2.5 text-left font-bold text-slate-900" style="text-align:${align(j)}">${inlineMd(c)}</th>`,
+              )
+              .join("") +
+            "</tr></thead>",
+        );
+        out.push("<tbody>");
+        i += 2;
+        while (i < lines.length && lines[i].trim().startsWith("|")) {
+          const cells = splitTableRow(lines[i].trim());
+          out.push(
+            "<tr>" +
+              cells
+                .map(
+                  (c, j) =>
+                    `<td class="border-b border-slate-200 px-3 py-2 align-top text-slate-600" style="text-align:${align(j)}">${inlineMd(c)}</td>`,
+                )
+                .join("") +
+              "</tr>",
+          );
+          i++;
+        }
+        out.push("</tbody></table></div>");
+        i--;
+        continue;
+      }
+    }
+
     if (line.startsWith("## ")) {
       flushPara();
       closeList();
