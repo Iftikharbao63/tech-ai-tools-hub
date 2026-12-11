@@ -4,12 +4,12 @@ import { SITE_NAME, SITE_URL } from "@/lib/articles";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Privacy Policy for Tech & AI Tools Hub: what data we collect, how cookies and Google AdSense advertising work on this site, and your choices.",
+    "Privacy Policy for Tech & AI Tools Hub: what data we do and do not collect, and how cookies and Google AdSense advertising would work if introduced.",
   alternates: { canonical: `${SITE_URL}/privacy-policy` },
   openGraph: {
     title: `Privacy Policy | ${SITE_NAME}`,
     description:
-      "Privacy Policy for Tech & AI Tools Hub: what data we collect, how cookies and Google AdSense advertising work on this site, and your choices.",
+      "Privacy Policy for Tech & AI Tools Hub: what data we do and do not collect, and how cookies and advertising would work if introduced.",
     url: `${SITE_URL}/privacy-policy`,
     type: "website",
   },
@@ -44,10 +44,17 @@ export default function PrivacyPage() {
         </p>
         <h2>Cookies and advertising</h2>
         <p>
-          We use cookies to keep the site working and to understand, in aggregate,
-          which articles readers find useful. Third-party vendors, including
-          Google, use cookies to serve ads based on your prior visits to this
-          website or other websites.
+          This website itself currently sets no cookies, runs no analytics,
+          and displays no advertising. There is nothing to opt out of while
+          that is the case.
+        </p>
+        <p>
+          In the future, this site may display ads through Google AdSense.
+          If and when that happens, Google and its partners may use cookies
+          and similar technologies to show ads that are relevant to you, to
+          measure ad performance, and to prevent fraud. Third-party vendors,
+          including Google, use cookies to serve ads based on your prior
+          visits to this website or other websites.
         </p>
         <p>
           Google’s use of advertising cookies enables it and its partners to
@@ -55,31 +62,28 @@ export default function PrivacyPage() {
           on the internet. You may opt out of personalised advertising by
           visiting Google Ads Settings at adssettings.google.com. You may also
           opt out of a third-party vendor’s use of cookies for personalised
-          advertising by visiting aboutads.info/choices.
-        </p>
-        <p>
-          In the future, this site may display ads through Google AdSense. When
-          AdSense is enabled, Google and its partners may use cookies and
-          similar technologies to show ads that are relevant to you, to measure
-          ad performance, and to prevent fraud. You can learn more in Google’s
-          Privacy &amp; Terms at policies.google.com/technologies/ads.
+          advertising by visiting aboutads.info/choices. You can learn more in
+          Google’s Privacy &amp; Terms at policies.google.com/technologies/ads.
         </p>
         <h2>Consent</h2>
         <p>
-          By using this site, you consent to the use of cookies as described
-          in this policy. You can withdraw that consent at any time by
-          clearing or disabling cookies in your browser settings. For
-          personalised advertising specifically, you can opt out at any time
-          through Google Ads Settings at adssettings.google.com or at
-          aboutads.info/choices, as described above — opting out does not
+          No tracking consent banner is shown on this site, because no
+          tracking currently runs — we set no cookies, use no analytics, and
+          show no advertising. If tracking or advertising is added in the
+          future, we will ask for your consent first where required, and this
+          policy will be updated to explain what is collected and how to opt
+          out. For personalised advertising specifically, you can opt out at
+          any time through Google Ads Settings at adssettings.google.com or
+          at aboutads.info/choices, as described above — opting out does not
           remove advertising from the site, but the ads you see will no
           longer be personalised.
         </p>
         <h2>Analytics</h2>
         <p>
-          We may use privacy-respecting analytics to see aggregate information
-          such as which pages are popular and which countries our readers are
-          in. This information does not identify individual readers.
+          We currently use no analytics tool on this site. We do not track
+          individual readers, and we do not record which articles you read.
+          If we add analytics in the future, this policy will be updated to
+          name the tool and explain what aggregate information it collects.
         </p>
         <h2>Links to other websites</h2>
         <p>
