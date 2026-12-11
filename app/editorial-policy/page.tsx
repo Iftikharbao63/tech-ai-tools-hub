@@ -68,6 +68,23 @@ export default function EditorialPolicyPage() {
           it is not a recommendation to buy anything, and readers should check
           the official website before paying for a tool.
         </p>
+        <h2>Review methodology</h2>
+        <p>
+          Our comparisons are based on publicly available information, not on
+          laboratory testing. For each tool we review, we:
+        </p>
+        <ul>
+          <li>Read the provider&apos;s official documentation and website, and check its current free and paid plans, limits and pricing.</li>
+          <li>Compare the same features across tools — what each one offers, what it costs, and where it falls short — so readers can compare like with like.</li>
+          <li>Look for reliable independent sources where they exist, and link to official sources so readers can verify key facts.</li>
+          <li>Say clearly when a feature or price is unclear or may have changed, rather than guessing.</li>
+        </ul>
+        <p>
+          We do not run lab tests, benchmark software, or claim hands-on
+          testing we have not done. Where an article describes using a tool,
+          it is based on the public information above, and we say so. A
+          comparison is editorial judgement, not a recommendation to buy.
+        </p>
         <h2>Affiliate relationships</h2>
         <p>
           This site currently has no affiliate relationships and earns no
@@ -91,6 +108,25 @@ export default function EditorialPolicyPage() {
           corrections are noted in the article itself. If you spot a mistake,
           please tell us through our <a href="/contact">contact page</a> — we
           read every message and correct verified errors.
+        </p>
+        <h2>Corrections policy</h2>
+        <p>
+          If you spot an error in an article, please report it through our{" "}
+          <a href="/contact">contact page</a>, saying which article it is,
+          what is wrong, and where the correct information can be checked.
+          We read every report.
+        </p>
+        <ul>
+          <li>We check the report against the tool&apos;s official documentation or another reliable source before changing anything.</li>
+          <li>If the report is correct, we fix the article and update its updated date.</li>
+          <li>Significant corrections — a wrong price, a feature that no longer exists, or advice that no longer works — are noted in the article itself, with the date of the correction.</li>
+          <li>Small fixes, such as typos or broken links, are corrected without a note.</li>
+          <li>If a report turns out to be wrong, we leave the article unchanged and do not publish the report.</li>
+        </ul>
+        <p>
+          We do not silently rewrite an article to change what it concluded.
+          If a conclusion no longer holds because a tool has changed, we
+          update the article and say what changed.
         </p>
         <h2>Independence</h2>
         <p>
