@@ -28,11 +28,15 @@ export default function PrivacyPage() {
         </p>
         <h2>Information we collect</h2>
         <p>
-          We collect very little information directly. If you contact us through
-          the contact form, we receive the name, email address and message you
-          provide, and we use them only to reply to you. If you subscribe to
-          our newsletter, we receive the email address you provide, and we use
-          it only to send the newsletter you requested.
+          We collect very little information directly. Our contact form does
+          not send or store anything itself: it opens a draft in your own
+          email app, and we only receive your name, email address and message
+          if you choose to send that email. We use them only to reply to you.
+        </p>
+        <p>
+          Our newsletter is not yet available, so we do not currently collect
+          email addresses for it. When a newsletter launches, this policy
+          will be updated to explain what is collected and how to unsubscribe.
         </p>
         <p>
           We do not ask for passwords, payment details or government ID, and we
@@ -60,6 +64,17 @@ export default function PrivacyPage() {
           ad performance, and to prevent fraud. You can learn more in Google’s
           Privacy &amp; Terms at policies.google.com/technologies/ads.
         </p>
+        <h2>Consent</h2>
+        <p>
+          By using this site, you consent to the use of cookies as described
+          in this policy. You can withdraw that consent at any time by
+          clearing or disabling cookies in your browser settings. For
+          personalised advertising specifically, you can opt out at any time
+          through Google Ads Settings at adssettings.google.com or at
+          aboutads.info/choices, as described above — opting out does not
+          remove advertising from the site, but the ads you see will no
+          longer be personalised.
+        </p>
         <h2>Analytics</h2>
         <p>
           We may use privacy-respecting analytics to see aggregate information
@@ -79,8 +94,7 @@ export default function PrivacyPage() {
         </p>
         <h2>Your choices</h2>
         <p>
-          You can disable cookies in your browser settings, unsubscribe from
-          our newsletter at any time using the link in any email, and ask us to
+          You can disable cookies in your browser settings and ask us to
           delete a message you sent us by contacting us through the contact page.
         </p>
         <h2>Changes to this policy</h2>
