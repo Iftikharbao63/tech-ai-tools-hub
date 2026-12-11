@@ -36,7 +36,7 @@ DaVinci Resolve is the most powerful free video editor available in 2026. Develo
 
 The free version is remarkably generous: you get the full editing timeline, multi-cam editing, and the colour tools professional colourists use.
 
-The trade-off is the learning curve and system requirements. Resolve asks a lot of your computer, especially your graphics card, and its interface can feel overwhelming at first. It runs best with at least 16 GB of RAM and a dedicated graphics card, on both Windows and Mac.
+The trade-off is the learning curve and system requirements. Resolve asks a lot of your computer, especially your graphics card, and its interface can feel overwhelming at first. It runs best with at least 16 GB of RAM and a dedicated graphics card, on both Windows and Mac. On a slower machine, editing with proxy files — smaller copies of your footage, swapped back for export — makes a real difference.
 
 **Best for:** YouTubers and filmmakers who want professional tools for free and are willing to invest time learning them.
 
@@ -46,7 +46,7 @@ The trade-off is the learning curve and system requirements. Resolve asks a lot 
 
 CapCut has become the default editor for short-form video. It is fast, friendly, and built around the formats that dominate TikTok, Instagram Reels, and YouTube Shorts. The desktop versions for Windows and Mac include auto-captions, templates, effects, and simple tools for trimming, transitions, and text.
 
-What makes CapCut stand out in 2026 is its AI-assisted workflow. Auto-captioning is quick and accurate, background removal works without a green screen, and one-click templates can turn raw clips into polished videos in minutes.
+CapCut's AI-assisted workflow stands out: auto-captioning can save a lot of time, background removal works without a green screen, and templates can turn raw clips into polished videos in minutes.
 
 The limitation is depth. CapCut is not the right tool for long-form projects, complex colour work, or multi-camera editing. Some newer effects and export options require the paid Pro plan.
 
@@ -58,7 +58,7 @@ The limitation is depth. CapCut is not the right tool for long-form projects, co
 
 If you use a Mac, iMovie is already on your machine, and it remains one of the best starting points for new editors. Its interface is simple and uncluttered, with drag-and-drop editing, built-in titles, transitions, and a solid library of royalty-free soundtracks.
 
-iMovie handles 4K video, supports green-screen effects, and includes a trailer mode that helps beginners structure a story.
+iMovie handles 4K video and supports green-screen effects.
 
 The limitation is the ceiling: no multi-cam editing, no advanced colour grading, and no plug-in support. When your projects outgrow iMovie, the natural next step is Final Cut Pro, which shares a similar design language.
 
@@ -72,7 +72,7 @@ Shotcut is a free, open-source editor that works on Windows, Mac, and Linux. It 
 
 Because it is open source, there are no watermarks, no subscription prompts, and no locked features.
 
-The interface is less polished than its rivals, and some tasks take more clicks than they should. Even so, for a completely free editor with no strings attached, it is hard to beat.
+The interface is less polished than its rivals, and some tasks take more clicks than they should.
 
 **Best for:** Users who want a no-cost, no-watermark editor on any operating system.
 
@@ -88,7 +88,6 @@ The best editor is the one that matches your projects, not the one with the long
 4. **Low-spec computer:** Try Shotcut, which is lighter on resources.
 5. **No subscriptions, ever:** Pick Shotcut — it is fully free and open source.
 
-
 ## Practical Tips for Better Free Editing
 
 ### Work Smarter, Not Longer
@@ -96,6 +95,60 @@ The best editor is the one that matches your projects, not the one with the long
 - **Organise your media before you start.** Create folders for footage, music, and graphics so you are not hunting for files mid-edit.
 - **Use keyboard shortcuts.** Learning a handful of shortcuts for cutting, trimming, and playback can speed up your editing considerably.
 - **Learn one editor deeply.** Pick one, learn it well, and only switch when you hit a real limit.
+- **Match export to the platform.** Export horizontal video for YouTube and a vertical version for Shorts, Reels, or TikTok, rather than cropping one export for both.
+- **Check audio before you export.** Listen once with headphones, and keep background music below the voice track so speech stays clear.
+
+## How We Compare
+
+This comparison is based on publicly available feature and pricing information from the editors' own websites and help pages, not on hands-on lab testing. Free features and paid-plan limits change often, so check the current download and pricing pages before you install.
+
+**DaVinci Resolve — Pros:**
+
+- Most powerful free editor here, with professional colour and audio tools
+- No watermark, with 4K support in the free version
+
+**DaVinci Resolve — Cons:**
+
+- Steep learning curve and heavy system requirements
+- Some advanced AI and 3D features need the paid Studio version
+
+**CapCut — Pros:**
+
+- Fastest route to a finished short-form video
+- Friendly interface on Windows and Mac
+
+**CapCut — Cons:**
+
+- Not suited to long-form or multi-camera projects
+- Some templates, effects, and export options need the Pro plan
+
+**iMovie — Pros:**
+
+- Free, simple, and already on most Macs
+- Handles 4K and green-screen effects
+
+**iMovie — Cons:**
+
+- Apple devices only, with no easy move to Windows
+- No multi-cam editing, advanced colour grading, or plug-ins
+
+**Shotcut — Pros:**
+
+- Completely free and open source, with no watermark
+- Works on Windows, Mac, and Linux
+
+**Shotcut — Cons:**
+
+- Less polished interface than iMovie or CapCut
+- Some tasks take more clicks than in its rivals
+
+## Sources & Further Reading
+
+- Blackmagic Design — DaVinci Resolve: [https://www.blackmagicdesign.com/products/davinciresolve](https://www.blackmagicdesign.com/products/davinciresolve)
+- CapCut: [https://www.capcut.com](https://www.capcut.com)
+- Apple — iMovie: [https://www.apple.com/imovie](https://www.apple.com/imovie)
+- Shotcut: [https://shotcut.org](https://shotcut.org)
+- Apple — iMovie support: [https://support.apple.com/guide/imovie](https://support.apple.com/guide/imovie)
 
 ## Frequently Asked Questions
 

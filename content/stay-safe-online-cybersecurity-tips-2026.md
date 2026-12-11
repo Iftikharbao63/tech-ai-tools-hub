@@ -6,7 +6,7 @@ description: "Protect yourself from scams, phishing, and hackers in 2026 with 10
 category: "Tech Guides"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 6
+readingTime: 7
 excerpt: "Online threats are getting smarter, but staying safe does not have to be complicated. These 10 practical cybersecurity tips will help you protect your accounts, money, and personal information in 2026."
 featured: true
 ---
@@ -19,7 +19,7 @@ Your password is the first line of defence for every account. Use at least 12 ch
 
 ## 2. Use a Password Manager
 
-A password manager creates, stores, and fills in strong passwords for you, so you only need to remember one master password. Choose a reputable one, set a long master password, and turn on two-factor authentication for the manager itself. Many browsers now include a built-in password manager, which is a good starting point.
+A password manager creates, stores, and fills in strong passwords for you, so you only need to remember one master password. Choose a reputable one, set a long master password, and turn on two-factor authentication for the manager itself. Many browsers now include a built-in password manager, which is a good starting point. Whatever you choose, write your master password down on paper and keep it somewhere safe at home — if you forget it, you may be locked out of every account the manager protects. And when you create a new account, let the manager generate the password instead of inventing one yourself: a random 16-character password it creates is far stronger than anything most people type by hand.
 
 ## 3. Turn On Two-Factor Authentication Everywhere
 
@@ -27,7 +27,7 @@ Two-factor authentication, or 2FA, adds a second check when you sign in. Even if
 
 ## 4. Learn to Spot Phishing Messages
 
-Phishing is when a scammer pretends to be a trusted company or person to trick you into sharing information or clicking a harmful link. In 2026, these messages are more polished than ever, and some are personalised with AI-generated text. Watch for urgency ("your account will be closed today"), unexpected attachments, small spelling errors, and requests for passwords or codes, which genuine companies rarely ask for by message. If a message feels suspicious, do not click its links. Go to the company's official website or app directly instead.
+Phishing is when a scammer pretends to be a trusted company or person to trick you into sharing information or clicking a harmful link. In 2026, these messages are more polished than ever, and some are personalised with AI-generated text. Watch for urgency ("your account will be closed today"), unexpected attachments, small spelling errors, and requests for passwords or codes, which genuine companies rarely ask for by message. A common trick is a sender address that looks almost right, such as a message from "support@paypa1.com" instead of the real domain, or a link whose visible text says one address while the real destination is different. On a computer, hover over a link before clicking to see where it really goes; on a phone, press and hold it to preview the address. Treat any message asking you to "verify" an account by entering a password or a one-time code as suspicious. If a message feels suspicious, do not click its links. Go to the company's official website or app directly instead.
 
 ## 5. Keep Your Software and Devices Updated
 
@@ -51,11 +51,19 @@ Good security software adds another layer of defence. Keep your device's built-i
 
 ## 10. Make a Plan for When Something Goes Wrong
 
-Even careful people can be caught out, so having a plan helps you act quickly and limit the damage. If an account is compromised, change its password immediately from a device you trust, turn on 2FA, and check for unfamiliar activity. If you shared payment details, contact your bank straight away. If you clicked a suspicious link, run a security scan. Keep your bank's fraud line somewhere safe, and report scams to your local cybercrime reporting service.
+Even careful people can be caught out, so having a plan helps you act quickly and limit the damage. If an account is compromised, change its password immediately from a device you trust, turn on 2FA, and check for unfamiliar activity. If you shared payment details, contact your bank straight away. If you clicked a suspicious link, run a security scan. Keep your bank's fraud line somewhere safe, and report scams to your local cybercrime reporting service — in the US, that is the FTC at ReportFraud.ftc.gov; other countries have their own reporting services, usually listed on your government's consumer protection website.
 
 ## Build Habits That Protect You Every Day
 
 Cybersecurity is not a one-time task. It is a set of small habits that add up over time. Start with the highest-impact steps: unique passwords, a password manager, two-factor authentication, and learning to spot phishing. Protect your accounts, pause before you click, keep your software updated, and think carefully about what you share. A few minutes of care today can save you hours of stress, lost money, and lost data tomorrow.
+
+## Sources & Further Reading
+
+- CISA — Cybersecurity Best Practices — [https://www.cisa.gov/cybersecurity](https://www.cisa.gov/cybersecurity)
+- Federal Trade Commission — Consumer Advice on Online Security — [https://consumer.ftc.gov/](https://consumer.ftc.gov/)
+- National Cybersecurity Alliance — Stay Safe Online — [https://staysafeonline.org/](https://staysafeonline.org/)
+- Google Safety Center — [https://safety.google/](https://safety.google/)
+- Microsoft Security — [https://www.microsoft.com/en-us/security](https://www.microsoft.com/en-us/security)
 
 ## Frequently Asked Questions
 

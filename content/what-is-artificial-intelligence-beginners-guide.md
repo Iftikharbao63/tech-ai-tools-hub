@@ -37,6 +37,12 @@ During training, the AI looks for patterns in the data. It might learn that cert
 
 Once trained, the model can make predictions about new information it has never seen, such as the next word in a sentence or an object in a photo. It is not thinking like a human, but it is using learned patterns to make a smart guess. This process is called machine learning.
 
+### A Concrete Example: Teaching AI to Spot Spam
+
+Imagine building a spam filter. First, you gather thousands of emails already labelled as spam or not spam — that is the data. During training, the system notices patterns: spam often contains phrases like "claim your prize," comes from unfamiliar senders, and includes suspicious links, while ordinary mail usually does not. The model stores these patterns as probabilities, not as fixed rules. When a new email arrives, it checks how closely the message matches the spam patterns and gives it a score. If the score is high enough, the email goes to the spam folder.
+
+Notice what the programmer never did: nobody wrote a rule saying "emails containing the word prize are spam." The system discovered that pattern from examples. That is also why it can make mistakes — a genuine email about a prize draw can look like spam — and why filters keep improving as they see more examples and as people correct their errors.
+
 ## Machine Learning, Deep Learning, and Generative AI
 
 These three terms often appear alongside AI. Here is what each one means.
@@ -93,6 +99,14 @@ Start small, experiment, and build confidence gradually. Pick one or two tools t
 ## What Is Next for AI?
 
 AI is changing quickly. We can expect more helpful personal assistants, better tools for education and healthcare, and smarter ways to tackle problems such as climate change. Societies will also need thoughtful choices about privacy, jobs, and safety. For beginners, the key is to understand the basics, stay curious, and keep learning.
+
+## Sources & Further Reading
+
+- Google AI — [https://ai.google](https://ai.google)
+- IBM: What is artificial intelligence? — [https://www.ibm.com/topics/artificial-intelligence](https://www.ibm.com/topics/artificial-intelligence)
+- Microsoft AI — [https://www.microsoft.com/en-us/ai](https://www.microsoft.com/en-us/ai)
+- OpenAI — [https://openai.com](https://openai.com)
+- Wikipedia: Artificial intelligence — [https://en.wikipedia.org/wiki/Artificial_intelligence](https://en.wikipedia.org/wiki/Artificial_intelligence)
 
 ## Frequently Asked Questions
 

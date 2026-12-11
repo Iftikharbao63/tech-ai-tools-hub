@@ -18,7 +18,7 @@ A few years ago, artificial intelligence felt like something that belonged in re
 
 Writing is where most people meet AI first, and it is still the area with the clearest payoff. AI writing assistants can draft emails, summarise long documents, fix grammar, and rephrase a message in a friendlier or more formal tone.
 
-A marketing manager might use an AI assistant to turn rough notes into a first draft of a newsletter, then spend her time editing and adding the details only she knows. A support team might use AI to draft replies to common questions, with a human reviewing every message before it is sent. In both cases, the AI does the slow first step, and the person does the thinking.
+A marketing manager might turn rough notes into a first draft of a newsletter, then spend her time editing and adding the details only she knows. A support team might draft replies to common questions, with a human reviewing every message before it is sent. In both cases, the AI does the slow first step, and the person does the thinking.
 
 
 **Practical tip:** Include the audience, the tone, and the key points you want covered. A clear prompt produces a far better draft.
@@ -27,7 +27,7 @@ A marketing manager might use an AI assistant to turn rough notes into a first d
 
 Meeting assistants can record a call, transcribe it, and produce a summary with decisions and action items. Some can even flag who agreed to do what, and by when.
 
-For a busy team, this saves real time. Instead of one person spending an hour writing up notes, everyone gets a summary within minutes of the meeting ending. People who missed the meeting can catch up quickly, and decisions are easier to find later.
+Instead of one person spending an hour writing up notes, everyone gets a summary within minutes. People who missed the meeting can catch up quickly, and decisions are easier to find later.
 
 
 **Practical tip:** Review AI meeting summaries before sharing them. Names, numbers, and deadlines are the details most likely to be misheard.
@@ -36,7 +36,7 @@ For a busy team, this saves real time. Instead of one person spending an hour wr
 
 AI has entered design, where it helps people who are not designers produce decent visuals quickly. AI image tools can generate illustrations, remove backgrounds from photos, and resize a design for different platforms in seconds. Presentation tools can suggest layouts, and video editors can generate captions automatically.
 
-This does not mean professional designers are obsolete. It means the routine parts of design — resizing, cropping, first drafts — take minutes instead of hours. A small business owner can create a social media post without hiring help for every image, while a professional designer can spend more time on the creative direction that needs human judgement.
+Professional designers are not obsolete. The routine parts of design — resizing, cropping, first drafts — take minutes instead of hours, so a small business owner can create a social media post without hiring help for every image, while a professional designer spends more time on creative direction.
 
 
 **Practical tip:** Use AI for drafts and variations, then refine the best one by hand.
@@ -45,16 +45,26 @@ This does not mean professional designers are obsolete. It means the routine par
 
 Spreadsheets used to be a barrier. If you did not know the right formula, you were stuck. AI assistants built into spreadsheet tools can now explain a formula in plain language, suggest one for your problem, or build a chart from a description of what you want to see.
 
-This is changing who can work with data. A shop owner can ask an AI tool to spot which products sold best last month, without learning pivot tables. A project manager can turn a messy list of tasks into a clear summary of what is overdue and who owns it.
+This changes who can work with data. A shop owner can ask which products sold best last month without learning pivot tables, and a project manager can turn a messy task list into a clear summary of what is overdue and who owns it.
 
 
 **Practical tip:** Ask the AI to explain its reasoning. If it cannot explain how it reached a number, do not use that number.
+
+## Finding Information Faster
+
+A large part of office work is searching: digging through old emails, shared drives, and chat history for a document, a decision, or a figure. AI search tools built into workplace software can now answer questions in plain language instead of returning a list of files.
+
+For example, instead of opening ten documents to find the approved budget for a project, an employee can ask the tool directly and get an answer with a link to the source document. A new starter can ask how expenses are claimed and get a summary of the company policy, rather than waiting for a colleague to reply.
+
+It works best when the underlying documents are well organised and up to date — if they are messy or out of date, the answers will be too.
+
+**Practical tip:** When an AI search tool gives you an answer, open the source document it points to and confirm the detail before acting on it.
 
 ## Customer Support and Everyday Admin
 
 AI chatbots now handle the first layer of customer support for many businesses. They answer common questions, track orders, and book appointments, freeing human staff for the complicated cases that need empathy and judgement.
 
-The same idea applies to everyday admin. AI tools can sort an inbox, draft routine replies, schedule meetings, and turn a voice note into a to-do list. None of these tasks is exciting on its own, but together they add up to hours saved each week.
+The same applies to everyday admin: sorting an inbox, drafting routine replies, scheduling meetings, and turning a voice note into a to-do list. None is exciting alone, but together they add up to hours saved each week.
 
 
 **Practical tip:** Automate the repetitive parts of a task, and keep a human in the loop for the tricky parts.
@@ -63,7 +73,7 @@ The same idea applies to everyday admin. AI tools can sort an inbox, draft routi
 
 ### Accuracy and Trust
 
-For all its progress, AI has clear limits, and knowing them is part of using it well.
+Knowing the limits of AI is part of using it well.
 
 - **It does not truly understand your business.** It can summarise a report, but it cannot know your customers, your history, or your strategy unless you explain them.
 - **It makes confident mistakes.** AI tools can invent facts, dates, and sources that sound real. Every important claim needs checking.
@@ -86,16 +96,24 @@ If you have not used AI tools much yet, start small. Pick one repetitive task yo
 
 ## Common Mistakes When Starting with AI at Work
 
-Most early frustration with AI tools comes from a few avoidable habits. The first is pasting in a vague request and expecting a finished result. A prompt like "write a report" gives the tool nothing to work with. Instead, name the topic, the audience, the length, and the format you want, and include the key facts it should use.
+Most early frustration comes from a few avoidable habits. The first is pasting in a vague request and expecting a finished result. A prompt like "write a report" gives the tool nothing to work with — name the topic, the audience, the length, and the format, and include the key facts it should use.
 
-The second mistake is copying the output without reading it. AI text often reads smoothly while getting a name, a date, or a detail wrong. Read every draft the way you would read a colleague's work, and check anything that will be shared outside your team.
+The second is copying the output without reading it. AI text often reads smoothly while getting a name, a date, or a detail wrong. Read every draft as you would a colleague's work, and check anything shared outside your team.
 
-The third is trying too many tools at once. Signing up for five new apps in one week means learning five interfaces and building no real habit. Pick one tool, use it for one task for two weeks, and only add another when the first one feels natural.
+The third is trying too many tools at once. Signing up for five new apps in one week means learning five interfaces and building no habit. Pick one tool and one task, use it for two weeks, and only add another when the first feels natural.
 
-Finally, do not treat the first draft as the final answer. The best results come from a short back-and-forth: ask for a draft, point out what is wrong or missing, and ask for a revision. Each round takes a minute, and the second or third version is usually the one worth keeping.
+Finally, do not treat the first draft as the final answer. The best results come from a short back-and-forth: ask for a draft, point out what is wrong or missing, and ask for a revision. The second or third version is usually the one worth keeping.
 
 **Practical tip:** Keep a short note of the prompts that worked well for you, so you can reuse them instead of starting from scratch each time.
 
+
+## Sources & Further Reading
+
+- Google AI — [https://ai.google](https://ai.google)
+- IBM: What is artificial intelligence? — [https://www.ibm.com/topics/artificial-intelligence](https://www.ibm.com/topics/artificial-intelligence)
+- Microsoft AI — [https://www.microsoft.com/en-us/ai](https://www.microsoft.com/en-us/ai)
+- Microsoft 365 Copilot — [https://www.microsoft.com/en-us/microsoft-365/copilot](https://www.microsoft.com/en-us/microsoft-365/copilot)
+- OpenAI — [https://openai.com](https://openai.com)
 
 ## Frequently Asked Questions
 

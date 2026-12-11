@@ -11,7 +11,7 @@ excerpt: "You do not need to pay to stop reusing passwords. We compare the best 
 featured: false
 ---
 
-Most of us have dozens of online accounts, and remembering a different strong password for each one is impossible. So many people reuse the same few passwords everywhere — exactly what attackers count on.
+Most of us have dozens of online accounts, and remembering a different strong password for each one is impossible — so many people reuse the same few passwords everywhere, exactly what attackers count on.
 
 A password manager solves this. It remembers every password, creates strong unique ones, and fills them in when you need them. You only remember one password — the master password that unlocks the vault.
 
@@ -25,6 +25,8 @@ A password manager does more than store passwords:
 - **Secure notes and passkeys:** Most managers also store passkeys, secure notes, and card details.
 - **Breach alerts:** Many free plans warn you if a password has appeared in a known data breach.
 
+Passkeys deserve a mention here too. A passkey is a login method that replaces a password with a cryptographic key stored on your device, unlocked by your fingerprint or face. Most of the managers below store passkeys alongside passwords, so you do not need a separate app as sites switch over.
+
 ## What to Look for in a Free Plan
 
 Not all free plans are equal. Check these points first:
@@ -37,43 +39,62 @@ Not all free plans are equal. Check these points first:
 
 ## Bitwarden: The Best Free Password Manager Overall
 
-Bitwarden is the best free password manager for most people in 2026. Its free plan includes unlimited passwords and unlimited devices, which is rare. It syncs across Windows, Mac, Linux, iPhone, Android, and all major browsers, supports passkeys and secure notes, and uses strong end-to-end encryption. The code is open source, and the free plan leaves out a built-in authenticator, which is part of the paid tier.
+Bitwarden is the best free password manager for most people in 2026. Its free plan includes unlimited passwords and unlimited devices, which is rare. It syncs across Windows, Mac, Linux, iPhone, Android, and all major browsers, supports passkeys and secure notes, and uses strong end-to-end encryption. The code is open source. The free plan leaves out a built-in authenticator, which is a paid feature.
 
 **Best for:** Anyone who wants a full-featured free manager that works everywhere.
 
 **Watch out for:** The interface is practical rather than polished, and some advanced options take patience to set up.
 
+- **Pros:** Unlimited passwords and devices on the free plan; open-source code; works on every major platform.
+- **Cons:** Plain, practical interface; advanced settings take patience to learn.
+
 ## Proton Pass: The Best Free Option for Privacy
 
-Proton Pass comes from Proton, the company behind Proton Mail and Proton VPN, and privacy is its main selling point. The free plan includes unlimited logins, secure notes, credit cards, and passkeys, plus a limited number of Hide My Email aliases, which create a different email address for each site so your real address stays private. It works on Windows, Mac, Linux, iPhone, Android, and as a browser extension.
+Proton Pass comes from Proton, and privacy is its main selling point. The free plan includes unlimited logins, secure notes, credit cards, and passkeys, plus a limited number of Hide My Email aliases, which create a different email address for each site so your real address stays private. It works on Windows, Mac, Linux, iPhone, Android, and as a browser extension.
 
 **Best for:** People who care about privacy and want email aliases included in a free plan.
 
 **Watch out for:** The free alias limit is modest, so heavy users of Hide My Email will need the paid tier.
 
+- **Pros:** Unlimited logins and passkeys; free email aliases protect your real address; strong privacy record.
+- **Cons:** Free alias limit is small; fewer third-party integrations than some rivals.
+
 ## Google Password Manager: The Best Free Option if You Use Chrome
 
-Google Password Manager is built into Chrome and Android, so if you already use Google services, it is the easiest option to start with. It saves and autofills passwords, creates strong passwords for new accounts, supports passkeys, and warns you about weak, reused, or breached passwords. There is no separate app to install, and your passwords sync with your Google account. It is tied to Google, though, and lacks some vault features, such as secure notes.
+Google Password Manager is built into Chrome and Android, so if you already use Google services, it is the easiest option to start with. It saves and autofills passwords, creates strong ones for new accounts, supports passkeys, and warns you about weak, reused, or breached passwords. There is no separate app to install, and your passwords sync with your Google account. It is tied to Google, though, and has no secure notes.
 
 **Best for:** Chrome and Android users who want a free manager with nothing to install.
 
 **Watch out for:** It works best inside Google's ecosystem. If you switch browsers often, a standalone manager is a better fit.
 
+- **Pros:** Nothing to install for Chrome and Android users; automatic warnings about breached or reused passwords.
+- **Cons:** Tied to your Google account; no secure notes; weaker outside Chrome.
+
 ## Apple Passwords: The Best Free Option for Apple Users
 
-Apple Passwords is the free password manager built into iPhone, iPad, Mac, and Apple Watch. It stores logins and passkeys, fills them in across Safari and supported apps, generates strong passwords, and can store verification codes for two-factor sign-in. As a standalone app, it is easy to manage, with alerts for weak passwords and shared groups for family. It works best inside Apple's ecosystem, and there is no Android version.
+Apple Passwords is the free password manager built into iPhone, iPad, Mac, and Apple Watch. It stores logins and passkeys, fills them in across Safari and supported apps, and can store verification codes for two-factor sign-in. It includes alerts for weak passwords and shared groups for family. It works best inside Apple's ecosystem, and there is no Android version.
 
 **Best for:** People who mainly use iPhone, iPad, and Mac and want a free manager already on their devices.
 
 **Watch out for:** It is not a good choice if you use Android or Windows as your main devices.
 
+- **Pros:** Built in and free on Apple devices; stores verification codes; family sharing groups.
+- **Cons:** No Android version; limited on Windows.
+
 ## KeePassXC: The Best Free Option for Full Control
 
-KeePassXC is a free, open-source manager that works differently from the others here. Instead of storing your vault on a company's servers, it stores it in an encrypted file on your own device. You decide where that file lives, and you can sync it yourself using a cloud drive or a USB stick. It runs on Windows, Mac, and Linux, supports passkeys and two-factor codes, and has browser extensions. There is no built-in cloud sync or official mobile app, so you must set up your own backup.
+KeePassXC is a free, open-source manager that works differently from the others here. Instead of storing your vault on a company's servers, it keeps it in an encrypted file on your own device, which you sync yourself with a cloud drive or a USB stick. It runs on Windows, Mac, and Linux, supports passkeys and two-factor codes, and has browser extensions. There is no built-in cloud sync or official mobile app, so you must set up your own backup.
 
 **Best for:** People who want full control over their data and are comfortable managing their own sync and backups.
 
 **Watch out for:** You are responsible for backing up your vault file. Lose it, and you lose your passwords.
+
+- **Pros:** Your vault file stays entirely under your control; free and open source; no account needed.
+- **Cons:** No built-in sync or official mobile app; you handle backups yourself.
+
+## How We Compare
+
+This comparison is based on publicly available feature lists and pricing information from each provider's own website, not on hands-on lab testing. Free plans change, so check the provider's pricing page before you commit. We compared the breadth of each free plan, the platforms it supports, and which kind of user it suits best.
 
 ## How to Switch to a Password Manager
 
@@ -81,7 +102,15 @@ Switching is easier than most people expect. Install your chosen manager, add it
 
 ## Choosing a Strong Master Password
 
-Your master password protects everything else, so make it long, not clever: a passphrase of four or five random words is both strong and memorable. Do not reuse it anywhere else. Turn on two-factor authentication for your vault, and share the password with no one — no genuine support team will ever ask for it.
+Your master password protects everything else, so make it long, not clever: a passphrase of four or five random words is strong and memorable. Do not reuse it anywhere else. Turn on two-factor authentication for your vault, and share the password with no one — no genuine support team will ever ask for it.
+
+## Sources & Further Reading
+
+- Bitwarden — Pricing and free plan: [https://bitwarden.com/pricing/](https://bitwarden.com/pricing/)
+- Proton Pass: [https://proton.me/pass](https://proton.me/pass)
+- Google Password Manager: [https://passwords.google.com](https://passwords.google.com)
+- KeePassXC: [https://keepassxc.org/](https://keepassxc.org/)
+- Apple Support: [https://support.apple.com/](https://support.apple.com/)
 
 ## Frequently Asked Questions
 

@@ -41,6 +41,9 @@ It also works well with Google Docs, Sheets, and Slides, where several people ca
 
 **Watch out for:** The free allowance is shared with Gmail and Photos, so heavy email and photo users can run out of space sooner than expected.
 
+- **Pros:** Most free storage; strong live collaboration in Docs.
+- **Cons:** Free space is shared with Gmail and Photos.
+
 ## Dropbox: The Best for Simple, Reliable Syncing
 
 Dropbox is one of the oldest cloud storage services, and it is still known for syncing files quickly and reliably. Files saved to your Dropbox folder appear on your other devices fast, even with large files or poor connections.
@@ -50,6 +53,9 @@ The free plan offers less storage than Google Drive or OneDrive, so it suits doc
 **Best for:** People who want fast, dependable syncing and a simple interface, and who mainly store documents.
 
 **Watch out for:** The free storage allowance is small, so you will likely need a paid tier if you store photos or videos.
+
+- **Pros:** Fast, reliable syncing; works with many third-party apps.
+- **Cons:** Smallest free allowance of the three.
 
 ## OneDrive: The Best Choice for Windows and Microsoft 365 Users
 
@@ -62,6 +68,13 @@ OneDrive has apps for Windows, Mac, iPhone, and Android, and it backs up photos 
 **Best for:** Windows users, and anyone who already uses Word, Excel, PowerPoint, or Microsoft 365.
 
 **Watch out for:** It feels most at home on Windows. On Mac or in Google's ecosystem, the other services may fit better.
+
+- **Pros:** Built into Windows; Personal Vault adds extra protection for sensitive files.
+- **Cons:** Less at home outside Microsoft's ecosystem.
+
+## How We Compare
+
+This comparison is based on publicly available feature lists and pricing information from each provider's own website, not on hands-on lab testing. Free storage allowances and paid plans change, so check the provider's pricing page before you commit. We compared free storage, syncing, collaboration, and platform support, rather than running speed tests or storage benchmarks.
 
 ## Google Drive vs Dropbox vs OneDrive at a Glance
 
@@ -77,9 +90,18 @@ Here is a quick summary to help you compare them side by side:
 
 Cloud storage protects you from a lost device, but it works best as part of a simple backup habit. Keep a second copy of what matters most, such as an external drive or a second cloud service.
 
+One thing people often miss: syncing is not the same as backing up. If you delete a file in a synced folder, that deletion syncs too, and the file disappears from every device. Version history can save you, but only within the provider's limits, so a second copy in a different place is what really protects irreplaceable files — a simple rule is two copies in different places, plus one offline, such as an external drive kept at home.
+
 Turn on two-factor authentication, which is the single most important step. Even if someone learns your password, they still cannot sign in without the second step. Check what is syncing, too, because a service only protects what you put in it.
 
 Review sharing links regularly, since old links stay live unless you remove them. For everyday files, a strong password and two-factor authentication are enough.
+
+## Sources & Further Reading
+
+- Google Drive Help: [https://support.google.com/drive](https://support.google.com/drive)
+- Google Drive: [https://drive.google.com](https://drive.google.com)
+- Dropbox Help Center: [https://help.dropbox.com](https://help.dropbox.com)
+- Microsoft OneDrive support: [https://support.microsoft.com/en-us/onedrive](https://support.microsoft.com/en-us/onedrive)
 
 ## Frequently Asked Questions
 

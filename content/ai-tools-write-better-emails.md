@@ -6,7 +6,7 @@ description: "Learn how to use AI tools to write clearer, more professional emai
 category: "How-To"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 5
+readingTime: 6
 excerpt: "AI writing tools can help you draft clearer, more professional emails in a fraction of the time. This step-by-step guide shows you exactly how to use them well, from choosing a tool to adding the human touch that makes your message land."
 featured: true
 ---
@@ -47,11 +47,18 @@ Example prompt: "Write a polite follow-up to client Sara. We met Tuesday about t
 
 ### Why Specific Prompts Work Better
 
-The more specific your prompt, the less editing you will need later.
+The more specific your prompt, the less editing you will need later. Compare these two prompts for the same email:
+
+- **Vague:** "Write an email to a client about a project."
+- **Specific:** "Write a polite follow-up email to client Sara about the website redesign we discussed on Tuesday. Tell her I will send the revised quote by Friday, and ask if she can confirm the launch date. Friendly and professional, under 120 words."
+
+The first prompt forces the AI to guess the client, the project, the deadline, and the tone — and it will usually guess wrong. The second gives it everything it needs, so the draft comes back close to sendable. If you are short on time, a useful template is: audience + purpose + key facts + tone + length. Fill in those five slots and you will rarely need more than one round of edits.
 
 ## Step 3: Generate a First Draft
 
 Ask the tool for a draft, then read it with a critical eye. Does it say what you actually meant? Is anything missing or factually wrong? Does it sound like you, or like a robot? If the draft misses the mark, do not start over from scratch. Tell the tool what to change: "Make it shorter," "Make the opening warmer," or "Add a line asking for a reply by Thursday." Iterating with short follow-up instructions is usually faster than rewriting the prompt.
+
+A typical revision loop looks like this: first draft, then one instruction to fix the tone, then one to cut the length, then a final read-through of your own. Three short rounds usually beat one long, complicated prompt, because each round lets you react to real text instead of guessing what the tool will produce.
 
 ## Step 4: Edit and Add Your Human Touch
 
@@ -87,6 +94,19 @@ If you are sending similar emails to several people, resist the urge to copy and
 - **Overusing formal language.** Emails that read like legal documents are hard to read.
 - **Letting AI write everything.** If every email sounds identical, people will notice.
 - **Pasting sensitive information.** Never paste passwords or confidential work data into an AI tool.
+
+## Sources & Further Reading
+
+- Gmail Help — Help me write in Gmail
+  - [support.google.com/mail](https://support.google.com/mail)
+- Microsoft Support — Copilot in Outlook
+  - [support.microsoft.com](https://support.microsoft.com)
+- Grammarly — AI writing assistance
+  - [www.grammarly.com](https://www.grammarly.com)
+- ChatGPT
+  - [chatgpt.com](https://chatgpt.com)
+- Claude
+  - [claude.com](https://claude.com)
 
 ## Frequently Asked Questions
 

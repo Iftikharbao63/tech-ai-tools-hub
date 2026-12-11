@@ -13,7 +13,7 @@ featured: false
 
 Artificial intelligence changed faster in the last two years than in the previous decade, and 2027 looks set to continue that pace. Expect steady improvements in the tools people already use, AI spreading into more jobs and classrooms, and a serious public conversation about rules, privacy, and skills.
 
-This is not a list of wild predictions, just the trends already visible in 2026 and where they are heading.
+This is not a list of wild predictions, just the trends already visible in 2026 and where they are heading. Everything below is an outlook based on those trends, not a confirmed announcement, a guarantee, or a reported fact — some of these developments may arrive later than expected, or in a different form.
 
 ## Smarter, More Helpful Assistants
 
@@ -88,6 +88,25 @@ The most useful preparation for an AI-shaped future is not learning to code AI s
 ## What Probably Will Not Happen in 2027
 
 It is worth being honest about the limits. AI will not become conscious, replace most jobs overnight, or solve problems like climate change on its own. Progress is real but uneven: some tasks improve dramatically while others stay stubbornly hard. Watch what AI can actually do today, and ignore the hype about sudden breakthroughs.
+
+## How to Follow AI News Without the Hype
+
+AI news in 2027 is likely to be loud, and a lot of it will be exaggerated. A few habits will help you tell real progress from marketing.
+
+- **Look for the demonstration, not the claim.** A tool that is shown working on a real task is worth more than a press release promising a breakthrough.
+- **Check the date on the evidence.** Old results are often recycled as if they were new, so look for when a test or study was actually published.
+- **Follow official announcements, not rumours.** The companies and researchers building AI tools publish their own updates, and those are the most reliable record of what has actually shipped.
+- **Ask what changed for a real user.** If a new development does not change what someone can do with the tool in front of them, it is probably not as important as the headline suggests.
+
+A calmer way to keep up is to check one or two trusted sources each week, rather than following every headline as it appears.
+
+## Sources & Further Reading
+
+- Anthropic News — [https://www.anthropic.com/news](https://www.anthropic.com/news)
+- Google AI — [https://ai.google](https://ai.google)
+- IBM: What is artificial intelligence? — [https://www.ibm.com/topics/artificial-intelligence](https://www.ibm.com/topics/artificial-intelligence)
+- NIST: Artificial Intelligence — [https://www.nist.gov/artificial-intelligence](https://www.nist.gov/artificial-intelligence)
+- OpenAI — [https://openai.com](https://openai.com)
 
 ## Frequently Asked Questions
 

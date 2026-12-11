@@ -19,21 +19,29 @@ ChatGPT, Claude, and Gemini are the three AI assistants most people use in 2026.
 - **Claude** — Anthropic's assistant. The strongest choice for long, careful writing and analysis of large documents.
 - **Gemini** — Google's assistant. The best choice if you live in Google Workspace, since it works inside Gmail, Docs, and Drive.
 
+| | ChatGPT | Claude | Gemini |
+| --- | --- | --- | --- |
+| Best for | All-round use | Long writing and documents | Google Workspace users |
+| Free plan | Yes | Yes | Yes |
+| Long documents | Good | Best | Good |
+| Current information | Good | Limited | Best |
+| Voice and images | Yes | Limited | Yes |
+
 ## Writing and Editing
 
 Claude produces the most natural, well-organised long-form writing. Its drafts read like a careful human wrote them, and it matches any tone you describe — formal, friendly, concise, or persuasive. For reports, essays, or long emails, it is hard to beat.
 
 ChatGPT is close behind and often faster. It excels at short-form writing — emails, social posts, product descriptions — and brainstorming many options at once. Ask for ten headline ideas and you will get ten usable ones in seconds, though the writing can sound generic, so edit before publishing.
 
-Gemini writes solid business prose, but it is the least distinctive of the three. It shines inside Google Docs, where you can ask it to write or rewrite a section without leaving the document.
+Gemini writes solid business prose, but it is the least distinctive of the three. It shines inside Google Docs, where you can rewrite a section without leaving the document.
 
 **Verdict:** Claude for long-form writing. ChatGPT for speed and variety. Gemini for writing inside Google Docs.
 
 ## Coding Help
 
-ChatGPT is a strong all-round coding helper. It explains errors in plain language, which makes it a great companion for beginners, and it handles many programming languages confidently.
+ChatGPT is a strong all-round coding helper. It explains errors in plain language, which makes it a great companion for beginners, and it handles many programming languages confidently. A common use is pasting in an error message and asking what it means and how to fix it.
 
-Claude is widely regarded as one of the best AI coding assistants available. It handles large codebases well, understands how files fit together, and makes careful, well-explained changes — a favourite for serious coding work and code review.
+Claude is a strong choice for serious coding work. It handles large codebases well, understands how files fit together, and makes careful, well-explained changes.
 
 Gemini is capable too, especially for Android development and the Google ecosystem. It is solid for everyday coding, though less often chosen as a primary coding tool than the other two.
 
@@ -46,6 +54,8 @@ When you need up-to-date facts, the assistant's connection to the live web matte
 ChatGPT also searches the web well, combining several sources into one clear summary — strong for research that mixes web facts with analysis.
 
 Claude is the weakest of the three for live web research. It is better at analysing documents you give it than at fetching fresh information — a design choice, not a flaw — but it is not the best tool for breaking news.
+
+Whichever you use, verify important facts yourself, especially dates, prices, and statistics, and ask the assistant to show its sources.
 
 **Verdict:** Gemini for current information. ChatGPT for research that needs synthesis. Claude for analysing documents you already have.
 
@@ -63,7 +73,7 @@ Gemini summarises documents in Google Drive, which is convenient if your files a
 
 ChatGPT is the easiest assistant to recommend to a beginner. It has the largest community, the most tutorials, voice mode, and image generation built in. If you want one assistant that does a bit of everything, this is the safest pick.
 
-Claude has a clean, calm interface with very little clutter. It feels focused and professional, and it is more likely to say when it is unsure — which many people find more trustworthy.
+Claude has a clean, calm interface with very little clutter, and it is more likely to say when it is unsure — which many people find more trustworthy.
 
 Gemini is the most convenient assistant if you already use Google products. It is built into Android phones, Gmail, and Google Docs, so it is often one tap away — and the assistant you actually open is the one that helps you.
 
@@ -80,7 +90,7 @@ All three publish privacy policies and offer paid plans with stronger data contr
 - **Pick Gemini** if you live in Gmail, Google Docs, and Android and value current information.
 - **Use two if you can** — many people keep ChatGPT for quick questions and Claude for writing and analysis.
 
-The free plans are generous enough to try all three for a week each. Pay attention to which one you keep opening — that is your answer.
+Try all three for a week each on the free plans. Pay attention to which one you keep opening — that is your answer.
 
 ## Practical Tips for Getting the Best Results
 
@@ -89,6 +99,47 @@ The free plans are generous enough to try all three for a week each. Pay attenti
 - **Check important facts.** All three make confident mistakes, especially with numbers, dates, and prices.
 - **Use the right tool:** Gemini for today's news, Claude for a long report, ChatGPT for a quick draft.
 - **Save your best prompts** in a note so you can reuse them.
+
+## How We Compare
+
+This comparison is based on publicly available feature and pricing information from the three providers' own websites and help pages, not on hands-on lab testing. Features and free-plan limits change often, so check the current pricing pages before you choose a paid plan.
+
+**ChatGPT — Pros:**
+
+- Most versatile all-rounder, with image generation and voice built in
+- Fast at short-form writing and brainstorming many options
+
+**ChatGPT — Cons:**
+
+- Long-form writing can sound generic and needs editing
+- Weaker than Claude for very long documents
+
+**Claude — Pros:**
+
+- Strongest here for long-form writing and long-document analysis
+- Careful, well-explained help with large coding projects
+
+**Claude — Cons:**
+
+- Weakest of the three for live web research and breaking news
+- Fewer built-in extras than ChatGPT
+
+**Gemini — Pros:**
+
+- Best current-information research, drawing on Google Search
+- Most convenient inside Gmail, Google Docs, Drive, and Android
+
+**Gemini — Cons:**
+
+- Writing is the least distinctive of the three
+- Less suited than Claude to very long analysis
+
+## Sources & Further Reading
+
+- OpenAI — ChatGPT: [https://openai.com/chatgpt](https://openai.com/chatgpt)
+- Anthropic — Claude: [https://claude.com](https://claude.com)
+- Google — Gemini: [https://gemini.google.com](https://gemini.google.com)
+- Google — Gemini help: [https://support.google.com/gemini](https://support.google.com/gemini)
 
 ## Frequently Asked Questions
 

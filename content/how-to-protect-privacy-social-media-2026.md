@@ -15,7 +15,7 @@ Every photo, check-in, and comment you post adds to a picture of your life — w
 
 ## Lock Down Your Profile Settings
 
-Start with the privacy settings on each account, because the defaults usually favour sharing over privacy. On most platforms you can switch your profile from public to private, so only approved followers see your posts. That single change is the most effective privacy step most people can take.
+Start with the privacy settings on each account, because the defaults usually favour sharing over privacy. On most platforms you can switch your profile from public to private, so only approved followers see your posts. That single change is the most effective privacy step most people can take. Do not assume your current settings are what you think they are: a new Instagram account is public by default for adults, and a Facebook profile created years ago may still show your friends list and old posts to the public, because the defaults were looser when you signed up. Check the setting rather than guessing.
 
 - **Make your profile private** where the option exists.
 - **Hide your friends or followers list** so strangers cannot map your social circle.
@@ -48,6 +48,8 @@ Location data is one of the most revealing things social media collects. Many ap
 
 Some platforms also keep a record of everywhere you have been. Find it in your account settings and delete it if you do not need it.
 
+Photos also carry hidden data. A photo taken on your phone often stores the exact GPS coordinates where it was taken, tucked inside the file — this is called EXIF data. Some platforms strip it when you upload, but not all do, and sharing the original file by email or message keeps it intact. If you are selling something online or sharing a photo of a new home, it is worth removing that data first; both iPhone and Android let you share a copy without location, and there are free tools that strip it.
+
 ## Third-Party Apps and Connected Accounts
 
 Over the years you have probably granted dozens of apps and websites access to your social media accounts — quiz apps, games, and "sign in with" buttons. Each one can read some of your data, and many keep that access long after you stop using them.
@@ -58,6 +60,8 @@ Over the years you have probably granted dozens of apps and websites access to y
 - **Watch for fake apps and quizzes** that ask for excessive permissions.
 
 Do this review twice a year. It takes ten minutes per platform.
+
+Also check what the platform shares with advertisers. Most platforms let you limit ad personalisation and stop them using your activity on other websites to target ads at you — look under Ads or Ad Preferences in settings. It will not stop the platform collecting data, but it reduces how much of it is used to target you.
 
 ## Turn On Two-Factor Authentication
 
@@ -93,6 +97,14 @@ Each platform has its own privacy quirks:
 - **LinkedIn:** limit who can see your connections, and hide your profile from search engines.
 
 Setting names change from time to time, but the options are always under Privacy or Settings.
+
+## Sources & Further Reading
+
+- Federal Trade Commission — Protecting Your Privacy Online — [https://consumer.ftc.gov/](https://consumer.ftc.gov/)
+- Electronic Frontier Foundation — Privacy — [https://www.eff.org/issues/privacy](https://www.eff.org/issues/privacy)
+- National Cybersecurity Alliance — Stay Safe Online — [https://staysafeonline.org/](https://staysafeonline.org/)
+- Instagram Help Center — Privacy and Safety — [https://help.instagram.com/](https://help.instagram.com/)
+- Meta Privacy Center — [https://www.facebook.com/privacy/policy](https://www.facebook.com/privacy/policy)
 
 ## Frequently Asked Questions
 

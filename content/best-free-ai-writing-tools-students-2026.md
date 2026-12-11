@@ -17,7 +17,7 @@ Every tool below has a genuine free plan, needs no credit card to start, and doe
 
 ## 1. Grammarly
 
-The most reliable free grammar checker available. The browser extension checks your essays, emails, and discussion posts almost everywhere you type, catching spelling errors, awkward phrasing, and punctuation slips.
+The most widely used free grammar checker available. The browser extension checks your essays, emails, and discussion posts almost everywhere you type, catching spelling errors, awkward phrasing, and punctuation slips.
 
 **Best for:** Polishing essays and assignments before you submit them.
 
@@ -25,7 +25,7 @@ The most reliable free grammar checker available. The browser extension checks y
 
 ## 2. ChatGPT
 
-The most flexible free AI assistant for student writing. Brainstorm essay angles, explain a concept in simple terms, turn bullet points into a draft paragraph, or practise answering likely exam questions.
+A flexible free AI assistant for student writing. Brainstorm essay angles, explain a concept in simple terms, turn bullet points into a draft paragraph, or practise answering likely exam questions.
 
 **Best for:** Brainstorming, explaining difficult topics, and getting unstuck on a first draft.
 
@@ -37,7 +37,7 @@ A strong choice for long, careful writing. Paste in a draft and ask it to find w
 
 **Best for:** Editing drafts, summarising readings, and working through complex arguments.
 
-**Tip:** Upload your lecture notes and ask Claude to turn them into practice questions. Testing yourself is one of the best ways to remember material.
+**Tip:** Upload your lecture notes and ask Claude to turn them into practice questions. Quizzing yourself from those questions is a practical way to reinforce what you have learned.
 
 ## 4. QuillBot
 
@@ -95,6 +95,18 @@ Scribbr offers free citation generators, a plagiarism checker with limited use, 
 
 **Tip:** Check every generated citation against your university's style guide — generators get small details wrong.
 
+## A Practical Workflow for One Essay
+
+Knowing the tools is one thing; using them in order is another. Here is a simple workflow for a typical essay, from blank page to submission:
+
+1. **Research first.** Use Perplexity to find a few solid sources, then save them in Zotero with a note on what each one supports.
+2. **Plan on paper or in a doc.** Ask ChatGPT or Claude for three arguments for and against your thesis, then pick the strongest and sketch your own outline.
+3. **Write the draft yourself.** This is the part that builds your understanding — and it is the part your markers are assessing.
+4. **Polish in passes.** Run the draft through Grammarly for grammar, then Hemingway for readability. Fix one kind of problem at a time so you can see what each tool actually caught.
+5. **Check the references.** Generate the bibliography in Zotero or Scribbr, then check every entry against your style guide before you submit.
+
+One more note: free plans change. A tool that is free today may add limits tomorrow, so check the pricing page before you build a whole semester's workflow around a single free tier.
+
 ## Using AI Honestly: Academic Integrity
 
 AI tools are powerful, and that is exactly why your school or university has rules about them. Before using any AI tool on assessed work, check your institution's policy — and your course handbook. Some allow AI for brainstorming and editing but not for drafting; others require you to declare any AI help.
@@ -112,6 +124,19 @@ AI tools are powerful, and that is exactly why your school or university has rul
 - **Combine two or three tools.** A common student stack is ChatGPT or Claude for planning, Grammarly for polishing, and Zotero for references.
 - **Never trust a reference the AI invented.** AI tools sometimes produce citations that look real but do not exist. Verify every source before you submit.
 - **Keep your drafts.** Save your outlines and early drafts. They show your thinking, and they protect you if anyone questions how the work was done.
+
+## Sources & Further Reading
+
+- Grammarly
+  - [www.grammarly.com](https://www.grammarly.com)
+- Zotero
+  - [www.zotero.org](https://www.zotero.org)
+- QuillBot
+  - [quillbot.com](https://quillbot.com)
+- Scribbr — Free citation generator
+  - [www.scribbr.com](https://www.scribbr.com)
+- Perplexity
+  - [www.perplexity.ai](https://www.perplexity.ai)
 
 ## Frequently Asked Questions
 
