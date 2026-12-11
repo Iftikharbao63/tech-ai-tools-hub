@@ -13,7 +13,7 @@ import {
   getArticleBySlug,
 } from "@/lib/articles";
 import { ArticleCard } from "@/components/ArticleCard";
-import { ArticleBody, ShareBar } from "@/components/ArticleBody";
+import { ArticleBody, ShareBar, TableOfContents } from "@/components/ArticleBody";
 import { NewsletterForm } from "@/components/NewsletterForm";
 
 export async function generateStaticParams() {
@@ -157,47 +157,80 @@ export default async function ArticlePage({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
       )}
-      <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
-        <Link href="/" className="hover:text-blue-600">
+      <nav
+        aria-label="Breadcrumb"
+        className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-[13px] font-medium text-slate-500"
+      >
+        <Link
+          href="/"
+          className="transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+        >
           Home
         </Link>
-        {" / "}
-        <Link href="/blog" className="hover:text-blue-600">
+        <span aria-hidden="true" className="text-slate-300">›</span>
+        <Link
+          href="/blog"
+          className="transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+        >
           Blog
         </Link>
-        {" / "}
+        <span aria-hidden="true" className="text-slate-300">›</span>
         <Link
           href={`/blog?category=${encodeURIComponent(article.category)}`}
-          className="hover:text-blue-600"
+          className="transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         >
           {article.category}
         </Link>
-        {" / "}
-        <span aria-current="page" className="text-slate-700">
+        <span aria-hidden="true" className="text-slate-300">›</span>
+        <span aria-current="page" className="max-w-[16rem] truncate text-slate-700 sm:max-w-xs">
           {article.title}
         </span>
       </nav>
 
-      <header className="mt-4">
+      <header className="mt-6">
         <Link
           href={`/blog?category=${encodeURIComponent(article.category)}`}
-          className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 hover:bg-blue-100"
+          className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         >
           {article.category}
         </Link>
-        <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl">
+        <h1 className="mt-4 text-4xl font-black leading-[1.08] tracking-tight text-[#111827] sm:text-[2.75rem]">
           {article.title}
         </h1>
-        <p className="mt-3 text-lg leading-relaxed text-slate-600">{article.excerpt}</p>
-        <p className="mt-4 text-sm font-medium text-slate-500">
-          By{" "}
-          <Link href="/author" className="font-bold text-slate-700 hover:text-blue-600">
-            {article.author}
-          </Link>
-          {" · "}Published {formatDate(article.date)}
-          {" · "}Last updated {formatDate(article.updated)}
-          {" · "}{article.readingTime} min read
+        <p className="mt-4 text-lg leading-relaxed text-slate-600 sm:text-xl sm:leading-relaxed">
+          {article.excerpt}
         </p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 border-y border-slate-100 py-4">
+          <Link
+            href="/author"
+            className="flex items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          >
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#111827] text-sm font-extrabold text-white"
+            >
+              T
+            </span>
+            <span className="text-sm">
+              <span className="block font-bold text-[#111827] hover:text-blue-700">
+                {article.author}
+              </span>
+              <span className="block text-xs text-slate-500">Editorial Team</span>
+            </span>
+          </Link>
+          <span aria-hidden="true" className="hidden h-8 w-px bg-slate-200 sm:block" />
+          <p className="text-sm text-slate-500">
+            Published{" "}
+            <time dateTime={article.date} className="font-semibold text-slate-700">
+              {formatDate(article.date)}
+            </time>
+            {" · "}Updated{" "}
+            <time dateTime={article.updated} className="font-semibold text-slate-700">
+              {formatDate(article.updated)}
+            </time>
+            {" · "}{article.readingTime} min read
+          </p>
+        </div>
       </header>
 
       {image && (
@@ -205,59 +238,46 @@ export default async function ArticlePage({
           <img
             src={`/images/${article.slug}.svg`}
             alt={article.title}
-            className="w-full rounded-2xl border border-slate-200"
+            className="w-full rounded-3xl shadow-md ring-1 ring-slate-200/80"
           />
         </figure>
       )}
 
-      {toc.length > 0 && (
-        <nav
-          aria-label="Table of contents"
-          className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5"
-        >
-          <p className="text-sm font-extrabold tracking-wide text-slate-900">
-            In this article
-          </p>
-          <ul className="mt-3 space-y-2 text-sm">
-            {toc.map((item) => (
-              <li key={item.id} className={item.level === 3 ? "pl-5" : ""}>
-                <a href={`#${item.id}`} className="text-blue-700 hover:underline">
-                  {item.text}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
+      <TableOfContents items={toc} />
 
       <ArticleBody html={article.html} />
 
       <ShareBar url={url} title={article.title} />
 
-      <section className="mt-10 rounded-2xl bg-slate-50 p-6">
-        <h2 className="text-xl font-extrabold text-slate-900">Enjoyed this guide?</h2>
-        <p className="mt-2 text-sm text-slate-600">
+      <section className="mt-12 rounded-3xl bg-[#111827] p-6 shadow-md sm:p-8">
+        <h2 className="text-xl font-extrabold tracking-tight text-white">
+          Enjoyed this guide?
+        </h2>
+        <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">
           Get one practical AI and tech guide in your inbox every week.
         </p>
-        <div className="mt-4">
+        <div className="mt-5">
           <NewsletterForm />
         </div>
       </section>
 
       {(previous || next) && (
-        <nav aria-label="Previous and next articles" className="mt-10 grid gap-4 sm:grid-cols-2">
+        <nav
+          aria-label="Previous and next articles"
+          className="mt-10 grid gap-4 sm:grid-cols-2"
+        >
           {previous ? (
             <Link
               href={`/blog/${previous.slug}`}
-              className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-blue-600 hover:shadow-sm"
+              className="group rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/80 transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
-              <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 transition group-hover:text-blue-600">
                 ← Previous article
               </span>
-              <span className="mt-2 block font-bold leading-snug text-slate-900">
+              <span className="mt-2 block font-bold leading-snug text-[#111827] transition group-hover:text-blue-700">
                 {previous.title}
               </span>
-              <span className="mt-1 block text-xs font-medium text-slate-500">
+              <span className="mt-1.5 block text-xs font-medium text-slate-500">
                 {previous.category} · {previous.readingTime} min read
               </span>
             </Link>
@@ -267,15 +287,15 @@ export default async function ArticlePage({
           {next && (
             <Link
               href={`/blog/${next.slug}`}
-              className="rounded-2xl border border-slate-200 bg-white p-5 text-right transition hover:border-blue-600 hover:shadow-sm"
+              className="group rounded-3xl bg-white p-5 text-right shadow-sm ring-1 ring-slate-200/80 transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
-              <span className="text-xs font-bold uppercase tracking-wide text-slate-500">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400 transition group-hover:text-blue-600">
                 Next article →
               </span>
-              <span className="mt-2 block font-bold leading-snug text-slate-900">
+              <span className="mt-2 block font-bold leading-snug text-[#111827] transition group-hover:text-blue-700">
                 {next.title}
               </span>
-              <span className="mt-1 block text-xs font-medium text-slate-500">
+              <span className="mt-1.5 block text-xs font-medium text-slate-500">
                 {next.category} · {next.readingTime} min read
               </span>
             </Link>
@@ -284,11 +304,14 @@ export default async function ArticlePage({
       )}
 
       {relatedList.length > 0 && (
-        <section className="mt-12">
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">
+        <section className="mt-14">
+          <p className="text-xs font-extrabold uppercase tracking-widest text-blue-700">
+            Keep reading
+          </p>
+          <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#111827] sm:text-[1.75rem]">
             Related articles
           </h2>
-          <div className="mt-5 grid gap-6 sm:grid-cols-2">
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {relatedList.map((a) => (
               <ArticleCard key={a.slug} article={a} />
             ))}
