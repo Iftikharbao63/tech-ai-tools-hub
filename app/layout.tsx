@@ -11,19 +11,39 @@ export const metadata: Metadata = {
   },
   description: SITE_TAGLINE,
   alternates: { canonical: SITE_URL },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+  },
   openGraph: {
     type: "website",
     url: SITE_URL,
     siteName: SITE_NAME,
     title: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
     description: SITE_TAGLINE,
+    images: [
+      {
+        url: `${SITE_URL}/og-image.svg`,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
     description: SITE_TAGLINE,
+    images: [`${SITE_URL}/og-image.svg`],
   },
   robots: { index: true, follow: true },
+};
+
+export const viewport = {
+  themeColor: "#0a2540",
 };
 
 export default function RootLayout({
@@ -38,6 +58,7 @@ export default function RootLayout({
         name: SITE_NAME,
         url: SITE_URL,
         description: SITE_TAGLINE,
+        logo: `${SITE_URL}/og-image.svg`,
       },
       {
         "@type": "WebSite",
