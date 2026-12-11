@@ -4,12 +4,12 @@ import { SITE_NAME, SITE_URL } from "@/lib/articles";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "Terms of Service for Tech & AI Tools Hub: the rules for using this blog, its content and its contact and newsletter forms.",
+    "Terms of Service for Tech & AI Tools Hub: the rules for using this blog, its content and its contact form.",
   alternates: { canonical: `${SITE_URL}/terms` },
   openGraph: {
     title: `Terms of Service | ${SITE_NAME}`,
     description:
-      "Terms of Service for Tech & AI Tools Hub: the rules for using this blog, its content and its contact and newsletter forms.",
+      "Terms of Service for Tech & AI Tools Hub: the rules for using this blog, its content and its contact form.",
     url: `${SITE_URL}/terms`,
     type: "website",
   },
@@ -51,6 +51,12 @@ export default function TermsPage() {
           Google AdSense. Advertisements are provided by third parties, and we
           are not responsible for their content or for any products or services
           they promote.
+        </p>
+        <h2>Newsletter</h2>
+        <p>
+          Our newsletter is not yet available. We do not currently collect
+          email addresses for a newsletter, and no subscription is offered on
+          this site. When a newsletter launches, these terms will be updated.
         </p>
         <h2>Links to other websites</h2>
         <p>
