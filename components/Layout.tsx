@@ -37,11 +37,10 @@ const NAV_BROWSE: NavItem[] = [
   { href: "/blog?category=Tech%20News", label: "Tech News", category: "Tech News" },
 ];
 
-/** Site pages: about, contact and the reader dashboard. */
+/** Site pages: about and contact. */
 const NAV_SITE: NavItem[] = [
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
-  { href: "/dashboard", label: "Dashboard", accent: true },
 ];
 
 const NAV = [...NAV_BROWSE, ...NAV_SITE];
@@ -191,7 +190,7 @@ export function Header() {
         </div>
       </nav>
 
-      {/* Mobile nav — grouped, with a clear Dashboard action */}
+      {/* Mobile nav — grouped */}
       {open && (
         <nav id="main-nav" aria-label="Mobile navigation" className="border-t border-slate-100 bg-white shadow-lg lg:hidden">
           <div className="mx-auto max-w-6xl px-4 py-3">
@@ -262,7 +261,6 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li><Link href="/" className="text-slate-400 transition hover:text-white">Home</Link></li>
               <li><Link href="/blog" className="text-slate-400 transition hover:text-white">All articles</Link></li>
-              <li><Link href="/dashboard" className="font-semibold text-slate-300 transition hover:text-white">Dashboard</Link></li>
               <li><Link href="/about" className="text-slate-400 transition hover:text-white">About</Link></li>
               <li><Link href="/author" className="text-slate-400 transition hover:text-white">Author</Link></li>
               <li><Link href="/contact" className="text-slate-400 transition hover:text-white">Contact</Link></li>
