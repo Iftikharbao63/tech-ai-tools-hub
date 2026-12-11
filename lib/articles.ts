@@ -22,9 +22,14 @@ export type Article = {
   description: string;
   category: string;
   date: string;
+  /** Last-updated date. Falls back to `date` when frontmatter has no `updated`. */
+  updated: string;
   author: string;
   readingTime: number;
   excerpt: string;
+  /** Featured-image path, e.g. `/images/<slug>.svg`. Falls back to the
+      per-article SVG when frontmatter has no `image`. */
+  image: string;
   featured: boolean;
   content: string; // markdown body
   html: string; // rendered HTML body
@@ -65,10 +70,58 @@ function inlineMd(s: string): string {
   return escapeHtml(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
 }
 
+/** Base slug for a heading, before de-duplication. Strips Markdown emphasis. */
+function slugifyHeadingText(text: string): string {
+  const plain = text
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/[*`_]/g, "")
+    .trim();
+  return (
+    plain
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, "")
+      .replace(/\s+/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "") || "section"
+  );
+}
+
+/** Return a unique id for a heading, tracking repeats in `used`. */
+function uniqueHeadingId(base: string, used: Map<string, number>): string {
+  const count = used.get(base) ?? 0;
+  used.set(base, count + 1);
+  return count ? `${base}-${count}` : base;
+}
+
+export type TocItem = { id: string; text: string; level: 2 | 3 };
+
+/** Table-of-contents entries from the article's H2/H3 headings, in order. */
+export function extractToc(md: string): TocItem[] {
+  const used = new Map<string, number>();
+  const items: TocItem[] = [];
+  for (const rawLine of md.split("\n")) {
+    const line = rawLine.trim();
+    const m = line.match(/^(#{2,3})\s+(.*)$/);
+    if (!m) continue;
+    const text = m[2]
+      .replace(/\*\*([^*]+)\*\*/g, "$1")
+      .replace(/[*`_]/g, "")
+      .trim();
+    if (!text) continue;
+    items.push({
+      id: uniqueHeadingId(slugifyHeadingText(text), used),
+      text,
+      level: m[1].length as 2 | 3,
+    });
+  }
+  return items;
+}
+
 /** Minimal, safe Markdown renderer: ## / ### headings, paragraphs, - and 1. lists, **bold**. */
 export function markdownToHtml(md: string): string {
   const lines = md.split("\n");
   const out: string[] = [];
+  const usedIds = new Map<string, number>();
   let inList: "ul" | "ol" | null = null;
   let para: string[] = [];
 
@@ -90,11 +143,15 @@ export function markdownToHtml(md: string): string {
     if (line.startsWith("## ")) {
       flushPara();
       closeList();
-      out.push(`<h2>${inlineMd(line.slice(3).trim())}</h2>`);
+      const text = line.slice(3).trim();
+      const id = uniqueHeadingId(slugifyHeadingText(text), usedIds);
+      out.push(`<h2 id="${id}" style="scroll-margin-top:5rem">${inlineMd(text)}</h2>`);
     } else if (line.startsWith("### ")) {
       flushPara();
       closeList();
-      out.push(`<h3>${inlineMd(line.slice(4).trim())}</h3>`);
+      const text = line.slice(4).trim();
+      const id = uniqueHeadingId(slugifyHeadingText(text), usedIds);
+      out.push(`<h3 id="${id}" style="scroll-margin-top:5rem">${inlineMd(text)}</h3>`);
     } else if (/^[-*] /.test(line)) {
       flushPara();
       if (inList !== "ul") {
@@ -158,9 +215,14 @@ export function getAllArticles(): Article[] {
       description: String(data.description || ""),
       category: String(data.category || "Tech Guides"),
       date: String(data.date || "2026-12-11"),
+      updated: String(data.updated || data.date || "2026-12-11"),
       author: String(data.author || "Tech & AI Tools Hub Editorial Team"),
       readingTime: Number(data.readingTime || 6),
       excerpt: String(data.excerpt || data.description || ""),
+      image: String(
+        data.image ||
+          `/images/${String(data.slug || file.replace(/\.md$/, ""))}.svg`,
+      ),
       featured: data.featured === true,
       content: body,
       html: markdownToHtml(body),
