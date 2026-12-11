@@ -1,6 +1,7 @@
 ---
-title: "What Is Artificial Intelligence? A Simple Guide for Beginners"
+title: "What Is Artificial Intelligence? A Beginner's Guide"
 slug: "what-is-artificial-intelligence-beginners-guide"
+image: "/images/what-is-artificial-intelligence-beginners-guide.svg"
 description: "Learn what artificial intelligence really is, how it works, and how it already helps you every day — explained in plain, jargon-free language for beginners."
 category: "Tech Guides"
 date: "2026-12-11"

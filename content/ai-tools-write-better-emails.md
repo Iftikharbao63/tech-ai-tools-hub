@@ -1,11 +1,12 @@
 ---
-title: "How to Use AI Tools to Write Better Emails (Step-by-Step Guide)"
+title: "How to Use AI Tools to Write Better Emails"
 slug: "ai-tools-write-better-emails"
+image: "/images/ai-tools-write-better-emails.svg"
 description: "Learn how to use AI tools to write clearer, more professional emails in less time, with a simple step-by-step workflow that anyone can follow."
 category: "How-To"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 7
+readingTime: 5
 excerpt: "AI writing tools can help you draft clearer, more professional emails in a fraction of the time. This step-by-step guide shows you exactly how to use them well, from choosing a tool to adding the human touch that makes your message land."
 featured: true
 ---

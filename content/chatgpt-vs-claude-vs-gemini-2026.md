@@ -1,6 +1,7 @@
 ---
-title: "ChatGPT vs Claude vs Gemini: Which AI Assistant Is Best in 2026?"
+title: "ChatGPT vs Claude vs Gemini: Which Is Best in 2026?"
 slug: "chatgpt-vs-claude-vs-gemini-2026"
+image: "/images/chatgpt-vs-claude-vs-gemini-2026.svg"
 description: "ChatGPT vs Claude vs Gemini in 2026: a clear, honest comparison of writing, coding, research, and everyday tasks to help you pick the right AI assistant."
 category: "AI Tools"
 date: "2026-12-11"
