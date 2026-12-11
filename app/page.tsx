@@ -18,14 +18,18 @@ function SectionHeader({
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <p className="text-xs font-bold uppercase tracking-widest text-blue-600">{eyebrow}</p>
-        <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
+        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-600">
+          <span aria-hidden="true" className="h-px w-5 bg-blue-600" />
+          {eyebrow}
+        </p>
+        <h2 className="mt-2 text-[1.75rem] font-extrabold leading-tight tracking-tight text-[#111827] sm:text-[2rem]">
           {title}
         </h2>
       </div>
       {href && linkLabel && (
-        <Link href={href} className="text-sm font-bold text-blue-600 hover:text-blue-800 hover:underline">
-          {linkLabel} →
+        <Link href={href} className="group/link inline-flex items-center gap-1 text-sm font-bold text-blue-600 hover:text-blue-800 hover:underline hover:underline-offset-4">
+          {linkLabel}
+          <span aria-hidden="true" className="transition-transform group-hover/link:translate-x-0.5">→</span>
         </Link>
       )}
     </div>
@@ -35,8 +39,8 @@ function SectionHeader({
 /** Large featured-story card for the Bento Editor's Picks layout. */
 function FeaturedStory({ article }: { article: Article }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white shadow-sm transition hover:shadow-md">
-      <Link href={`/blog/${article.slug}`} aria-label={article.title} className="block">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white shadow-[0_1px_2px_rgba(17,24,39,0.05),0_10px_28px_-14px_rgba(17,24,39,0.18)] transition duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_2px_4px_rgba(17,24,39,0.06),0_18px_40px_-16px_rgba(17,24,39,0.22)]">
+      <Link href={`/blog/${article.slug}`} aria-label={article.title} className="block overflow-hidden">
         <img
           src={article.image}
           alt={article.title}
@@ -44,7 +48,7 @@ function FeaturedStory({ article }: { article: Article }) {
           height={630}
           loading="eager"
           decoding="async"
-          className="h-64 w-full object-cover sm:h-80"
+          className="h-64 w-full object-cover transition duration-500 group-hover:scale-[1.02] sm:h-80"
         />
       </Link>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
@@ -90,7 +94,7 @@ function CategoryTile({
 }) {
   return (
     <section
-      className={`flex flex-col rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-sm transition hover:shadow-md ${
+      className={`flex flex-col rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_4px_16px_-8px_rgba(17,24,39,0.08)] transition duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_2px_4px_rgba(17,24,39,0.05),0_12px_28px_-14px_rgba(17,24,39,0.18)] ${
         wide ? "sm:col-span-2" : ""
       }`}
       aria-label={title}
@@ -117,8 +121,9 @@ function CategoryTile({
           </li>
         ))}
       </ul>
-      <Link href={href} className="mt-4 text-sm font-bold text-blue-600 hover:text-blue-800 hover:underline">
-        View all in {title} →
+      <Link href={href} className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-600 hover:text-blue-800 hover:underline hover:underline-offset-4">
+        View all in {title}
+        <span aria-hidden="true">→</span>
       </Link>
     </section>
   );
@@ -152,14 +157,15 @@ export default function HomePage() {
     <div>
       {/* Hero — milky white, editorial */}
       <section className="border-b border-[#e5e7eb] bg-[#fafbfd]">
-        <div className="animate-fade-up mx-auto max-w-6xl px-4 py-14 sm:py-20">
-          <p className="text-xs font-bold uppercase tracking-widest text-blue-600">
+        <div className="animate-fade-up mx-auto max-w-6xl px-4 py-16 sm:py-20">
+          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-600">
+            <span aria-hidden="true" className="h-px w-5 bg-blue-600" />
             Tech &amp; AI Tools Hub
           </p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-black leading-tight tracking-tight text-[#111827] sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl text-4xl font-black leading-[1.08] tracking-tight text-[#111827] sm:text-5xl">
             AI tools and tech, explained simply.
           </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
             {SITE_TAGLINE}
           </p>
           <form action="/blog" method="get" className="mt-8 flex max-w-xl flex-col gap-2 sm:flex-row">
@@ -171,11 +177,11 @@ export default function HomePage() {
               name="q"
               type="search"
               placeholder="Search guides, tools and reviews…"
-              className="flex-1 rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+              className="flex-1 rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
             />
             <button
               type="submit"
-              className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-blue-700"
+              className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 hover:shadow"
             >
               Search
             </button>
@@ -195,14 +201,14 @@ export default function HomePage() {
             </Link>
           </p>
           <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-slate-400">
-            {articles.length} in-depth articles · {CATEGORIES.length} topics
+            {articles.length} in-depth articles <span aria-hidden="true" className="mx-1 text-slate-300">·</span> {CATEGORIES.length} topics
           </p>
         </div>
       </section>
 
       {/* Editor's Picks — Bento: 1 large featured story + 2 smaller cards */}
       {featured.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4 py-12" aria-label="Featured articles">
+        <section className="mx-auto max-w-6xl px-4 py-14" aria-label="Featured articles">
           <SectionHeader eyebrow="Editor's picks" title="Featured stories" href="/blog" linkLabel="View all articles" />
           <div className="mt-6 grid gap-6 lg:grid-cols-3">
             <div className="lg:col-span-2 lg:row-span-2">
@@ -216,7 +222,7 @@ export default function HomePage() {
       )}
 
       {/* Latest + Trending — fully disjoint selections */}
-      <section className="mx-auto max-w-6xl px-4 py-6" aria-label="Latest and trending articles">
+      <section className="mx-auto max-w-6xl px-4 py-8" aria-label="Latest and trending articles">
         <div className="grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <SectionHeader eyebrow="Fresh from the hub" title="Latest articles" href="/blog" linkLabel="View all articles" />
@@ -235,7 +241,7 @@ export default function HomePage() {
             <ol className="mt-6 space-y-5 border-t border-[#e5e7eb]">
               {trending.map((a, i) => (
                 <li key={a.slug} className="flex gap-4 border-b border-slate-100 pb-5 pt-5 first:pt-0">
-                  <span className="text-3xl font-black leading-none text-blue-100" aria-hidden="true">
+                  <span className="text-3xl font-black leading-none tabular-nums text-blue-200" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
@@ -257,7 +263,7 @@ export default function HomePage() {
       </section>
 
       {/* Category Bento — one tile per topic area */}
-      <section className="mx-auto max-w-6xl px-4 py-12" aria-label="Browse by category">
+      <section className="mx-auto max-w-6xl px-4 py-14" aria-label="Browse by category">
         <SectionHeader eyebrow="Browse by topic" title="Explore every category" href="/blog" linkLabel="View all articles" />
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <CategoryTile
@@ -296,8 +302,12 @@ export default function HomePage() {
 
       {/* Newsletter — deep navy */}
       <section className="mx-auto max-w-6xl px-4 pb-4">
-        <div className="rounded-2xl bg-[#111827] px-6 py-10 shadow-sm sm:px-10">
-          <h2 className="text-2xl font-extrabold tracking-tight text-white">Get one useful tech guide a week</h2>
+        <div className="rounded-3xl border border-white/10 bg-[#111827] px-6 py-10 shadow-sm sm:px-10">
+          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
+            <span aria-hidden="true" className="h-px w-5 bg-blue-500" />
+            Newsletter
+          </p>
+          <h2 className="mt-2 text-[1.75rem] font-extrabold leading-tight tracking-tight text-white">Get one useful tech guide a week</h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">
             Join readers who want practical AI and tech advice without the hype.
             No spam, unsubscribe anytime.
