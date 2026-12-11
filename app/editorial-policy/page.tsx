@@ -17,16 +17,36 @@ export const metadata: Metadata = {
 
 export default function EditorialPolicyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">Editorial Policy</h1>
-      <p className="mt-3 text-sm text-slate-500">Last updated: 11 December 2026</p>
-      <div className="article-body mt-6">
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+      <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2563EB]">Trust &amp; transparency</p>
+      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">Editorial Policy</h1>
+      <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
+        Last updated: 11 December 2026
+      </p>
+      <nav aria-label="On this page" className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-4 shadow-sm sm:px-6">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">On this page</p>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          <li><a href="#what-we-publish" className="text-sm font-medium text-[#2563EB] hover:underline">What we publish</a></li>
+          <li><a href="#how-articles-are-researched" className="text-sm font-medium text-[#2563EB] hover:underline">How articles are researched</a></li>
+          <li><a href="#ai-assistance-and-human-review" className="text-sm font-medium text-[#2563EB] hover:underline">AI assistance and human review</a></li>
+          <li><a href="#what-we-never-do" className="text-sm font-medium text-[#2563EB] hover:underline">What we never do</a></li>
+          <li><a href="#reviews-and-comparisons" className="text-sm font-medium text-[#2563EB] hover:underline">Reviews and comparisons</a></li>
+          <li><a href="#review-methodology" className="text-sm font-medium text-[#2563EB] hover:underline">Review methodology</a></li>
+          <li><a href="#affiliate-relationships" className="text-sm font-medium text-[#2563EB] hover:underline">Affiliate relationships</a></li>
+          <li><a href="#advertising" className="text-sm font-medium text-[#2563EB] hover:underline">Advertising</a></li>
+          <li><a href="#corrections-and-updates" className="text-sm font-medium text-[#2563EB] hover:underline">Corrections and updates</a></li>
+          <li><a href="#corrections-policy" className="text-sm font-medium text-[#2563EB] hover:underline">Corrections policy</a></li>
+          <li><a href="#independence" className="text-sm font-medium text-[#2563EB] hover:underline">Independence</a></li>
+        </ul>
+      </nav>
+      <div className="article-body mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-6 shadow-sm sm:px-8 sm:py-8">
         <p>
           Tech &amp; AI Tools Hub is an independent technology publication.
           This policy explains how we choose what to write about, how our
           articles are researched and checked, and how we handle mistakes.
         </p>
-        <h2>What we publish</h2>
+        <h2 id="what-we-publish" className="scroll-mt-24">What we publish</h2>
         <p>
           We publish practical guides, explainers, comparisons and news about
           AI tools, software and everyday technology — written for beginners
@@ -35,7 +55,7 @@ export default function EditorialPolicyPage() {
           way that affects everyday use. We do not publish articles to promote
           a product, and no one pays us to write about a tool.
         </p>
-        <h2>How articles are researched</h2>
+        <h2 id="how-articles-are-researched" className="scroll-mt-24">How articles are researched</h2>
         <p>
           Before writing, we read the tool&apos;s official documentation and
           website, check its current free and paid plans, and look for
@@ -44,7 +64,7 @@ export default function EditorialPolicyPage() {
           feature or price is unclear or may have changed, we say so rather
           than guessing.
         </p>
-        <h2>AI assistance and human review</h2>
+        <h2 id="ai-assistance-and-human-review" className="scroll-mt-24">AI assistance and human review</h2>
         <p>
           AI tools may assist with drafting and organising an article, but
           every article is reviewed by a human editor before publication. The
@@ -52,14 +72,16 @@ export default function EditorialPolicyPage() {
           that cannot be verified, and makes sure the advice is practical and
           in plain English. Nothing is published on AI output alone.
         </p>
-        <h2>What we never do</h2>
-        <ul>
-          <li>We never invent product tests, personal experiences, or results we did not observe.</li>
-          <li>We never invent expert credentials, degrees, statistics, or research.</li>
-          <li>We never publish copied or scraped content. Our articles are written originally for this site.</li>
-          <li>We never present a sponsored mention as an independent opinion.</li>
-        </ul>
-        <h2>Reviews and comparisons</h2>
+        <h2 id="what-we-never-do" className="scroll-mt-24">What we never do</h2>
+        <div className="mb-4 rounded-xl border border-[#E5E7EB] bg-[#F1F5F9] px-4 py-4 sm:px-5">
+          <ul>
+            <li>We never invent product tests, personal experiences, or results we did not observe.</li>
+            <li>We never invent expert credentials, degrees, statistics, or research.</li>
+            <li>We never publish copied or scraped content. Our articles are written originally for this site.</li>
+            <li>We never present a sponsored mention as an independent opinion.</li>
+          </ul>
+        </div>
+        <h2 id="reviews-and-comparisons" className="scroll-mt-24">Reviews and comparisons</h2>
         <p>
           When we compare tools, we compare what they actually offer — their
           features, free plans, limits and pricing as stated by the provider
@@ -68,7 +90,7 @@ export default function EditorialPolicyPage() {
           it is not a recommendation to buy anything, and readers should check
           the official website before paying for a tool.
         </p>
-        <h2>Review methodology</h2>
+        <h2 id="review-methodology" className="scroll-mt-24">Review methodology</h2>
         <p>
           Our comparisons are based on publicly available information, not on
           laboratory testing. For each tool we review, we:
@@ -85,14 +107,14 @@ export default function EditorialPolicyPage() {
           it is based on the public information above, and we say so. A
           comparison is editorial judgement, not a recommendation to buy.
         </p>
-        <h2>Affiliate relationships</h2>
+        <h2 id="affiliate-relationships" className="scroll-mt-24">Affiliate relationships</h2>
         <p>
           This site currently has no affiliate relationships and earns no
           commission from links in our articles. If that changes, we will
           disclose it on this page and in any affected article, and a link
           will never change what we write about a tool.
         </p>
-        <h2>Advertising</h2>
+        <h2 id="advertising" className="scroll-mt-24">Advertising</h2>
         <p>
           This site may display third-party advertising, including through
           Google AdSense. Advertisers do not influence our editorial content,
@@ -100,7 +122,7 @@ export default function EditorialPolicyPage() {
           <a href="/privacy-policy">Privacy Policy</a> for how advertising
           cookies work.
         </p>
-        <h2>Corrections and updates</h2>
+        <h2 id="corrections-and-updates" className="scroll-mt-24">Corrections and updates</h2>
         <p>
           Tools change quickly, so articles can become out of date. When we
           learn that something in an article is wrong or has changed, we
@@ -109,7 +131,7 @@ export default function EditorialPolicyPage() {
           please tell us through our <a href="/contact">contact page</a> — we
           read every message and correct verified errors.
         </p>
-        <h2>Corrections policy</h2>
+        <h2 id="corrections-policy" className="scroll-mt-24">Corrections policy</h2>
         <p>
           If you spot an error in an article, please report it through our{" "}
           <a href="/contact">contact page</a>, saying which article it is,
@@ -128,13 +150,21 @@ export default function EditorialPolicyPage() {
           If a conclusion no longer holds because a tool has changed, we
           update the article and say what changed.
         </p>
-        <h2>Independence</h2>
+        <h2 id="independence" className="scroll-mt-24">Independence</h2>
         <p>
           This is a publishing site only. We do not sell products, accounts or
           services, and we do not offer financial advice. Our editorial
           decisions are made by the editorial team alone. You can read more
           about the team on our <a href="/author">author page</a>.
         </p>
+      </div>
+      <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-[#F1F5F9] px-5 py-5 sm:px-6">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">More from Tech &amp; AI Tools Hub</p>
+        <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+          <a href="/author" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the author</a>
+          <a href="/about" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the site</a>
+          <a href="/contact" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Contact us</a>
+        </div>
       </div>
     </div>
   );
