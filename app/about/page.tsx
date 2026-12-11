@@ -19,6 +19,7 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">About Tech &amp; AI Tools Hub</h1>
+      <p className="mt-3 text-sm text-slate-500">Last updated: 11 December 2026</p>
       <div className="article-body mt-6">
         <p>
           Tech &amp; AI Tools Hub is an independent blog about practical technology.
@@ -40,6 +41,16 @@ export default function AboutPage() {
           plain English, show practical steps, and say clearly when a tool has
           limits. Where a tool offers a free plan, we say so. We do not publish
           copied content, and we update articles when tools and features change.
+        </p>
+        <h2>Editorial standards</h2>
+        <p>
+          Articles are written by the{" "}
+          <a href="/author">Tech &amp; AI Tools Hub Editorial Team</a> and
+          reviewed by a human editor before publication. AI tools may help
+          with drafting, but nothing is published on AI output alone. Our
+          full standards — how we choose topics, check facts, and correct
+          mistakes — are set out in our{" "}
+          <a href="/editorial-policy">Editorial Policy</a>.
         </p>
         <h2>What we do not do</h2>
         <p>
