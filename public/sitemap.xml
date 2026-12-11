@@ -43,6 +43,24 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://techaitools.blog/editorial-policy</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://techaitools.blog/author</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://techaitools.blog/blog/ai-image-generators-compared-free-tools-that-work</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://techaitools.blog/blog/ai-tools-write-better-emails</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -50,6 +68,24 @@
   </url>
   <url>
     <loc>https://techaitools.blog/blog/best-free-ai-tools-productivity-2026</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://techaitools.blog/blog/best-free-ai-writing-tools-students-2026</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://techaitools.blog/blog/best-free-apps-learning-english-2026</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://techaitools.blog/blog/best-free-password-managers-2026</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -67,13 +103,43 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://techaitools.blog/blog/best-laptops-students-budget-2026</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://techaitools.blog/blog/chatgpt-vs-claude-vs-gemini-2026</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://techaitools.blog/blog/future-of-ai-2027-what-to-expect</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://techaitools.blog/blog/how-ai-is-changing-everyday-work</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://techaitools.blog/blog/how-to-protect-privacy-social-media-2026</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://techaitools.blog/blog/how-to-speed-up-slow-laptop-12-easy-fixes</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://techaitools.blog/blog/how-to-use-google-gemini-everyday-tasks-beginners-guide</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -86,6 +152,12 @@
   </url>
   <url>
     <loc>https://techaitools.blog/blog/what-is-artificial-intelligence-beginners-guide</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://techaitools.blog/blog/what-is-cloud-storage-google-drive-vs-dropbox-vs-onedrive</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
