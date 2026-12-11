@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0a2540",
+  themeColor: "#111827",
 };
 
 export default function RootLayout({
@@ -78,7 +78,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-white text-slate-900 antialiased">
+      <body className="min-h-screen bg-[#fafbfd] text-[#111827] antialiased">
         <Header />
         <main>{children}</main>
         <Footer />

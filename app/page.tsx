@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CATEGORIES, SITE_TAGLINE, formatDate, getAllArticles } from "@/lib/articles";
+import { CATEGORIES, SITE_TAGLINE, formatDate, getAllArticles, type Article } from "@/lib/articles";
 import { ArticleCard } from "@/components/ArticleCard";
 import { NewsletterForm } from "@/components/NewsletterForm";
 
@@ -19,7 +19,7 @@ function SectionHeader({
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
         <p className="text-xs font-bold uppercase tracking-widest text-blue-600">{eyebrow}</p>
-        <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#0a2540] sm:text-3xl">
+        <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#111827] sm:text-3xl">
           {title}
         </h2>
       </div>
@@ -32,6 +32,98 @@ function SectionHeader({
   );
 }
 
+/** Large featured-story card for the Bento Editor's Picks layout. */
+function FeaturedStory({ article }: { article: Article }) {
+  return (
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white shadow-sm transition hover:shadow-md">
+      <Link href={`/blog/${article.slug}`} aria-label={article.title} className="block">
+        <img
+          src={article.image}
+          alt={article.title}
+          width={1200}
+          height={630}
+          loading="eager"
+          decoding="async"
+          className="h-64 w-full object-cover sm:h-80"
+        />
+      </Link>
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <div className="flex items-center gap-2 text-xs font-bold">
+          <Link
+            href={`/blog?category=${encodeURIComponent(article.category)}`}
+            className="rounded-full bg-blue-50 px-2.5 py-1 text-blue-700 hover:bg-blue-100"
+          >
+            {article.category}
+          </Link>
+          <span className="font-medium text-slate-500">{article.readingTime} min read</span>
+        </div>
+        <h3 className="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-[#111827] sm:text-[1.75rem]">
+          <Link href={`/blog/${article.slug}`} className="group-hover:text-blue-700">
+            {article.title}
+          </Link>
+        </h3>
+        <p className="mt-3 flex-1 text-base leading-relaxed text-slate-600">{article.excerpt}</p>
+        <p className="mt-4 text-xs font-medium text-slate-500">
+          {formatDate(article.date)} ·{" "}
+          <Link href="/author" className="hover:text-blue-600">
+            {article.author}
+          </Link>
+        </p>
+      </div>
+    </article>
+  );
+}
+
+/** One tile of the category Bento grid: topic, count, and its latest titles. */
+function CategoryTile({
+  title,
+  blurb,
+  href,
+  articles,
+  wide,
+}: {
+  title: string;
+  blurb: string;
+  href: string;
+  articles: Article[];
+  wide?: boolean;
+}) {
+  return (
+    <section
+      className={`flex flex-col rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-sm transition hover:shadow-md ${
+        wide ? "sm:col-span-2" : ""
+      }`}
+      aria-label={title}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h3 className="text-lg font-extrabold tracking-tight text-[#111827]">{title}</h3>
+          <p className="mt-1 text-sm text-slate-500">{blurb}</p>
+        </div>
+        <Link
+          href={href}
+          className="shrink-0 rounded-full bg-[#f1f5f9] px-3 py-1 text-xs font-bold text-[#111827] hover:bg-blue-50 hover:text-blue-700"
+        >
+          {articles.length} {articles.length === 1 ? "article" : "articles"} →
+        </Link>
+      </div>
+      <ul className="mt-4 flex-1 space-y-3 border-t border-slate-100 pt-4">
+        {articles.slice(0, 3).map((a) => (
+          <li key={a.slug} className="flex items-baseline gap-2">
+            <span className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full bg-blue-600" aria-hidden="true" />
+            <Link href={`/blog/${a.slug}`} className="text-sm font-semibold leading-snug text-slate-800 hover:text-blue-700">
+              {a.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <Link href={href} className="mt-4 text-sm font-bold text-blue-600 hover:text-blue-800 hover:underline">
+        View all in {title} →
+      </Link>
+    </section>
+  );
+}
+
 export default function HomePage() {
   const articles = getAllArticles();
 
@@ -39,34 +131,32 @@ export default function HomePage() {
   const featured = articles.filter((a) => a.featured).slice(0, 3);
   const featuredSlugs = new Set(featured.map((a) => a.slug));
 
-  // Latest = every article NOT in Featured, so no article appears twice
-  // across Featured and Latest. This includes the 4th featured-flagged
-  // article and "How to Use AI Tools to Write Better Emails" is in
-  // Featured, so it is shown there; every article appears at least once.
-  const latest = articles.filter((a) => !featuredSlugs.has(a.slug));
+  // Non-featured articles, in publication order.
+  const nonFeatured = articles.filter((a) => !featuredSlugs.has(a.slug));
 
-  // Trending: compact numbered list of the non-featured articles, longest
-  // reads first. Same articles as in Latest, but in a different (list)
-  // format — Featured and Latest themselves never overlap.
-  const trending = articles
-    .filter((a) => !a.featured)
+  // Latest = the first 8 non-featured articles. Trending is drawn from the
+  // REMAINING non-featured articles, so Featured, Latest and Trending are
+  // fully disjoint — no article appears twice across the three sections.
+  const latest = nonFeatured.slice(0, 8);
+  const latestSlugs = new Set(latest.map((a) => a.slug));
+  const trending = nonFeatured
+    .filter((a) => !latestSlugs.has(a.slug))
     .sort((a, b) => b.readingTime - a.readingTime || a.slug.localeCompare(b.slug))
     .slice(0, 4);
 
-  const categories = CATEGORIES.map((cat) => {
-    const inCategory = articles.filter((a) => a.category === cat);
-    return { name: cat, count: inCategory.length, top: inCategory[0] };
-  });
+  const byCategory = (cats: string[]) =>
+    articles.filter((a) => cats.includes(a.category));
+  const inCategory = (cat: string) => articles.filter((a) => a.category === cat);
 
   return (
     <div>
-      {/* Hero — soft grey, no gradient */}
-      <section className="border-b border-slate-100 bg-[#f8fafc]">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
+      {/* Hero — milky white, editorial */}
+      <section className="border-b border-[#e5e7eb] bg-[#fafbfd]">
+        <div className="animate-fade-up mx-auto max-w-6xl px-4 py-14 sm:py-20">
           <p className="text-xs font-bold uppercase tracking-widest text-blue-600">
             Tech &amp; AI Tools Hub
           </p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-black leading-tight tracking-tight text-[#0a2540] sm:text-5xl">
+          <h1 className="mt-3 max-w-3xl text-4xl font-black leading-tight tracking-tight text-[#111827] sm:text-5xl">
             AI tools and tech, explained simply.
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">
@@ -81,11 +171,11 @@ export default function HomePage() {
               name="q"
               type="search"
               placeholder="Search guides, tools and reviews…"
-              className="flex-1 rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+              className="flex-1 rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
             />
             <button
               type="submit"
-              className="rounded-lg bg-blue-600 px-6 py-3 text-sm font-bold text-white hover:bg-blue-700"
+              className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-blue-700"
             >
               Search
             </button>
@@ -104,22 +194,28 @@ export default function HomePage() {
               online safety
             </Link>
           </p>
+          <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-slate-400">
+            {articles.length} in-depth articles · {CATEGORIES.length} topics
+          </p>
         </div>
       </section>
 
-      {/* Featured — editor-selected, max 3 */}
+      {/* Editor's Picks — Bento: 1 large featured story + 2 smaller cards */}
       {featured.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 py-12" aria-label="Featured articles">
-          <SectionHeader eyebrow="Editor's picks" title="Featured articles" href="/blog" linkLabel="View all articles" />
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((a) => (
+          <SectionHeader eyebrow="Editor's picks" title="Featured stories" href="/blog" linkLabel="View all articles" />
+          <div className="mt-6 grid gap-6 lg:grid-cols-3">
+            <div className="lg:col-span-2 lg:row-span-2">
+              <FeaturedStory article={featured[0]} />
+            </div>
+            {featured.slice(1).map((a) => (
               <ArticleCard key={a.slug} article={a} />
             ))}
           </div>
         </section>
       )}
 
-      {/* Latest + Trending */}
+      {/* Latest + Trending — fully disjoint selections */}
       <section className="mx-auto max-w-6xl px-4 py-6" aria-label="Latest and trending articles">
         <div className="grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2">
@@ -132,8 +228,11 @@ export default function HomePage() {
           </div>
           <aside aria-label="Trending articles" className="lg:pt-1">
             <p className="text-xs font-bold uppercase tracking-widest text-blue-600">Trending now</p>
-            <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#0a2540]">Trending</h2>
-            <ol className="mt-6 space-y-5 border-t border-slate-200">
+            <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#111827]">Trending stories</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-500">
+              The longer reads readers keep coming back to.
+            </p>
+            <ol className="mt-6 space-y-5 border-t border-[#e5e7eb]">
               {trending.map((a, i) => (
                 <li key={a.slug} className="flex gap-4 border-b border-slate-100 pb-5 pt-5 first:pt-0">
                   <span className="text-3xl font-black leading-none text-blue-100" aria-hidden="true">
@@ -157,33 +256,47 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Category sections — one card per category with its latest article */}
+      {/* Category Bento — one tile per topic area */}
       <section className="mx-auto max-w-6xl px-4 py-12" aria-label="Browse by category">
         <SectionHeader eyebrow="Browse by topic" title="Explore every category" href="/blog" linkLabel="View all articles" />
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((c) => (
-            <Link
-              key={c.name}
-              href={`/blog?category=${encodeURIComponent(c.name)}`}
-              className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-blue-300 hover:shadow-md"
-            >
-              <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">
-                {c.name}
-              </span>
-              <span className="mt-3 block text-base font-bold leading-snug text-slate-900 group-hover:text-blue-700">
-                {c.top ? c.top.title : c.name}
-              </span>
-              <span className="mt-2 block text-xs font-medium text-slate-500">
-                {c.count} {c.count === 1 ? "article" : "articles"} in {c.name} →
-              </span>
-            </Link>
-          ))}
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <CategoryTile
+            title="AI Tools & Guides"
+            blurb="Practical guides to the AI tools worth your time."
+            href="/blog"
+            articles={byCategory(["AI Tools", "Tech Guides"])}
+            wide
+          />
+          <CategoryTile
+            title="Technology Tutorials"
+            blurb="Step-by-step how-to guides for everyday tech."
+            href="/blog?category=How-To"
+            articles={inCategory("How-To")}
+          />
+          <CategoryTile
+            title="Software Reviews & Comparisons"
+            blurb="Honest reviews and head-to-head comparisons."
+            href="/blog?category=Reviews"
+            articles={inCategory("Reviews")}
+          />
+          <CategoryTile
+            title="Technology News"
+            blurb="How AI and technology are changing work and life."
+            href="/blog?category=Tech%20News"
+            articles={inCategory("Tech News")}
+          />
+          <CategoryTile
+            title="Software & Apps"
+            blurb="The best free apps for work, study and creativity."
+            href="/blog?category=Software%20%26%20Apps"
+            articles={inCategory("Software & Apps")}
+          />
         </div>
       </section>
 
       {/* Newsletter — deep navy */}
       <section className="mx-auto max-w-6xl px-4 pb-4">
-        <div className="rounded-2xl bg-[#0a2540] px-6 py-10 sm:px-10">
+        <div className="rounded-2xl bg-[#111827] px-6 py-10 shadow-sm sm:px-10">
           <h2 className="text-2xl font-extrabold tracking-tight text-white">Get one useful tech guide a week</h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">
             Join readers who want practical AI and tech advice without the hype.

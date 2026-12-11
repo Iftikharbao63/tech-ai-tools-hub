@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  /* Premium editorial palette: white, soft grey, deep navy, electric blue */
-  --navy: #0a2540;
-  --navy-soft: #123a5c;
+  --background: #fafbfd;
+  --foreground: #111827;
+  /* Premium editorial palette: milky white, deep navy, electric blue, soft grey */
+  --navy: #111827;
+  --navy-soft: #1f2937;
   --blue: #2563eb;
   --blue-dark: #1d4ed8;
-  --grey-soft: #f8fafc;
-  --grey-border: #e2e8f0;
+  --grey-soft: #f1f5f9;
+  --grey-border: #e5e7eb;
 }
 
 html {
@@ -27,7 +27,7 @@ body {
 
 ::selection {
   background: #dbeafe;
-  color: #0a2540;
+  color: #111827;
 }
 
 /* Accessible keyboard focus */
@@ -44,6 +44,31 @@ a,
 button {
   transition: color 0.15s ease, background-color 0.15s ease,
     border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+/* Gentle entrance for the hero only — disabled for reduced motion */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Article body typography */
@@ -83,7 +108,7 @@ button {
   margin-bottom: 0.35rem;
 }
 .article-body strong {
-  color: #0f172a;
+  color: #111827;
   font-weight: 700;
 }
 .article-body a {
