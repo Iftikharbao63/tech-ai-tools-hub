@@ -18,10 +18,33 @@ export const metadata: Metadata = {
 export default function AuthorPage() {
   const articles = getAllArticles();
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">About the Author</h1>
-      <p className="mt-3 text-sm text-slate-500">Last updated: 11 December 2026</p>
-      <div className="article-body mt-6">
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+      <div className="flex items-center gap-4">
+        <img src="/logo-mark.svg" alt="Tech & AI Tools Hub" width="120" height="120" className="h-16 w-16" />
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2563EB]">Editorial team</p>
+          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">About the Author</h1>
+        </div>
+      </div>
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <p className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
+          Last updated: 11 December 2026
+        </p>
+        <p className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm">
+          {articles.length} articles · {CATEGORIES.length} categories
+        </p>
+      </div>
+      <nav aria-label="On this page" className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-4 shadow-sm sm:px-6">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">On this page</p>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          <li><a href="#what-we-cover" className="text-sm font-medium text-[#2563EB] hover:underline">What we cover</a></li>
+          <li><a href="#how-we-work" className="text-sm font-medium text-[#2563EB] hover:underline">How we work</a></li>
+          <li><a href="#editorial-standards" className="text-sm font-medium text-[#2563EB] hover:underline">Editorial standards</a></li>
+          <li><a href="#contact-the-team" className="text-sm font-medium text-[#2563EB] hover:underline">Contact the team</a></li>
+        </ul>
+      </nav>
+      <div className="article-body mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-6 shadow-sm sm:px-8 sm:py-8">
         <p>
           Articles on Tech &amp; AI Tools Hub are written by the{" "}
           <strong>Tech &amp; AI Tools Hub Editorial Team</strong> — a small
@@ -30,7 +53,7 @@ export default function AuthorPage() {
           articles are researched, drafted and reviewed by the team together,
           rather than by a single named writer.
         </p>
-        <h2>What we cover</h2>
+        <h2 id="what-we-cover" className="scroll-mt-24">What we cover</h2>
         <ul>
           <li><strong>AI Tools:</strong> what the most useful AI assistants and apps can actually do, and how to use them well.</li>
           <li><strong>Tech Guides:</strong> simple explanations of technology, from artificial intelligence to online safety.</li>
@@ -39,7 +62,7 @@ export default function AuthorPage() {
           <li><strong>Reviews:</strong> honest comparisons that focus on real use, not hype.</li>
           <li><strong>Tech News:</strong> what is changing in technology, and what it means for everyday work.</li>
         </ul>
-        <h2>How we work</h2>
+        <h2 id="how-we-work" className="scroll-mt-24">How we work</h2>
         <p>
           We write in plain English, show practical steps, and say clearly
           when a tool has limits. We check facts against official
@@ -53,7 +76,7 @@ export default function AuthorPage() {
           outside technology. Our articles are general information, not
           professional advice.
         </p>
-        <h2>Editorial standards</h2>
+        <h2 id="editorial-standards" className="scroll-mt-24">Editorial standards</h2>
         <p>
           Our full standards — how we choose topics, research articles,
           handle corrections, and stay independent from advertisers — are set
@@ -61,15 +84,17 @@ export default function AuthorPage() {
           short: we write original content, we do not invent tests, results
           or credentials, and no advertiser influences what we write.
         </p>
-        <h2>Contact the team</h2>
+        <h2 id="contact-the-team" className="scroll-mt-24">Contact the team</h2>
         <p>
           Questions, corrections or suggestions for a future guide? Please
           use our <a href="/contact">contact page</a>. We read every message.
           You can also learn more about the site on our{" "}
           <a href="/about">About page</a>.
         </p>
-        <h2>Articles by the Editorial Team</h2>
-        <p>
+      </div>
+      <section aria-label="Articles by the Editorial Team" className="mt-10">
+        <h2 className="text-2xl font-extrabold tracking-tight text-[#111827]">Articles by the Editorial Team</h2>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
           Every article on this site is written by the Editorial Team. The
           full archive is listed below, grouped by category — {articles.length}{" "}
           articles in total.
@@ -78,21 +103,34 @@ export default function AuthorPage() {
           const inCategory = articles.filter((a) => a.category === category);
           if (inCategory.length === 0) return null;
           return (
-            <div key={category}>
-              <h3>
-                {category} ({inCategory.length})
+            <div key={category} className="mt-6">
+              <h3 className="flex items-center gap-2 text-base font-bold text-[#111827]">
+                {category}
+                <span className="rounded-full bg-[#F1F5F9] px-2 py-0.5 text-xs font-bold text-slate-600 ring-1 ring-[#E5E7EB]">
+                  {inCategory.length} {inCategory.length === 1 ? "article" : "articles"}
+                </span>
               </h3>
-              <ul>
+              <ul className="mt-3 divide-y divide-slate-100 overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-sm">
                 {inCategory.map((article) => (
                   <li key={article.slug}>
-                    <a href={`/blog/${article.slug}`}>{article.title}</a> —{" "}
-                    {formatDate(article.date)} · {article.readingTime} min read
+                    <a href={`/blog/${article.slug}`} className="block px-4 py-3 transition-colors hover:bg-[#FAFBFD]">
+                      <span className="block text-sm font-semibold text-[#111827] hover:text-[#2563EB]">{article.title}</span>
+                      <span className="mt-0.5 block text-xs text-slate-500">{formatDate(article.date)} · {article.readingTime} min read</span>
+                    </a>
                   </li>
                 ))}
               </ul>
             </div>
           );
         })}
+      </section>
+      <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-[#F1F5F9] px-5 py-5 sm:px-6">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">More from Tech &amp; AI Tools Hub</p>
+        <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+          <a href="/about" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the site</a>
+          <a href="/editorial-policy" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Editorial Policy</a>
+          <a href="/contact" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Contact us</a>
+        </div>
       </div>
     </div>
   );
