@@ -4,12 +4,12 @@ import { SITE_NAME, SITE_URL } from "@/lib/articles";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Tech & AI Tools Hub: who we are, what we write about, and how we test and explain AI tools and technology in plain English.",
+    "About Tech & AI Tools Hub: who we are, what we write about, and how we research and explain AI tools and technology in plain English.",
   alternates: { canonical: `${SITE_URL}/about` },
   openGraph: {
     title: `About | ${SITE_NAME}`,
     description:
-      "About Tech & AI Tools Hub: who we are, what we write about, and how we test and explain AI tools and technology in plain English.",
+      "About Tech & AI Tools Hub: who we are, what we write about, and how we research and explain AI tools and technology in plain English.",
     url: `${SITE_URL}/about`,
     type: "website",
   },
