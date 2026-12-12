@@ -20,9 +20,12 @@ const CATEGORIES = [
   "Tech News",
 ] as const;
 
-/* Honest, checkable publication stats (22 articles across 6 topics,
- * 3 free tools in The Lab). Update alongside the content library. */
-const STATS = ["22 in-depth articles", "6 topics", "3 free Lab tools"] as const;
+/* Honest, checkable publication stats. The article count is computed on
+ * the server (app/layout.tsx) and passed in as a prop, so it stays correct
+ * as new articles are published daily. */
+function statsFor(articleCount: number): readonly string[] {
+  return [`${articleCount} in-depth articles`, "6 topics", "3 free Lab tools"];
+}
 
 type NavItem = {
   href: string;
@@ -259,7 +262,8 @@ function NavLinksFallback({ items }: { items: NavItem[] }) {
   );
 }
 
-export function Header() {
+export function Header({ articleCount }: { articleCount: number }) {
+  const STATS = statsFor(articleCount);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const router = useRouter();
@@ -499,7 +503,8 @@ function FooterLinkList({ items }: { items: { href: string; label: string }[] })
   );
 }
 
-export function Footer() {
+export function Footer({ articleCount }: { articleCount: number }) {
+  const STATS = statsFor(articleCount);
   return (
     <footer
       className="relative mt-20 overflow-hidden bg-[#111827] text-slate-300"
