@@ -35,7 +35,7 @@ export default function AiCostCalculatorPage() {
       </p>
       <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80">
         <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
-        Last updated: 11 December 2026 · Prices checked 11 December 2026
+        Last updated: 12 December 2026 · Prices checked 11 December 2026
       </p>
 
       <div className="relative mt-10 overflow-hidden rounded-[2rem] bg-white px-5 py-7 pt-8 shadow-[0_24px_55px_-26px_rgba(17,24,39,0.4)] ring-1 ring-slate-200/80 sm:px-9 sm:py-9 sm:pt-10">
@@ -52,9 +52,10 @@ export default function AiCostCalculatorPage() {
         <h2>How this calculator works</h2>
         <p>
           Tick the subscriptions you pay for, choose monthly or annual billing, and drag the slider to the number
-          of months. The calculator adds up the published list price of each plan — before tax — and shows the
-          formula it used, so you can check the arithmetic. Annual billing charges whole years up front, so for
-          18 months it counts two annual payments, not one and a half.
+          of months. The calculator adds up the published list price of each plan — before tax — compares both
+          billing choices with visual bars, shows each subscription&apos;s percentage share, and can copy a plain-text
+          summary. Annual billing charges whole years up front, so for 18 months it counts two annual payments,
+          not one and a half.
         </p>
         <p>
           The prices are the vendors&apos; own published US list prices, checked on 11 December 2026. They do
