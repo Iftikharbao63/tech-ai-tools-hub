@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { DateLine } from "@/components/DateLine";
@@ -75,6 +75,34 @@ const FOOTER_LEGAL = [
   { href: "/terms", label: "Terms of Service" },
   { href: "/disclaimer", label: "Disclaimer" },
   { href: "/contact", label: "Contact" },
+  { href: "/sitemap.xml", label: "Sitemap" },
+];
+
+/** "Start here" entry points for first-time readers (all real pages). */
+const FOOTER_START_HERE = [
+  {
+    href: "/blog",
+    label: "Latest articles",
+    note: "New practical guides, published every day.",
+  },
+  {
+    href: "/tools",
+    label: "The Lab",
+    note: "Three free experiments that run in your browser.",
+  },
+  {
+    href: "/editorial-policy",
+    label: "Editorial Policy",
+    note: "How we research, write and correct our guides.",
+  },
+];
+
+/** Suggested searches — real topics covered by articles on this site.
+ *  No search history is stored; these are the same for every reader. */
+const SEARCH_SUGGESTIONS = [
+  { label: "AI productivity tools", href: "/blog?q=AI+productivity+tools" },
+  { label: "ChatGPT vs Claude vs Gemini", href: "/blog?q=ChatGPT+vs+Claude+vs+Gemini" },
+  { label: "Password managers", href: "/blog?q=password+managers" },
 ];
 
 const FOCUS_RING =
@@ -262,11 +290,237 @@ function NavLinksFallback({ items }: { items: NavItem[] }) {
   );
 }
 
+const SHORTCUTS: { keys: string; action: string }[] = [
+  { keys: "/", action: "Go to article search" },
+  { keys: "?", action: "Open this shortcut help" },
+  { keys: "Esc", action: "Close dialogs and menus" },
+];
+
+/**
+ * Keyboard-shortcut help dialog. Opened with "?" or the header/footer
+ * buttons (via the "open-shortcut-help" window event). Focus moves into
+ * the dialog, Tab cycles inside it, Esc or the backdrop closes it, and
+ * focus returns to whatever opened it.
+ */
+function ShortcutHelp() {
+  const [open, setOpen] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+
+  const close = useCallback(() => {
+    setOpen(false);
+    returnFocusRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    const openHelp = () => {
+      returnFocusRef.current = document.activeElement as HTMLElement | null;
+      setOpen(true);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const typing =
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+      if (e.key === "?" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        openHelp();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("open-shortcut-help", openHelp);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("open-shortcut-help", openHelp);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+        return;
+      }
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, close]);
+
+  if (!open) return null;
+  return (
+    <div
+      className="fixed inset-0 z-[60] flex items-center justify-center p-4"
+      role="presentation"
+      onClick={close}
+    >
+      <div aria-hidden="true" className="absolute inset-0 bg-[#111827]/60 backdrop-blur-sm" />
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="shortcut-help-title"
+        className="animate-dialog-in relative w-full max-w-sm rounded-3xl bg-white p-6 shadow-[0_32px_64px_-24px_rgba(17,24,39,0.55)] ring-1 ring-[#e5e7eb]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-6 top-0 h-[3px] rounded-full bg-gradient-to-r from-[#111827] via-[#2563eb] to-[#7c3aed]"
+        />
+        <div className="flex items-start justify-between gap-4">
+          <h2
+            id="shortcut-help-title"
+            className="font-display text-2xl font-black tracking-tight text-[#111827]"
+          >
+            Keyboard shortcuts
+          </h2>
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={close}
+            aria-label="Close keyboard shortcut help"
+            className={`rounded-full border border-[#e5e7eb] bg-white p-2 text-slate-600 transition hover:border-blue-300 hover:text-blue-700 ${FOCUS_RING}`}
+          >
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+        <ul className="mt-5 space-y-3">
+          {SHORTCUTS.map((s) => (
+            <li key={s.keys} className="flex items-center justify-between gap-4 text-sm">
+              <span className="text-slate-600">{s.action}</span>
+              <kbd className="min-w-9 rounded-md border border-[#e5e7eb] bg-[#f8fafc] px-2 py-1 text-center font-mono text-xs font-bold text-slate-700 shadow-[0_2px_0_#e5e7eb]">
+                {s.keys}
+              </kbd>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 text-xs leading-relaxed text-slate-500">
+          Shortcuts pause while you are typing in a form field.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Floating back-to-top button with a scroll-progress ring. Appears after
+ * the reader has scrolled a good way down, stays out of the tab order
+ * while hidden, and honours prefers-reduced-motion.
+ */
+function FloatingBackToTop() {
+  const [visible, setVisible] = useState(false);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setVisible(y > 600);
+      setProgress(max > 0 ? Math.min(1, Math.max(0, y / max)) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const R = 20;
+  const CIRC = 2 * Math.PI * R;
+  return (
+    <button
+      type="button"
+      aria-label="Back to top"
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
+      onClick={() => {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+      }}
+      className={`fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#111827] text-white shadow-[0_18px_36px_-14px_rgba(17,24,39,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1f2937] print:hidden ${FOCUS_RING} ${
+        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
+      }`}
+    >
+      <svg
+        width="48"
+        height="48"
+        viewBox="0 0 48 48"
+        fill="none"
+        aria-hidden="true"
+        className="absolute inset-0 -rotate-90"
+      >
+        <circle cx="24" cy="24" r={R} stroke="rgba(255,255,255,0.18)" strokeWidth="2.5" />
+        <circle
+          cx="24"
+          cy="24"
+          r={R}
+          stroke="#60a5fa"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeDasharray={CIRC}
+          strokeDashoffset={CIRC * (1 - progress)}
+        />
+      </svg>
+      <span aria-hidden="true" className="relative text-base leading-none">↑</span>
+    </button>
+  );
+}
+
 export function Header({ articleCount }: { articleCount: number }) {
   const STATS = statsFor(articleCount);
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
+
+  /* Give the page's <main> a stable id so the skip link has a target. */
+  useEffect(() => {
+    const main = document.querySelector("main");
+    if (main && !main.id) {
+      main.id = "main-content";
+      main.tabIndex = -1;
+    }
+  }, []);
+
+  /* Close transient panels whenever the route changes. */
+  useEffect(() => {
+    setOpen(false);
+    setSearchOpen(false);
+  }, [pathname]);
+
+  /* Esc closes the mobile menu / search suggestions. */
+  useEffect(() => {
+    if (!open && !searchOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, searchOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -297,6 +551,10 @@ export function Header({ articleCount }: { articleCount: number }) {
   }, [router]);
 
   return (
+    <>
+    <a href="#main-content" className="skip-link">
+      Skip to main content
+    </a>
     <header
       id="top"
       className={`sticky top-0 z-40 bg-[#fafbfd]/90 backdrop-blur-xl transition-shadow duration-500 ${
@@ -366,22 +624,99 @@ export function Header({ articleCount }: { articleCount: number }) {
         </a>
 
         <div className="flex items-center gap-2.5">
+          {/* Search — opens suggested searches (same for everyone, nothing
+              is stored). Pressing "/" anywhere goes straight to search. */}
+          <div
+            className="relative hidden md:block"
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                setSearchOpen(false);
+              }
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setSearchOpen((v) => !v)}
+              aria-expanded={searchOpen}
+              aria-haspopup="true"
+              aria-controls="search-suggestions"
+              aria-label="Search articles — show suggested searches (or press / )"
+              className={`flex items-center gap-2.5 rounded-full border border-[#e5e7eb] bg-white py-2 pl-4 pr-2 text-sm font-semibold text-slate-600 shadow-[0_1px_3px_rgba(17,24,39,0.06)] transition-all duration-300 hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 hover:shadow-[0_10px_24px_-12px_rgba(37,99,235,0.55)] ${FOCUS_RING}`}
+            >
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.8" />
+                <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+              Search articles
+              <kbd
+                aria-hidden="true"
+                className="rounded-md border border-[#e5e7eb] bg-[#f8fafc] px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-500"
+              >
+                /
+              </kbd>
+            </button>
+            {searchOpen && (
+              <div
+                id="search-suggestions"
+                className="animate-dialog-in absolute right-0 top-full z-50 mt-2.5 w-72 overflow-hidden rounded-2xl bg-white shadow-[0_28px_56px_-20px_rgba(17,24,39,0.4)] ring-1 ring-[#e5e7eb]"
+              >
+                <div
+                  aria-hidden="true"
+                  className="h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-[#7c3aed]"
+                />
+                <p className="px-4 pb-1 pt-3.5 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">
+                  Suggested searches
+                </p>
+                <ul className="p-2">
+                  {SEARCH_SUGGESTIONS.map((s) => (
+                    <li key={s.href}>
+                      <Link
+                        href={s.href}
+                        onClick={() => setSearchOpen(false)}
+                        className={`group flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700 ${FOCUS_RING}`}
+                      >
+                        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true" className="shrink-0 text-slate-400 group-hover:text-blue-600">
+                          <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.8" />
+                          <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                        </svg>
+                        {s.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/blog"
+                  onClick={() => setSearchOpen(false)}
+                  className={`flex items-center justify-between border-t border-[#f1f5f9] px-4 py-3 text-sm font-bold text-blue-700 transition hover:bg-blue-50 ${FOCUS_RING}`}
+                >
+                  Browse all articles
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            )}
+          </div>
+
+          {/* Keyboard shortcut help */}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("open-shortcut-help"))}
+            aria-label="Keyboard shortcuts (press ? )"
+            aria-haspopup="dialog"
+            className={`hidden h-9 w-9 items-center justify-center rounded-full border border-[#e5e7eb] bg-white font-mono text-sm font-bold text-slate-500 shadow-[0_1px_3px_rgba(17,24,39,0.06)] transition-all duration-300 hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 md:flex ${FOCUS_RING}`}
+          >
+            ?
+          </button>
+
+          {/* Mobile search */}
           <Link
             href="/blog"
-            aria-label="Search articles (press / )"
-            className={`hidden items-center gap-2.5 rounded-full border border-[#e5e7eb] bg-white py-2 pl-4 pr-2 text-sm font-semibold text-slate-600 shadow-[0_1px_3px_rgba(17,24,39,0.06)] transition-all duration-300 hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 hover:shadow-[0_10px_24px_-12px_rgba(37,99,235,0.55)] md:flex ${FOCUS_RING}`}
+            aria-label="Search articles"
+            className={`rounded-full border border-slate-200 bg-white p-2.5 text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 md:hidden ${FOCUS_RING}`}
           >
-            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.8" />
               <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
-            Search articles
-            <kbd
-              aria-hidden="true"
-              className="rounded-md border border-[#e5e7eb] bg-[#f8fafc] px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-400"
-            >
-              /
-            </kbd>
           </Link>
 
           {/* Mobile menu button */}
@@ -413,7 +748,7 @@ export function Header({ articleCount }: { articleCount: number }) {
               <NavLinks items={NAV_MAIN} />
             </Suspense>
           </div>
-          <div className="hidden items-center gap-1 xl:flex" aria-label="Topics">
+          <div className="hidden items-center gap-1 xl:flex" role="group" aria-label="Popular topics">
             <Suspense fallback={null}>
               <NavLinks items={NAV_TOPICS.slice(0, 3)} variant="chips" />
             </Suspense>
@@ -440,7 +775,7 @@ export function Header({ articleCount }: { articleCount: number }) {
           className="min-h-0 bg-white/95 shadow-[0_24px_40px_-24px_rgba(17,24,39,0.35)] backdrop-blur-xl"
         >
           <div className="mx-auto max-w-6xl px-4 py-5">
-            <p className="flex items-center gap-2 px-3 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-slate-400">
+            <p className="flex items-center gap-2 px-3 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">
               <span aria-hidden="true" className="h-1.5 w-1.5 bg-blue-600" />
               Sections
             </p>
@@ -449,7 +784,7 @@ export function Header({ articleCount }: { articleCount: number }) {
                 <NavLinks items={NAV_MAIN} onNavigate={() => setOpen(false)} variant="mobile" />
               </Suspense>
             </div>
-            <p className="mt-5 flex items-center gap-2 px-3 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-slate-400">
+            <p className="mt-5 flex items-center gap-2 px-3 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">
               <span aria-hidden="true" className="h-1.5 w-1.5 bg-[#7c3aed]" />
               Topics
             </p>
@@ -462,6 +797,8 @@ export function Header({ articleCount }: { articleCount: number }) {
         </nav>
       </div>
     </header>
+    <ShortcutHelp />
+    </>
   );
 }
 
@@ -481,22 +818,31 @@ function FooterHeading({ children }: { children: React.ReactNode }) {
 }
 
 function FooterLinkList({ items }: { items: { href: string; label: string }[] }) {
+  const cls = `group inline-flex items-center gap-1.5 rounded-md py-1 text-slate-400 transition-all duration-300 hover:translate-x-0.5 hover:text-white ${FOCUS_RING_DARK}`;
+  const arrow = (
+    <span
+      aria-hidden="true"
+      className="text-blue-400 opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"
+    >
+      →
+    </span>
+  );
   return (
     <ul className="mt-4 space-y-1 text-sm">
       {items.map((item) => (
         <li key={item.href + item.label}>
-          <Link
-            href={item.href}
-            className={`group inline-flex items-center gap-1.5 rounded-md py-1 text-slate-400 transition-all duration-300 hover:translate-x-0.5 hover:text-white ${FOCUS_RING_DARK}`}
-          >
-            {item.label}
-            <span
-              aria-hidden="true"
-              className="text-blue-400 opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"
-            >
-              →
-            </span>
-          </Link>
+          {item.href.endsWith(".xml") ? (
+            /* Plain anchor: the sitemap is a file, not an app route. */
+            <a href={item.href} className={cls}>
+              {item.label}
+              {arrow}
+            </a>
+          ) : (
+            <Link href={item.href} className={cls}>
+              {item.label}
+              {arrow}
+            </Link>
+          )}
         </li>
       ))}
     </ul>
@@ -506,6 +852,7 @@ function FooterLinkList({ items }: { items: { href: string; label: string }[] })
 export function Footer({ articleCount }: { articleCount: number }) {
   const STATS = statsFor(articleCount);
   return (
+    <>
     <footer
       className="relative mt-20 overflow-hidden bg-[#111827] text-slate-300"
       style={{
@@ -562,6 +909,36 @@ export function Footer({ articleCount }: { articleCount: number }) {
           </div>
         </div>
 
+        {/* Start here — the three best entry points for new readers */}
+        <nav aria-label="Start here" className="mt-12">
+          <FooterHeading>Start here</FooterHeading>
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            {FOOTER_START_HERE.map((item, i) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`group rounded-2xl bg-white/[0.04] p-5 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.07] hover:ring-blue-500/40 ${FOCUS_RING_DARK}`}
+              >
+                <span className="font-mono text-[11px] font-bold tracking-widest text-blue-400">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="mt-2 flex items-center justify-between gap-2 font-display text-xl font-bold text-white">
+                  {item.label}
+                  <span
+                    aria-hidden="true"
+                    className="text-blue-400 transition-transform duration-300 group-hover:translate-x-0.5"
+                  >
+                    →
+                  </span>
+                </span>
+                <span className="mt-1.5 block text-sm leading-relaxed text-slate-400">
+                  {item.note}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </nav>
+
         <div className="mt-12 grid gap-11 sm:grid-cols-2 lg:grid-cols-12">
           {/* About this site + honest newsletter note */}
           <div className="lg:col-span-4">
@@ -617,17 +994,35 @@ export function Footer({ articleCount }: { articleCount: number }) {
           <p>
             © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
           </p>
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
             Practical AI &amp; tech guides · Updated daily
           </p>
-          <a
-            href="#top"
-            className={`inline-flex items-center gap-1.5 rounded-full bg-white/5 px-4 py-2 font-semibold text-slate-300 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white ${FOCUS_RING_DARK}`}
-          >
-            Back to top <span aria-hidden="true">↑</span>
-          </a>
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("open-shortcut-help"))}
+              aria-haspopup="dialog"
+              className={`inline-flex items-center gap-1.5 rounded-full bg-white/5 px-4 py-2 font-semibold text-slate-300 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white ${FOCUS_RING_DARK}`}
+            >
+              Shortcuts
+              <kbd
+                aria-hidden="true"
+                className="rounded border border-white/20 bg-white/10 px-1 font-mono text-[10px] font-bold text-slate-300"
+              >
+                ?
+              </kbd>
+            </button>
+            <a
+              href="#top"
+              className={`inline-flex items-center gap-1.5 rounded-full bg-white/5 px-4 py-2 font-semibold text-slate-300 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white ${FOCUS_RING_DARK}`}
+            >
+              Back to top <span aria-hidden="true">↑</span>
+            </a>
+          </div>
         </div>
       </div>
     </footer>
+    <FloatingBackToTop />
+    </>
   );
 }

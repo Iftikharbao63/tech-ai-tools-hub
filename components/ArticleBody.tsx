@@ -1,27 +1,92 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { TocItem } from "@/lib/articles";
 
 /**
  * Renders the pre-rendered article HTML, with a scroll-based reading
- * progress bar and an optional dark reading mode.
+ * progress bar, text-size control, bookmark, and optional dark reading
+ * mode.
  *
- * Dark mode is session-only: the choice is kept in React state and
- * sessionStorage (cleared when the tab closes). No cookies, no tracking,
- * and the default is always light mode.
+ * Dark mode is session-only (sessionStorage). Text size and bookmarks
+ * persist in localStorage on this device only — no account, no server,
+ * no cookies, no tracking. Defaults are always light mode, default size.
  */
-export function ArticleBody({ html }: { html: string }) {
+type TextSize = "small" | "default" | "large";
+const TEXT_SCALES: Record<TextSize, number> = {
+  small: 0.92,
+  default: 1,
+  large: 1.13,
+};
+const SAVED_KEY = "saved-articles";
+
+type SavedArticle = { slug: string; title: string; savedAt: string };
+
+function readSaved(): SavedArticle[] {
+  try {
+    const raw = localStorage.getItem(SAVED_KEY);
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed)
+      ? parsed.filter(
+          (a): a is SavedArticle =>
+            typeof a === "object" && a !== null && "slug" in a && "title" in a,
+        )
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+export function ArticleBody({
+  html,
+  slug,
+  title,
+  readingTime,
+}: {
+  html: string;
+  slug: string;
+  title: string;
+  readingTime: number;
+}) {
   const [progress, setProgress] = useState(0);
   const [dark, setDark] = useState(false);
+  const [textSize, setTextSize] = useState<TextSize>("default");
+  const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     try {
       if (sessionStorage.getItem("reading-dark") === "1") setDark(true);
+      const size = localStorage.getItem("reading-text-size");
+      if (size === "small" || size === "default" || size === "large") {
+        setTextSize(size);
+      }
+      setSaved(readSaved().some((a) => a.slug === slug));
     } catch {
-      // Storage unavailable — stay in light mode.
+      // Storage unavailable — defaults apply.
     }
-  }, []);
+  }, [slug]);
+
+  const chooseTextSize = (size: TextSize) => {
+    setTextSize(size);
+    try {
+      localStorage.setItem("reading-text-size", size);
+    } catch {
+      // Storage unavailable — the in-memory choice still applies.
+    }
+  };
+
+  const toggleSaved = () => {
+    const list = readSaved();
+    const next = saved
+      ? list.filter((a) => a.slug !== slug)
+      : [{ slug, title, savedAt: new Date().toISOString() }, ...list];
+    try {
+      localStorage.setItem(SAVED_KEY, JSON.stringify(next));
+    } catch {
+      // Storage unavailable — still reflect the choice for this view.
+    }
+    setSaved(!saved);
+  };
 
   useEffect(() => {
     let ticking = false;
@@ -63,18 +128,30 @@ export function ArticleBody({ html }: { html: string }) {
       {/* Reading progress: a fine signal-gradient bar at the viewport top. */}
       <div
         aria-hidden="true"
-        className="fixed left-0 top-0 z-50 h-[3px] w-full bg-slate-200/60"
+        className="fixed left-0 top-0 z-50 h-[3px] w-full bg-slate-200/60 print:hidden"
       >
         <div
-          className="h-full bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-500 shadow-[0_0_8px_rgb(37_99_235/0.45)] transition-[width] duration-100 ease-linear"
+          className="h-full bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-500 shadow-[0_0_8px_rgb(37_99_235/0.45)] transition-[width] duration-100 ease-linear motion-reduce:transition-none"
           style={{ width: `${progress}%` }}
         />
       </div>
+      {/* Progress pill: percentage + honest time-left estimate from the
+          article's real reading time and scroll position. */}
+      {progress > 2 && progress < 98 && (
+        <p
+          aria-hidden="true"
+          className="fixed bottom-5 right-5 z-50 rounded-full bg-[#111827]/90 px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-wide text-white shadow-[0_12px_28px_-10px_rgb(17_24_39/0.6)] ring-1 ring-white/15 backdrop-blur print:hidden"
+        >
+          {Math.round(progress)}% · about{" "}
+          {Math.max(1, Math.ceil(readingTime * (1 - progress / 100)))} min
+          left
+        </p>
+      )}
 
       <style>{`
         /* Reading system — synced with app/globals.css; this layer adds
            the drop cap, opening paragraph and dark reading mode. */
-        .article-body { font-size: 1.075rem; max-width: 70ch; margin-inline: auto; }
+        .article-body { font-size: calc(1.075rem * var(--reading-scale, 1)); max-width: 70ch; margin-inline: auto; }
         /* The opening paragraph carries a little more presence. */
         .article-body > p:first-child {
           font-size: 1.12em;
@@ -96,7 +173,7 @@ export function ArticleBody({ html }: { html: string }) {
         }
         .article-body h2 {
           position: relative;
-          font-size: 1.75rem;
+          font-size: calc(1.75rem * var(--reading-scale, 1));
           line-height: 1.25;
           font-weight: 800;
           letter-spacing: -0.02em;
@@ -116,7 +193,7 @@ export function ArticleBody({ html }: { html: string }) {
         .article-body h2:first-child { padding-top: 0; margin-top: 0; }
         .article-body h2:first-child::before { content: none; }
         .article-body h3 {
-          font-size: 1.3rem;
+          font-size: calc(1.3rem * var(--reading-scale, 1));
           line-height: 1.35;
           font-weight: 700;
           letter-spacing: -0.01em;
@@ -229,9 +306,95 @@ export function ArticleBody({ html }: { html: string }) {
         .reading-dark .article-body figcaption { color: #94a3b8; }
         .reading-dark .table-wrap { border-color: #334155; }
         .reading-dark ::selection { background: #1d4ed8; color: #eff6ff; }
+
+        /* Print: clean article only. Site chrome and interactive
+           controls are hidden; dark mode prints as plain ink on white. */
+        @media print {
+          header.sticky, footer { display: none !important; }
+          .reading-dark { background: #fff !important; box-shadow: none !important; }
+          .article-body { max-width: none; font-size: 11pt; }
+          .article-body p, .article-body li, .article-body strong,
+          .article-body h2, .article-body h3,
+          .reading-dark .article-body p, .reading-dark .article-body li,
+          .reading-dark .article-body strong,
+          .reading-dark .article-body h2, .reading-dark .article-body h3,
+          .reading-dark .article-body > p:first-child { color: #111827 !important; }
+          .article-body a { color: #1d4ed8 !important; }
+          .article-body h2, .article-body h3 { break-after: avoid; }
+          .article-body blockquote, .article-body pre, .article-body img { break-inside: avoid; }
+          .article-body pre { background: #f1f5f9 !important; color: #111827 !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .article-body a { transition: none; }
+        }
       `}</style>
 
-      <div className="mt-8 flex items-center justify-end">
+      {/* Reading toolbar: text size, bookmark, dark mode. */}
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3 print:hidden">
+        <div
+          role="group"
+          aria-label="Text size"
+          className="inline-flex items-center overflow-hidden rounded-full border border-slate-200 bg-white/90 shadow-sm backdrop-blur"
+        >
+          {(
+            [
+              ["small", "A−", "Smaller text"],
+              ["default", "A", "Default text size"],
+              ["large", "A+", "Larger text"],
+            ] as const
+          ).map(([size, label, aria]) => (
+            <button
+              key={size}
+              type="button"
+              onClick={() => chooseTextSize(size)}
+              aria-pressed={textSize === size}
+              aria-label={aria}
+              className={`min-h-9 px-3.5 py-1.5 font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 motion-reduce:transition-none ${
+                size === "small"
+                  ? "text-[11px]"
+                  : size === "large"
+                    ? "text-sm"
+                    : "text-xs"
+              } ${
+                textSize === size
+                  ? "bg-[#111827] text-white"
+                  : "text-slate-600 hover:bg-blue-50 hover:text-blue-700"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleSaved}
+            aria-pressed={saved}
+            aria-label={
+              saved
+                ? "Remove this article from your saved list on this device"
+                : "Save this article on this device to read later"
+            }
+            className={`inline-flex min-h-9 items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold shadow-sm backdrop-blur transition hover:-translate-y-px hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 motion-reduce:transform-none ${
+              saved
+                ? "border-blue-600 bg-blue-600 text-white hover:bg-blue-700"
+                : "border-slate-200 bg-white/90 text-slate-700 hover:border-blue-300 hover:text-blue-700"
+            }`}
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-3.5 w-3.5"
+              fill={saved ? "currentColor" : "none"}
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.2L5 21V4a1 1 0 0 1 1-1Z" />
+            </svg>
+            {saved ? "Saved" : "Save for later"}
+          </button>
         <button
           type="button"
           onClick={toggleDark}
@@ -250,13 +413,17 @@ export function ArticleBody({ html }: { html: string }) {
           )}
           {dark ? "Light reading" : "Dark reading"}
         </button>
+        </div>
       </div>
 
       <div
+        style={
+          { "--reading-scale": TEXT_SCALES[textSize] } as CSSProperties
+        }
         className={
           dark
-            ? "reading-dark -mx-4 rounded-[1.75rem] px-4 py-3 shadow-[0_24px_48px_-24px_rgb(17_24_39/0.55)] ring-1 ring-slate-800 transition-colors duration-300 sm:-mx-6 sm:px-6"
-            : "transition-colors duration-300"
+            ? "reading-dark -mx-4 rounded-[1.75rem] px-4 py-3 shadow-[0_24px_48px_-24px_rgb(17_24_39/0.55)] ring-1 ring-slate-800 transition-colors duration-300 motion-reduce:transition-none print:mx-0 print:rounded-none print:px-0 print:shadow-none print:ring-0 sm:-mx-6 sm:px-6"
+            : "transition-colors duration-300 motion-reduce:transition-none"
         }
       >
         <article
@@ -275,17 +442,36 @@ export function ArticleBody({ html }: { html: string }) {
  */
 export function TableOfContents({ items }: { items: TocItem[] }) {
   const [open, setOpen] = useState(true);
+  const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
     setOpen(window.matchMedia("(min-width: 640px)").matches);
   }, []);
+
+  // Scroll spy: highlight the section currently being read.
+  useEffect(() => {
+    const headings = items
+      .map((item) => document.getElementById(item.id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (headings.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        }
+      },
+      { rootMargin: "-15% 0px -70% 0px" },
+    );
+    headings.forEach((h) => observer.observe(h));
+    return () => observer.disconnect();
+  }, [items]);
 
   if (items.length === 0) return null;
 
   return (
     <nav
       aria-label="Table of contents"
-      className="mt-10 overflow-hidden rounded-3xl border border-slate-200/90 bg-gradient-to-b from-white to-slate-50/70 shadow-card"
+      className="mt-10 overflow-hidden rounded-3xl border border-slate-200/90 bg-gradient-to-b from-white to-slate-50/70 shadow-card print:hidden"
     >
       <span aria-hidden="true" className="signal-stripe block h-[3px]" />
       <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
@@ -312,7 +498,12 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
             >
               <a
                 href={`#${item.id}`}
-                className="group/toc flex items-baseline gap-3 rounded-xl px-3 py-2 text-slate-600 transition hover:bg-blue-50 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                aria-current={activeId === item.id ? "location" : undefined}
+                className={`group/toc flex items-baseline gap-3 rounded-xl px-3 py-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 motion-reduce:transition-none ${
+                  activeId === item.id
+                    ? "bg-blue-50 font-bold text-blue-800 ring-1 ring-inset ring-blue-100"
+                    : "text-slate-600 hover:bg-blue-50 hover:text-blue-800"
+                }`}
               >
                 {item.level !== 3 ? (
                   <span
@@ -341,16 +532,43 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
  *  copy-link button. */
 export function ShareBar({ url, title }: { url: string; title: string }) {
   const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title);
 
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
+
   const copyLink = async () => {
+    let ok = false;
     try {
       await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      ok = true;
     } catch {
-      // Clipboard unavailable (e.g. non-secure context): do nothing.
+      // Clipboard API unavailable (e.g. non-secure context): fall back to
+      // a temporary textarea + execCommand.
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch {
+        ok = false;
+      }
+    }
+    if (ok) {
+      setCopied(true);
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 2000);
     }
   };
 
@@ -358,7 +576,7 @@ export function ShareBar({ url, title }: { url: string; title: string }) {
     "inline-flex min-h-10 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 motion-reduce:transform-none";
 
   return (
-    <div className="mt-12 border-t border-slate-200 pt-8">
+    <div className="mt-12 border-t border-slate-200 pt-8 print:hidden">
       <p className="flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#111827]">
         <span aria-hidden="true" className="inline-block h-2 w-2 bg-blue-600" />
         Share this article
@@ -394,10 +612,10 @@ export function ShareBar({ url, title }: { url: string; title: string }) {
         <button
           type="button"
           onClick={copyLink}
+          aria-label="Copy link to this article"
           className={copied ? linkClass + " border-blue-300 bg-blue-50 text-blue-700" : linkClass}
-          aria-live="polite"
         >
-          {copied ? "Link copied ✓" : "Copy link"}
+          <span aria-live="polite">{copied ? "Copied ✓" : "Copy link"}</span>
         </button>
       </div>
     </div>
