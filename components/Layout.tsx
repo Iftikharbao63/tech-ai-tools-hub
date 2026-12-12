@@ -53,6 +53,7 @@ const NAV_TOPICS: NavItem[] = CATEGORIES.map((cat) => ({
 const FOOTER_EXPLORE = [
   { href: "/", label: "Home" },
   { href: "/blog", label: "All articles" },
+  { href: "/saved", label: "Saved articles" },
   { href: "/tools", label: "The Lab" },
   { href: "/author", label: "Author" },
 ];
