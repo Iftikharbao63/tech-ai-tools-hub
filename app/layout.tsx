@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     description: SITE_TAGLINE,
     images: [
       {
-        url: `${SITE_URL}/og-image.svg`,
+        url: `${SITE_URL}/og-image.png`,
         width: 1200,
         height: 630,
         alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
     description: SITE_TAGLINE,
-    images: [`${SITE_URL}/og-image.svg`],
+    images: [`${SITE_URL}/og-image.png`],
   },
   robots: { index: true, follow: true },
 };
@@ -58,7 +58,7 @@ export default function RootLayout({
         name: SITE_NAME,
         url: SITE_URL,
         description: SITE_TAGLINE,
-        logo: `${SITE_URL}/og-image.svg`,
+        logo: `${SITE_URL}/og-image.png`,
       },
       {
         "@type": "WebSite",

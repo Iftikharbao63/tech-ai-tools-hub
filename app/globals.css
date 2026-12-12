@@ -57,6 +57,33 @@ body {
   background: #bfdbfe;
   color: var(--navy);
 }
+::-moz-selection {
+  background: #bfdbfe;
+  color: var(--navy);
+}
+
+/* Skip-to-content link: hidden until a keyboard reader tabs to it,
+   then it appears as a clear pill above the masthead. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1.125rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: 0 16px 32px -12px rgb(17 24 39 / 0.55);
+  transform: translateY(-300%);
+  transition: transform 0.25s var(--ease-out);
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
 
 /* Refined, unobtrusive scrollbar */
 * {
@@ -100,11 +127,16 @@ li {
   text-wrap: pretty;
 }
 
-/* Accessible keyboard focus, everywhere */
+/* Accessible keyboard focus, everywhere — one consistent ring.
+   (Components may layer their own ring utilities on top; this is the
+   guaranteed baseline so nothing is ever focus-invisible.) */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
 summary:focus-visible,
+[role="button"]:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
@@ -161,6 +193,21 @@ button {
 
 .animate-fade-up {
   animation: fade-up 0.5s var(--ease-out) both;
+}
+
+/* Dialog / dropdown entrance — stilled by the reduced-motion block below */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-dialog-in {
+  animation: dialog-in 0.22s var(--ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -390,4 +437,59 @@ button {
 }
 .article-body tbody tr:last-child td {
   border-bottom: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Print — articles should print like clean documents: no masthead,     */
+/* footer, dialogs or floating controls, dark text on white.            */
+/* ------------------------------------------------------------------ */
+@media print {
+  header,
+  footer,
+  .skip-link {
+    display: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+    scroll-padding-top: 0;
+  }
+  body {
+    background: #fff !important;
+    color: #111827;
+  }
+  main {
+    padding: 0 !important;
+  }
+  .article-body {
+    max-width: none;
+    font-size: 11pt;
+  }
+  .article-body h2,
+  .article-body h3 {
+    break-after: avoid;
+    scroll-margin-top: 0;
+  }
+  .article-body img,
+  .article-body figure,
+  .article-body blockquote,
+  .article-body pre,
+  .article-body .table-wrap {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+  .article-body a {
+    color: #111827;
+    text-decoration: underline;
+  }
+  /* Show where printed links point (internal anchors excluded). */
+  .article-body a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #475569;
+    overflow-wrap: anywhere;
+  }
+  * {
+    -webkit-print-color-adjust: economy;
+    print-color-adjust: economy;
+  }
 }

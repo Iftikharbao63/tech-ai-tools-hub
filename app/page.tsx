@@ -71,7 +71,7 @@ function SectionHeader({
             <span
               aria-hidden="true"
               className={`font-mono text-[11px] font-bold tracking-[0.22em] ${
-                dark ? "text-slate-400" : "text-slate-400"
+                dark ? "text-slate-400" : "text-slate-500"
               }`}
             >
               {index}
@@ -95,6 +95,7 @@ function SectionHeader({
         {href && linkLabel && (
           <Link
             href={href}
+            aria-label={`${linkLabel} — ${eyebrow}`}
             className={`group/link inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-bold ring-1 transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
               dark
                 ? "bg-white/5 text-blue-200 ring-white/20 hover:bg-white/10 hover:text-white focus-visible:ring-offset-[#111827]"
@@ -135,7 +136,10 @@ function Byline({ article }: { article: Article }) {
       <time dateTime={article.date}>{formatDate(article.date)}</time>
       <span aria-hidden="true" className="text-slate-300">·</span>
       <span className="inline-flex items-center gap-1.5">
-        <span aria-hidden="true" className="text-blue-600">⏱</span>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 20 20" fill="none" className="text-blue-600">
+          <circle cx="10" cy="10" r="7.5" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M10 5.5V10l3 2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
         {article.readingTime} min read
       </span>
     </p>
@@ -143,8 +147,10 @@ function Byline({ article }: { article: Article }) {
 }
 
 /** Spotlight — the newest article as an asymmetric feature: big serif
- * headline and words on the left, large 16:9 image on the right. */
-function Spotlight({ article }: { article: Article }) {
+ * headline and words on the left, large 16:9 image on the right.
+ * `related` quick links come from the pool left over after every other
+ * section has picked, so the disjoint-sections rule still holds. */
+function Spotlight({ article, related }: { article: Article; related: Article[] }) {
   const image = resolveFeaturedImage(article);
   return (
     <article className="group relative grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
@@ -172,6 +178,16 @@ function Spotlight({ article }: { article: Article }) {
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-xl sm:leading-relaxed">
           {article.excerpt}
         </p>
+        {article.description && article.description !== article.excerpt && (
+          <div className="mt-6 max-w-xl rounded-2xl bg-blue-50/70 px-5 py-4 ring-1 ring-blue-100">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-blue-700">
+              Why read this
+            </p>
+            <p className="mt-1.5 text-[0.95rem] leading-relaxed text-slate-700">
+              {article.description}
+            </p>
+          </div>
+        )}
         <div className="mt-6 border-t border-slate-200/80 pt-5">
           <Byline article={article} />
         </div>
@@ -184,6 +200,34 @@ function Spotlight({ article }: { article: Article }) {
             →
           </span>
         </Link>
+        {related.length > 0 && (
+          <div className="mt-8 max-w-xl">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500">
+              Related reading
+            </p>
+            <ul className="mt-3 space-y-2.5">
+              {related.map((a) => (
+                <li key={a.slug} className="flex items-baseline gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full bg-gradient-to-br from-blue-600 to-violet-500"
+                  />
+                  <span className="text-sm leading-snug">
+                    <Link
+                      href={`/blog/${a.slug}`}
+                      className="rounded font-semibold text-slate-800 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                    >
+                      {a.title}
+                    </Link>{" "}
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                      {a.category} · {a.readingTime} min
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
       {image && (
         <figure>
@@ -215,7 +259,7 @@ function Spotlight({ article }: { article: Article }) {
               →
             </span>
           </Link>
-          <figcaption className="mt-3.5 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400">
+          <figcaption className="mt-3.5 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500">
             <span>Fig. 01 — Original illustration</span>
             <span className="hidden sm:inline">Tech &amp; AI Tools Hub</span>
           </figcaption>
@@ -235,7 +279,7 @@ function Shortlist({ articles }: { articles: Article[] }) {
         return (
           <li
             key={a.slug}
-            className="group relative border-b border-slate-200/80 transition duration-300 hover:bg-white"
+            className="group relative border-b border-slate-200/80 transition duration-300 hover:bg-white focus-within:bg-white"
           >
             <span
               aria-hidden="true"
@@ -250,7 +294,13 @@ function Shortlist({ articles }: { articles: Article[] }) {
               </span>
               <div className="min-w-0 flex-1">
                 <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-blue-600">
-                  {a.category}
+                  <Link
+                    href={`/blog?category=${encodeURIComponent(a.category)}`}
+                    aria-label={`More in ${a.category}`}
+                    className="rounded transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  >
+                    {a.category}
+                  </Link>
                 </p>
                 <h3 className="font-display mt-2 text-2xl font-black leading-tight tracking-tight text-[#111827] sm:text-[2rem] sm:leading-[1.12]">
                   <Link
@@ -263,8 +313,9 @@ function Shortlist({ articles }: { articles: Article[] }) {
                 <p className="mt-2.5 max-w-2xl border-l-2 border-blue-100 pl-4 text-base leading-relaxed text-slate-600">
                   {a.excerpt}
                 </p>
-                <p className="mt-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
-                  {formatDate(a.date)} <span aria-hidden="true" className="mx-1 text-slate-300">·</span> {a.readingTime} min read
+                <p className="mt-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                  <time dateTime={a.date}>{formatDate(a.date)}</time>{" "}
+                  <span aria-hidden="true" className="mx-1 text-slate-300">·</span> {a.readingTime} min read
                 </p>
               </div>
               {image && (
@@ -307,7 +358,7 @@ function versusNames(title: string): string[] {
 function VersusCard({ article }: { article: Article }) {
   const names = versusNames(article.title);
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_1px_3px_rgba(17,24,39,0.05),0_18px_40px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_1px_3px_rgba(17,24,39,0.05),0_18px_40px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-within:ring-2 focus-within:ring-blue-600">
       {/* Arena header — deep navy with a restrained blue/violet glow. */}
       <div className="relative overflow-hidden bg-[#111827] px-6 py-9">
         <div
@@ -341,7 +392,13 @@ function VersusCard({ article }: { article: Article }) {
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-blue-600">
-          {article.category}
+          <Link
+            href={`/blog?category=${encodeURIComponent(article.category)}`}
+            aria-label={`More in ${article.category}`}
+            className="rounded transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          >
+            {article.category}
+          </Link>
         </p>
         <h3 className="font-display mt-2.5 text-[1.45rem] font-black leading-snug tracking-tight text-[#111827]">
           <Link
@@ -355,12 +412,13 @@ function VersusCard({ article }: { article: Article }) {
           {article.excerpt}
         </p>
         <div className="mt-5 flex items-center justify-between gap-4 border-t border-slate-100 pt-4">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-            {formatDate(article.date)} · {article.readingTime} min
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+            <time dateTime={article.date}>{formatDate(article.date)}</time> · {article.readingTime} min read
           </p>
           <Link
             href={`/blog/${article.slug}`}
-            className="group/read inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            aria-label={`Read the comparison: ${article.title}`}
+            className="group/read inline-flex items-center gap-1.5 rounded text-sm font-bold text-blue-600 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             Read the comparison
             <span aria-hidden="true" className="transition-transform duration-300 group-hover/read:translate-x-1">
@@ -383,10 +441,10 @@ function FreshList({ articles }: { articles: Article[] }) {
     <ul className="mt-10 border-t border-slate-200">
       {articles.map((a) => (
         <li key={a.slug} className="group border-b border-slate-200/80">
-          <div className="flex items-center gap-x-5 gap-y-2 px-3 py-5 transition duration-300 group-hover:bg-white sm:px-4">
+          <div className="flex items-center gap-x-5 gap-y-2 px-3 py-5 transition duration-300 group-hover:bg-white group-focus-within:bg-white sm:px-4">
             <time
               dateTime={a.date}
-              className="hidden w-32 shrink-0 font-mono text-[11px] font-bold uppercase leading-relaxed tracking-[0.14em] text-slate-400 sm:block"
+              className="hidden w-32 shrink-0 font-mono text-[11px] font-bold uppercase leading-relaxed tracking-[0.14em] text-slate-500 sm:block"
             >
               {formatDate(a.date)}
             </time>
@@ -394,18 +452,27 @@ function FreshList({ articles }: { articles: Article[] }) {
               aria-hidden="true"
               className="hidden h-8 w-px shrink-0 bg-gradient-to-b from-blue-200 via-slate-200 to-transparent sm:block"
             />
-            <h3 className="font-display min-w-0 flex-1 text-xl font-black leading-snug tracking-tight text-[#111827] transition duration-300 group-hover:translate-x-1 sm:text-[1.35rem]">
-              <Link
-                href={`/blog/${a.slug}`}
-                className="transition duration-300 group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-              >
-                {a.title}
-              </Link>
-            </h3>
-            <span className="hidden shrink-0 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-100 md:inline-block">
+            <div className="min-w-0 flex-1">
+              <h3 className="font-display text-xl font-black leading-snug tracking-tight text-[#111827] transition duration-300 group-hover:translate-x-1 sm:text-[1.35rem]">
+                <Link
+                  href={`/blog/${a.slug}`}
+                  className="transition duration-300 group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                >
+                  {a.title}
+                </Link>
+              </h3>
+              <p className="mt-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 sm:hidden">
+                <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.category}
+              </p>
+            </div>
+            <Link
+              href={`/blog?category=${encodeURIComponent(a.category)}`}
+              aria-label={`More in ${a.category}`}
+              className="hidden shrink-0 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-100 transition duration-300 hover:bg-blue-100 hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 md:inline-block"
+            >
               {a.category}
-            </span>
-            <span className="shrink-0 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+            </Link>
+            <span className="shrink-0 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
               {a.readingTime} min
             </span>
             <span
@@ -432,6 +499,32 @@ const TASKS: { label: string; blurb: string; query: string; keywords: string[]; 
   { label: "Save money", blurb: "Free tools and budget picks.", query: "free", keywords: ["free", "budget"], glyph: "◍" },
 ];
 
+/** All real articles matching a task's keywords, newest first (the order
+ * getAllArticles returns). Used for honest match counts, the intent
+ * picker's "start here" pick, and the Pick by task tiles. */
+function taskMatches(task: (typeof TASKS)[number], articles: Article[]): Article[] {
+  return articles.filter((a) =>
+    task.keywords.some((k) => `${a.title} ${a.excerpt}`.toLowerCase().includes(k)),
+  );
+}
+
+/** The single best "start here" guide for a task: a keyword in the title
+ * beats one buried in the excerpt, editor-featured breaks toward the
+ * front, and newest wins remaining ties (matches arrive newest-first). */
+function taskStartHere(task: (typeof TASKS)[number], articles: Article[]): Article | undefined {
+  let best: Article | undefined;
+  let bestScore = -1;
+  for (const a of taskMatches(task, articles)) {
+    const titleHit = task.keywords.some((k) => a.title.toLowerCase().includes(k));
+    const score = (titleHit ? 2 : 1) + (a.featured ? 1 : 0);
+    if (score > bestScore) {
+      best = a;
+      bestScore = score;
+    }
+  }
+  return best;
+}
+
 function TaskTile({
   task,
   index,
@@ -441,11 +534,11 @@ function TaskTile({
   index: number;
   articles: Article[];
 }) {
-  const haystack = (a: Article) => `${a.title} ${a.excerpt}`.toLowerCase();
-  const matches = articles.filter((a) => task.keywords.some((k) => haystack(a).includes(k))).slice(0, 2);
+  const allMatches = taskMatches(task, articles);
+  const matches = allMatches.slice(0, 2);
   return (
     <section
-      className="group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 sm:p-7"
+      className="group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-within:ring-2 focus-within:ring-blue-600 sm:p-7"
       aria-label={task.label}
     >
       <span
@@ -467,24 +560,33 @@ function TaskTile({
         {task.label}
       </h3>
       <p className="mt-1.5 text-sm leading-relaxed text-slate-500">{task.blurb}</p>
-      <ul className="mt-5 flex-1 space-y-3.5 border-t border-slate-100 pt-5">
+      <p className="mt-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-blue-700">
+        {allMatches.length} {allMatches.length === 1 ? "guide" : "guides"} for this job
+      </p>
+      <ul className="mt-4 flex-1 space-y-3.5 border-t border-slate-100 pt-5">
         {matches.map((a) => (
           <li key={a.slug} className="flex items-baseline gap-2.5">
             <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full bg-gradient-to-br from-blue-600 to-violet-500" />
-            <Link
-              href={`/blog/${a.slug}`}
-              className="text-sm font-semibold leading-snug text-slate-800 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-            >
-              {a.title}
-            </Link>
+            <span className="text-sm leading-snug">
+              <Link
+                href={`/blog/${a.slug}`}
+                className="rounded font-semibold text-slate-800 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              >
+                {a.title}
+              </Link>{" "}
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                {a.readingTime} min
+              </span>
+            </span>
           </li>
         ))}
       </ul>
       <Link
         href={`/blog?q=${encodeURIComponent(task.query)}`}
-        className="group/all mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+        aria-label={`See all guides for “${task.label}”`}
+        className="group/all mt-6 inline-flex items-center gap-1.5 rounded text-sm font-bold text-blue-600 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
       >
-        See all for “{task.label}”
+        See all {allMatches.length} {allMatches.length === 1 ? "guide" : "guides"}
         <span aria-hidden="true" className="transition-transform duration-300 group-hover/all:translate-x-1">
           →
         </span>
@@ -508,7 +610,7 @@ function LabExperiment({
   blurb: string;
 }) {
   return (
-    <li className="group relative overflow-hidden rounded-[1.5rem] bg-white/[0.045] p-6 ring-1 ring-white/10 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:bg-white/[0.07] hover:ring-blue-400/40 sm:p-7">
+    <li className="group relative overflow-hidden rounded-[1.5rem] bg-white/[0.045] p-6 ring-1 ring-white/10 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:bg-white/[0.07] hover:ring-blue-400/40 focus-within:ring-2 focus-within:ring-blue-400 sm:p-7">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-blue-500/15 blur-2xl transition duration-500 group-hover:bg-blue-500/25"
@@ -551,6 +653,53 @@ function LabExperiment({
   );
 }
 
+/** Browse by topic — real per-category guide counts and total reading
+ * time, computed from the article library. */
+function TopicStrip({ articles }: { articles: Article[] }) {
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20" aria-label="Browse by topic">
+      <SectionHeader
+        index="07"
+        eyebrow="Browse by topic"
+        title={`Explore all ${articles.length} guides by topic`}
+        subhead="Every guide on the site, organised by the six topics we cover."
+        href="/blog"
+        linkLabel="View all articles"
+      />
+      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {CATEGORIES.map((category) => {
+          const inCategory = articles.filter((a) => a.category === category);
+          const minutes = inCategory.reduce((sum, a) => sum + a.readingTime, 0);
+          return (
+            <li key={category}>
+              <Link
+                href={`/blog?category=${encodeURIComponent(category)}`}
+                aria-label={`Browse ${inCategory.length} ${category} guides`}
+                className="group/topic flex items-center justify-between gap-4 rounded-[1.5rem] bg-white px-6 py-5 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              >
+                <span>
+                  <span className="font-display block text-lg font-black tracking-tight text-[#111827] transition duration-300 group-hover/topic:text-blue-700">
+                    {category}
+                  </span>
+                  <span className="mt-1 block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                    {inCategory.length} {inCategory.length === 1 ? "guide" : "guides"} · {minutes} min of reading
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-blue-600 ring-1 ring-slate-200 transition duration-300 group-hover/topic:bg-blue-600 group-hover/topic:text-white group-hover/topic:ring-blue-600"
+                >
+                  →
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 export default function HomePage() {
   const articles = getAllArticles();
 
@@ -580,6 +729,33 @@ export default function HomePage() {
     .filter((a) => !freshSlugs.has(a.slug))
     .sort((a, b) => b.readingTime - a.readingTime || a.slug.localeCompare(b.slug))
     .slice(0, 4);
+  const worthSlugs = new Set(worthYourTime.map((a) => a.slug));
+
+  // Spotlight related reading = same-category guides first, then shared
+  // title/excerpt keywords, drawn only from what no other section shows.
+  const spotlightRelated = spotlight
+    ? freshPool
+        .filter((a) => !freshSlugs.has(a.slug) && !worthSlugs.has(a.slug))
+        .map((a) => {
+          const words = new Set(
+            `${spotlight.title} ${spotlight.excerpt}`.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3),
+          );
+          const shared = `${a.title} ${a.excerpt}`
+            .toLowerCase()
+            .split(/[^a-z0-9]+/)
+            .filter((w) => words.has(w)).length;
+          return { a, score: (a.category === spotlight.category ? 100 : 0) + shared };
+        })
+        .sort((x, y) => y.score - x.score)
+        .slice(0, 2)
+        .map(({ a }) => a)
+    : [];
+
+  // Honest library totals for the masthead dateline.
+  const totalReadingMinutes = articles.reduce((sum, a) => sum + a.readingTime, 0);
+
+  // This week's reading for the newsletter card = the three newest guides.
+  const newestThree = articles.slice(0, 3);
 
   return (
     <div>
@@ -596,7 +772,9 @@ export default function HomePage() {
             <span>
               {articles.length} in-depth articles{" "}
               <span aria-hidden="true" className="mx-1 text-blue-500">◆</span>{" "}
-              {CATEGORIES.length} topics
+              {CATEGORIES.length} topics{" "}
+              <span aria-hidden="true" className="mx-1 text-blue-500">◆</span>{" "}
+              {totalReadingMinutes} min of reading
             </span>
           </div>
           <div className="animate-fade-up py-14 sm:py-20">
@@ -639,7 +817,7 @@ export default function HomePage() {
               </button>
             </form>
             <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">
                 Popular
               </span>
               <Link
@@ -668,7 +846,7 @@ export default function HomePage() {
       {/* Spotlight — the newest article, asymmetric feature */}
       {spotlight && (
         <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20" aria-label="Spotlight">
-          <Spotlight article={spotlight} />
+          <Spotlight article={spotlight} related={spotlightRelated} />
         </section>
       )}
 
@@ -690,28 +868,55 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-          <div className="relative mt-7 flex flex-wrap gap-2.5">
-            {TASKS.map((t, i) => (
-              <Link
-                key={t.label}
-                href={`/blog?q=${encodeURIComponent(t.query)}`}
-                className="group/chip inline-flex items-center gap-2.5 rounded-full bg-white py-2.5 pl-3 pr-4 text-sm font-bold text-slate-800 shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-0.5 hover:text-blue-700 hover:shadow-[0_14px_28px_-14px_rgba(37,99,235,0.55)] hover:ring-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-              >
-                <span
-                  aria-hidden="true"
-                  className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-50 font-mono text-[10px] font-bold text-blue-700 ring-1 ring-blue-100 transition duration-300 group-hover/chip:bg-blue-600 group-hover/chip:text-white"
+          <div className="relative mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {TASKS.map((t, i) => {
+              const start = taskStartHere(t, articles);
+              const count = taskMatches(t, articles).length;
+              return (
+                <div
+                  key={t.label}
+                  className="group/intent flex flex-col rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-16px_rgba(37,99,235,0.5)] hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-600"
                 >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                {t.label}
-                <span
-                  aria-hidden="true"
-                  className="-ml-1 text-blue-600 opacity-0 transition duration-300 group-hover/chip:translate-x-0.5 group-hover/chip:opacity-100"
-                >
-                  →
-                </span>
-              </Link>
-            ))}
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-50 font-mono text-[10px] font-bold text-blue-700 ring-1 ring-blue-100 transition duration-300 group-hover/intent:bg-blue-600 group-hover/intent:text-white"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+                      {count} {count === 1 ? "guide" : "guides"}
+                    </span>
+                  </div>
+                  <h3 className="font-display mt-3.5 text-lg font-black tracking-tight text-[#111827]">
+                    <Link
+                      href={`/blog?q=${encodeURIComponent(t.query)}`}
+                      aria-label={`Guides to help you ${t.label.toLowerCase()}`}
+                      className="rounded transition duration-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                    >
+                      {t.label}
+                    </Link>
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-500">{t.blurb}</p>
+                  {start && (
+                    <p className="mt-3.5 flex-1 border-t border-slate-100 pt-3.5 text-sm leading-snug">
+                      <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-blue-700">
+                        Start here ·{" "}
+                      </span>
+                      <Link
+                        href={`/blog/${start.slug}`}
+                        className="rounded font-semibold text-slate-800 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                      >
+                        {start.title}
+                      </Link>{" "}
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                        {start.category} · {start.readingTime} min
+                      </span>
+                    </p>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -780,7 +985,7 @@ export default function HomePage() {
             {worthYourTime.map((a, i) => (
               <li
                 key={a.slug}
-                className="group relative overflow-hidden rounded-[1.5rem] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200"
+                className="group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-within:ring-2 focus-within:ring-blue-600"
               >
                 <span
                   aria-hidden="true"
@@ -800,8 +1005,18 @@ export default function HomePage() {
                     {a.title}
                   </Link>
                 </h3>
-                <p className="mt-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  {a.category} · {a.readingTime} min read
+                <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
+                  {a.excerpt}
+                </p>
+                <p className="mt-4 border-t border-slate-100 pt-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                  <Link
+                    href={`/blog?category=${encodeURIComponent(a.category)}`}
+                    aria-label={`More in ${a.category}`}
+                    className="rounded font-bold text-blue-700 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  >
+                    {a.category}
+                  </Link>{" "}
+                  · <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.readingTime} min read
                 </p>
               </li>
             ))}
@@ -874,8 +1089,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Newsletter — refined gradient card, honest coming-soon state */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
+      {/* Browse by topic — real per-category counts */}
+      <TopicStrip articles={articles} />
+
+      {/* Newsletter — refined gradient card, honest coming-soon state,
+          plus this week's reading so the card is useful today */}
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:pb-20">
         <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#111827] via-[#16233f] to-[#1e1b4b] px-6 py-12 shadow-[0_32px_64px_-32px_rgba(17,24,39,0.7)] ring-1 ring-white/10 sm:px-12 sm:py-14">
           <div
             aria-hidden="true"
@@ -893,17 +1112,59 @@ export default function HomePage() {
             aria-hidden="true"
             className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-blue-600 via-blue-400 to-violet-500"
           />
-          <div className="relative">
-            <Kicker dark>Newsletter</Kicker>
-            <h2 className="font-display mt-3.5 max-w-2xl text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-[2.75rem]">
-              Get one useful tech guide a week
-            </h2>
-            <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-300">
-              Join readers who want practical AI and tech advice without the hype.
-              No spam, unsubscribe anytime.
-            </p>
-            <div className="mt-7 max-w-xl [&_input]:border-slate-300 [&_input]:bg-white [&_p]:text-slate-300">
-              <NewsletterForm />
+          <div className="relative grid items-start gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+            <div>
+              <Kicker dark>Newsletter</Kicker>
+              <h2 className="font-display mt-3.5 max-w-2xl text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-[2.75rem]">
+                Get one useful tech guide a week
+              </h2>
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-300">
+                Join readers who want practical AI and tech advice without the hype.
+                No spam, unsubscribe anytime.
+              </p>
+              <div className="mt-7 max-w-xl [&_input]:border-slate-300 [&_input]:bg-white [&_p]:text-slate-300">
+                <NewsletterForm />
+              </div>
+            </div>
+            <div className="rounded-3xl bg-white/[0.045] p-6 ring-1 ring-white/10 backdrop-blur-sm sm:p-7">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-blue-300">
+                This week&apos;s reading
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                While the newsletter is on its way, start with our three newest guides.
+              </p>
+              <ul className="mt-5 space-y-4">
+                {newestThree.map((a, i) => (
+                  <li key={a.slug} className="flex items-baseline gap-3.5">
+                    <span
+                      aria-hidden="true"
+                      className="font-display bg-gradient-to-b from-blue-300 to-violet-400 bg-clip-text text-2xl font-black leading-none text-transparent"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="min-w-0">
+                      <Link
+                        href={`/blog/${a.slug}`}
+                        className="font-display block rounded text-base font-black leading-snug tracking-tight text-white transition duration-300 hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                      >
+                        {a.title}
+                      </Link>
+                      <span className="mt-1 block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                        {a.category} · <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.readingTime} min read
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/blog"
+                className="group/allnew mt-6 inline-flex items-center gap-1.5 rounded text-sm font-bold text-blue-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              >
+                Browse all {articles.length} guides
+                <span aria-hidden="true" className="transition-transform duration-300 group-hover/allnew:translate-x-1">
+                  →
+                </span>
+              </Link>
             </div>
           </div>
         </div>
