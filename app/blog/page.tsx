@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CATEGORIES, SITE_NAME, SITE_URL, getAllArticles } from "@/lib/articles";
+import {
+  CATEGORIES,
+  SITE_NAME,
+  SITE_URL,
+  getAllArticles,
+  type Article,
+} from "@/lib/articles";
 import { ArticleCard } from "@/components/ArticleCard";
 
 export const metadata: Metadata = {
@@ -25,48 +31,211 @@ export const metadata: Metadata = {
 
 const PAGE_SIZE = 9;
 
-function pageHref(
-  page: number,
-  q: string,
-  category: string,
-): string {
+/* ------------------------------------------------------------------ */
+/* Filter state — everything lives in the URL so views are shareable.  */
+/* ------------------------------------------------------------------ */
+
+type SortKey = "newest" | "oldest" | "quickest" | "longest";
+type LengthKey = "" | "short" | "medium" | "long";
+
+const SORT_OPTIONS: { value: SortKey; label: string }[] = [
+  { value: "newest", label: "Newest first" },
+  { value: "oldest", label: "Oldest first" },
+  { value: "quickest", label: "Quickest reads" },
+  { value: "longest", label: "Longest reads" },
+];
+
+const LENGTH_OPTIONS: { value: LengthKey; label: string }[] = [
+  { value: "", label: "All lengths" },
+  { value: "short", label: "Under 5 min" },
+  { value: "medium", label: "5–7 min" },
+  { value: "long", label: "7+ min" },
+];
+
+function matchesLength(article: Article, length: LengthKey): boolean {
+  if (length === "short") return article.readingTime < 5;
+  if (length === "medium")
+    return article.readingTime >= 5 && article.readingTime < 7;
+  if (length === "long") return article.readingTime >= 7;
+  return true;
+}
+
+type Filters = {
+  q: string;
+  category: string;
+  sort: SortKey;
+  length: LengthKey;
+};
+
+/** Build a /blog URL from filter state. Page 1 is omitted (canonical). */
+function blogHref(filters: Filters, page = 1): string {
   const params = new URLSearchParams();
-  if (q) params.set("q", q);
-  if (category) params.set("category", category);
+  if (filters.q) params.set("q", filters.q);
+  if (filters.category) params.set("category", filters.category);
+  if (filters.sort !== "newest") params.set("sort", filters.sort);
+  if (filters.length) params.set("length", filters.length);
   if (page > 1) params.set("page", String(page));
   const query = params.toString();
   return query ? `/blog?${query}` : "/blog";
 }
 
-function chipHref(category: string, q: string): string {
-  const params = new URLSearchParams();
-  if (q) params.set("q", q);
-  if (category) params.set("category", category);
-  const query = params.toString();
-  return query ? `/blog?${query}` : "/blog";
+/**
+ * Word-based search: every word in the query must appear somewhere in the
+ * article's title, excerpt, description, category or body text. (Frontmatter
+ * tags are not exposed on the Article type, so body text is searched instead —
+ * tag terms almost always appear in the article itself.)
+ */
+function matchesQuery(article: Article, terms: string[]): boolean {
+  if (terms.length === 0) return true;
+  const haystack = [
+    article.title,
+    article.excerpt,
+    article.description,
+    article.category,
+    article.content,
+  ]
+    .join("\n")
+    .toLowerCase();
+  return terms.every((term) => haystack.includes(term));
 }
 
-const POPULAR_SEARCHES = ["AI tools", "Gemini", "password manager", "video editing"];
+function sortArticles(articles: Article[], sort: SortKey): Article[] {
+  const byNewest = (a: Article, b: Article) =>
+    a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
+  const sorted = [...articles];
+  switch (sort) {
+    case "oldest":
+      sorted.sort((a, b) => -byNewest(a, b));
+      break;
+    case "quickest":
+      sorted.sort(
+        (a, b) => a.readingTime - b.readingTime || byNewest(a, b),
+      );
+      break;
+    case "longest":
+      sorted.sort(
+        (a, b) => b.readingTime - a.readingTime || byNewest(a, b),
+      );
+      break;
+    default:
+      sorted.sort(byNewest);
+  }
+  return sorted;
+}
+
+/**
+ * Real popular-topic suggestions for the empty state, derived from the
+ * actual article titles: most frequent meaningful words, generic filler
+ * removed. Every suggestion is guaranteed to return results.
+ */
+const SUGGESTION_STOPWORDS = new Set([
+  "2026", "2027", "best", "free", "guide", "guides", "tools", "tool",
+  "what", "your", "with", "from", "that", "this", "beginner", "beginners",
+  "how", "use", "using", "everyday",
+]);
+
+function popularSearches(articles: Article[]): string[] {
+  const counts = new Map<string, number>();
+  for (const article of articles) {
+    const words = new Set(
+      article.title
+        .toLowerCase()
+        .split(/[^a-z0-9]+/)
+        .filter((w) => w.length >= 4 && !SUGGESTION_STOPWORDS.has(w)),
+    );
+    for (const word of words) counts.set(word, (counts.get(word) ?? 0) + 1);
+  }
+  return [...counts.entries()]
+    .filter(([, count]) => count >= 2)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 3)
+    .map(([word]) => word);
+}
+
+/* ------------------------------------------------------------------ */
+/* Shared chip styling                                                 */
+/* ------------------------------------------------------------------ */
+
+function chipClass(active: boolean): string {
+  return active
+    ? "inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#111827] px-4 py-2 text-[13px] font-bold text-white shadow-md shadow-slate-900/15 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+    : "inline-flex min-h-[40px] items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-bold text-slate-600 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-px hover:text-blue-700 hover:shadow hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2";
+}
+
+function chipCountClass(active: boolean): string {
+  return active
+    ? "rounded-full bg-white/15 px-1.5 py-0.5 font-mono text-[11px] leading-none text-blue-100"
+    : "rounded-full bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] leading-none text-slate-500";
+}
+
+const selectClass =
+  "min-h-[52px] rounded-2xl border border-slate-200 bg-[#fafbfd] px-3.5 py-3.5 text-sm font-medium text-[#111827] outline-none transition focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10";
+
+/* ------------------------------------------------------------------ */
+/* Page                                                                */
+/* ------------------------------------------------------------------ */
 
 export default async function BlogPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; category?: string; page?: string }>;
+  searchParams: Promise<{
+    q?: string;
+    category?: string;
+    page?: string;
+    sort?: string;
+    length?: string;
+  }>;
 }) {
   const params = await searchParams;
-  const q = (params.q || "").trim().toLowerCase();
-  const category = params.category || "";
+  const rawQuery = (params.q || "").trim();
+  const terms = rawQuery.toLowerCase().split(/\s+/).filter(Boolean);
+  const category = (CATEGORIES as readonly string[]).includes(
+    params.category || "",
+  )
+    ? (params.category as string)
+    : "";
+  const sort: SortKey = SORT_OPTIONS.some((o) => o.value === params.sort)
+    ? (params.sort as SortKey)
+    : "newest";
+  const length: LengthKey = LENGTH_OPTIONS.some(
+    (o) => o.value === params.length,
+  )
+    ? ((params.length || "") as LengthKey)
+    : "";
+
+  const filters: Filters = { q: rawQuery, category, sort, length };
+  const hasFilters = Boolean(rawQuery || category || length || sort !== "newest");
+
   const all = getAllArticles();
-  const filtered = all.filter((a) => {
-    const matchesCategory = !category || a.category === category;
-    const matchesQuery =
-      !q ||
-      a.title.toLowerCase().includes(q) ||
-      a.excerpt.toLowerCase().includes(q) ||
-      a.description.toLowerCase().includes(q) ||
-      a.category.toLowerCase().includes(q);
-    return matchesCategory && matchesQuery;
-  });
+
+  // Facet base: search + length applied, category not yet — so category
+  // chip counts stay accurate under the current search.
+  const facetBase = all.filter(
+    (a) => matchesQuery(a, terms) && matchesLength(a, length),
+  );
+  const categoryCounts = new Map(
+    CATEGORIES.map((c) => [
+      c,
+      facetBase.filter((a) => a.category === c).length,
+    ]),
+  );
+
+  // Length chip counts under the current search + category.
+  const lengthBase = all.filter(
+    (a) =>
+      matchesQuery(a, terms) && (!category || a.category === category),
+  );
+  const lengthCounts = new Map(
+    LENGTH_OPTIONS.map((o) => [
+      o.value,
+      lengthBase.filter((a) => matchesLength(a, o.value)).length,
+    ]),
+  );
+
+  const filtered = sortArticles(
+    facetBase.filter((a) => !category || a.category === category),
+    sort,
+  );
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const requestedPage = parseInt(params.page || "1", 10);
@@ -79,9 +248,8 @@ export default async function BlogPage({
     currentPage * PAGE_SIZE,
   );
 
-  const categoryCounts = new Map(
-    CATEGORIES.map((c) => [c, all.filter((a) => a.category === c).length]),
-  );
+  const suggestions = popularSearches(all);
+  const lengthLabel = LENGTH_OPTIONS.find((o) => o.value === length)?.label;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
@@ -104,10 +272,13 @@ export default async function BlogPage({
       <form
         action="/blog"
         method="get"
-        className="relative mt-10 flex flex-col gap-3 overflow-hidden rounded-[1.75rem] bg-white p-4 pt-5 shadow-[0_18px_45px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/80 sm:flex-row sm:items-center sm:p-5 sm:pt-6"
+        className="relative mt-10 flex flex-col gap-3 overflow-hidden rounded-[1.75rem] bg-white p-4 pt-5 shadow-[0_18px_45px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/80 sm:flex-row sm:flex-wrap sm:items-center sm:p-5 sm:pt-6"
       >
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400" />
-        <div className="relative flex-1">
+        {/* Preserve the length filter when searching/sorting via the form.
+            No page field: submitting always returns to page 1. */}
+        {length && <input type="hidden" name="length" value={length} />}
+        <div className="relative min-w-[220px] flex-1">
           <label htmlFor="blog-search" className="sr-only">Search articles</label>
           <span aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 hidden -translate-y-1/2 text-slate-400 sm:block">
             ⌕
@@ -116,21 +287,42 @@ export default async function BlogPage({
             id="blog-search"
             name="q"
             type="search"
-            defaultValue={params.q || ""}
+            defaultValue={rawQuery}
             placeholder="Search articles…"
-            className="min-h-[52px] w-full rounded-2xl border border-slate-200 bg-[#fafbfd] px-4 py-3.5 text-[15px] text-[#111827] outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 sm:pl-11"
+            className="min-h-[52px] w-full rounded-2xl border border-slate-200 bg-[#fafbfd] py-3.5 pl-4 pr-12 text-[15px] text-[#111827] outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 sm:pl-11"
           />
+          {rawQuery && (
+            <Link
+              href={blogHref({ ...filters, q: "" })}
+              aria-label="Clear search"
+              title="Clear search"
+              className="absolute right-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-lg leading-none text-slate-400 transition hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            >
+              <span aria-hidden="true">×</span>
+            </Link>
+          )}
         </div>
         <label htmlFor="blog-category" className="sr-only">Filter by category</label>
         <select
           id="blog-category"
           name="category"
           defaultValue={category}
-          className="min-h-[52px] rounded-2xl border border-slate-200 bg-[#fafbfd] px-3.5 py-3.5 text-sm font-medium text-[#111827] outline-none transition focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10"
+          className={selectClass}
         >
           <option value="">All categories</option>
           {CATEGORIES.map((c) => (
             <option key={c} value={c}>{c}</option>
+          ))}
+        </select>
+        <label htmlFor="blog-sort" className="sr-only">Sort articles</label>
+        <select
+          id="blog-sort"
+          name="sort"
+          defaultValue={sort}
+          className={selectClass}
+        >
+          {SORT_OPTIONS.map((o) => (
+            <option key={o.value} value={o.value}>{o.label}</option>
           ))}
         </select>
         <button
@@ -139,43 +331,57 @@ export default async function BlogPage({
         >
           Filter
         </button>
-        {(q || category) && (
+        {hasFilters && (
           <Link
             href="/blog"
             className="inline-flex min-h-[52px] items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-3.5 text-center text-sm font-bold text-slate-700 transition hover:border-blue-200 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
-            Clear
+            Clear all
           </Link>
         )}
       </form>
 
-      {/* Category quick-filter chips */}
-      <div className="mt-6 flex flex-wrap items-center gap-2" aria-label="Filter by category">
+      {/* Category quick-filter chips (counts reflect the current search) */}
+      <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
         <Link
-          href={chipHref("", params.q || "")}
+          href={blogHref({ ...filters, category: "" })}
           aria-current={!category ? "true" : undefined}
-          className={
-            !category
-              ? "inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#111827] px-4 py-2 text-[13px] font-bold text-white shadow-md shadow-slate-900/15 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-              : "inline-flex min-h-[40px] items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-bold text-slate-600 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-px hover:text-blue-700 hover:shadow hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-          }
+          className={chipClass(!category)}
         >
           All
-          <span className={!category ? "rounded-full bg-white/15 px-1.5 py-0.5 font-mono text-[11px] leading-none text-blue-100" : "rounded-full bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] leading-none text-slate-500"}>{all.length}</span>
+          <span className={chipCountClass(!category)}>{facetBase.length}</span>
         </Link>
         {CATEGORIES.map((c) => (
           <Link
             key={c}
-            href={chipHref(c, params.q || "")}
+            href={blogHref({ ...filters, category: c })}
             aria-current={category === c ? "true" : undefined}
-            className={
-              category === c
-                ? "inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#111827] px-4 py-2 text-[13px] font-bold text-white shadow-md shadow-slate-900/15 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-                : "inline-flex min-h-[40px] items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-bold text-slate-600 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-px hover:text-blue-700 hover:shadow hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-            }
+            className={chipClass(category === c)}
           >
             {c}
-            <span className={category === c ? "rounded-full bg-white/15 px-1.5 py-0.5 font-mono text-[11px] leading-none text-blue-100" : "rounded-full bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] leading-none text-slate-500"}>{categoryCounts.get(c) ?? 0}</span>
+            <span className={chipCountClass(category === c)}>
+              {categoryCounts.get(c) ?? 0}
+            </span>
+          </Link>
+        ))}
+      </div>
+
+      {/* Reading-time filter chips (counts reflect search + category) */}
+      <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by reading time">
+        <span aria-hidden="true" className="mr-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
+          Reading time
+        </span>
+        {LENGTH_OPTIONS.map((o) => (
+          <Link
+            key={o.value || "all"}
+            href={blogHref({ ...filters, length: o.value })}
+            aria-current={length === o.value ? "true" : undefined}
+            className={chipClass(length === o.value)}
+          >
+            {o.label}
+            <span className={chipCountClass(length === o.value)}>
+              {lengthCounts.get(o.value) ?? 0}
+            </span>
           </Link>
         ))}
       </div>
@@ -183,12 +389,22 @@ export default async function BlogPage({
       <p
         className="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80"
         role="status"
+        aria-live="polite"
       >
         <span aria-hidden="true" className="h-2 w-2 rounded-full bg-gradient-to-br from-blue-600 to-violet-500" />
-        <span className="font-extrabold text-[#111827]">{filtered.length}</span>
-        {filtered.length === 1 ? "article" : "articles"}
-        {category ? ` in ${category}` : ""}
-        {q ? ` matching “${params.q}”` : ""}
+        <span>
+          <span className="font-extrabold text-[#111827]">{filtered.length}</span>{" "}
+          {rawQuery
+            ? `${filtered.length === 1 ? "result" : "results"} for “${rawQuery}”`
+            : filtered.length === 1
+              ? "article"
+              : "articles"}
+          {category ? ` in ${category}` : ""}
+          {length ? ` · ${lengthLabel}` : ""}
+          {sort !== "newest"
+            ? ` · ${SORT_OPTIONS.find((o) => o.value === sort)?.label}`
+            : ""}
+        </span>
       </p>
 
       {filtered.length > 0 ? (
@@ -202,7 +418,7 @@ export default async function BlogPage({
             <nav aria-label="Blog pages" className="mt-14 flex flex-wrap items-center justify-center gap-2">
               {currentPage > 1 && (
                 <Link
-                  href={pageHref(currentPage - 1, params.q || "", category)}
+                  href={blogHref(filters, currentPage - 1)}
                   className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-px hover:border-blue-200 hover:text-blue-700 hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                 >
                   ← Previous
@@ -211,12 +427,12 @@ export default async function BlogPage({
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
                 <Link
                   key={p}
-                  href={pageHref(p, params.q || "", category)}
+                  href={blogHref(filters, p)}
                   aria-current={p === currentPage ? "page" : undefined}
-                  aria-label={`Page ${p}`}
+                  aria-label={`Page ${p} of ${totalPages}`}
                   className={
                     p === currentPage
-                      ? "flex h-11 w-11 items-center justify-center rounded-full bg-[#111827] text-sm font-bold text-white shadow-md shadow-slate-900/20 ring-2 ring-blue-600/20"
+                      ? "flex h-11 w-11 items-center justify-center rounded-full bg-[#111827] text-sm font-bold text-white shadow-md shadow-slate-900/20 ring-2 ring-blue-600/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                       : "flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-px hover:border-blue-200 hover:text-blue-700 hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                   }
                 >
@@ -225,7 +441,7 @@ export default async function BlogPage({
               ))}
               {currentPage < totalPages && (
                 <Link
-                  href={pageHref(currentPage + 1, params.q || "", category)}
+                  href={blogHref(filters, currentPage + 1)}
                   className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-px hover:border-blue-200 hover:text-blue-700 hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                 >
                   Next →
@@ -235,7 +451,8 @@ export default async function BlogPage({
           )}
           {totalPages > 1 && (
             <p className="mt-5 text-center font-mono text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
-              Page {currentPage} of {totalPages}
+              Page {currentPage} of {totalPages} · {filtered.length}{" "}
+              {filtered.length === 1 ? "article" : "articles"}
             </p>
           )}
         </>
@@ -253,29 +470,32 @@ export default async function BlogPage({
           </p>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
             We couldn&apos;t find anything
-            {q ? ` matching “${params.q}”` : ""}
-            {category ? ` in ${category}` : ""}. Try a different search term or
-            category, or browse all articles.
+            {rawQuery ? ` matching “${rawQuery}”` : ""}
+            {category ? ` in ${category}` : ""}
+            {length ? ` with a reading time of ${lengthLabel}` : ""}. Try a
+            different search term, or clear the filters to browse everything.
           </p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-              Popular:
-            </span>
-            {POPULAR_SEARCHES.map((term) => (
-              <Link
-                key={term}
-                href={`/blog?q=${encodeURIComponent(term)}`}
-                className="inline-flex min-h-[40px] items-center rounded-full bg-[#f1f5f9] px-4 py-2 text-xs font-bold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-              >
-                {term}
-              </Link>
-            ))}
-          </div>
+          {suggestions.length > 0 && (
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                Popular topics:
+              </span>
+              {suggestions.map((term) => (
+                <Link
+                  key={term}
+                  href={blogHref({ q: term, category: "", sort: "newest", length: "" })}
+                  className="inline-flex min-h-[40px] items-center rounded-full bg-[#f1f5f9] px-4 py-2 text-xs font-bold capitalize text-slate-700 transition hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                >
+                  {term}
+                </Link>
+              ))}
+            </div>
+          )}
           <Link
             href="/blog"
             className="mt-8 inline-flex min-h-[48px] items-center rounded-full bg-[#111827] px-7 py-3 text-sm font-bold text-white shadow-md shadow-slate-900/15 transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
-            Show all articles
+            Clear all filters
           </Link>
         </div>
       )}
