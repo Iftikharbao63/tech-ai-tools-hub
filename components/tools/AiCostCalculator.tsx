@@ -83,29 +83,50 @@ export default function AiCostCalculator() {
   });
   const [billing, setBilling] = useState<"monthly" | "annual">("monthly");
   const [months, setMonths] = useState(12);
+  const [copyStatus, setCopyStatus] = useState("");
 
   const picked = useMemo(() => TOOLS.filter((t) => selected[t.id]), [selected]);
 
   const result = useMemo(() => {
     if (picked.length === 0) return null;
     const monthlyTotal = picked.reduce((s, t) => s + t.monthly, 0);
-    if (billing === "monthly") {
-      return {
-        total: monthlyTotal * months,
-        perMonth: monthlyTotal,
-        monthlyIfMonthly: monthlyTotal * months,
-        yearsCharged: 0,
-      };
-    }
     const years = Math.ceil(months / 12);
-    const annualTotal = picked.reduce((s, t) => s + t.annual, 0) * years;
+    const monthlyScenario = monthlyTotal * months;
+    const annualScenario = picked.reduce((s, t) => s + t.annual, 0) * years;
+    const total = billing === "monthly" ? monthlyScenario : annualScenario;
     return {
-      total: annualTotal,
-      perMonth: annualTotal / months,
-      monthlyIfMonthly: monthlyTotal * months,
-      yearsCharged: years,
+      total,
+      perMonth: total / months,
+      monthlyIfMonthly: monthlyScenario,
+      annualIfAnnual: annualScenario,
+      yearsCharged: billing === "annual" ? years : 0,
+      annualYears: years,
+      cheapestBilling: annualScenario < monthlyScenario ? "annual" as const : "monthly" as const,
+      cheapestTotal: Math.min(monthlyScenario, annualScenario),
+      comparisonSaving: Math.abs(monthlyScenario - annualScenario),
     };
   }, [picked, billing, months]);
+
+  const copySummary = async () => {
+    if (!result) return;
+    const lines = [
+      "AI subscription cost summary — Tech & AI Tools Hub",
+      `Subscriptions: ${picked.map((t) => `${t.name} (${t.plan})`).join(", ")}`,
+      `Period: ${months} ${months === 1 ? "month" : "months"}`,
+      `Selected billing: ${billing}`,
+      `Total: ${money(result.total)} (about ${money(result.perMonth)} per month)`,
+      `Paying monthly would cost: ${money(result.monthlyIfMonthly)}`,
+      `Paying annually would cost: ${money(result.annualIfAnnual)} (${result.annualYears} whole ${result.annualYears === 1 ? "year" : "years"} charged up front)`,
+      `Cheapest way to keep these: pay ${result.cheapestBilling === "annual" ? "annually" : "monthly"} — ${money(result.cheapestTotal)}${result.comparisonSaving > 0 ? `, saving ${money(result.comparisonSaving)}` : ""}.`,
+      "Prices checked 11 December 2026; re-check vendor pricing before subscribing.",
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      setCopyStatus("Summary copied to your clipboard.");
+    } catch {
+      setCopyStatus("Copy was blocked by your browser. You can still read the summary above.");
+    }
+  };
 
   const toggle = (id: string) =>
     setSelected((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -118,7 +139,7 @@ export default function AiCostCalculator() {
           type="button"
           onClick={() => setBilling("monthly")}
           aria-pressed={billing === "monthly"}
-          className={`rounded-full px-4 py-2 text-sm font-bold transition ${billing === "monthly" ? "bg-blue-600 text-white shadow-sm" : "bg-[#f1f5f9] text-slate-700 hover:bg-blue-50"}`}
+          className={`rounded-full px-4 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${billing === "monthly" ? "bg-blue-600 text-white shadow-sm" : "bg-[#f1f5f9] text-slate-700 hover:bg-blue-50"}`}
         >
           Pay monthly
         </button>
@@ -126,7 +147,7 @@ export default function AiCostCalculator() {
           type="button"
           onClick={() => setBilling("annual")}
           aria-pressed={billing === "annual"}
-          className={`rounded-full px-4 py-2 text-sm font-bold transition ${billing === "annual" ? "bg-blue-600 text-white shadow-sm" : "bg-[#f1f5f9] text-slate-700 hover:bg-blue-50"}`}
+          className={`rounded-full px-4 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${billing === "annual" ? "bg-blue-600 text-white shadow-sm" : "bg-[#f1f5f9] text-slate-700 hover:bg-blue-50"}`}
         >
           Pay annually
         </button>
@@ -148,7 +169,7 @@ export default function AiCostCalculator() {
                 type="checkbox"
                 checked={!!selected[tool.id]}
                 onChange={() => toggle(tool.id)}
-                className="mt-1 h-4 w-4 shrink-0 accent-blue-600"
+                className="mt-1 h-4 w-4 shrink-0 accent-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
               />
               <span className="flex-1">
                 <span className="flex flex-wrap items-baseline justify-between gap-2">
@@ -182,9 +203,9 @@ export default function AiCostCalculator() {
           step={1}
           value={months}
           onChange={(e) => setMonths(Number(e.target.value))}
-          className="mt-2 w-full accent-blue-600"
+          className="mt-2 w-full accent-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2" aria-describedby="ai-cost-months-help"
         />
-        <div className="flex justify-between text-xs font-medium text-slate-500">
+        <div id="ai-cost-months-help" className="flex justify-between text-xs font-medium text-slate-500">
           <span>1 month</span>
           <span>24 months</span>
         </div>
@@ -209,6 +230,52 @@ export default function AiCostCalculator() {
               You save {money(result.monthlyIfMonthly - result.total)} versus paying monthly for the same period.
             </p>
           )}
+
+          <div className="mt-5 rounded-2xl bg-white/80 p-4 ring-1 ring-blue-100">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Monthly vs annual</p>
+                <p className="mt-1 text-sm font-semibold leading-relaxed text-[#111827]">
+                  Cheapest way to keep these: pay {result.cheapestBilling === "annual" ? "annually" : "monthly"} — {money(result.cheapestTotal)}
+                  {result.comparisonSaving > 0
+                    ? `, saving ${money(result.comparisonSaving)} over ${months} ${months === 1 ? "month" : "months"}.`
+                    : ` over ${months} ${months === 1 ? "month" : "months"} (both ways cost the same).`}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={copySummary}
+                className="rounded-full bg-[#111827] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+              >
+                Copy summary
+              </button>
+            </div>
+            <div className="mt-4 space-y-3">
+              {[
+                { label: "Pay monthly", value: result.monthlyIfMonthly, bar: "bg-[#2563EB]" },
+                { label: `Pay annually (${result.annualYears} whole ${result.annualYears === 1 ? "year" : "years"})`, value: result.annualIfAnnual, bar: "bg-violet-500" },
+              ].map((row) => {
+                const width = Math.max(4, (row.value / Math.max(result.monthlyIfMonthly, result.annualIfAnnual)) * 100);
+                return (
+                  <div key={row.label}>
+                    <div className="flex items-baseline justify-between gap-3 text-sm">
+                      <span className="font-semibold text-slate-700">{row.label}</span>
+                      <strong className="text-[#111827]">{money(row.value)}</strong>
+                    </div>
+                    <div
+                      className="mt-1 h-3 overflow-hidden rounded-full bg-slate-100"
+                      role="img"
+                      aria-label={`${row.label}: ${money(row.value)} over ${months} ${months === 1 ? "month" : "months"}`}
+                    >
+                      <div className={`h-full rounded-full ${row.bar}`} style={{ width: `${width}%` }} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <p className="mt-3 min-h-5 text-xs font-medium text-slate-500" aria-live="polite">{copyStatus}</p>
+          </div>
+
           <div className="mt-4 border-t border-blue-200 pt-4">
             <p className="text-xs font-bold uppercase tracking-widest text-slate-500">How this is calculated</p>
             {billing === "monthly" ? (
@@ -220,15 +287,25 @@ export default function AiCostCalculator() {
                 Total = ({picked.map((t) => money(t.annual)).join(" + ")}) × {result.yearsCharged} {result.yearsCharged === 1 ? "year" : "years"} (rounded up to whole years)
               </p>
             )}
-            <ul className="mt-3 space-y-1 text-sm text-slate-600">
-              {picked.map((t) => (
-                <li key={t.id} className="flex justify-between gap-3">
-                  <span>{t.name} ({t.plan})</span>
-                  <span className="font-semibold text-[#111827]">
-                    {billing === "monthly" ? `${money(t.monthly)} × ${months} = ${money(t.monthly * months)}` : `${money(t.annual)} × ${result.yearsCharged} = ${money(t.annual * result.yearsCharged)}`}
-                  </span>
-                </li>
-              ))}
+            <ul className="mt-3 space-y-3 text-sm text-slate-600">
+              {picked.map((t) => {
+                const toolTotal = billing === "monthly" ? t.monthly * months : t.annual * result.yearsCharged;
+                const share = result.total > 0 ? (toolTotal / result.total) * 100 : 0;
+                return (
+                  <li key={t.id}>
+                    <div className="flex flex-wrap justify-between gap-x-3 gap-y-1">
+                      <span>{t.name} ({t.plan})</span>
+                      <span className="font-semibold text-[#111827]">
+                        {billing === "monthly" ? `${money(t.monthly)} × ${months} = ${money(toolTotal)}` : `${money(t.annual)} × ${result.yearsCharged} = ${money(toolTotal)}`}
+                        <span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-bold text-blue-800">{share.toFixed(1)}% of total</span>
+                      </span>
+                    </div>
+                    <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white" role="img" aria-label={`${t.name} is ${share.toFixed(1)} percent of the selected total`}>
+                      <div className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-violet-500" style={{ width: `${Math.max(2, share)}%` }} />
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>

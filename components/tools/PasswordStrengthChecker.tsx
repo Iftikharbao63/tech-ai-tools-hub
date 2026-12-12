@@ -23,6 +23,74 @@ const COMMON_PASSWORDS = new Set([
 
 const SEQUENCES = ["0123456789", "9876543210", "abcdefghijklmnopqrstuvwxyz", "zyxwvutsrqponmlkjihgfedcba", "qwertyuiop", "asdfghjkl", "zxcvbnm"];
 
+// A small local word list for the passphrase generator. Words are chosen
+// with crypto.getRandomValues below; nothing is fetched or stored.
+const PASSPHRASE_WORDS = [
+  "amber", "anchor", "apple", "arrow", "atlas", "autumn", "bamboo", "basket",
+  "beacon", "birch", "breeze", "bridge", "candle", "canyon", "cedar", "cloud",
+  "cobalt", "comet", "compass", "copper", "coral", "crystal", "dawn", "delta",
+  "desert", "diamond", "dolphin", "ember", "falcon", "fern", "fjord", "flint",
+  "forest", "garnet", "glacier", "harbor", "hazel", "heron", "horizon", "indigo",
+  "island", "jasper", "juniper", "lagoon", "lantern", "laurel", "lemon", "lilac",
+  "linden", "magnet", "maple", "marble", "meadow", "meteor", "mist", "mosaic",
+  "nectar", "north", "oasis", "ocean", "olive", "onyx", "opal", "orchard",
+  "pebble", "pine", "planet", "plum", "quartz", "quiver", "rain", "raven",
+  "river", "saffron", "sage", "sapphire", "shadow", "sierra", "silver", "solar",
+  "sparrow", "stone", "summit", "sunset", "tide", "timber", "topaz", "tulip",
+  "valley", "velvet", "violet", "walnut", "willow", "winter", "zephyr",
+  "acorn", "actor", "adventure", "airport", "album", "almond", "alpine", "animal",
+  "apricot", "archer", "arena", "armor", "artist", "aspen", "avenue", "badger",
+  "bagel", "bakery", "balcony", "balloon", "banana", "banner", "barley", "barn",
+  "basin", "battle", "bayou", "beach", "beaver", "berry", "bicycle", "bishop",
+  "blanket", "blossom", "blueberry", "bonnet", "bookcase", "border", "bottle", "boulder",
+  "bouquet", "breezewood", "brick", "brisket", "bronze", "brook", "bubble", "bucket",
+  "butterfly", "button", "cabin", "cactus", "camera", "campfire", "canal", "canvas",
+  "captain", "caramel", "carbon", "cardinal", "cargo", "carpet", "carrot", "castle",
+  "catalog", "cavern", "celery", "cement", "chalk", "champion", "channel", "chapel",
+  "charcoal", "chariot", "cherry", "chestnut", "chimney", "cinnamon", "circle", "citadel",
+  "citrus", "cliff", "clover", "cobble", "coconut", "coffee", "coin", "column",
+  "comedy", "comfort", "concert", "condor", "cookie", "corridor", "cottage", "cotton",
+  "cougar", "country", "courtyard", "coyote", "cradle", "cranberry", "crayon", "creek",
+  "cricket", "crimson", "crocus", "crowd", "cruise", "cuckoo", "cupboard", "current",
+  "curtain", "cushion", "cypress", "daisy", "dancer", "dandelion", "daylight", "deer",
+  "delight", "desertrose", "desk", "dew", "diary", "dinner", "dinosaur", "dipper",
+  "discovery", "distance", "doctor", "domino", "donkey", "doorway", "dove", "dragonfly",
+  "dream", "driftwood", "drum", "dune", "eagle", "earth", "easel", "echo",
+  "eclipse", "elder", "elephant", "elm", "emerald", "engine", "envelope", "ermine",
+  "evening", "evergreen", "falconer", "family", "fancy", "farmer", "feather", "festival",
+  "fiddle", "field", "fig", "finch", "finger", "firefly", "fisherman", "flame",
+  "flannel", "flavor", "fleet", "flock", "flour", "flower", "flute", "foam",
+  "fog", "foliage", "footpath", "fortress", "fountain", "fox", "freedom", "frost",
+  "garden", "garlic", "gather", "gecko", "gem", "gentle", "ginger", "giraffe",
+  "glade", "glass", "globe", "glory", "glove", "glow", "goat", "golden",
+  "gondola", "goose", "gorge", "gospel", "gourd", "grace", "grain", "grape",
+  "grass", "gravity", "grotto", "grove", "guitar", "gull", "gusto", "habit",
+  "hail", "hammer", "hamster", "handful", "happy", "harmony", "harvest", "hat",
+  "haven", "hawk", "haystack", "hazelnut", "heather", "hedge", "helmet", "hen",
+] as const;
+
+const PASSPHRASE_SYMBOLS = ["!", "@", "#", "$", "%", "&", "*", "?"] as const;
+
+/** Uniform random integer in [0, max), using rejection sampling. */
+function secureRandomIndex(max: number): number {
+  const limit = Math.floor(0x100000000 / max) * max;
+  const values = new Uint32Array(1);
+  do {
+    crypto.getRandomValues(values);
+  } while (values[0] >= limit);
+  return values[0] % max;
+}
+
+function generatePassphrase(wordCount: number): string {
+  const words = Array.from({ length: wordCount }, () => {
+    const word = PASSPHRASE_WORDS[secureRandomIndex(PASSPHRASE_WORDS.length)];
+    return word.charAt(0).toUpperCase() + word.slice(1);
+  });
+  const number = secureRandomIndex(100).toString().padStart(2, "0");
+  const symbol = PASSPHRASE_SYMBOLS[secureRandomIndex(PASSPHRASE_SYMBOLS.length)];
+  return `${words.join("-")}-${number}${symbol}`;
+}
+
 type Check = { label: string; passed: boolean; hint: string };
 
 function formatDuration(seconds: number): string {
@@ -43,6 +111,9 @@ function formatDuration(seconds: number): string {
 
 export default function PasswordStrengthChecker() {
   const [password, setPassword] = useState("");
+  const [wordCount, setWordCount] = useState(6);
+  const [passphrase, setPassphrase] = useState("");
+  const [generatorStatus, setGeneratorStatus] = useState("");
 
   const analysis = useMemo(() => {
     if (!password) return null;
@@ -101,8 +172,33 @@ export default function PasswordStrengthChecker() {
     const seconds = guesses / 10_000_000_000;
     const crackTime = formatDuration(seconds);
 
-    return { checks, score, label, barColor, crackTime, variety };
+    // Nominal entropy: length × log2(charset size). This is an upper bound
+    // that only holds if every character was chosen randomly. Common
+    // passwords and predictable patterns have far less real entropy.
+    const entropyBits = charset > 0 ? password.length * Math.log2(charset) : 0;
+    const entropyLabel =
+      entropyBits < 40 ? "low" : entropyBits < 60 ? "moderate" : entropyBits < 80 ? "strong" : "very strong";
+
+    return { checks, score, label, barColor, crackTime, variety, charset, entropyBits, entropyLabel, isCommon, hasSequence };
   }, [password]);
+
+  const passphraseEntropy =
+    wordCount * Math.log2(PASSPHRASE_WORDS.length) + Math.log2(100) + Math.log2(PASSPHRASE_SYMBOLS.length);
+
+  const handleGenerate = () => {
+    setPassphrase(generatePassphrase(wordCount));
+    setGeneratorStatus("A new passphrase was generated locally in your browser.");
+  };
+
+  const copyPassphrase = async () => {
+    if (!passphrase) return;
+    try {
+      await navigator.clipboard.writeText(passphrase);
+      setGeneratorStatus("Passphrase copied. Store it in a password manager, not in a plain note.");
+    } catch {
+      setGeneratorStatus("Copy was blocked by your browser. Select the passphrase and copy it manually.");
+    }
+  };
 
   return (
     <div>
@@ -119,7 +215,7 @@ export default function PasswordStrengthChecker() {
         autoCorrect="off"
         spellCheck={false}
         placeholder="Type a password — it never leaves this page"
-        className="mt-2 w-full rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 font-mono text-sm text-slate-900 shadow-sm outline-none placeholder:font-sans placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+        className="mt-2 w-full rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 font-mono text-sm text-slate-900 shadow-sm outline-none placeholder:font-sans placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
       />
       <p className="mt-2 flex items-center gap-2 text-xs leading-relaxed text-slate-500">
         <span aria-hidden="true" className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-green-100 text-green-700">✓</span>
@@ -139,6 +235,24 @@ export default function PasswordStrengthChecker() {
           </div>
           <div className="mt-2 h-3 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={analysis.score} aria-valuemin={0} aria-valuemax={100} aria-label={`Password strength ${analysis.score} out of 100`}>
             <div className={`h-full rounded-full transition-all ${analysis.barColor}`} style={{ width: `${analysis.score}%` }} />
+          </div>
+
+          <div className="mt-5 rounded-2xl border border-violet-200 bg-violet-50/60 p-4 sm:p-5">
+            <p className="text-xs font-bold uppercase tracking-widest text-violet-700">Entropy estimate</p>
+            <p className="mt-1 text-2xl font-black tracking-tight text-[#111827]">
+              About {Math.round(analysis.entropyBits)} bits
+              <span className="ml-2 align-middle text-sm font-bold capitalize text-slate-500">{analysis.entropyLabel} if random</span>
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Entropy is a way of counting possibilities. Each extra bit doubles the number of guesses an
+              attacker would need to try, so 60 bits means roughly a quintillion combinations. This estimate uses
+              length × log₂(character set) — {password.length} × log₂({analysis.charset}) — and it is an{" "}
+              <strong className="text-[#111827]">upper bound</strong>: it only applies if the characters were chosen
+              randomly.
+              {(analysis.isCommon || analysis.hasSequence) && (
+                <> Because this password is common or follows an obvious pattern, its real protection is far lower than the bit count suggests.</>
+              )}
+            </p>
           </div>
 
           <ul className="mt-5 space-y-2">
@@ -168,13 +282,133 @@ export default function PasswordStrengthChecker() {
             <button
               type="button"
               onClick={() => setPassword("")}
-              className="mt-4 rounded-xl border border-[#e5e7eb] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm hover:border-blue-300 hover:text-blue-700"
+              className="mt-4 rounded-xl border border-[#e5e7eb] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
             >
               Clear the password field
             </button>
           )}
         </div>
       )}
+
+      <section aria-labelledby="passphrase-generator-heading" className="mt-8 rounded-2xl border border-blue-200 bg-[#FAFBFD] p-5 sm:p-6">
+        <p className="text-xs font-bold uppercase tracking-widest text-blue-700">Make a better one</p>
+        <h2 id="passphrase-generator-heading" className="font-display mt-1 text-2xl font-black tracking-tight text-[#111827]">
+          Passphrase generator
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          Random words are easier to remember than random characters. This generator combines randomly chosen
+          words with a two-digit number and a symbol, using your browser&apos;s cryptographic random generator
+          (<code className="font-mono text-[13px]">crypto.getRandomValues</code>). It runs locally and stores nothing.
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-end gap-3">
+          <div>
+            <label htmlFor="passphrase-word-count" className="text-sm font-bold text-[#111827]">Words</label>
+            <select
+              id="passphrase-word-count"
+              value={wordCount}
+              onChange={(e) => setWordCount(Number(e.target.value))}
+              className="mt-1 block rounded-xl border border-[#e5e7eb] bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 shadow-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
+            >
+              <option value={4}>4 words</option>
+              <option value={5}>5 words</option>
+              <option value={6}>6 words (recommended)</option>
+            </select>
+          </div>
+          <button
+            type="button"
+            onClick={handleGenerate}
+            className="rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          >
+            Generate passphrase
+          </button>
+          <p className="pb-2 text-xs font-medium text-slate-500">
+            About {Math.round(passphraseEntropy)} bits of entropy from {PASSPHRASE_WORDS.length} possible words, a number, and a symbol.
+          </p>
+        </div>
+
+        <label htmlFor="generated-passphrase" className="mt-5 block text-sm font-bold text-[#111827]">
+          Generated passphrase
+        </label>
+        <input
+          id="generated-passphrase"
+          type="text"
+          readOnly
+          value={passphrase}
+          placeholder="Press “Generate passphrase”"
+          autoComplete="off"
+          spellCheck={false}
+          className="mt-2 w-full rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 font-mono text-sm text-slate-900 shadow-sm placeholder:font-sans placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
+        />
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={copyPassphrase}
+            disabled={!passphrase}
+            className="rounded-xl border border-[#e5e7eb] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition enabled:hover:border-blue-300 enabled:hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          >
+            Copy passphrase
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setPassword(passphrase);
+              setGeneratorStatus("Passphrase loaded into the checker above.");
+            }}
+            disabled={!passphrase}
+            className="rounded-xl border border-[#e5e7eb] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition enabled:hover:border-blue-300 enabled:hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          >
+            Check it above
+          </button>
+          {passphrase && (
+            <button
+              type="button"
+              onClick={() => {
+                setPassphrase("");
+                setGeneratorStatus("Generated passphrase cleared from this page.");
+              }}
+              className="rounded-xl border border-[#e5e7eb] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            >
+              Clear generated passphrase
+            </button>
+          )}
+        </div>
+        <p className="mt-3 min-h-5 text-xs font-medium text-slate-500" aria-live="polite">{generatorStatus}</p>
+        <p className="text-xs leading-relaxed text-slate-500">
+          Use a different passphrase for every important account and save it in a password manager. Generating one
+          here does not save it anywhere — if you close the tab without copying it, it is gone.
+        </p>
+      </section>
+
+      <section aria-labelledby="attackers-try-first-heading" className="mt-6 rounded-2xl border border-[#e5e7eb] bg-white p-5 sm:p-6">
+        <h2 id="attackers-try-first-heading" className="font-display text-2xl font-black tracking-tight text-[#111827]">
+          What attackers try first
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          Attackers rarely start by guessing every possible character combination. They start with the choices
+          people predictably make:
+        </p>
+        <ol className="mt-4 space-y-3 text-sm leading-relaxed text-slate-600">
+          {[
+            ["Passwords from earlier data breaches", "If you reuse a password, a leak from one site can unlock another. Unique passwords stop that chain."],
+            ["The most common passwords", "Simple words, number runs, and keyboard walks are tried almost immediately."],
+            ["Personal details", "Names, birthdays, pets, teams, and places — especially anything visible on social media."],
+            ["Dictionary words with predictable decoration", "A capital first letter, a year or “123” at the end, and swapping “a” for “@” are standard guesses."],
+            ["Sequences and repeats", "Patterns such as “abc”, “qwerty”, “111”, and repeated chunks shrink the search dramatically."],
+          ].map(([title, detail], index) => (
+            <li key={title} className="flex gap-3">
+              <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#2563EB] to-violet-500 text-xs font-black text-white">
+                {index + 1}
+              </span>
+              <span><strong className="text-[#111827]">{title}.</strong> {detail}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4 text-sm leading-relaxed text-slate-600">
+          The defence is boring but effective: long, random, unique passwords or passphrases, stored in a password
+          manager, plus two-factor authentication wherever it is offered.
+        </p>
+      </section>
     </div>
   );
 }

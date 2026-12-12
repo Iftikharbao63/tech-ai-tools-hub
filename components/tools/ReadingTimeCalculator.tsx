@@ -16,6 +16,43 @@ The technology behind it is called machine learning. Instead of following fixed 
 
 None of this means computers understand the world the way people do. They are very good at spotting patterns in data, and very bad at common sense. That gap is why AI is best used as a helper: it drafts, summarises and suggests, while a person checks the result and makes the final call.`;
 
+const STOP_WORDS = new Set([
+  "a", "about", "above", "after", "again", "against", "all", "am", "an", "and", "any", "are", "as", "at",
+  "be", "because", "been", "before", "being", "below", "between", "both", "but", "by", "can", "could",
+  "did", "do", "does", "doing", "down", "during", "each", "few", "for", "from", "further", "had", "has",
+  "have", "having", "he", "her", "here", "hers", "herself", "him", "himself", "his", "how", "i", "if",
+  "in", "into", "is", "it", "its", "itself", "just", "me", "more", "most", "my", "no", "nor", "not", "now",
+  "of", "off", "on", "once", "only", "or", "other", "our", "ours", "out", "over", "own", "same", "she",
+  "should", "so", "some", "such", "than", "that", "the", "their", "theirs", "them", "themselves", "then",
+  "there", "these", "they", "this", "those", "through", "to", "too", "under", "until", "up", "very",
+  "was", "we", "were", "what", "when", "where", "which", "while", "who", "whom", "why", "will", "with",
+  "would", "you", "your", "yours", "yourself", "yourselves",
+]);
+
+/**
+ * A transparent syllable estimate for the Flesch calculation. English
+ * syllable counting from spelling is imperfect, so the page labels the
+ * readability score as an estimate and shows the inputs used.
+ */
+function estimateSyllables(rawWord: string): number {
+  const word = rawWord.toLowerCase().replace(/[^a-z]/g, "");
+  if (!word) return 0;
+  if (word.length <= 3) return 1;
+  const withoutSilentE = word.replace(/(?:[^laeiouy]e|ed|es)$/, "");
+  const groups = withoutSilentE.match(/[aeiouy]+/g);
+  return Math.max(1, groups ? groups.length : 1);
+}
+
+function readabilityLabel(score: number): string {
+  if (score >= 90) return "Very easy";
+  if (score >= 80) return "Easy";
+  if (score >= 70) return "Fairly easy";
+  if (score >= 60) return "Standard";
+  if (score >= 50) return "Fairly difficult";
+  if (score >= 30) return "Difficult";
+  return "Very difficult";
+}
+
 function formatMinutes(totalMinutes: number): string {
   if (totalMinutes < 1) {
     const seconds = Math.max(1, Math.round(totalMinutes * 60));
@@ -32,20 +69,49 @@ export default function ReadingTimeCalculator() {
 
   const stats = useMemo(() => {
     const trimmed = text.trim();
-    const words = trimmed ? trimmed.split(/\s+/).filter(Boolean).length : 0;
+    const wordTokens = trimmed ? trimmed.split(/\s+/).filter(Boolean) : [];
+    const words = wordTokens.length;
     const characters = text.length;
     const charactersNoSpaces = text.replace(/\s/g, "").length;
-    const sentences = trimmed ? (trimmed.match(/[.!?]+["')\]]?\s+/g) || []).length + (/[.!?]["')\]]?$/.test(trimmed) ? 1 : 0) : 0;
+    const detectedSentences = trimmed ? (trimmed.match(/[.!?]+["')\]]?\s+/g) || []).length + (/[.!?]["')\]]?$/.test(trimmed) ? 1 : 0) : 0;
+    const sentences = words > 0 ? Math.max(1, detectedSentences) : 0;
     const paragraphs = trimmed ? trimmed.split(/\n\s*\n/).filter((p) => p.trim().length > 0).length : 0;
+
+    const syllables = wordTokens.reduce((sum, word) => sum + estimateSyllables(word), 0);
+    const wordsPerSentence = sentences > 0 ? words / sentences : 0;
+    const syllablesPerWord = words > 0 ? syllables / words : 0;
+    const fleschRaw = words > 0 ? 206.835 - 1.015 * wordsPerSentence - 84.6 * syllablesPerWord : 0;
+    const flesch = Math.max(0, Math.min(100, fleschRaw));
+
+    const frequencies = new Map<string, number>();
+    for (const token of wordTokens) {
+      const normalized = token.toLowerCase().replace(/^[^a-z']+|[^a-z']+$/g, "").replace(/'s$/, "");
+      if (normalized.length < 3 || STOP_WORDS.has(normalized)) continue;
+      frequencies.set(normalized, (frequencies.get(normalized) ?? 0) + 1);
+    }
+    const repeatedWords = [...frequencies.entries()]
+      .filter(([, count]) => count >= 2)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 8)
+      .map(([word, count]) => ({ word, count, share: words > 0 ? (count / words) * 100 : 0 }));
+
     return {
       words,
       characters,
       charactersNoSpaces,
       sentences,
       paragraphs,
+      syllables,
+      wordsPerSentence,
+      syllablesPerWord,
+      flesch,
+      fleschLabel: readabilityLabel(flesch),
+      repeatedWords,
+      at130: words / 130,
       at150: words / 150,
       at200: words / 200,
       at250: words / 250,
+      at400: words / 400,
     };
   }, [text]);
 
@@ -60,13 +126,13 @@ export default function ReadingTimeCalculator() {
         onChange={(e) => setText(e.target.value)}
         rows={9}
         placeholder="Paste an article, essay, email, or any text here…"
-        className="mt-2 w-full resize-y rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 text-sm leading-relaxed text-slate-900 shadow-sm outline-none placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+        className="mt-2 w-full resize-y rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 text-sm leading-relaxed text-slate-900 shadow-sm outline-none placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
       />
       <div className="mt-3 flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => setText(SAMPLE_TEXT)}
-          className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700"
+          className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           Load sample text
         </button>
@@ -74,7 +140,7 @@ export default function ReadingTimeCalculator() {
           <button
             type="button"
             onClick={() => setText("")}
-            className="rounded-xl border border-[#e5e7eb] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm hover:border-blue-300 hover:text-blue-700"
+            className="rounded-xl border border-[#e5e7eb] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             Clear
           </button>
@@ -104,15 +170,89 @@ export default function ReadingTimeCalculator() {
 
       {stats.words > 0 && (
         <div className="mt-4 rounded-2xl border border-[#e5e7eb] bg-white p-5">
-          <p className="text-sm font-bold text-[#111827]">Other reading speeds</p>
+          <p className="text-sm font-bold text-[#111827]">Reading, speaking, and skimming times</p>
           <ul className="mt-2 space-y-1 text-sm text-slate-600">
+            <li className="flex justify-between gap-3"><span>Speaking aloud (130 words/min)</span><strong className="text-[#111827]">{formatMinutes(stats.at130)}</strong></li>
             <li className="flex justify-between gap-3"><span>Slow reader (150 words/min)</span><strong className="text-[#111827]">{formatMinutes(stats.at150)}</strong></li>
             <li className="flex justify-between gap-3"><span>Average reader (200 words/min)</span><strong className="text-[#111827]">{formatMinutes(stats.at200)}</strong></li>
             <li className="flex justify-between gap-3"><span>Fast reader (250 words/min)</span><strong className="text-[#111827]">{formatMinutes(stats.at250)}</strong></li>
+            <li className="flex justify-between gap-3"><span>Skimming for the gist (about 400 words/min)</span><strong className="text-[#111827]">{formatMinutes(stats.at400)}</strong></li>
           </ul>
           <p className="mt-3 border-t border-slate-100 pt-3 text-xs leading-relaxed text-slate-500">
-            How this is calculated: reading time = words ÷ words per minute. For example, 1,000 words ÷ 200 words per minute = 5 minutes. Reading speed varies a lot by person and by text — dense or technical writing takes longer than light reading — so treat the result as a guide, not a promise.
+            How this is calculated: time = words ÷ words per minute. For example, 1,000 words ÷ 200 words per minute = 5 minutes.
+            Speaking is slower than silent reading, while skimming trades detail for speed. Real times vary by person and by text,
+            so treat these figures as a guide, not a promise.
           </p>
+        </div>
+      )}
+
+      {stats.words > 0 && (
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          <section aria-labelledby="readability-heading" className="rounded-2xl border border-violet-200 bg-violet-50/60 p-5">
+            <p className="text-xs font-bold uppercase tracking-widest text-violet-700">Readability estimate</p>
+            <h2 id="readability-heading" className="mt-1 text-3xl font-black tracking-tight text-[#111827]">
+              {Math.round(stats.flesch)} / 100
+              <span className="ml-2 align-middle text-sm font-bold text-slate-500">{stats.fleschLabel}</span>
+            </h2>
+            <div
+              className="mt-3 h-3 overflow-hidden rounded-full bg-white"
+              role="progressbar"
+              aria-valuenow={Math.round(stats.flesch)}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={`Flesch Reading Ease estimate ${Math.round(stats.flesch)} out of 100, ${stats.fleschLabel}`}
+            >
+              <div className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-violet-500" style={{ width: `${stats.flesch}%` }} />
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              Higher is easier to read. Shorter sentences and shorter words raise the score; long sentences and
+              multi-syllable words lower it. It measures surface difficulty, not whether the writing is good or clear.
+            </p>
+            <p className="mt-3 border-t border-violet-200/70 pt-3 font-mono text-xs leading-relaxed text-slate-600">
+              Flesch Reading Ease = 206.835 − 1.015 × (words ÷ sentences) − 84.6 × (syllables ÷ words)
+              <br />
+              = 206.835 − 1.015 × {stats.wordsPerSentence.toFixed(1)} − 84.6 × {stats.syllablesPerWord.toFixed(2)}
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-slate-500">
+              Inputs from your text: {stats.words.toLocaleString()} words, {stats.sentences.toLocaleString()}{" "}
+              {stats.sentences === 1 ? "sentence" : "sentences"}, and an estimated {stats.syllables.toLocaleString()} syllables.
+              Syllables are estimated from spelling, so treat the score as approximate — especially for names, abbreviations,
+              code, or text that is not ordinary English prose.
+            </p>
+          </section>
+
+          <section aria-labelledby="repeated-words-heading" className="rounded-2xl border border-[#e5e7eb] bg-white p-5">
+            <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Word patterns</p>
+            <h2 id="repeated-words-heading" className="mt-1 text-xl font-black tracking-tight text-[#111827]">
+              Most-repeated words
+            </h2>
+            {stats.repeatedWords.length > 0 ? (
+              <ul className="mt-3 space-y-2.5">
+                {stats.repeatedWords.map(({ word, count, share }) => (
+                  <li key={word}>
+                    <div className="flex items-baseline justify-between gap-3 text-sm">
+                      <span className="font-bold capitalize text-[#111827]">{word}</span>
+                      <span className="text-slate-500">{count}× · {share.toFixed(1)}% of words</span>
+                    </div>
+                    <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100" role="img" aria-label={`${word} appears ${count} times, ${share.toFixed(1)} percent of all words`}>
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-violet-500"
+                        style={{ width: `${Math.max(3, (count / stats.repeatedWords[0].count) * 100)}%` }}
+                      />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                No meaningful word repeats yet. Paste a longer passage and repeated terms will appear here.
+              </p>
+            )}
+            <p className="mt-3 text-xs leading-relaxed text-slate-500">
+              Common filler words such as “the”, “and”, and “of” are excluded. Repetition is not automatically bad —
+              key terms should recur — but a surprising word near the top can reveal wording worth varying.
+            </p>
+          </section>
         </div>
       )}
 
