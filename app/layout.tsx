@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Footer, Header } from "@/components/Layout";
-import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/articles";
+import { getAllArticles, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/articles";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -70,6 +70,7 @@ export default function RootLayout({
       },
     ],
   };
+  const articleCount = getAllArticles().length;
   return (
     <html lang="en">
       <head>
@@ -79,9 +80,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-[#fafbfd] text-[#111827] antialiased">
-        <Header />
+        <Header articleCount={articleCount} />
         <main>{children}</main>
-        <Footer />
+        <Footer articleCount={articleCount} />
       </body>
     </html>
   );
