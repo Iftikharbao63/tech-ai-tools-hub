@@ -23,7 +23,9 @@ const TOOLS = [
     experiment: "Experiment 01",
     question: "What do my AI subscriptions really add up to?",
     blurb:
-      "Pick the AI subscriptions you use — ChatGPT Plus, Claude Pro, Google AI Pro, Perplexity Pro, Midjourney — and see your monthly and yearly total, with the maths shown.",
+      "Pick the AI subscriptions you use — ChatGPT Plus, Claude Pro, Google AI Pro, Perplexity Pro, Midjourney — compare monthly vs annual billing, see each tool's share, and copy a summary.",
+    does: "Adds up verified subscription prices and finds the cheapest billing choice",
+    time: "About 1 minute",
   },
   {
     href: "/tools/password-strength",
@@ -31,7 +33,9 @@ const TOOLS = [
     experiment: "Experiment 02",
     question: "Would my password survive a real attack?",
     blurb:
-      "Type a password and get an honest strength score with a clear checklist of what to fix. It is checked only in your browser — nothing is sent or stored.",
+      "Type a password for an honest score, entropy estimate, and checklist — or generate a strong random passphrase locally.",
+    does: "Scores a password, explains entropy, and generates random passphrases",
+    time: "About 1 minute",
   },
   {
     href: "/tools/reading-time",
@@ -39,7 +43,9 @@ const TOOLS = [
     experiment: "Experiment 03",
     question: "How long will this actually take to read?",
     blurb:
-      "Paste any text and see its word count and reading time at 200 words per minute, plus slower and faster reading speeds.",
+      "Paste any text for reading, speaking, and skimming times, a readability estimate, and its most-repeated meaningful words.",
+    does: "Counts words and estimates reading time, readability, and repetition",
+    time: "Under 1 minute",
   },
 ];
 
@@ -59,7 +65,7 @@ export default function ToolsIndexPage() {
       </p>
       <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80">
         <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
-        Last updated: 11 December 2026
+        Last updated: 12 December 2026
       </p>
 
       <div className="mt-10 space-y-5">
@@ -79,6 +85,20 @@ export default function ToolsIndexPage() {
               </Link>
             </h2>
             <p className="mt-2.5 text-base leading-relaxed text-slate-600">{tool.blurb}</p>
+            <dl className="mt-5 grid gap-2.5 text-sm sm:grid-cols-3">
+              <div className="rounded-2xl bg-[#FAFBFD] px-3.5 py-3 ring-1 ring-slate-200/80">
+                <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-blue-700">What it does</dt>
+                <dd className="mt-1 font-semibold leading-snug text-slate-700">{tool.does}</dd>
+              </div>
+              <div className="rounded-2xl bg-[#FAFBFD] px-3.5 py-3 ring-1 ring-slate-200/80">
+                <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-blue-700">Privacy</dt>
+                <dd className="mt-1 font-semibold leading-snug text-slate-700">Runs in your browser; nothing typed leaves this tab</dd>
+              </div>
+              <div className="rounded-2xl bg-[#FAFBFD] px-3.5 py-3 ring-1 ring-slate-200/80">
+                <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-blue-700">Time to use</dt>
+                <dd className="mt-1 font-semibold leading-snug text-slate-700">{tool.time}</dd>
+              </div>
+            </dl>
             <Link
               href={tool.href}
               className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#111827] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-slate-900/15 transition group-hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
