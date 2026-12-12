@@ -6,7 +6,7 @@ import PasswordStrengthChecker from "@/components/tools/PasswordStrengthChecker"
 export const metadata: Metadata = {
   title: "Password Strength Checker",
   description:
-    "Check how strong a password is, with a clear checklist of what to fix. Checked only in your browser — your password is never sent, stored, or logged.",
+    "Check how strong a password is, estimate its entropy, and generate a random passphrase. Everything runs only in your browser — nothing is sent, stored, or logged.",
   alternates: { canonical: `${SITE_URL}/tools/password-strength` },
   openGraph: {
     title: `Password Strength Checker | ${SITE_NAME}`,
@@ -35,7 +35,7 @@ export default function PasswordStrengthPage() {
       </p>
       <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80">
         <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
-        Last updated: 11 December 2026 · Private by design
+        Last updated: 12 December 2026 · Private by design
       </p>
 
       <div className="relative mt-10 overflow-hidden rounded-[2rem] bg-white px-5 py-7 pt-8 shadow-[0_24px_55px_-26px_rgba(17,24,39,0.4)] ring-1 ring-slate-200/80 sm:px-9 sm:py-9 sm:pt-10">
@@ -54,8 +54,10 @@ export default function PasswordStrengthPage() {
           Your password is checked only in your browser tab. There is no network request, no storage, and no log
           — close the tab and it is gone. The score is an explainable checklist: length counts most, then using
           all four character types (lowercase, uppercase, numbers, symbols), minus deductions for common passwords
-          and obvious patterns like “123” or “qwerty”. The crack-time figure is a rough estimate that assumes an
-          offline attack at 10 billion guesses per second, and the page says so next to the number.
+          and obvious patterns like “123” or “qwerty”. The entropy figure is an upper-bound estimate based on
+          length and character set, while the crack-time figure assumes an offline attack at 10 billion guesses per
+          second; both are explained next to the numbers. The passphrase generator uses your browser&apos;s
+          cryptographic random generator and also stores nothing.
         </p>
         <p>
           No checker can prove a password is safe. A strong password is one layer; turn on two-factor
@@ -73,8 +75,8 @@ export default function PasswordStrengthPage() {
         </p>
         <p>
           <strong>What makes a password strong?</strong> Length first, then variety, then unpredictability. A
-          16-character password made of random words beats a short one with a symbol swapped in. Avoid names,
-          dates, and anything on a common-password list.
+          passphrase made of several randomly chosen words is easier to remember than a short password with a symbol
+          swapped in. Avoid names, dates, and anything on a common-password list.
         </p>
         <p>
           <strong>Why does my long password still score badly?</strong> Usually because it is a common password
