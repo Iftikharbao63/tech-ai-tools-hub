@@ -19,27 +19,36 @@ export const metadata: Metadata = {
 
 export default function ReadingTimePage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2563EB]">
-        <Link href="/tools" className="hover:underline">The Lab</Link> · Experiment 03
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <p className="flex flex-wrap items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.22em] text-blue-700">
+        <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
+        <Link href="/tools" className="rounded transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">The Lab</Link>
+        <span aria-hidden="true" className="text-slate-300">/</span>
+        <span className="text-slate-500">Experiment 03</span>
       </p>
-      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
+      <h1 className="font-display mt-5 text-balance text-4xl font-black leading-[1.05] tracking-tight text-[#111827] sm:text-5xl">
         Reading Time Calculator
       </h1>
-      <p className="mt-4 text-lg leading-relaxed text-slate-600">
+      <p className="mt-5 text-lg leading-relaxed text-slate-600">
         Paste any text — an article, an essay, an email — and find out how long it takes to read. The calculator
         counts your words and converts them at 200 words per minute, the average adult reading speed.
       </p>
-      <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm">
+      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80">
         <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
         Last updated: 11 December 2026
       </p>
 
-      <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-6 shadow-sm sm:px-8 sm:py-8">
+      <div className="relative mt-10 overflow-hidden rounded-[2rem] bg-white px-5 py-7 pt-8 shadow-[0_24px_55px_-26px_rgba(17,24,39,0.4)] ring-1 ring-slate-200/80 sm:px-9 sm:py-9 sm:pt-10">
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400" />
         <ReadingTimeCalculator />
       </div>
+      <p className="mt-4 flex items-center gap-2.5 px-1 text-[13px] font-medium text-slate-500">
+        <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-blue-600 to-violet-500" />
+        Runs entirely in your browser — nothing you type leaves this tab.
+      </p>
 
-      <div className="article-body mt-8 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-6 shadow-sm sm:px-8 sm:py-8">
+      <div className="article-body relative mt-8 overflow-hidden rounded-[1.75rem] bg-white px-5 py-7 pt-8 shadow-[0_18px_45px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/80 sm:px-9 sm:py-9 sm:pt-10">
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400" />
         <h2>How this calculator works</h2>
         <p>
           The calculator splits your text into words and divides by the reading speed: reading time = words ÷
