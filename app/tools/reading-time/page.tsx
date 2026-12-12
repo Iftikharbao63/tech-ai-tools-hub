@@ -6,12 +6,12 @@ import ReadingTimeCalculator from "@/components/tools/ReadingTimeCalculator";
 export const metadata: Metadata = {
   title: "Reading Time Calculator",
   description:
-    "Paste any text and see its word count and reading time at 200 words per minute, plus slower and faster reading speeds. Free, private, and instant.",
+    "Paste any text and see reading, speaking, and skimming times, a Flesch readability estimate, and most-repeated words. Free, private, and instant.",
   alternates: { canonical: `${SITE_URL}/tools/reading-time` },
   openGraph: {
     title: `Reading Time Calculator | ${SITE_NAME}`,
     description:
-      "Paste text and get its word count and reading time at 200 words per minute. Free, private, and instant.",
+      "Paste text and get reading, speaking, and skimming times plus readability. Free, private, and instant.",
     url: `${SITE_URL}/tools/reading-time`,
     type: "website",
   },
@@ -30,12 +30,12 @@ export default function ReadingTimePage() {
         Reading Time Calculator
       </h1>
       <p className="mt-5 text-lg leading-relaxed text-slate-600">
-        Paste any text — an article, an essay, an email — and find out how long it takes to read. The calculator
-        counts your words and converts them at 200 words per minute, the average adult reading speed.
+        Paste any text — an article, an essay, an email — and find out how long it takes to read, speak aloud, or
+        skim. You also get a transparent readability estimate and the meaningful words you repeat most.
       </p>
       <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80">
         <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
-        Last updated: 11 December 2026
+        Last updated: 12 December 2026
       </p>
 
       <div className="relative mt-10 overflow-hidden rounded-[2rem] bg-white px-5 py-7 pt-8 shadow-[0_24px_55px_-26px_rgba(17,24,39,0.4)] ring-1 ring-slate-200/80 sm:px-9 sm:py-9 sm:pt-10">
@@ -51,10 +51,11 @@ export default function ReadingTimePage() {
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400" />
         <h2>How this calculator works</h2>
         <p>
-          The calculator splits your text into words and divides by the reading speed: reading time = words ÷
-          words per minute. At 200 words per minute, 1,000 words takes 5 minutes. It also shows the time for a
-          slow reader (150 words per minute) and a fast reader (250 words per minute), plus character, sentence,
-          and paragraph counts. Everything runs in your browser — your text is never sent, stored, or logged.
+          The calculator splits your text into words and divides by the chosen speed: time = words ÷ words per
+          minute. At 200 words per minute, 1,000 words takes 5 minutes to read; speaking uses 130 words per minute
+          and skimming about 400. It also estimates Flesch Reading Ease from sentence length and syllables per word,
+          showing the formula and inputs, and lists repeated meaningful words after excluding common filler words.
+          Everything runs in your browser — your text is never sent, stored, or logged.
         </p>
         <h2>Frequently asked questions</h2>
         <p>
