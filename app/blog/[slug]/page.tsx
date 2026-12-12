@@ -148,7 +148,7 @@ export default async function ArticlePage({
       : null;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16 print:max-w-none print:px-0 print:py-0">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -165,7 +165,7 @@ export default async function ArticlePage({
       )}
       <nav
         aria-label="Breadcrumb"
-        className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full bg-white px-4 py-2 text-[13px] font-medium text-slate-500 shadow-sm ring-1 ring-slate-200/80"
+        className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full bg-white px-4 py-2 text-[13px] font-medium text-slate-500 shadow-sm ring-1 ring-slate-200/80 print:hidden"
       >
         <Link
           href="/"
@@ -210,14 +210,14 @@ export default async function ArticlePage({
           {article.title}
         </h1>
         {/* The brief — the standfirst set as a deep-navy panel. */}
-        <div className="relative mt-8 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#111827] via-[#13233f] to-[#2a1e4f] p-6 shadow-[0_24px_50px_-24px_rgba(17,24,39,0.55)] ring-1 ring-white/10 sm:p-8">
+        <div className="relative mt-8 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#111827] via-[#13233f] to-[#2a1e4f] p-6 shadow-[0_24px_50px_-24px_rgba(17,24,39,0.55)] ring-1 ring-white/10 sm:p-8 print:rounded-none print:bg-none print:p-0 print:shadow-none print:ring-0">
           <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-blue-500 via-violet-400 to-transparent" />
           <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-blue-600/20 blur-3xl" />
           <p className="relative flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-blue-300">
             The brief
             <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-blue-400/50 to-transparent" />
           </p>
-          <p className="relative mt-4 text-lg font-medium leading-relaxed text-white/95 sm:text-xl sm:leading-[1.65]">
+          <p className="relative mt-4 text-lg font-medium leading-relaxed text-white/95 sm:text-xl sm:leading-[1.65] print:text-[#111827]">
             {article.excerpt}
           </p>
         </div>
@@ -315,11 +315,16 @@ export default async function ArticlePage({
 
       <TableOfContents items={toc} />
 
-      <ArticleBody html={article.html} />
+      <ArticleBody
+        html={article.html}
+        slug={article.slug}
+        title={article.title}
+        readingTime={article.readingTime}
+      />
 
       <ShareBar url={url} title={article.title} />
 
-      <section className="relative mt-14 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#111827] via-[#13233f] to-[#2a1e4f] p-6 shadow-[0_24px_50px_-24px_rgba(17,24,39,0.55)] ring-1 ring-white/10 sm:p-9">
+      <section className="relative mt-14 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#111827] via-[#13233f] to-[#2a1e4f] p-6 shadow-[0_24px_50px_-24px_rgba(17,24,39,0.55)] ring-1 ring-white/10 sm:p-9 print:hidden">
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-blue-500 via-violet-400 to-transparent" />
         <h2 className="font-display relative text-2xl font-black tracking-tight text-white">
           Enjoyed this guide?
@@ -333,7 +338,7 @@ export default async function ArticlePage({
       </section>
 
       {(previous || next) && (
-        <nav aria-label="Previous and next articles" className="mt-16">
+        <nav aria-label="Previous and next articles" className="mt-16 print:hidden">
           <p className="flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.22em] text-slate-500">
             Continue reading
             <span aria-hidden="true" className="h-px flex-1 bg-slate-200" />
@@ -378,7 +383,7 @@ export default async function ArticlePage({
       )}
 
       {relatedList.length > 0 && (
-        <section className="mt-20 border-t border-slate-200/80 pt-12">
+        <section className="mt-20 border-t border-slate-200/80 pt-12 print:hidden">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.22em] text-blue-700">
