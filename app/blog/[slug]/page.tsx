@@ -148,7 +148,7 @@ export default async function ArticlePage({
       : null;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -165,7 +165,7 @@ export default async function ArticlePage({
       )}
       <nav
         aria-label="Breadcrumb"
-        className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full bg-[#f1f5f9] px-3.5 py-1.5 text-[13px] font-medium text-slate-500"
+        className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-full bg-white px-4 py-2 text-[13px] font-medium text-slate-500 shadow-sm ring-1 ring-slate-200/80"
       >
         <Link
           href="/"
@@ -193,7 +193,7 @@ export default async function ArticlePage({
         </span>
       </nav>
 
-      <header className="mt-8">
+      <header className="mt-10">
         {/* Terminal-style kicker: our own tech-native eyebrow. */}
         <p className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
           <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
@@ -206,20 +206,23 @@ export default async function ArticlePage({
           <span aria-hidden="true" className="text-slate-300">/</span>
           <span>Tech &amp; AI Tools Hub</span>
         </p>
-        <h1 className="mt-5 text-[2.75rem] font-black leading-[1.02] tracking-[-0.03em] text-[#111827] sm:text-[3.5rem]">
+        <h1 className="font-display mt-6 text-balance text-[2.75rem] font-black leading-[1.04] tracking-[-0.02em] text-[#111827] sm:text-[3.5rem]">
           {article.title}
         </h1>
         {/* The brief — the standfirst set as a deep-navy panel. */}
-        <div className="mt-7 rounded-3xl bg-[#111827] p-6 sm:p-7">
-          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-blue-400">
+        <div className="relative mt-8 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#111827] via-[#13233f] to-[#2a1e4f] p-6 shadow-[0_24px_50px_-24px_rgba(17,24,39,0.55)] ring-1 ring-white/10 sm:p-8">
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-blue-500 via-violet-400 to-transparent" />
+          <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-blue-600/20 blur-3xl" />
+          <p className="relative flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-blue-300">
             The brief
+            <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-blue-400/50 to-transparent" />
           </p>
-          <p className="mt-3 text-lg font-medium leading-relaxed text-white/95 sm:text-xl sm:leading-relaxed">
+          <p className="relative mt-4 text-lg font-medium leading-relaxed text-white/95 sm:text-xl sm:leading-[1.65]">
             {article.excerpt}
           </p>
         </div>
         {/* Spec-sheet byline: mono labels, hairline rules. */}
-        <div className="mt-7 flex flex-wrap items-start gap-x-8 gap-y-4 border-y border-slate-200/80 py-5">
+        <div className="mt-8 flex flex-wrap items-center gap-x-9 gap-y-5 border-y border-slate-200/80 py-6">
           <Link
             href="/author"
             className="flex items-center gap-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
@@ -229,38 +232,38 @@ export default async function ArticlePage({
               alt=""
               width={40}
               height={40}
-              className="h-10 w-10 rounded-full ring-1 ring-slate-200"
+              className="h-11 w-11 rounded-full shadow-sm ring-2 ring-white"
             />
             <span className="text-sm">
               <span className="block font-bold leading-snug text-[#111827] hover:text-blue-700">
                 {article.author}
               </span>
-              <span className="mt-0.5 block font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+              <span className="mt-0.5 block font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
                 Editorial Team
               </span>
             </span>
           </Link>
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
               Published
             </p>
-            <p className="mt-1 text-sm font-semibold text-slate-700">
+            <p className="mt-1.5 text-sm font-bold text-[#111827]">
               <time dateTime={article.date}>{formatDate(article.date)}</time>
             </p>
           </div>
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
               Updated
             </p>
-            <p className="mt-1 text-sm font-semibold text-slate-700">
+            <p className="mt-1.5 text-sm font-bold text-[#111827]">
               <time dateTime={article.updated}>{formatDate(article.updated)}</time>
             </p>
           </div>
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
               Read time
             </p>
-            <p className="mt-1 text-sm font-semibold text-slate-700">
+            <p className="mt-1.5 text-sm font-bold text-[#111827]">
               {article.readingTime} min
             </p>
           </div>
@@ -268,7 +271,7 @@ export default async function ArticlePage({
       </header>
 
       {imagePath && (
-        <figure className="mt-10">
+        <figure className="mt-12">
           <img
             src={imagePath}
             alt={article.title}
@@ -276,9 +279,9 @@ export default async function ArticlePage({
             height={630}
             loading="eager"
             decoding="async"
-            className="aspect-[16/9] w-full rounded-[2rem] object-cover shadow-xl ring-1 ring-slate-200/80"
+            className="aspect-[16/9] w-full rounded-[2rem] object-cover shadow-[0_28px_60px_-28px_rgba(17,24,39,0.5)] ring-1 ring-slate-900/10"
           />
-          <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+          <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
             <span>Fig. 01 — Original illustration for Tech &amp; AI Tools Hub</span>
             <span>{article.category}</span>
           </figcaption>
@@ -288,21 +291,22 @@ export default async function ArticlePage({
       {takeaways.length > 0 && (
         <aside
           aria-label="Key takeaways"
-          className="mt-10 border-y-2 border-[#111827] py-7"
+          className="mt-12 border-y-2 border-[#111827] py-8"
         >
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-blue-700">
+          <p className="flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.24em] text-blue-700">
             Key takeaways
+            <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-blue-600/40 to-transparent" />
           </p>
-          <ol className="mt-6 space-y-5">
+          <ol className="mt-7 space-y-6">
             {takeaways.map((t, i) => (
-              <li key={t} className="flex gap-4">
+              <li key={t} className="flex items-start gap-4 sm:gap-5">
                 <span
                   aria-hidden="true"
-                  className="font-mono text-sm font-bold text-blue-600"
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-blue-50 to-violet-50 font-mono text-xs font-bold text-blue-700 ring-1 ring-blue-100"
                 >
                   0{i + 1}
                 </span>
-                <p className="text-[15px] leading-relaxed text-slate-700">{t}</p>
+                <p className="pt-1.5 text-[15px] leading-[1.75] text-slate-700">{t}</p>
               </li>
             ))}
           </ol>
@@ -315,33 +319,35 @@ export default async function ArticlePage({
 
       <ShareBar url={url} title={article.title} />
 
-      <section className="mt-12 rounded-3xl bg-[#111827] p-6 shadow-md sm:p-8">
-        <h2 className="text-xl font-extrabold tracking-tight text-white">
+      <section className="relative mt-14 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#111827] via-[#13233f] to-[#2a1e4f] p-6 shadow-[0_24px_50px_-24px_rgba(17,24,39,0.55)] ring-1 ring-white/10 sm:p-9">
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-blue-500 via-violet-400 to-transparent" />
+        <h2 className="font-display relative text-2xl font-black tracking-tight text-white">
           Enjoyed this guide?
         </h2>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">
+        <p className="relative mt-2.5 max-w-xl text-sm leading-relaxed text-slate-300">
           Get one practical AI and tech guide in your inbox every week.
         </p>
-        <div className="mt-5">
+        <div className="relative mt-6">
           <NewsletterForm />
         </div>
       </section>
 
       {(previous || next) && (
-        <nav aria-label="Previous and next articles" className="mt-14">
-          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-400">
+        <nav aria-label="Previous and next articles" className="mt-16">
+          <p className="flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.22em] text-slate-500">
             Continue reading
+            <span aria-hidden="true" className="h-px flex-1 bg-slate-200" />
           </p>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-5">
             {previous ? (
               <Link
                 href={`/blog/${previous.slug}`}
-                className="group rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200/80 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="group relative overflow-hidden rounded-[1.75rem] bg-white p-6 shadow-sm ring-1 ring-slate-200/80 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(17,24,39,0.35)] hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:p-7"
               >
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-blue-700">
                   ← Previous
                 </span>
-                <span className="mt-2.5 block text-lg font-extrabold leading-snug tracking-tight text-[#111827] transition group-hover:text-blue-700">
+                <span className="font-display mt-3 block text-xl font-black leading-snug tracking-tight text-[#111827] transition group-hover:text-blue-700">
                   {previous.title}
                 </span>
                 <span className="mt-2 block text-xs font-medium text-slate-500">
@@ -354,12 +360,12 @@ export default async function ArticlePage({
             {next && (
               <Link
                 href={`/blog/${next.slug}`}
-                className="group rounded-3xl bg-white p-6 text-right shadow-sm ring-1 ring-slate-200/80 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="group relative overflow-hidden rounded-[1.75rem] bg-white p-6 text-right shadow-sm ring-1 ring-slate-200/80 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(17,24,39,0.35)] hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:p-7"
               >
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-blue-700">
                   Next →
                 </span>
-                <span className="mt-2.5 block text-lg font-extrabold leading-snug tracking-tight text-[#111827] transition group-hover:text-blue-700">
+                <span className="font-display mt-3 block text-xl font-black leading-snug tracking-tight text-[#111827] transition group-hover:text-blue-700">
                   {next.title}
                 </span>
                 <span className="mt-2 block text-xs font-medium text-slate-500">
@@ -372,24 +378,25 @@ export default async function ArticlePage({
       )}
 
       {relatedList.length > 0 && (
-        <section className="mt-16 border-t border-slate-200/80 pt-10">
+        <section className="mt-20 border-t border-slate-200/80 pt-12">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-blue-700">
+              <p className="flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.22em] text-blue-700">
+                <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
                 Keep reading
               </p>
-              <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#111827] sm:text-[1.75rem]">
+              <h2 className="font-display mt-2.5 text-3xl font-black tracking-tight text-[#111827]">
                 Related articles
               </h2>
             </div>
             <Link
               href="/blog"
-              className="text-sm font-bold text-blue-700 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="inline-flex min-h-[44px] items-center rounded-full bg-white px-5 py-2.5 text-sm font-bold text-blue-700 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-px hover:shadow hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               View all articles →
             </Link>
           </div>
-          <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {relatedList.map((a) => (
               <ArticleCard key={a.slug} article={a} />
             ))}
