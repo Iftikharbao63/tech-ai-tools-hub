@@ -4,6 +4,7 @@ slug: "how-to-use-chatgpt-for-job-hunting-2026"
 image: "/images/how-to-use-chatgpt-for-job-hunting-2026.jpg"
 description: "Learn how to use ChatGPT for job hunting — write a stronger resume, tailor cover letters, and prepare for interviews without losing your own voice."
 category: "How-To"
+updated: "2026-12-14"
 date: "2026-12-12"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -101,6 +102,8 @@ You can also use it to research before you apply — ask it to summarise what a 
 - **Pasting sensitive information.** Do not paste your full address, ID numbers, or salary history into ChatGPT. Share only what a recruiter would need to see.
 - **Letting it write your whole story.** Your experience, your reasons for applying, and your voice are the parts no AI can supply. ChatGPT should polish your story, not replace it.
 - **Skipping the human check.** Ask a friend or mentor to read your resume and cover letter before you send them.
+
+New to AI assistants? Read [our beginner's guide to artificial intelligence](/blog/what-is-artificial-intelligence-beginners-guide) and [how AI is changing everyday work](/blog/how-ai-is-changing-everyday-work).
 
 ## Sources & Further Reading
 

@@ -4,6 +4,7 @@ slug: "best-free-ai-meeting-assistants-2026"
 image: "/images/best-free-ai-meeting-assistants-2026.jpg"
 description: "Compare the best free AI meeting assistants in 2026 — Otter.ai, Fireflies.ai, Fathom and tl;dv — by free-plan minutes, storage, summaries and limits."
 category: "AI Tools"
+updated: "2026-12-14"
 date: "2026-12-13"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -95,5 +96,5 @@ Compare the exact limit you keep hitting — minutes, storage, summaries, retent
 - [Fathom pricing](https://www.fathom.ai/pricing?plan=teams) — Free features, unlimited recordings and transcription, "limited use" items.
 - [Fireflies pricing guide](https://fireflies.ai/blog/fireflies-pricing-which-plan-is-right-for-you) — Free storage, recording limit, languages, downloads.
 - [Fireflies billing terms](https://guide.fireflies.ai/articles/9606045468-fireflies-billing-terms) — AI credits, including 20 one-time credits on Free.
-- [Otter.ai audio to notes](http://otter.ai/audio-to-notes) — Basic minutes, per-conversation cap, imports, AI Chat.
+- [Otter.ai audio to notes](https://otter.ai/audio-to-notes) — Basic minutes, per-conversation cap, imports, AI Chat.
 - [tl;dv on free AI note takers](https://tldv.io/blog/true-cost-free-ai-note-tools/) — tl;dv Free recording, AI-note, and retention limits.

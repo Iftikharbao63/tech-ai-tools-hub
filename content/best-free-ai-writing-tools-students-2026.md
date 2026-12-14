@@ -4,6 +4,7 @@ slug: "best-free-ai-writing-tools-students-2026"
 image: "/images/best-free-ai-writing-tools-students-2026.jpg"
 description: "The best free AI writing tools for students in 2026 — grammar, essays, research, citations, and summarising, with academic-integrity tips."
 category: "AI Tools"
+updated: "2026-12-14"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -124,6 +125,8 @@ AI tools are powerful, and that is exactly why your school or university has rul
 - **Combine two or three tools.** A common student stack is ChatGPT or Claude for planning, Grammarly for polishing, and Zotero for references.
 - **Never trust a reference the AI invented.** AI tools sometimes produce citations that look real but do not exist. Verify every source before you submit.
 - **Keep your drafts.** Save your outlines and early drafts. They show your thinking, and they protect you if anyone questions how the work was done.
+
+Not sure which assistant fits your coursework? Compare [ChatGPT, Claude and Gemini](/blog/chatgpt-vs-claude-vs-gemini-2026) and [our beginner's guide to artificial intelligence](/blog/what-is-artificial-intelligence-beginners-guide).
 
 ## Sources & Further Reading
 

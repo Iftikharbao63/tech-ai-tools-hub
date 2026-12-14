@@ -4,6 +4,7 @@ slug: "how-to-set-up-two-factor-authentication-2026"
 image: "/images/how-to-set-up-two-factor-authentication-2026.jpg"
 description: "Set up two-factor authentication in 2026 for Google, Microsoft and Apple accounts, and compare SMS, authenticator apps, passkeys and security keys."
 category: "How-To"
+updated: "2026-12-14"
 date: "2026-12-13"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -116,8 +117,8 @@ Google and Microsoft allow it from the same settings pages, though it removes re
 
 ## Sources & Further Reading
 
-- Google Account Help — Turn on 2-Step Verification: https://support.google.com/accounts/answer/185839?hl=en&co=GENIE.Platform%3DDesktop
-- Microsoft Support — How to use two-step verification with your Microsoft account: http://windows.microsoft.com/en-us/windows/two-step-verification-faq
-- Apple Support — Two-factor authentication for Apple Account: https://support.apple.com/en-gb/102660
-- Apple Support — Use two-factor authentication on iPhone: https://support.apple.com/en-au/guide/iphone/iphd709a3c46/18.0/ios/18.0
-- CISA — Require Multifactor Authentication: https://www.cisa.gov/secure-our-world/require-multifactor-authentication
+- Google Account Help — [Turn on 2-Step Verification](https://support.google.com/accounts/answer/185839)
+- Microsoft Support — [How to use two-step verification with your Microsoft account](https://windows.microsoft.com/en-us/windows/two-step-verification-faq)
+- Apple Support — [Two-factor authentication for Apple Account](https://support.apple.com/en-us/102660)
+- Apple Support — [Use two-factor authentication on iPhone](https://support.apple.com/en-au/guide/iphone/iphd709a3c46/18.0/ios/18.0)
+- CISA — [Require Multifactor Authentication](https://www.cisa.gov/secure-our-world/require-multifactor-authentication)

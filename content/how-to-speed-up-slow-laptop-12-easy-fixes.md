@@ -4,6 +4,7 @@ slug: "how-to-speed-up-slow-laptop-12-easy-fixes"
 image: "/images/how-to-speed-up-slow-laptop-12-easy-fixes.jpg"
 description: "A slow laptop is usually fixable in under an hour. These 12 easy fixes, ordered simplest first, will make your Windows or Mac feel fast again."
 category: "Tech Guides"
+updated: "2026-12-14"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 6
@@ -70,6 +71,8 @@ To see what is actually taking up space, check before you delete. On Windows, go
 ## When to Consider a New Laptop
 
 Try the fixes above first, but some laptops are genuinely past their best. Consider replacing yours if it is more than seven or eight years old, cannot run the latest operating system, or still struggles after an SSD and RAM upgrade. For most people, though, a few hours of cleanup and one affordable upgrade buys another two or three good years.
+
+If the laptop is still struggling, it may be time to check [the best budget laptops for students](/blog/best-laptops-students-budget-2026) and [how to free up storage on your phone and computer](/blog/how-to-free-up-storage-android-iphone-2026).
 
 ## Sources & Further Reading
 

@@ -4,6 +4,7 @@ slug: "how-to-back-up-your-phone-android-iphone-2026"
 image: "/images/how-to-back-up-your-phone-android-iphone-2026.jpg"
 description: "Back up your Android or iPhone safely in 2026: step-by-step Google and iCloud instructions, free storage limits, and how to check it worked."
 category: "Tech Guides"
+updated: "2026-12-14"
 date: "2026-12-13"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -114,6 +115,8 @@ Run and confirm a final backup, save recovery codes, sign out, turn off device-f
 ## The Bottom Line
 
 Turn on automatic backup, give the first backup time to finish on Wi-Fi and power, and check the last successful backup date. Android users should confirm both device backup and Google Photos; iPhone users should confirm iCloud Backup and watch the shared 5 GB limit. A few minutes of setup now can save photos, messages, and settings that no repair shop can recreate later.
+
+Backups are easier when you have space — see [how to free up storage on Android and iPhone](/blog/how-to-free-up-storage-android-iphone-2026) and [our cloud storage comparison: Google Drive vs Dropbox vs OneDrive](/blog/what-is-cloud-storage-google-drive-vs-dropbox-vs-onedrive).
 
 ## Sources & Further Reading
 

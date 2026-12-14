@@ -4,6 +4,7 @@ slug: "how-to-protect-privacy-social-media-2026"
 image: "/images/how-to-protect-privacy-social-media-2026.jpg"
 description: "Practical steps to protect your privacy on social media in 2026 — profile settings, what not to post, location, third-party apps, and two-factor authentication."
 category: "Tech Guides"
+updated: "2026-12-14"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -97,6 +98,8 @@ Each platform has its own privacy quirks:
 - **LinkedIn:** limit who can see your connections, and hide your profile from search engines.
 
 Setting names change from time to time, but the options are always under Privacy or Settings.
+
+Go further with account security using [how to set up two-factor authentication](/blog/how-to-set-up-two-factor-authentication-2026) and [our guide to staying safe online](/blog/stay-safe-online-cybersecurity-tips-2026).
 
 ## Sources & Further Reading
 

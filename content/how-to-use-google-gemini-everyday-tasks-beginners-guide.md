@@ -4,6 +4,7 @@ slug: "how-to-use-google-gemini-everyday-tasks-beginners-guide"
 image: "/images/how-to-use-google-gemini-everyday-tasks-beginners-guide.jpg"
 description: "A beginner's guide to Google Gemini — what it is, where to find it, and how to use it for emails, planning, learning, and everyday tasks."
 category: "How-To"
+updated: "2026-12-14"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -107,6 +108,8 @@ Gemini is a Google product, and your conversations may be reviewed or used to im
 
 - **Do not paste sensitive information.** Avoid passwords, bank details, ID numbers, medical records, or anything covered by a confidentiality agreement.
 - **Check your activity settings.** In your Google account you can review and delete your Gemini activity, and turn off saving where possible.
+
+Wondering how Gemini compares with its rivals? See [ChatGPT vs Claude vs Gemini](/blog/chatgpt-vs-claude-vs-gemini-2026) and [our beginner's guide to artificial intelligence](/blog/what-is-artificial-intelligence-beginners-guide).
 
 ## Sources & Further Reading
 
