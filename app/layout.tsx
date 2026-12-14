@@ -40,6 +40,7 @@ export const metadata: Metadata = {
     images: [`${SITE_URL}/og-image.png`],
   },
   robots: { index: true, follow: true },
+  other: { "google-adsense-account": "ca-pub-1483823735360561" },
 };
 
 export const viewport = {
