@@ -5,7 +5,7 @@ import { useState } from "react";
 // The site does not publish a contact email address, so no recipient is
 // set here. When the site owner publishes a contact address, set it below
 // and the form will address the draft to it automatically.
-const CONTACT_EMAIL = "";
+const CONTACT_EMAIL = "iftikharbao63@gmail.com";
 
 const TOPICS = [
   "Question about an article",
