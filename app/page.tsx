@@ -3,7 +3,6 @@ import { CATEGORIES, SITE_TAGLINE, formatDate, getAllArticles, resolveFeaturedIm
 import { DateLine } from "@/components/DateLine";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { SearchBox } from "@/components/SearchBox";
-import { buildSearchIndex } from "@/lib/search";
 
 /**
  * Original editorial concept for an AI tools publication — not a
@@ -243,6 +242,7 @@ function Spotlight({ article, related }: { article: Article; related: Article[] 
               width={1200}
               height={675}
               loading="eager"
+              fetchPriority="high"
               decoding="async"
               className="aspect-[16/9] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.035]"
             />
@@ -805,7 +805,6 @@ export default function HomePage() {
               {SITE_TAGLINE}
             </p>
             <SearchBox
-              index={buildSearchIndex(articles)}
               variant="home"
               inputId="home-search"
             />

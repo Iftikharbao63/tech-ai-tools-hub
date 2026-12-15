@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Footer, Header } from "@/components/Layout";
 import { getAllArticles, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/articles";
-import { buildSearchIndex } from "@/lib/search";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -72,9 +71,7 @@ export default function RootLayout({
       },
     ],
   };
-  const articles = getAllArticles();
-  const articleCount = articles.length;
-  const searchIndex = buildSearchIndex(articles);
+  const articleCount = getAllArticles().length;
   return (
     <html lang="en">
       <head>
@@ -86,7 +83,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-[#fafbfd] text-[#111827] antialiased">
-        <Header articleCount={articleCount} searchIndex={searchIndex} />
+        <Header articleCount={articleCount} />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer articleCount={articleCount} />
       </body>
