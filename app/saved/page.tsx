@@ -16,6 +16,25 @@ export const metadata: Metadata = {
       "Your saved Tech & AI Tools Hub guides, stored only in this browser on this device.",
     url: `${SITE_URL}/saved`,
     type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Saved articles | ${SITE_NAME}`,
+    description: "Your saved Tech & AI Tools Hub guides, stored only in this browser on this device.",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
   },
 };
 
@@ -31,11 +50,11 @@ export default function SavedPage() {
   }));
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14">
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2563EB]">
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+      <p className="font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
         Saved for later
       </p>
-      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">
+      <h1 className="font-display mt-5 text-balance text-4xl font-black leading-[1.05] tracking-tight text-[#111827] sm:text-5xl">
         Your saved articles
       </h1>
       <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">
