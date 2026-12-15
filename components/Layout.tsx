@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { DateLine } from "@/components/DateLine";
 import { SearchBox } from "@/components/SearchBox";
-import type { SearchItem } from "@/lib/search";
 
 /* NOTE: this is a client component (mobile menu state), so it must not
  * import "@/lib/articles" — that module uses Node's `fs` and is
@@ -488,13 +487,7 @@ function FloatingBackToTop() {
   );
 }
 
-export function Header({
-  articleCount,
-  searchIndex,
-}: {
-  articleCount: number;
-  searchIndex: SearchItem[];
-}) {
+export function Header({ articleCount }: { articleCount: number }) {
   const STATS = statsFor(articleCount);
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -685,7 +678,7 @@ export function Header({
           scrolled ? "py-2" : "py-4 sm:py-5"
         }`}
       >
-        <a
+        <Link
           href="/"
           className={`group flex min-w-0 items-center gap-3.5 rounded-xl ${FOCUS_RING}`}
           aria-label="Tech & AI Tools Hub — home"
@@ -711,7 +704,7 @@ export function Header({
               New articles, every day
             </span>
           </span>
-        </a>
+        </Link>
 
         <div className="flex items-center gap-2.5">
           {/* Search — pill opens the live search panel (articles + Lab
@@ -831,7 +824,6 @@ export function Header({
             className="animate-dialog-in absolute inset-x-4 top-2 z-50 md:left-auto md:right-4 md:w-[28rem]"
           >
             <SearchBox
-              index={searchIndex}
               variant="header"
               inputId="header-search-input"
               autoFocus
@@ -960,6 +952,8 @@ export function Footer({ articleCount }: { articleCount: number }) {
               alt=""
               width="120"
               height="120"
+              loading="lazy"
+              decoding="async"
               className="mt-1 hidden h-14 w-14 shrink-0 sm:block"
             />
             <div>

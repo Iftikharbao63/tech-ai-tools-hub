@@ -14,6 +14,7 @@ import {
   POPULAR_SEARCHES,
   clearRecentSearches,
   highlightParts,
+  loadSearchIndex,
   readRecentSearches,
   saveRecentSearch,
   searchItems,
@@ -49,7 +50,6 @@ function Highlighted({ text, query }: { text: string; query: string }) {
 }
 
 export type SearchBoxProps = {
-  index: SearchItem[];
   variant: "header" | "home";
   /** Stable id for the input (header uses it for the "/" shortcut). */
   inputId?: string;
@@ -67,7 +67,6 @@ export type SearchBoxProps = {
  * Without JS the form still submits to /blog?q= like a plain search form.
  */
 export function SearchBox({
-  index,
   variant,
   inputId,
   autoFocus = false,
@@ -82,13 +81,16 @@ export function SearchBox({
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [recent, setRecent] = useState<string[]>([]);
+  /* Search index is fetched lazily on first open/focus (shared module-level
+     cache in lib/search.ts) instead of shipping in every page's HTML. */
+  const [index, setIndex] = useState<SearchItem[] | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
 
   const trimmed = query.trim();
   const results = useMemo(
-    () => (trimmed ? searchItems(index, trimmed, 9) : []),
+    () => (trimmed && index ? searchItems(index, trimmed, 9) : []),
     [index, trimmed],
   );
   /* Tools first, then articles — rank order kept within each group.
@@ -127,6 +129,7 @@ export function SearchBox({
   const openDropdown = useCallback(() => {
     setRecent(readRecentSearches());
     setOpen(true);
+    loadSearchIndex().then(setIndex);
   }, []);
 
   const runSearch = useCallback(
@@ -208,7 +211,9 @@ export function SearchBox({
   const liveMessage = !open
     ? ""
     : trimmed
-      ? ordered.length > 0
+      ? !index
+        ? "Loading search"
+        : ordered.length > 0
         ? `${ordered.length} result${ordered.length === 1 ? "" : "s"} for ${trimmed}`
         : `No results for ${trimmed}`
       : "Recent and popular searches";
@@ -274,7 +279,13 @@ export function SearchBox({
         </div>
       )}
 
-      {showResults && ordered.length === 0 && (
+      {showResults && !index && (
+        <p className="px-4 py-4 text-sm font-semibold text-slate-600" role="status">
+          Loading search…
+        </p>
+      )}
+
+      {showResults && index && ordered.length === 0 && (
         <div className="py-2">
           <p className="px-4 pb-1 pt-2.5 text-[15px] font-semibold text-slate-800">
             No matches for “{trimmed}”

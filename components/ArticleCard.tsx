@@ -113,6 +113,7 @@ export function ArticleCard({
             width={24}
             height={24}
             loading="lazy"
+            decoding="async"
             className="h-6 w-6 shrink-0 rounded-full bg-white ring-1 ring-slate-200"
           />
           <span className="min-w-0 truncate">

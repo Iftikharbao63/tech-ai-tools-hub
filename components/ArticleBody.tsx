@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type MouseEvent as ReactMouseEvent,
+} from "react";
+import { useRouter } from "next/navigation";
 import type { TocItem } from "@/lib/articles";
 
 /**
@@ -53,6 +60,54 @@ export function ArticleBody({
   const [textSize, setTextSize] = useState<TextSize>("default");
   const [saved, setSaved] = useState(false);
   const toolbarRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+  const prefetchedRef = useRef<Set<string>>(new Set());
+
+  /* In-article links come from markdown HTML (dangerouslySetInnerHTML),
+     so plain anchors would full-reload the page. Intercept clicks on
+     same-origin path links and route them client-side instead; external
+     links, modified clicks (new tab/window), downloads and same-page
+     hash jumps keep their native behaviour. */
+  const internalHref = (target: EventTarget | null): string | null => {
+    if (!(target instanceof Element)) return null;
+    const anchor = target.closest("a");
+    if (!anchor) return null;
+    const href = anchor.getAttribute("href");
+    if (!href || !href.startsWith("/") || href.startsWith("//")) return null;
+    if (anchor.target === "_blank" || anchor.hasAttribute("download")) {
+      return null;
+    }
+    return href;
+  };
+
+  const onArticleClick = (event: ReactMouseEvent<HTMLElement>) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    const href = internalHref(event.target);
+    if (!href) return;
+    /* Pure hash jump within the current page: let the browser scroll. */
+    const [pathAndQuery, hash] = href.split("#");
+    if (
+      hash &&
+      !pathAndQuery.includes("?") &&
+      pathAndQuery === window.location.pathname
+    ) {
+      return;
+    }
+    event.preventDefault();
+    router.push(href);
+  };
+
+  /* Warm the route cache on hover/focus so the click itself is instant,
+     mirroring what <Link> prefetching does elsewhere on the site. */
+  const onArticlePrefetch = (event: { target: EventTarget | null }) => {
+    const href = internalHref(event.target);
+    if (!href || prefetchedRef.current.has(href)) return;
+    prefetchedRef.current.add(href);
+    router.prefetch(href);
+  };
 
   /* Extend dark reading mode to the panels around the article body
      (contents, key takeaways, share, prev/next, related) by scoping a
@@ -347,6 +402,9 @@ export function ArticleBody({
       >
         <article
           className={`article-body mt-4 border-t pt-6 ${dark ? "border-slate-800" : "border-slate-200"}`}
+          onClick={onArticleClick}
+          onMouseOver={onArticlePrefetch}
+          onFocus={onArticlePrefetch}
           dangerouslySetInnerHTML={{ __html: html }}
         />
       </div>
