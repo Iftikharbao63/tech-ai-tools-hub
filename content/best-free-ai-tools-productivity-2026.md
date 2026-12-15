@@ -10,7 +10,7 @@ author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
 excerpt: "You do not need an expensive subscription to work smarter. These ten free AI tools handle writing, notes, meetings, and planning — and they genuinely save hours every week."
 tags: "AI tools, productivity, free software, ChatGPT, Gemini, automation"
-featured: true
+featured: false
 ---
 
 Free AI tools are the biggest productivity upgrade of the last few years. You no longer need an expensive subscription to draft faster, organise notes, summarise meetings, or plan your week — the free tiers of today's leading tools are genuinely useful, not just teasers.
