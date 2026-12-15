@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SITE_NAME, SITE_URL } from "@/lib/articles";
 import { ContactForm } from "@/components/ContactForm";
 
@@ -58,9 +59,9 @@ export default function ContactPage() {
       <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-[#F1F5F9] px-5 py-5 sm:px-6">
         <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">More from Tech &amp; AI Tools Hub</p>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-          <a href="/about" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the site</a>
-          <a href="/editorial-policy" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Editorial Policy</a>
-          <a href="/privacy-policy" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Privacy Policy</a>
+          <Link href="/about" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the site</Link>
+          <Link href="/editorial-policy" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Editorial Policy</Link>
+          <Link href="/privacy-policy" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Privacy Policy</Link>
         </div>
       </div>
     </div>
