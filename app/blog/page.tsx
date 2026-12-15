@@ -22,12 +22,26 @@ export const metadata: Metadata = {
       "Browse every article on Tech & AI Tools Hub: AI tools, tech guides, software reviews, how-to tutorials and tech news.",
     url: `${SITE_URL}/blog`,
     type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `Blog — All Articles | ${SITE_NAME}`,
     description:
       "Browse every article on Tech & AI Tools Hub: AI tools, tech guides, software reviews, how-to tutorials and tech news.",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
   },
 };
 
