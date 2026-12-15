@@ -36,9 +36,59 @@ export const metadata: Metadata = {
   },
 };
 
+const FAQ = [
+  {
+    question: "Is it safe to type my real password here?",
+    answer:
+      "Yes — the check happens only in your browser, and this page makes no network requests with your input. Still, the safest habit is to test a password with the same shape as yours (same length and character mix) rather than the exact one you use somewhere important.",
+  },
+  {
+    question: "What makes a password strong?",
+    answer:
+      "Length first, then variety, then unpredictability. A passphrase made of several randomly chosen words is easier to remember than a short password with a symbol swapped in. Avoid names, dates, and anything on a common-password list.",
+  },
+  {
+    question: "Why does my long password still score badly?",
+    answer:
+      "Usually because it is a common password or a predictable pattern — “password12345678” is long, but it is also one of the first things an attacker tries. The checklist above shows exactly which rule failed.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "The Lab", item: `${SITE_URL}/tools` },
+    { "@type": "ListItem", position: 3, name: "Password Strength Checker", item: `${SITE_URL}/tools/password-strength` },
+  ],
+};
+
 export default function PasswordStrengthPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <p className="flex flex-wrap items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
         <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
         <Link href="/tools" className="rounded transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">The Lab</Link>
