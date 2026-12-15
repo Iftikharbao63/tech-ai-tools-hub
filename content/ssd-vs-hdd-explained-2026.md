@@ -52,7 +52,7 @@ With no moving parts, an SSD also tolerates bumps better — important in a lapt
 
 Here the HDD fights back: far more capacity for the same money, and sizes well beyond most consumer SSDs. Years of family video, a large photo archive or backups of several computers are hard to justify at SSD prices.
 
-Compare by dividing price by capacity, then ask what the storage is for. Fast storage for your system and active files is worth more per gigabyte; rarely touched storage is not. Prices vary by retailer and country, so check current listings rather than any fixed figure — but HDD cheaper per gigabyte, SSD faster, has held true for years.
+Compare by dividing price by capacity, then ask what the storage is for. If the numbers blur together, our free [percentage calculator](/tools/percentage-calculator) can show how much more or less one drive costs than another in percentage terms. Fast storage for your system and active files is worth more per gigabyte; rarely touched storage is not. Prices vary by retailer and country, so check current listings rather than any fixed figure — but HDD cheaper per gigabyte, SSD faster, has held true for years.
 
 ## Lifespan and Wear
 

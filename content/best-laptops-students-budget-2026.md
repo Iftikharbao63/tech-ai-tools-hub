@@ -84,7 +84,7 @@ If money is really tight, a budget laptop with 8GB of RAM and 256GB of storage c
 
 ## Refurbished Laptops: A Smart Way to Save
 
-A certified refurbished laptop is one of the best deals in student computing — usually a business laptop returned after a year or two of light office use, inspected, repaired, and sold with a warranty.
+A certified refurbished laptop is one of the best deals in student computing — usually a business laptop returned after a year or two of light office use, inspected, repaired, and sold with a warranty. To see exactly how much a discount saves you compared with the new price, our free [percentage calculator](/tools/percentage-calculator) works out the percentage difference in seconds.
 
 - **Buy certified refurbished, not just "used."** Certified means the machine was tested, the battery checked, and a warranty included.
 - **Business laptops age well.** They are built to higher standards than consumer models, with better keyboards and sturdier hinges.

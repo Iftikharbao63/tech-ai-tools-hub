@@ -91,6 +91,8 @@ Microsoft warns that losing your contact method can mean a 30-day wait — or lo
 - **One method, no backup.** Add a second method and save recovery codes in the same sitting.
 - **Forgetting older apps.** Apps that cannot use security codes may need app passwords, which Microsoft and Apple generate from account security settings.
 
+Two-factor authentication works best on top of a strong password, so if yours is short or reused, run it through our free [password strength checker](/tools/password-strength) — it works entirely in your browser — and upgrade it before you rely on codes alone.
+
 See also our [cybersecurity tips to stay safe online](/blog/stay-safe-online-cybersecurity-tips-2026).
 
 ## Frequently Asked Questions

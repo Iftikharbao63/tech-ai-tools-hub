@@ -104,7 +104,7 @@ Knowing the tools is one thing; using them in order is another. Here is a simple
 1. **Research first.** Use Perplexity to find a few solid sources, then save them in Zotero with a note on what each one supports.
 2. **Plan on paper or in a doc.** Ask ChatGPT or Claude for three arguments for and against your thesis, then pick the strongest and sketch your own outline.
 3. **Write the draft yourself.** This is the part that builds your understanding — and it is the part your markers are assessing.
-4. **Polish in passes.** Run the draft through Grammarly for grammar, then Hemingway for readability. Fix one kind of problem at a time so you can see what each tool actually caught.
+4. **Polish in passes.** Run the draft through Grammarly for grammar, then Hemingway for readability. Fix one kind of problem at a time so you can see what each tool actually caught. Before you submit, our free [word counter](/tools/word-counter) checks your draft against the assignment's word limit, including how far over or under you are.
 5. **Check the references.** Generate the bibliography in Zotero or Scribbr, then check every entry against your style guide before you submit.
 
 One more note: free plans change. A tool that is free today may add limits tomorrow, so check the pricing page before you build a whole semester's workflow around a single free tier.
@@ -126,6 +126,7 @@ AI tools are powerful, and that is exactly why your school or university has rul
 - **Combine two or three tools.** A common student stack is ChatGPT or Claude for planning, Grammarly for polishing, and Zotero for references.
 - **Never trust a reference the AI invented.** AI tools sometimes produce citations that look real but do not exist. Verify every source before you submit.
 - **Keep your drafts.** Save your outlines and early drafts. They show your thinking, and they protect you if anyone questions how the work was done.
+- **Know your reading load.** When a reading list looks endless, our free [reading time calculator](/tools/reading-time) estimates how long an article or chapter will take, so you can plan your study sessions realistically.
 
 Not sure which assistant fits your coursework? Compare [ChatGPT, Claude and Gemini](/blog/chatgpt-vs-claude-vs-gemini-2026) and [our beginner's guide to artificial intelligence](/blog/what-is-artificial-intelligence-beginners-guide).
 

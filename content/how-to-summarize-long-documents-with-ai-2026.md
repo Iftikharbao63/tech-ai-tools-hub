@@ -35,7 +35,7 @@ For a broader look at how these assistants differ beyond documents, see our comp
 
 ### 1. Prepare the document
 
-Start with a clean, readable file: a text-based PDF or DOCX works better than scanned page images, because the tool needs to extract the words. If the document is enormous, split it by chapter, summarise each part, then combine the summaries. Remove anything the AI does not need to see, and never upload confidential material without checking the provider's privacy policy and your organisation's rules.
+Start with a clean, readable file: a text-based PDF or DOCX works better than scanned page images, because the tool needs to extract the words. If the document is enormous, split it by chapter, summarise each part, then combine the summaries. Pasting the text into our free [reading time calculator](/tools/reading-time) first gives you a rough sense of how long the original would take to read, which helps you decide how much summarising it really needs. Remove anything the AI does not need to see, and never upload confidential material without checking the provider's privacy policy and your organisation's rules.
 
 ### 2. Ask for a structured summary, not just a summary
 

@@ -104,7 +104,7 @@ Switching is easier than most people expect. Install your chosen manager, add it
 
 ## Choosing a Strong Master Password
 
-Your master password protects everything else, so make it long, not clever: a passphrase of four or five random words is strong and memorable. Do not reuse it anywhere else. Turn on two-factor authentication for your vault, and share the password with no one — no genuine support team will ever ask for it.
+Your master password protects everything else, so make it long, not clever: a passphrase of four or five random words is strong and memorable. Do not reuse it anywhere else. Turn on two-factor authentication for your vault, and share the password with no one — no genuine support team will ever ask for it. If you want a second opinion on a passphrase before you commit to it, our free [password strength checker](/tools/password-strength) rates it in your browser, so nothing you type leaves your device.
 
 A password manager works best alongside a second login step — see [how to set up two-factor authentication](/blog/how-to-set-up-two-factor-authentication-2026) and [our 10 cybersecurity tips for staying safe online](/blog/stay-safe-online-cybersecurity-tips-2026).
 

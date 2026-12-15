@@ -17,7 +17,7 @@ Every day, we bank, shop, work, and stay in touch with friends online. That conv
 
 ## 1. Use Strong, Unique Passwords for Every Account
 
-Your password is the first line of defence for every account. Use at least 12 characters, mixing upper and lower case letters, numbers, and symbols. Never reuse the same password across sites: if one site is breached, attackers will try that password everywhere else. Avoid obvious choices such as birthdays or "password123." A passphrase made of four random, unrelated words is both strong and easier to remember.
+Your password is the first line of defence for every account. Use at least 12 characters, mixing upper and lower case letters, numbers, and symbols. Never reuse the same password across sites: if one site is breached, attackers will try that password everywhere else. Avoid obvious choices such as birthdays or "password123." A passphrase made of four random, unrelated words is both strong and easier to remember. Not sure how yours stacks up? Our free [password strength checker](/tools/password-strength) shows what makes a password weak or strong, and it runs in your browser without sending anything anywhere.
 
 ## 2. Use a Password Manager
 

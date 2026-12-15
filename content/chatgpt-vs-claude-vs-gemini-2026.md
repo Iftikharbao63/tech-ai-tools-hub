@@ -92,7 +92,7 @@ All three publish privacy policies and offer paid plans with stronger data contr
 - **Pick Gemini** if you live in Gmail, Google Docs, and Android and value current information.
 - **Use two if you can** — many people keep ChatGPT for quick questions and Claude for writing and analysis.
 
-Try all three for a week each on the free plans. Pay attention to which one you keep opening — that is your answer.
+Try all three for a week each on the free plans. Pay attention to which one you keep opening — that is your answer. And if you end up paying for more than one, our free [AI subscription cost calculator](/tools/ai-cost-calculator) adds up what the monthly and annual plans really cost side by side.
 
 ## Practical Tips for Getting the Best Results
 

@@ -93,7 +93,7 @@ Mailchimp's free plan covers up to 250 contacts, with email support for the firs
 
 Start with ChatGPT for drafting and Grammarly for checking, because almost every task ends in writing. Add Canva and Buffer to post consistently, HubSpot when enquiries slip through the cracks, Zapier when you copy the same data daily, and Mailchimp once customers actually want to hear from you.
 
-Free plans change, so check each pricing page before building an important process around one tier, and keep your customer list exportable outside any single tool.
+Free plans change, so check each pricing page before building an important process around one tier, and keep your customer list exportable outside any single tool. When a free tier starts feeling tight, our free [AI subscription cost calculator](/tools/ai-cost-calculator) helps you total up what paying for one or two of these tools would actually cost each month and year.
 
 ## Using AI Safely in Your Business
 
