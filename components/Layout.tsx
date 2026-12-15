@@ -130,7 +130,7 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
       <Link
         href={item.href}
         aria-current={active ? "page" : undefined}
-        className={`group relative ml-1 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] transition-all duration-300 ${FOCUS_RING} ${
+        className={`group relative ml-1 inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-sm font-bold uppercase tracking-[0.12em] transition-all duration-300 ${FOCUS_RING} ${
           active
             ? "bg-gradient-to-r from-[#111827] via-[#2563eb] to-[#7c3aed] text-white shadow-[0_8px_20px_-8px_rgba(37,99,235,0.7)]"
             : "bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-200 hover:bg-blue-100 hover:ring-blue-300"
@@ -148,14 +148,14 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
     <Link
       href={item.href}
       aria-current={active ? "page" : undefined}
-      className={`group relative px-3 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] transition-colors duration-300 ${FOCUS_RING} ${
+      className={`group relative px-2.5 py-3 font-mono text-sm font-bold uppercase tracking-[0.12em] xl:px-3 transition-colors duration-300 ${FOCUS_RING} ${
         active ? "text-blue-700" : "text-slate-600 hover:text-[#111827]"
       }`}
     >
       {item.label}
       <span
         aria-hidden="true"
-        className={`absolute inset-x-3 -bottom-px h-[2.5px] origin-left rounded-full bg-gradient-to-r from-[#111827] via-[#2563eb] to-[#7c3aed] transition-transform duration-300 ease-out ${
+        className={`absolute inset-x-3 -bottom-px h-[3px] origin-left rounded-full bg-gradient-to-r from-[#111827] via-[#2563eb] to-[#7c3aed] transition-transform duration-300 ease-out ${
           active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
         }`}
       />
@@ -184,7 +184,7 @@ function MobileNavLink({
         active ? "bg-blue-50" : "hover:bg-[#f1f5f9]"
       }`}
     >
-      <span className="font-mono text-[11px] font-bold tracking-widest text-blue-600">
+      <span className="font-mono text-[13px] font-bold tracking-widest text-blue-700">
         {String(index + 1).padStart(2, "0")}
       </span>
       <span
@@ -195,13 +195,13 @@ function MobileNavLink({
         {item.label}
       </span>
       {item.href === "/tools" && (
-        <span className="rounded-full bg-blue-600 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-white">
+        <span className="rounded-full bg-blue-700 px-2.5 py-1 font-mono text-[13px] font-bold uppercase tracking-[0.1em] text-white">
           3 free tools
         </span>
       )}
       <span
         aria-hidden="true"
-        className="ml-auto text-slate-300 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-blue-600"
+        className="ml-auto text-slate-500 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-blue-600"
       >
         →
       </span>
@@ -248,7 +248,7 @@ function NavLinks({
               href={item.href}
               aria-current={active ? "page" : undefined}
               onClick={onNavigate}
-              className={`rounded-full px-3.5 py-2 text-[13px] font-semibold ring-1 ring-inset transition ${FOCUS_RING} ${
+              className={`rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-inset transition ${FOCUS_RING} ${
                 active
                   ? "bg-[#111827] text-white ring-[#111827]"
                   : "bg-white text-slate-700 ring-[#e5e7eb] hover:text-blue-700 hover:ring-blue-300"
@@ -282,7 +282,7 @@ function NavLinksFallback({ items }: { items: NavItem[] }) {
         <Link
           key={item.href + item.label}
           href={item.href}
-          className="px-3 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600"
+          className="px-2.5 py-3 font-mono text-sm font-bold uppercase tracking-[0.12em] text-slate-600 xl:px-3"
         >
           {item.label}
         </Link>
@@ -411,13 +411,13 @@ function ShortcutHelp() {
           {SHORTCUTS.map((s) => (
             <li key={s.keys} className="flex items-center justify-between gap-4 text-sm">
               <span className="text-slate-600">{s.action}</span>
-              <kbd className="min-w-9 rounded-md border border-[#e5e7eb] bg-[#f8fafc] px-2 py-1 text-center font-mono text-xs font-bold text-slate-700 shadow-[0_2px_0_#e5e7eb]">
+              <kbd className="min-w-9 rounded-md border border-[#e5e7eb] bg-[#f8fafc] px-2 py-1 text-center font-mono text-[13px] font-bold text-slate-700 shadow-[0_2px_0_#e5e7eb]">
                 {s.keys}
               </kbd>
             </li>
           ))}
         </ul>
-        <p className="mt-5 text-xs leading-relaxed text-slate-500">
+        <p className="mt-5 text-sm leading-relaxed text-slate-600">
           Shortcuts pause while you are typing in a form field.
         </p>
       </div>
@@ -569,10 +569,10 @@ export function Header({ articleCount }: { articleCount: number }) {
       <div
         aria-hidden={scrolled}
         className={`overflow-hidden bg-[#111827] text-white transition-all duration-500 ease-in-out ${
-          scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100"
+          scrolled ? "max-h-0 opacity-0" : "max-h-20 opacity-100 sm:max-h-12"
         }`}
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-300">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5 font-mono text-[13px] font-semibold uppercase tracking-[0.12em] text-slate-200">
           <p className="flex items-center gap-2">
             <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 bg-blue-500" />
             <DateLine />
@@ -580,7 +580,7 @@ export function Header({ articleCount }: { articleCount: number }) {
           <p className="hidden items-center gap-2 sm:flex">
             {STATS.map((stat, i) => (
               <span key={stat} className="flex items-center gap-2">
-                {i > 0 && <span aria-hidden="true" className="text-blue-500">·</span>}
+                {i > 0 && <span aria-hidden="true" className="text-blue-400">·</span>}
                 {stat}
               </span>
             ))}
@@ -615,10 +615,10 @@ export function Header({ articleCount }: { articleCount: number }) {
               scrolled ? "opacity-0 lg:opacity-100" : "opacity-100"
             }`}
           >
-            <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-blue-600">
+            <span className="block font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-blue-700">
               Practical AI &amp; tech guides
             </span>
-            <span className="mt-1 block text-xs font-medium text-slate-500">
+            <span className="mt-1 block text-sm font-medium text-slate-600">
               New articles, every day
             </span>
           </span>
@@ -651,7 +651,7 @@ export function Header({ articleCount }: { articleCount: number }) {
               Search articles
               <kbd
                 aria-hidden="true"
-                className="rounded-md border border-[#e5e7eb] bg-[#f8fafc] px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-500"
+                className="rounded-md border border-[#e5e7eb] bg-[#f8fafc] px-2 py-0.5 font-mono text-[13px] font-bold text-slate-600"
               >
                 /
               </kbd>
@@ -665,7 +665,7 @@ export function Header({ articleCount }: { articleCount: number }) {
                   aria-hidden="true"
                   className="h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-[#7c3aed]"
                 />
-                <p className="px-4 pb-1 pt-3.5 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">
+                <p className="px-4 pb-1 pt-3.5 font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-slate-600">
                   Suggested searches
                 </p>
                 <ul className="p-2">
@@ -676,7 +676,7 @@ export function Header({ articleCount }: { articleCount: number }) {
                         onClick={() => setSearchOpen(false)}
                         className={`group flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700 ${FOCUS_RING}`}
                       >
-                        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true" className="shrink-0 text-slate-400 group-hover:text-blue-600">
+                        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true" className="shrink-0 text-slate-500 group-hover:text-blue-700">
                           <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.8" />
                           <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                         </svg>
@@ -703,7 +703,7 @@ export function Header({ articleCount }: { articleCount: number }) {
             onClick={() => window.dispatchEvent(new Event("open-shortcut-help"))}
             aria-label="Keyboard shortcuts (press ? )"
             aria-haspopup="dialog"
-            className={`hidden h-9 w-9 items-center justify-center rounded-full border border-[#e5e7eb] bg-white font-mono text-sm font-bold text-slate-500 shadow-[0_1px_3px_rgba(17,24,39,0.06)] transition-all duration-300 hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 md:flex ${FOCUS_RING}`}
+            className={`hidden h-9 w-9 items-center justify-center rounded-full border border-[#e5e7eb] bg-white font-mono text-base font-bold text-slate-600 shadow-[0_1px_3px_rgba(17,24,39,0.06)] transition-all duration-300 hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 md:flex ${FOCUS_RING}`}
           >
             ?
           </button>
@@ -776,7 +776,7 @@ export function Header({ articleCount }: { articleCount: number }) {
           className="min-h-0 bg-white/95 shadow-[0_24px_40px_-24px_rgba(17,24,39,0.35)] backdrop-blur-xl"
         >
           <div className="mx-auto max-w-6xl px-4 py-5">
-            <p className="flex items-center gap-2 px-3 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">
+            <p className="flex items-center gap-2 px-3 font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-slate-600">
               <span aria-hidden="true" className="h-1.5 w-1.5 bg-blue-600" />
               Sections
             </p>
@@ -785,7 +785,7 @@ export function Header({ articleCount }: { articleCount: number }) {
                 <NavLinks items={NAV_MAIN} onNavigate={() => setOpen(false)} variant="mobile" />
               </Suspense>
             </div>
-            <p className="mt-5 flex items-center gap-2 px-3 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">
+            <p className="mt-5 flex items-center gap-2 px-3 font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-slate-600">
               <span aria-hidden="true" className="h-1.5 w-1.5 bg-[#7c3aed]" />
               Topics
             </p>
@@ -806,7 +806,7 @@ export function Header({ articleCount }: { articleCount: number }) {
 function FooterHeading({ children }: { children: React.ReactNode }) {
   return (
     <div>
-      <p className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-white">
+      <p className="flex items-center gap-2 font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-white">
         <span aria-hidden="true" className="h-1.5 w-1.5 bg-blue-500" />
         {children}
       </p>
@@ -819,7 +819,7 @@ function FooterHeading({ children }: { children: React.ReactNode }) {
 }
 
 function FooterLinkList({ items }: { items: { href: string; label: string }[] }) {
-  const cls = `group inline-flex items-center gap-1.5 rounded-md py-1 text-slate-400 transition-all duration-300 hover:translate-x-0.5 hover:text-white ${FOCUS_RING_DARK}`;
+  const cls = `group inline-flex items-center gap-1.5 rounded-md py-1 text-slate-300 transition-all duration-300 hover:translate-x-0.5 hover:text-white ${FOCUS_RING_DARK}`;
   const arrow = (
     <span
       aria-hidden="true"
@@ -878,14 +878,14 @@ export function Footer({ articleCount }: { articleCount: number }) {
               className="mt-1 hidden h-14 w-14 shrink-0 sm:block"
             />
             <div>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-blue-400">
+              <p className="font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-blue-300">
                 Independent · No hype · Real sources
               </p>
               <p className="mt-2 font-display text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl">
                 Tech &amp; AI
                 <br className="hidden sm:block" /> Tools Hub
               </p>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-400">
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-300">
                 {SITE_TAGLINE}
               </p>
             </div>
@@ -895,7 +895,7 @@ export function Footer({ articleCount }: { articleCount: number }) {
               {STATS.map((stat) => (
                 <span
                   key={stat}
-                  className="rounded-full bg-white/5 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-slate-300 ring-1 ring-inset ring-white/10"
+                  className="rounded-full bg-white/5 px-3.5 py-2 font-mono text-[13px] font-bold uppercase tracking-[0.1em] text-slate-200 ring-1 ring-inset ring-white/10"
                 >
                   {stat}
                 </span>
@@ -920,7 +920,7 @@ export function Footer({ articleCount }: { articleCount: number }) {
                 href={item.href}
                 className={`group rounded-2xl bg-white/[0.04] p-5 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.07] hover:ring-blue-500/40 ${FOCUS_RING_DARK}`}
               >
-                <span className="font-mono text-[11px] font-bold tracking-widest text-blue-400">
+                <span className="font-mono text-[13px] font-bold tracking-widest text-blue-300">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="mt-2 flex items-center justify-between gap-2 font-display text-xl font-bold text-white">
@@ -932,7 +932,7 @@ export function Footer({ articleCount }: { articleCount: number }) {
                     →
                   </span>
                 </span>
-                <span className="mt-1.5 block text-sm leading-relaxed text-slate-400">
+                <span className="mt-1.5 block text-sm leading-relaxed text-slate-300">
                   {item.note}
                 </span>
               </Link>
@@ -944,16 +944,16 @@ export function Footer({ articleCount }: { articleCount: number }) {
           {/* About this site + honest newsletter note */}
           <div className="lg:col-span-4">
             <FooterHeading>About this site</FooterHeading>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
               Tech &amp; AI Tools Hub is an independent publication covering
               practical AI tools, tech guides and honest software reviews —
               written in plain language, with real sources and no hype.
             </p>
             <div className="mt-6 max-w-sm rounded-2xl bg-white/[0.04] p-5 ring-1 ring-inset ring-white/10">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-blue-400">
+              <p className="font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-blue-300">
                 The Weekly Signal — coming soon
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
                 We are working on a short weekly roundup of our newest
                 guides. It is not available yet, so we are not collecting
                 email addresses for it.
@@ -991,11 +991,11 @@ export function Footer({ articleCount }: { articleCount: number }) {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-sm text-slate-300 sm:flex-row">
           <p>
             © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
           </p>
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+          <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.12em] text-slate-300">
             Practical AI &amp; tech guides · Updated daily
           </p>
           <div className="flex items-center gap-2.5">
@@ -1008,7 +1008,7 @@ export function Footer({ articleCount }: { articleCount: number }) {
               Shortcuts
               <kbd
                 aria-hidden="true"
-                className="rounded border border-white/20 bg-white/10 px-1 font-mono text-[10px] font-bold text-slate-300"
+                className="rounded border border-white/20 bg-white/10 px-1.5 font-mono text-[13px] font-bold text-slate-200"
               >
                 ?
               </kbd>

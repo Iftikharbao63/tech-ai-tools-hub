@@ -37,7 +37,7 @@ export function ArticleCard({ article }: { article: Article }) {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(24rem_12rem_at_85%_0%,rgb(37_99_235/0.35),transparent_65%),radial-gradient(18rem_10rem_at_10%_100%,rgb(139_92_246/0.3),transparent_65%)]"
           />
-          <span className="relative rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-blue-700">
+          <span className="relative rounded-full bg-white/90 px-2.5 py-1 text-[13px] font-bold text-blue-700">
             {article.category}
           </span>
         </div>
@@ -46,16 +46,16 @@ export function ArticleCard({ article }: { article: Article }) {
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
           <Link
             href={`/blog?category=${encodeURIComponent(article.category)}`}
-            className="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.08em] text-blue-700 ring-1 ring-inset ring-blue-100 transition hover:bg-blue-100 hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-extrabold uppercase tracking-[0.08em] text-blue-700 ring-1 ring-inset ring-blue-100 transition hover:bg-blue-100 hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             {article.category}
           </Link>
           <span aria-hidden="true" className="h-1 w-1 rounded-full bg-slate-300" />
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+          <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-600">
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
-              className="h-3.5 w-3.5 text-slate-400"
+              className="h-3.5 w-3.5 text-slate-500"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -76,10 +76,10 @@ export function ArticleCard({ article }: { article: Article }) {
             {article.title}
           </Link>
         </h3>
-        <p className="mt-2.5 line-clamp-2 flex-1 text-[0.925rem] leading-[1.65] text-slate-600">
+        <p className="mt-2.5 line-clamp-2 flex-1 text-[0.95rem] leading-[1.65] text-slate-600">
           {article.excerpt}
         </p>
-        <div className="mt-5 flex items-center gap-2.5 border-t border-slate-100 pt-4 text-xs font-medium text-slate-500">
+        <div className="mt-5 flex items-center gap-2.5 border-t border-slate-100 pt-4 text-[13px] font-medium text-slate-600">
           <img
             src="/logo-mark.svg"
             alt=""
