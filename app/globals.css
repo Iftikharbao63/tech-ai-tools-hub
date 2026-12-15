@@ -30,6 +30,9 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgb(37 99 235 / 0.15);
   /* Keep anchored headings clear of the fixed (condensed) masthead:
      condensed header is ~6.75rem tall on desktop, less on mobile. */
   scroll-padding-top: 7.25rem;
@@ -59,6 +62,13 @@ body {
 ::selection {
   background: #bfdbfe;
   color: var(--navy);
+}
+
+/* CLS safeguard: images never overflow their column and keep their
+   aspect ratio while loading (width/height attrs reserve the space). */
+img {
+  max-width: 100%;
+  height: auto;
 }
 ::-moz-selection {
   background: #bfdbfe;

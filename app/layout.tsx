@@ -10,7 +10,10 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_TAGLINE,
-  alternates: { canonical: SITE_URL },
+  alternates: {
+    canonical: SITE_URL,
+    types: { "application/rss+xml": `${SITE_URL}/feed.xml` },
+  },
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -20,6 +23,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    locale: "en_GB",
     url: SITE_URL,
     siteName: SITE_NAME,
     title: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
@@ -59,7 +63,12 @@ export default function RootLayout({
         name: SITE_NAME,
         url: SITE_URL,
         description: SITE_TAGLINE,
-        logo: `${SITE_URL}/apple-touch-icon.png`,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/icon-512.png`,
+          width: 512,
+          height: 512,
+        },
       },
       {
         "@type": "WebSite",
@@ -68,12 +77,21 @@ export default function RootLayout({
         name: SITE_NAME,
         description: SITE_TAGLINE,
         publisher: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en-GB",
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${SITE_URL}/blog?q={search_term_string}`,
+          },
+          "query-input": "required name=search_term_string",
+        },
       },
     ],
   };
   const articleCount = getAllArticles().length;
   return (
-    <html lang="en">
+    <html lang="en-GB">
       <head>
         <script
           type="application/ld+json"
