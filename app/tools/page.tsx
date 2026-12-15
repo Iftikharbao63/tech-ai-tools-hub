@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import LabIndex from "@/components/tools/LabIndex";
 import { SITE_NAME, SITE_URL } from "@/lib/articles";
+import { LAB_TOOLS } from "@/lib/search";
 
 export const metadata: Metadata = {
   title: "The Lab — Free Interactive Tools",
@@ -38,8 +39,28 @@ export const metadata: Metadata = {
 
 
 export default function ToolsIndexPage() {
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "The Lab — Free Interactive Tools",
+    description:
+      "10 free browser-only tools: AI costs, passwords, QR codes, JSON, tokens and more.",
+    numberOfItems: LAB_TOOLS.length,
+    itemListElement: LAB_TOOLS.map((tool, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: tool.title,
+      url: `${SITE_URL}${tool.href}`,
+    })),
+  };
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(itemListJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <p className="flex items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
         <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
         The Lab
