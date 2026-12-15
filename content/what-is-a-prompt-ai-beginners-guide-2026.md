@@ -10,7 +10,7 @@ author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
 excerpt: "A prompt is simply what you type to an AI tool. This beginner's guide shows how adding a clear task, context, format, and examples turns vague replies into useful answers."
 tags: "AI prompts, prompt engineering, ChatGPT, Gemini, Claude, beginners guide"
-featured: false
+featured: true
 ---
 
 If you have opened ChatGPT, Gemini, or Claude and wondered what to type in the empty box, you have already met the subject of this guide. That message is called a prompt: your instruction, question, or request to an AI tool. Writing clearer prompts is the fastest way to get more useful answers, and you need no coding skills to do it. If you are still building the basics, start with our overview of [what artificial intelligence is](/blog/what-is-artificial-intelligence-beginners-guide).

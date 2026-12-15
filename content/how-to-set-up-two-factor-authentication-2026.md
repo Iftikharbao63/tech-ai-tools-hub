@@ -10,7 +10,7 @@ author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
 excerpt: "A password alone is no longer enough. This step-by-step guide shows how to turn on two-factor authentication for Google, Microsoft and Apple accounts, choose the strongest method you can use, and save backup options so you do not get locked out."
 tags: "two-factor authentication, 2FA, account security, passkeys, authenticator apps, cybersecurity"
-featured: false
+featured: true
 ---
 
 A strong password is a good start, but it is still only one lock. If it is guessed, reused on a breached site, or typed into a convincing fake sign-in page, someone else can walk straight into your account. Two-factor authentication (2FA) — also called two-step verification or multifactor authentication (MFA) — adds a second check, so a stolen password alone is not enough.

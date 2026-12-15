@@ -10,7 +10,7 @@ author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
 excerpt: "Five free transcription options compared by their published limits: monthly minutes, per-file caps, export rules and paid starting prices, with no invented accuracy claims."
 tags: "AI transcription, speech to text, Whisper, Otter.ai, TurboScribe, Descript, Notta, free AI tools"
-featured: false
+featured: true
 ---
 
 Free AI transcription is genuinely useful in 2026, but "free" means very different things from one tool to the next. One service gives you a few short files a day, another gives a monthly pool of minutes with a strict per-conversation cap, and one option has no minute counter at all because it runs on your own computer.
