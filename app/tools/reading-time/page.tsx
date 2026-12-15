@@ -14,6 +14,25 @@ export const metadata: Metadata = {
       "Paste text and get reading, speaking, and skimming times plus readability. Free, private, and instant.",
     url: `${SITE_URL}/tools/reading-time`,
     type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Reading Time Calculator | ${SITE_NAME}`,
+    description: "Paste text and get reading, speaking, and skimming times plus readability. Free, private, and instant.",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
   },
 };
 
