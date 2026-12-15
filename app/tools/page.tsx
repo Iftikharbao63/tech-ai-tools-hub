@@ -5,12 +5,12 @@ import { SITE_NAME, SITE_URL } from "@/lib/articles";
 export const metadata: Metadata = {
   title: "The Lab — Free Interactive Tools",
   description:
-    "The Lab at Tech & AI Tools Hub: hands-on experiments you can run yourself — work out what your AI subscriptions really cost, test a password's strength, and count reading time. No sign-up, no tracking — everything runs in your browser.",
+    "The Lab at Tech & AI Tools Hub: hands-on experiments you can run yourself — work out what your AI subscriptions really cost, test a password's strength, count reading time. No sign-up, no tracking — everything runs in your browser.",
   alternates: { canonical: `${SITE_URL}/tools` },
   openGraph: {
     title: `The Lab — Free Interactive Tools | ${SITE_NAME}`,
     description:
-      "The Lab: hands-on experiments — an AI subscription cost calculator, a password strength checker, and a reading time calculator. No sign-up, no tracking.",
+      "The Lab: hands-on experiments — an AI subscription cost calculator, a password strength checker, a reading time calculator. No sign-up, no tracking.",
     url: `${SITE_URL}/tools`,
     type: "website",
   },
@@ -52,7 +52,7 @@ const TOOLS = [
 export default function ToolsIndexPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-      <p className="flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.22em] text-blue-700">
+      <p className="flex items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
         <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
         The Lab
         <span aria-hidden="true" className="h-px w-10 bg-gradient-to-r from-blue-600 to-violet-400" />
@@ -63,7 +63,7 @@ export default function ToolsIndexPage() {
         Don&apos;t just read about AI tools — put them to the test. Each experiment below answers one honest
         question, and you run it yourself: no account, no sign-up, and nothing you type ever leaves your browser.
       </p>
-      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80">
+      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80">
         <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
         Last updated: 12 December 2026
       </p>
@@ -76,7 +76,7 @@ export default function ToolsIndexPage() {
           >
             <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400" />
             <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-blue-700">{tool.experiment}</span>
+              <span className="font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">{tool.experiment}</span>
               <span className="font-display text-right text-[15px] font-bold italic text-slate-500">{tool.question}</span>
             </p>
             <h2 className="font-display mt-3 text-2xl font-black leading-snug tracking-tight text-[#111827] sm:text-[1.7rem]">
@@ -87,15 +87,15 @@ export default function ToolsIndexPage() {
             <p className="mt-2.5 text-base leading-relaxed text-slate-600">{tool.blurb}</p>
             <dl className="mt-5 grid gap-2.5 text-sm sm:grid-cols-3">
               <div className="rounded-2xl bg-[#FAFBFD] px-3.5 py-3 ring-1 ring-slate-200/80">
-                <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-blue-700">What it does</dt>
+                <dt className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-blue-700">What it does</dt>
                 <dd className="mt-1 font-semibold leading-snug text-slate-700">{tool.does}</dd>
               </div>
               <div className="rounded-2xl bg-[#FAFBFD] px-3.5 py-3 ring-1 ring-slate-200/80">
-                <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-blue-700">Privacy</dt>
+                <dt className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-blue-700">Privacy</dt>
                 <dd className="mt-1 font-semibold leading-snug text-slate-700">Runs in your browser; nothing typed leaves this tab</dd>
               </div>
               <div className="rounded-2xl bg-[#FAFBFD] px-3.5 py-3 ring-1 ring-slate-200/80">
-                <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-blue-700">Time to use</dt>
+                <dt className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-blue-700">Time to use</dt>
                 <dd className="mt-1 font-semibold leading-snug text-slate-700">{tool.time}</dd>
               </div>
             </dl>
