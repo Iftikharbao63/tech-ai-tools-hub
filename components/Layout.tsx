@@ -24,7 +24,7 @@ const CATEGORIES = [
  * the server (app/layout.tsx) and passed in as a prop, so it stays correct
  * as new articles are published daily. */
 function statsFor(articleCount: number): readonly string[] {
-  return [`${articleCount} in-depth articles`, "6 topics", "3 free Lab tools"];
+  return [`${articleCount} in-depth articles`, "6 topics", "10 free Lab tools"];
 }
 
 type NavItem = {
@@ -61,8 +61,11 @@ const FOOTER_EXPLORE = [
 const FOOTER_LAB = [
   { href: "/tools/ai-cost-calculator", label: "AI Cost Calculator" },
   { href: "/tools/password-strength", label: "Password Strength" },
-  { href: "/tools/reading-time", label: "Reading Time" },
-  { href: "/tools", label: "All experiments" },
+  { href: "/tools/image-compressor", label: "Image Compressor" },
+  { href: "/tools/word-counter", label: "Word Counter" },
+  { href: "/tools/qr-code-generator", label: "QR Code Generator" },
+  { href: "/tools/ai-token-counter", label: "AI Token Counter" },
+  { href: "/tools", label: "All 10 experiments" },
 ];
 
 const FOOTER_ABOUT = [
@@ -89,7 +92,7 @@ const FOOTER_START_HERE = [
   {
     href: "/tools",
     label: "The Lab",
-    note: "Three free experiments that run in your browser.",
+    note: "Ten free experiments that run in your browser.",
   },
   {
     href: "/editorial-policy",
@@ -196,7 +199,7 @@ function MobileNavLink({
       </span>
       {item.href === "/tools" && (
         <span className="rounded-full bg-blue-700 px-2.5 py-1 font-mono text-[13px] font-bold uppercase tracking-[0.1em] text-white">
-          3 free tools
+          10 free tools
         </span>
       )}
       <span
@@ -535,6 +538,24 @@ export function Header({ articleCount }: { articleCount: number }) {
   useEffect(() => {
     setOpen(false);
     setSearchOpen(false);
+  }, [pathname]);
+
+  /* Remember recently used Lab tools (local only) for the Lab index strip. */
+  useEffect(() => {
+    if (!pathname.startsWith("/tools/")) return;
+    try {
+      const raw = window.localStorage.getItem("recent-tools");
+      const prev: unknown = raw ? JSON.parse(raw) : [];
+      const list = Array.isArray(prev)
+        ? prev.filter((h): h is string => typeof h === "string" && h !== pathname)
+        : [];
+      window.localStorage.setItem(
+        "recent-tools",
+        JSON.stringify([pathname, ...list].slice(0, 5)),
+      );
+    } catch {
+      /* localStorage unavailable — tracking is best-effort only */
+    }
   }, [pathname]);
 
   /* Esc closes the mobile menu / search suggestions. */
