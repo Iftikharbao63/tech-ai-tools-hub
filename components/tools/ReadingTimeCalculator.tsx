@@ -126,7 +126,7 @@ export default function ReadingTimeCalculator() {
         onChange={(e) => setText(e.target.value)}
         rows={9}
         placeholder="Paste an article, essay, email, or any text here…"
-        className="mt-2 w-full resize-y rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 text-sm leading-relaxed text-slate-900 shadow-sm outline-none placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
+        className="mt-2 w-full resize-y rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 text-base leading-relaxed text-slate-900 shadow-sm outline-none placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
       />
       <div className="mt-3 flex flex-wrap gap-2">
         <button
@@ -149,7 +149,7 @@ export default function ReadingTimeCalculator() {
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2" aria-live="polite">
         <div className="rounded-2xl border border-blue-200 bg-blue-50/60 p-5">
-          <p className="text-xs font-bold uppercase tracking-widest text-blue-600">Reading time · 200 wpm</p>
+          <p className="text-[13px] font-bold uppercase tracking-widest text-blue-600">Reading time · 200 wpm</p>
           <p className="mt-2 text-4xl font-black tracking-tight text-[#111827]">
             {stats.words === 0 ? "—" : formatMinutes(stats.at200)}
           </p>
@@ -158,7 +158,7 @@ export default function ReadingTimeCalculator() {
           </p>
         </div>
         <div className="rounded-2xl border border-[#e5e7eb] bg-white p-5">
-          <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Word count</p>
+          <p className="text-[13px] font-bold uppercase tracking-widest text-slate-500">Word count</p>
           <p className="mt-2 text-4xl font-black tracking-tight text-[#111827]">{stats.words.toLocaleString()}</p>
           <p className="mt-1 text-sm text-slate-600">
             {stats.characters.toLocaleString()} characters ({stats.charactersNoSpaces.toLocaleString()} without spaces)
@@ -178,7 +178,7 @@ export default function ReadingTimeCalculator() {
             <li className="flex justify-between gap-3"><span>Fast reader (250 words/min)</span><strong className="text-[#111827]">{formatMinutes(stats.at250)}</strong></li>
             <li className="flex justify-between gap-3"><span>Skimming for the gist (about 400 words/min)</span><strong className="text-[#111827]">{formatMinutes(stats.at400)}</strong></li>
           </ul>
-          <p className="mt-3 border-t border-slate-100 pt-3 text-xs leading-relaxed text-slate-500">
+          <p className="mt-3 border-t border-slate-100 pt-3 text-[13px] leading-relaxed text-slate-500">
             How this is calculated: time = words ÷ words per minute. For example, 1,000 words ÷ 200 words per minute = 5 minutes.
             Speaking is slower than silent reading, while skimming trades detail for speed. Real times vary by person and by text,
             so treat these figures as a guide, not a promise.
@@ -189,7 +189,7 @@ export default function ReadingTimeCalculator() {
       {stats.words > 0 && (
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
           <section aria-labelledby="readability-heading" className="rounded-2xl border border-violet-200 bg-violet-50/60 p-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-violet-700">Readability estimate</p>
+            <p className="text-[13px] font-bold uppercase tracking-widest text-violet-700">Readability estimate</p>
             <h2 id="readability-heading" className="mt-1 text-3xl font-black tracking-tight text-[#111827]">
               {Math.round(stats.flesch)} / 100
               <span className="ml-2 align-middle text-sm font-bold text-slate-500">{stats.fleschLabel}</span>
@@ -208,12 +208,12 @@ export default function ReadingTimeCalculator() {
               Higher is easier to read. Shorter sentences and shorter words raise the score; long sentences and
               multi-syllable words lower it. It measures surface difficulty, not whether the writing is good or clear.
             </p>
-            <p className="mt-3 border-t border-violet-200/70 pt-3 font-mono text-xs leading-relaxed text-slate-600">
+            <p className="mt-3 border-t border-violet-200/70 pt-3 font-mono text-[13px] leading-relaxed text-slate-600">
               Flesch Reading Ease = 206.835 − 1.015 × (words ÷ sentences) − 84.6 × (syllables ÷ words)
               <br />
               = 206.835 − 1.015 × {stats.wordsPerSentence.toFixed(1)} − 84.6 × {stats.syllablesPerWord.toFixed(2)}
             </p>
-            <p className="mt-2 text-xs leading-relaxed text-slate-500">
+            <p className="mt-2 text-[13px] leading-relaxed text-slate-500">
               Inputs from your text: {stats.words.toLocaleString()} words, {stats.sentences.toLocaleString()}{" "}
               {stats.sentences === 1 ? "sentence" : "sentences"}, and an estimated {stats.syllables.toLocaleString()} syllables.
               Syllables are estimated from spelling, so treat the score as approximate — especially for names, abbreviations,
@@ -222,7 +222,7 @@ export default function ReadingTimeCalculator() {
           </section>
 
           <section aria-labelledby="repeated-words-heading" className="rounded-2xl border border-[#e5e7eb] bg-white p-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Word patterns</p>
+            <p className="text-[13px] font-bold uppercase tracking-widest text-slate-500">Word patterns</p>
             <h2 id="repeated-words-heading" className="mt-1 text-xl font-black tracking-tight text-[#111827]">
               Most-repeated words
             </h2>
@@ -248,7 +248,7 @@ export default function ReadingTimeCalculator() {
                 No meaningful word repeats yet. Paste a longer passage and repeated terms will appear here.
               </p>
             )}
-            <p className="mt-3 text-xs leading-relaxed text-slate-500">
+            <p className="mt-3 text-[13px] leading-relaxed text-slate-500">
               Common filler words such as “the”, “and”, and “of” are excluded. Repetition is not automatically bad —
               key terms should recur — but a surprising word near the top can reveal wording worth varying.
             </p>
@@ -256,7 +256,7 @@ export default function ReadingTimeCalculator() {
         </div>
       )}
 
-      <p className="mt-5 text-xs leading-relaxed text-slate-500">
+      <p className="mt-5 text-[13px] leading-relaxed text-slate-500">
         Your text is counted only in your browser. Nothing is sent, stored, or logged.
       </p>
     </div>

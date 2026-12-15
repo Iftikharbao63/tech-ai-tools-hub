@@ -151,7 +151,7 @@ export default function AiCostCalculator() {
         >
           Pay annually
         </button>
-        <span className="text-xs text-slate-500">
+        <span className="text-[13px] text-slate-500">
           Annual billing charges whole years up front.
         </span>
       </div>
@@ -178,7 +178,7 @@ export default function AiCostCalculator() {
                   </span>
                   <span className="text-sm font-bold text-[#111827]">
                     {money(tool.monthly)}/mo
-                    <span className="block text-right text-xs font-medium text-slate-500">
+                    <span className="block text-right text-[13px] font-medium text-slate-500">
                       {money(tool.annual)}/yr
                     </span>
                   </span>
@@ -205,7 +205,7 @@ export default function AiCostCalculator() {
           onChange={(e) => setMonths(Number(e.target.value))}
           className="mt-2 w-full accent-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2" aria-describedby="ai-cost-months-help"
         />
-        <div id="ai-cost-months-help" className="flex justify-between text-xs font-medium text-slate-500">
+        <div id="ai-cost-months-help" className="flex justify-between text-[13px] font-medium text-slate-500">
           <span>1 month</span>
           <span>24 months</span>
         </div>
@@ -214,7 +214,7 @@ export default function AiCostCalculator() {
       {/* Result */}
       {result ? (
         <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50/60 p-5 sm:p-6" aria-live="polite">
-          <p className="text-xs font-bold uppercase tracking-widest text-blue-600">
+          <p className="text-[13px] font-bold uppercase tracking-widest text-blue-600">
             Your total · {picked.length} {picked.length === 1 ? "subscription" : "subscriptions"} · {billing === "monthly" ? "monthly billing" : "annual billing"}
           </p>
           <p className="mt-2 text-4xl font-black tracking-tight text-[#111827]">{money(result.total)}</p>
@@ -234,7 +234,7 @@ export default function AiCostCalculator() {
           <div className="mt-5 rounded-2xl bg-white/80 p-4 ring-1 ring-blue-100">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Monthly vs annual</p>
+                <p className="text-[13px] font-bold uppercase tracking-widest text-slate-500">Monthly vs annual</p>
                 <p className="mt-1 text-sm font-semibold leading-relaxed text-[#111827]">
                   Cheapest way to keep these: pay {result.cheapestBilling === "annual" ? "annually" : "monthly"} — {money(result.cheapestTotal)}
                   {result.comparisonSaving > 0
@@ -273,11 +273,11 @@ export default function AiCostCalculator() {
                 );
               })}
             </div>
-            <p className="mt-3 min-h-5 text-xs font-medium text-slate-500" aria-live="polite">{copyStatus}</p>
+            <p className="mt-3 min-h-5 text-[13px] font-medium text-slate-500" aria-live="polite">{copyStatus}</p>
           </div>
 
           <div className="mt-4 border-t border-blue-200 pt-4">
-            <p className="text-xs font-bold uppercase tracking-widest text-slate-500">How this is calculated</p>
+            <p className="text-[13px] font-bold uppercase tracking-widest text-slate-500">How this is calculated</p>
             {billing === "monthly" ? (
               <p className="mt-1 font-mono text-sm leading-relaxed text-slate-700">
                 Total = ({picked.map((t) => money(t.monthly)).join(" + ")}) × {months} months
@@ -297,7 +297,7 @@ export default function AiCostCalculator() {
                       <span>{t.name} ({t.plan})</span>
                       <span className="font-semibold text-[#111827]">
                         {billing === "monthly" ? `${money(t.monthly)} × ${months} = ${money(toolTotal)}` : `${money(t.annual)} × ${result.yearsCharged} = ${money(toolTotal)}`}
-                        <span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-bold text-blue-800">{share.toFixed(1)}% of total</span>
+                        <span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-[13px] font-bold text-blue-800">{share.toFixed(1)}% of total</span>
                       </span>
                     </div>
                     <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white" role="img" aria-label={`${t.name} is ${share.toFixed(1)} percent of the selected total`}>
@@ -316,7 +316,7 @@ export default function AiCostCalculator() {
       )}
 
       {/* Sources */}
-      <p className="mt-5 text-xs leading-relaxed text-slate-500">
+      <p className="mt-5 text-[13px] leading-relaxed text-slate-500">
         Prices are the vendors&apos; own published US list prices before tax, checked on 11 December 2026:{" "}
         {TOOLS.map((t) => `${t.name} — ${t.source}`).join("; ")}. Prices change often, and local taxes and
         introductory offers can change what you actually pay — always check the vendor&apos;s pricing page before

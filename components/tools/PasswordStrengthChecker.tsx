@@ -215,9 +215,9 @@ export default function PasswordStrengthChecker() {
         autoCorrect="off"
         spellCheck={false}
         placeholder="Type a password — it never leaves this page"
-        className="mt-2 w-full rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 font-mono text-sm text-slate-900 shadow-sm outline-none placeholder:font-sans placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
+        className="mt-2 w-full rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 font-mono text-base text-slate-900 shadow-sm outline-none placeholder:font-sans placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
       />
-      <p className="mt-2 flex items-center gap-2 text-xs leading-relaxed text-slate-500">
+      <p className="mt-2 flex items-center gap-2 text-[13px] leading-relaxed text-slate-500">
         <span aria-hidden="true" className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-green-100 text-green-700">✓</span>
         Checked only in your browser. Nothing is sent, stored, or logged.
       </p>
@@ -238,7 +238,7 @@ export default function PasswordStrengthChecker() {
           </div>
 
           <div className="mt-5 rounded-2xl border border-violet-200 bg-violet-50/60 p-4 sm:p-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-violet-700">Entropy estimate</p>
+            <p className="text-[13px] font-bold uppercase tracking-widest text-violet-700">Entropy estimate</p>
             <p className="mt-1 text-2xl font-black tracking-tight text-[#111827]">
               About {Math.round(analysis.entropyBits)} bits
               <span className="ml-2 align-middle text-sm font-bold capitalize text-slate-500">{analysis.entropyLabel} if random</span>
@@ -260,7 +260,7 @@ export default function PasswordStrengthChecker() {
               <li key={check.label} className="flex items-start gap-3 rounded-xl border border-[#e5e7eb] bg-white px-4 py-3">
                 <span
                   aria-hidden="true"
-                  className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${check.passed ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}
+                  className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[13px] font-bold ${check.passed ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}`}
                 >
                   {check.passed ? "✓" : "✕"}
                 </span>
@@ -268,13 +268,13 @@ export default function PasswordStrengthChecker() {
                   <span className="block text-sm font-semibold text-[#111827]">
                     {check.label} <span className="sr-only">{check.passed ? "(passed)" : "(not passed)"}</span>
                   </span>
-                  {!check.passed && <span className="block text-xs leading-relaxed text-slate-500">{check.hint}</span>}
+                  {!check.passed && <span className="block text-[13px] leading-relaxed text-slate-500">{check.hint}</span>}
                 </span>
               </li>
             ))}
           </ul>
 
-          <p className="mt-4 text-xs leading-relaxed text-slate-500">
+          <p className="mt-4 text-[13px] leading-relaxed text-slate-500">
             The crack-time figure is a rough estimate only. It assumes an offline attack trying 10 billion guesses per second against every possible combination of the character types you used. Real attacks are usually smarter — they try common passwords and patterns first, which is why avoiding those matters more than the raw number. A strong password still needs a second factor: turn on two-factor authentication wherever it is offered.
           </p>
 
@@ -291,7 +291,7 @@ export default function PasswordStrengthChecker() {
       )}
 
       <section aria-labelledby="passphrase-generator-heading" className="mt-8 rounded-2xl border border-blue-200 bg-[#FAFBFD] p-5 sm:p-6">
-        <p className="text-xs font-bold uppercase tracking-widest text-blue-700">Make a better one</p>
+        <p className="text-[13px] font-bold uppercase tracking-widest text-blue-700">Make a better one</p>
         <h2 id="passphrase-generator-heading" className="font-display mt-1 text-2xl font-black tracking-tight text-[#111827]">
           Passphrase generator
         </h2>
@@ -308,7 +308,7 @@ export default function PasswordStrengthChecker() {
               id="passphrase-word-count"
               value={wordCount}
               onChange={(e) => setWordCount(Number(e.target.value))}
-              className="mt-1 block rounded-xl border border-[#e5e7eb] bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 shadow-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
+              className="mt-1 block rounded-xl border border-[#e5e7eb] bg-white px-3 py-2.5 text-base font-semibold text-slate-900 shadow-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
             >
               <option value={4}>4 words</option>
               <option value={5}>5 words</option>
@@ -322,7 +322,7 @@ export default function PasswordStrengthChecker() {
           >
             Generate passphrase
           </button>
-          <p className="pb-2 text-xs font-medium text-slate-500">
+          <p className="pb-2 text-[13px] font-medium text-slate-500">
             About {Math.round(passphraseEntropy)} bits of entropy from {PASSPHRASE_WORDS.length} possible words, a number, and a symbol.
           </p>
         </div>
@@ -338,7 +338,7 @@ export default function PasswordStrengthChecker() {
           placeholder="Press “Generate passphrase”"
           autoComplete="off"
           spellCheck={false}
-          className="mt-2 w-full rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 font-mono text-sm text-slate-900 shadow-sm placeholder:font-sans placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
+          className="mt-2 w-full rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 font-mono text-base text-slate-900 shadow-sm placeholder:font-sans placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
         />
         <div className="mt-3 flex flex-wrap gap-2">
           <button
@@ -373,8 +373,8 @@ export default function PasswordStrengthChecker() {
             </button>
           )}
         </div>
-        <p className="mt-3 min-h-5 text-xs font-medium text-slate-500" aria-live="polite">{generatorStatus}</p>
-        <p className="text-xs leading-relaxed text-slate-500">
+        <p className="mt-3 min-h-5 text-[13px] font-medium text-slate-500" aria-live="polite">{generatorStatus}</p>
+        <p className="text-[13px] leading-relaxed text-slate-500">
           Use a different passphrase for every important account and save it in a password manager. Generating one
           here does not save it anywhere — if you close the tab without copying it, it is gone.
         </p>
@@ -397,7 +397,7 @@ export default function PasswordStrengthChecker() {
             ["Sequences and repeats", "Patterns such as “abc”, “qwerty”, “111”, and repeated chunks shrink the search dramatically."],
           ].map(([title, detail], index) => (
             <li key={title} className="flex gap-3">
-              <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#2563EB] to-violet-500 text-xs font-black text-white">
+              <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#2563EB] to-violet-600 text-[13px] font-black text-white">
                 {index + 1}
               </span>
               <span><strong className="text-[#111827]">{title}.</strong> {detail}</span>
