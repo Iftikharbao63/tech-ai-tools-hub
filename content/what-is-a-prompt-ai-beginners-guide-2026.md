@@ -5,6 +5,7 @@ image: "/images/what-is-a-prompt-ai-beginners-guide-2026.jpg"
 description: "Learn what an AI prompt is and how to write clear prompts with task, context, format, and examples for better answers from ChatGPT, Gemini, and Claude."
 category: "AI Tools"
 date: "2026-12-15"
+updated: "2026-12-15"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
 excerpt: "A prompt is simply what you type to an AI tool. This beginner's guide shows how adding a clear task, context, format, and examples turns vague replies into useful answers."
@@ -94,6 +95,8 @@ AI tools can produce confident-sounding mistakes, so verify important facts, dat
 ## A Simple Prompt Checklist
 
 Before sending an important request, check: Is the task clear? Have I given context and audience, format and length, and any limits? Would an example help? If the reply misses the mark, adjust one thing at a time so you can see what helped. Prompting is a learnable skill, and small improvements add up quickly in any AI tool.
+
+As your prompts get longer, it helps to know how much text you are actually sending. Our free [AI Token Counter](/tools/ai-token-counter) estimates the token count of any prompt, checks it against common context windows, and works out the API cost — all in your browser.
 
 ## Frequently Asked Questions
 

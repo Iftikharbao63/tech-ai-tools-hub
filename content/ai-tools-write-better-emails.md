@@ -99,6 +99,8 @@ If you are sending similar emails to several people, resist the urge to copy and
 
 If you are still choosing an assistant for writing tasks, compare [ChatGPT, Claude and Gemini side by side](/blog/chatgpt-vs-claude-vs-gemini-2026) and [the best free AI writing tools for students](/blog/best-free-ai-writing-tools-students-2026).
 
+Before you send, check the length: shorter emails get read. Paste your draft into our free [Word Counter](/tools/word-counter) to count words and characters and spot words you have repeated too often.
+
 ## Sources & Further Reading
 
 - Gmail Help — Help me write in Gmail

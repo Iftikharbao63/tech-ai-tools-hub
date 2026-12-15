@@ -100,6 +100,8 @@ These help only when devices support them and signal is strong. Upgrade if your 
 - Add an extender for one or two dead zones, mesh for whole-home coverage.
 - Replace the router if unsupported or still not meeting your needs.
 
+One last convenience tip: instead of reading your Wi-Fi password aloud to every guest, turn it into a scannable code with our free [QR Code Generator](/tools/qr-code-generator) — it builds the Wi-Fi QR code entirely in your browser, so your password is never uploaded anywhere.
+
 ## Frequently Asked Questions
 
 ### Why is Wi-Fi fast in one room and slow in another?

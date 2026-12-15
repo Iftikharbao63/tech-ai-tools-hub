@@ -165,6 +165,8 @@ This comparison is based on publicly available feature and pricing information f
 
 Want AI-generated images as well as edits? See [our comparison of free AI image generators](/blog/ai-image-generators-compared-free-tools-that-work) and [the best free video editing software](/blog/best-free-video-editing-software-2026).
 
+Once your edit looks right, shrink the file before sharing it — large photos are slow to send and upload. Our free [Image Compressor](/tools/image-compressor) reduces quality, width, and format in your browser, with no upload.
+
 ## Sources & Further Reading
 
 - Canva — Photo editor: [https://www.canva.com](https://www.canva.com)
