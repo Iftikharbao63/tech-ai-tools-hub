@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Script from "next/script";
 import {
   CATEGORIES,
   SITE_NAME,
@@ -8,6 +9,7 @@ import {
   type Article,
 } from "@/lib/articles";
 import { ArticleCard } from "@/components/ArticleCard";
+import { LAB_TOOLS, searchItems } from "@/lib/search";
 
 export const metadata: Metadata = {
   title: "Blog — All Articles",
@@ -81,9 +83,8 @@ function blogHref(filters: Filters, page = 1): string {
 
 /**
  * Word-based search: every word in the query must appear somewhere in the
- * article's title, excerpt, description, category or body text. (Frontmatter
- * tags are not exposed on the Article type, so body text is searched instead —
- * tag terms almost always appear in the article itself.)
+ * article's title, excerpt, description, category, tags or body text.
+ * AND-term semantics with body fallback (tags only add matches).
  */
 function matchesQuery(article: Article, terms: string[]): boolean {
   if (terms.length === 0) return true;
@@ -92,11 +93,92 @@ function matchesQuery(article: Article, terms: string[]): boolean {
     article.excerpt,
     article.description,
     article.category,
+    article.tags.join(" "),
     article.content,
   ]
     .join("\n")
     .toLowerCase();
   return terms.every((term) => haystack.includes(term));
+}
+
+/**
+ * Relevance score for search results: title matches outrank tag, category,
+ * excerpt/description, then body-only matches. Used only when a query is
+ * present and the sort is the default (newest); explicit sorts override.
+ */
+function relevanceScore(article: Article, terms: string[]): number {
+  const title = article.title.toLowerCase();
+  const titleWords = title.split(/[^a-z0-9]+/);
+  const tags = article.tags.map((t) => t.toLowerCase());
+  const category = article.category.toLowerCase();
+  const excerpt = `${article.excerpt} ${article.description}`.toLowerCase();
+  let score = 0;
+  for (const term of terms) {
+    if (titleWords.some((w) => w.startsWith(term))) score += 45;
+    else if (title.includes(term)) score += 35;
+    else if (tags.some((t) => t === term)) score += 30;
+    else if (tags.some((t) => t.includes(term))) score += 20;
+    else if (category.includes(term)) score += 15;
+    else if (excerpt.includes(term)) score += 10;
+    else score += 3; // body-only match
+  }
+  return score;
+}
+
+/** True when edit distance <= 1 (for "Did you mean" suggestions). */
+function withinOneEdit(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  let j = 0;
+  let edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      i++;
+      j++;
+    } else {
+      edits++;
+      if (edits > 1) return false;
+      if (a.length > b.length) i++;
+      else if (b.length > a.length) j++;
+      else {
+        i++;
+        j++;
+      }
+    }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
+}
+
+/**
+ * "Did you mean" for zero-result searches: replace a query term with the
+ * closest title/tag word within one edit, but only suggest it when the
+ * corrected query actually returns results.
+ */
+function didYouMean(articles: Article[], terms: string[]): string | null {
+  const vocab = new Set<string>();
+  for (const a of articles) {
+    for (const w of a.title.toLowerCase().split(/[^a-z0-9]+/)) {
+      if (w.length >= 4) vocab.add(w);
+    }
+    for (const t of a.tags) {
+      for (const w of t.toLowerCase().split(/[^a-z0-9]+/)) {
+        if (w.length >= 4) vocab.add(w);
+      }
+    }
+  }
+  for (let idx = 0; idx < terms.length; idx++) {
+    const term = terms[idx];
+    if (term.length < 4 || vocab.has(term)) continue;
+    const candidate = [...vocab].find(
+      (w) => w !== term && withinOneEdit(w, term),
+    );
+    if (!candidate) continue;
+    const corrected = terms.map((t, i) => (i === idx ? candidate : t));
+    if (articles.some((a) => matchesQuery(a, corrected))) {
+      return corrected.join(" ");
+    }
+  }
+  return null;
 }
 
 function sortArticles(articles: Article[], sort: SortKey): Article[] {
@@ -232,10 +314,22 @@ export default async function BlogPage({
     ]),
   );
 
-  const filtered = sortArticles(
-    facetBase.filter((a) => !category || a.category === category),
-    sort,
-  );
+  const matched = facetBase.filter((a) => !category || a.category === category);
+  // Search + default sort → relevance order (newest breaks ties).
+  // Explicit sort choices always override relevance.
+  const filtered =
+    rawQuery && sort === "newest"
+      ? [...matched].sort(
+          (a, b) =>
+            relevanceScore(b, terms) - relevanceScore(a, terms) ||
+            (a.date < b.date ? 1 : a.date > b.date ? -1 : 0),
+        )
+      : sortArticles(matched, sort);
+
+  // Lab tools matching the same search, shown above article results.
+  const toolMatches = rawQuery ? searchItems(LAB_TOOLS, rawQuery, 3) : [];
+  const suggestion =
+    rawQuery && filtered.length === 0 ? didYouMean(all, terms) : null;
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const requestedPage = parseInt(params.page || "1", 10);
@@ -403,16 +497,49 @@ export default async function BlogPage({
           {length ? ` · ${lengthLabel}` : ""}
           {sort !== "newest"
             ? ` · ${SORT_OPTIONS.find((o) => o.value === sort)?.label}`
-            : ""}
+            : rawQuery
+              ? " · best matches first"
+              : ""}
         </span>
       </p>
+
+      {toolMatches.length > 0 && (
+        <section aria-label="Tools matching your search" className="mt-6">
+          <h2 className="font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
+            Tools matching your search
+          </h2>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            {toolMatches.map(({ item }) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group rounded-[1.25rem] bg-[#111827] p-4 ring-1 ring-slate-900/10 transition hover:bg-[#16233f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+              >
+                <span className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-blue-300">
+                  The Lab
+                </span>
+                <span className="font-display mt-1 block text-lg font-black leading-snug text-white group-hover:underline group-hover:decoration-blue-400 group-hover:underline-offset-4">
+                  {item.title}
+                </span>
+                <span className="mt-1 block text-sm leading-relaxed text-slate-300">
+                  {item.excerpt}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {filtered.length > 0 ? (
         <>
           <h2 className="sr-only">Articles</h2>
           <div className="mt-6 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {pageArticles.map((a) => (
-              <ArticleCard key={a.slug} article={a} />
+              <ArticleCard
+                key={a.slug}
+                article={a}
+                highlight={rawQuery || undefined}
+              />
             ))}
           </div>
           {totalPages > 1 && (
@@ -476,6 +603,18 @@ export default async function BlogPage({
             {length ? ` with a reading time of ${lengthLabel}` : ""}. Try a
             different search term, or clear the filters to browse everything.
           </p>
+          {suggestion && (
+            <p className="mt-4 text-base text-slate-600">
+              Did you mean{" "}
+              <Link
+                href={blogHref({ q: suggestion, category: "", sort: "newest", length: "" })}
+                className="font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              >
+                {suggestion}
+              </Link>
+              ?
+            </p>
+          )}
           {suggestions.length > 0 && (
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
@@ -500,6 +639,12 @@ export default async function BlogPage({
           </Link>
         </div>
       )}
+      {/* Escape clears the search (server-rendered page, tiny enhancement) */}
+      <Script id="blog-search-escape" strategy="afterInteractive">
+        {`document.getElementById('blog-search')?.addEventListener('keydown',function(e){if(e.key==='Escape'&&this.value){window.location.href=${JSON.stringify(
+          blogHref({ ...filters, q: "" }),
+        )};}});`}
+      </Script>
     </div>
   );
 }
