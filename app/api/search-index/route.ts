@@ -16,6 +16,9 @@ export function GET() {
     {
       headers: {
         "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
+        // Public, non-sensitive data; nosniff pinned here too so the
+        // route stays safe even if global headers change.
+        "X-Content-Type-Options": "nosniff",
       },
     },
   );
