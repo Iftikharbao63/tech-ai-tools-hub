@@ -36,9 +36,59 @@ export const metadata: Metadata = {
   },
 };
 
+const FAQ = [
+  {
+    question: "Does annual billing always save money?",
+    answer:
+      "Not always. ChatGPT Plus has no annual option, so a year costs the same either way. Claude Pro, Google AI Pro, Perplexity Pro, and Midjourney Basic all discount annual billing — the calculator shows the saving for the period you chose.",
+  },
+  {
+    question: "Why is the total higher than I expected?",
+    answer:
+      "That is the point of the tool. Five subscriptions at around $20 a month each is $100 a month — $1,200 a year. Many people pay for two or three tools that do the same job.",
+  },
+  {
+    question: "Do you include free plans?",
+    answer:
+      "No — free plans cost nothing, so they would not change the total. If a paid plan is not listed here, it is because we could not verify its price from the vendor's own pricing page. Use our ChatGPT vs Claude vs Gemini comparison if you are choosing between the big three first.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "The Lab", item: `${SITE_URL}/tools` },
+    { "@type": "ListItem", position: 3, name: "AI Subscription Cost Calculator", item: `${SITE_URL}/tools/ai-cost-calculator` },
+  ],
+};
+
 export default function AiCostCalculatorPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <p className="flex flex-wrap items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
         <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
         <Link href="/tools" className="rounded transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">The Lab</Link>
