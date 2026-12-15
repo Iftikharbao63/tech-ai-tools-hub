@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SITE_NAME, SITE_URL } from "@/lib/articles";
 
 export const metadata: Metadata = {
@@ -78,12 +79,12 @@ export default function AboutPage() {
         <h2 id="editorial-standards" className="scroll-mt-24">Editorial standards</h2>
         <p>
           Articles are written by the{" "}
-          <a href="/author">Tech &amp; AI Tools Hub Editorial Team</a> and
+          <Link href="/author">Tech &amp; AI Tools Hub Editorial Team</Link> and
           reviewed by a human editor before publication. AI tools may help
           with drafting, but nothing is published on AI output alone. Our
           full standards — how we choose topics, check facts, and correct
           mistakes — are set out in our{" "}
-          <a href="/editorial-policy">Editorial Policy</a>.
+          <Link href="/editorial-policy">Editorial Policy</Link>.
         </p>
         <h2 id="what-we-do-not-do" className="scroll-mt-24">What we do not do</h2>
         <p>
@@ -94,15 +95,15 @@ export default function AboutPage() {
         <h2 id="contact-us" className="scroll-mt-24">Contact us</h2>
         <p>
           Questions, corrections or suggestions for a future guide? Please use
-          our <a href="/contact">contact page</a>. We read every message.
+          our <Link href="/contact">contact page</Link>. We read every message.
         </p>
       </div>
       <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-[#F1F5F9] px-5 py-5 sm:px-6">
         <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">More from Tech &amp; AI Tools Hub</p>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-          <a href="/author" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the author</a>
-          <a href="/editorial-policy" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Editorial Policy</a>
-          <a href="/contact" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Contact us</a>
+          <Link href="/author" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the author</Link>
+          <Link href="/editorial-policy" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Editorial Policy</Link>
+          <Link href="/contact" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Contact us</Link>
         </div>
       </div>
     </div>
