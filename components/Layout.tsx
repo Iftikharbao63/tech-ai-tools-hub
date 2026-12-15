@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { DateLine } from "@/components/DateLine";
@@ -248,7 +248,7 @@ function NavLinks({
               href={item.href}
               aria-current={active ? "page" : undefined}
               onClick={onNavigate}
-              className={`rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-inset transition ${FOCUS_RING} ${
+              className={`inline-flex min-h-9 items-center rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-inset transition ${FOCUS_RING} ${
                 active
                   ? "bg-[#111827] text-white ring-[#111827]"
                   : "bg-white text-slate-700 ring-[#e5e7eb] hover:text-blue-700 hover:ring-blue-300"
@@ -343,6 +343,8 @@ function ShortcutHelp() {
   useEffect(() => {
     if (!open) return;
     closeRef.current?.focus();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -365,7 +367,10 @@ function ShortcutHelp() {
       }
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [open, close]);
 
   if (!open) return null;
@@ -452,14 +457,13 @@ function FloatingBackToTop() {
     <button
       type="button"
       aria-label="Back to top"
-      aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
       onClick={() => {
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
       }}
       className={`fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#111827] text-white shadow-[0_18px_36px_-14px_rgba(17,24,39,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1f2937] print:hidden ${FOCUS_RING} ${
-        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
+        visible ? "visible translate-y-0 opacity-100" : "invisible pointer-events-none translate-y-3 opacity-0"
       }`}
     >
       <svg
@@ -494,6 +498,29 @@ export function Header({ articleCount }: { articleCount: number }) {
   const [scrolled, setScrolled] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
+  /* Height of the EXPANDED header, reserved by the in-flow spacer below
+     so condensing the fixed header never shifts page content (CLS). */
+  const [spacerHeight, setSpacerHeight] = useState<number | null>(null);
+
+  const measureHeader = useCallback(() => {
+    const el = headerRef.current;
+    /* Only the expanded, menu-closed header defines the reserved height. */
+    if (!el || open || window.scrollY > 24) return;
+    setSpacerHeight(el.offsetHeight);
+  }, [open]);
+
+  useLayoutEffect(() => {
+    measureHeader();
+  }, [measureHeader, open]);
+
+  useEffect(() => {
+    window.addEventListener("resize", measureHeader);
+    document.fonts?.ready.then(measureHeader).catch(() => {});
+    return () => window.removeEventListener("resize", measureHeader);
+  }, [measureHeader]);
 
   /* Give the page's <main> a stable id so the skip link has a target. */
   useEffect(() => {
@@ -515,8 +542,13 @@ export function Header({ articleCount }: { articleCount: number }) {
     if (!open && !searchOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setOpen(false);
-        setSearchOpen(false);
+        if (searchOpen) {
+          setSearchOpen(false);
+          searchButtonRef.current?.focus();
+        } else if (open) {
+          setOpen(false);
+          menuButtonRef.current?.focus();
+        }
       }
     };
     document.addEventListener("keydown", onKey);
@@ -556,9 +588,17 @@ export function Header({ articleCount }: { articleCount: number }) {
     <a href="#main-content" className="skip-link">
       Skip to main content
     </a>
-    <header
+    {/* In-flow spacer reserving the expanded header height: the header
+        itself is fixed, so condensing it on scroll moves nothing. */}
+    <div
       id="top"
-      className={`sticky top-0 z-40 bg-[#fafbfd]/90 backdrop-blur-xl transition-shadow duration-500 ${
+      aria-hidden="true"
+      style={spacerHeight ? { height: spacerHeight } : undefined}
+      className="h-[7.75rem] print:hidden sm:h-[8.75rem] lg:h-[11.75rem]"
+    />
+    <header
+      ref={headerRef}
+      className={`fixed inset-x-0 top-0 z-40 bg-[#fafbfd]/90 backdrop-blur-xl transition-shadow duration-500 print:hidden ${
         scrolled
           ? "shadow-[0_18px_40px_-24px_rgba(17,24,39,0.45)]"
           : "shadow-none"
@@ -636,13 +676,14 @@ export function Header({ articleCount }: { articleCount: number }) {
             }}
           >
             <button
+              ref={searchButtonRef}
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
               aria-expanded={searchOpen}
               aria-haspopup="true"
               aria-controls="search-suggestions"
               aria-label="Search articles — show suggested searches (or press / )"
-              className={`flex items-center gap-2.5 rounded-full border border-[#e5e7eb] bg-white py-2 pl-4 pr-2 text-sm font-semibold text-slate-600 shadow-[0_1px_3px_rgba(17,24,39,0.06)] transition-all duration-300 hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 hover:shadow-[0_10px_24px_-12px_rgba(37,99,235,0.55)] ${FOCUS_RING}`}
+              className={`flex min-h-10 items-center gap-2.5 rounded-full border border-[#e5e7eb] bg-white py-2 pl-4 pr-2 text-sm font-semibold text-slate-600 shadow-[0_1px_3px_rgba(17,24,39,0.06)] transition-all duration-300 hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 hover:shadow-[0_10px_24px_-12px_rgba(37,99,235,0.55)] ${FOCUS_RING}`}
             >
               <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.8" />
@@ -703,7 +744,7 @@ export function Header({ articleCount }: { articleCount: number }) {
             onClick={() => window.dispatchEvent(new Event("open-shortcut-help"))}
             aria-label="Keyboard shortcuts (press ? )"
             aria-haspopup="dialog"
-            className={`hidden h-9 w-9 items-center justify-center rounded-full border border-[#e5e7eb] bg-white font-mono text-base font-bold text-slate-600 shadow-[0_1px_3px_rgba(17,24,39,0.06)] transition-all duration-300 hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 md:flex ${FOCUS_RING}`}
+            className={`hidden h-10 w-10 items-center justify-center rounded-full border border-[#e5e7eb] bg-white font-mono text-base font-bold text-slate-600 shadow-[0_1px_3px_rgba(17,24,39,0.06)] transition-all duration-300 hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 md:flex ${FOCUS_RING}`}
           >
             ?
           </button>
@@ -722,6 +763,7 @@ export function Header({ articleCount }: { articleCount: number }) {
 
           {/* Mobile menu button */}
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
@@ -773,7 +815,7 @@ export function Header({ articleCount }: { articleCount: number }) {
           id="main-nav"
           aria-label="Mobile navigation"
           aria-hidden={!open}
-          className="min-h-0 bg-white/95 shadow-[0_24px_40px_-24px_rgba(17,24,39,0.35)] backdrop-blur-xl"
+          className="max-h-[calc(100dvh-7rem)] min-h-0 overflow-y-auto overscroll-contain bg-white/95 shadow-[0_24px_40px_-24px_rgba(17,24,39,0.35)] backdrop-blur-xl"
         >
           <div className="mx-auto max-w-6xl px-4 py-5">
             <p className="flex items-center gap-2 px-3 font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-slate-600">
@@ -819,7 +861,7 @@ function FooterHeading({ children }: { children: React.ReactNode }) {
 }
 
 function FooterLinkList({ items }: { items: { href: string; label: string }[] }) {
-  const cls = `group inline-flex items-center gap-1.5 rounded-md py-1 text-slate-300 transition-all duration-300 hover:translate-x-0.5 hover:text-white ${FOCUS_RING_DARK}`;
+  const cls = `group inline-flex min-h-9 items-center gap-1.5 rounded-md py-1.5 text-slate-300 transition-all duration-300 hover:translate-x-0.5 hover:text-white ${FOCUS_RING_DARK}`;
   const arrow = (
     <span
       aria-hidden="true"
@@ -829,7 +871,7 @@ function FooterLinkList({ items }: { items: { href: string; label: string }[] })
     </span>
   );
   return (
-    <ul className="mt-4 space-y-1 text-sm">
+    <ul className="mt-4 space-y-0.5 text-sm">
       {items.map((item) => (
         <li key={item.href + item.label}>
           {item.href.endsWith(".xml") ? (
@@ -1003,7 +1045,7 @@ export function Footer({ articleCount }: { articleCount: number }) {
               type="button"
               onClick={() => window.dispatchEvent(new Event("open-shortcut-help"))}
               aria-haspopup="dialog"
-              className={`inline-flex items-center gap-1.5 rounded-full bg-white/5 px-4 py-2 font-semibold text-slate-300 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white ${FOCUS_RING_DARK}`}
+              className={`inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/5 px-4 py-2 font-semibold text-slate-300 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white ${FOCUS_RING_DARK}`}
             >
               Shortcuts
               <kbd
@@ -1015,7 +1057,7 @@ export function Footer({ articleCount }: { articleCount: number }) {
             </button>
             <a
               href="#top"
-              className={`inline-flex items-center gap-1.5 rounded-full bg-white/5 px-4 py-2 font-semibold text-slate-300 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white ${FOCUS_RING_DARK}`}
+              className={`inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/5 px-4 py-2 font-semibold text-slate-300 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white ${FOCUS_RING_DARK}`}
             >
               Back to top <span aria-hidden="true">↑</span>
             </a>

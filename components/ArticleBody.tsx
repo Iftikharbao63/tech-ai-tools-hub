@@ -52,6 +52,18 @@ export function ArticleBody({
   const [dark, setDark] = useState(false);
   const [textSize, setTextSize] = useState<TextSize>("default");
   const [saved, setSaved] = useState(false);
+  const toolbarRef = useRef<HTMLDivElement>(null);
+
+  /* Extend dark reading mode to the panels around the article body
+     (contents, key takeaways, share, prev/next, related) by scoping a
+     class on the article container; styles live in globals.css. */
+  useEffect(() => {
+    const container =
+      toolbarRef.current?.closest("main")?.querySelector(":scope > div") ??
+      null;
+    container?.classList.toggle("reading-dark-scope", dark);
+    return () => container?.classList.remove("reading-dark-scope");
+  }, [dark]);
 
   useEffect(() => {
     try {
@@ -140,7 +152,7 @@ export function ArticleBody({
       {progress > 2 && progress < 98 && (
         <p
           aria-hidden="true"
-          className="fixed bottom-5 right-5 z-50 rounded-full bg-[#111827]/90 px-3.5 py-1.5 font-mono text-[13px] font-bold tracking-wide text-white shadow-[0_12px_28px_-10px_rgb(17_24_39/0.6)] ring-1 ring-white/15 backdrop-blur print:hidden"
+          className="fixed bottom-5 left-5 z-50 rounded-full bg-[#111827]/90 px-3.5 py-1.5 font-mono text-[13px] font-bold tracking-wide text-white shadow-[0_12px_28px_-10px_rgb(17_24_39/0.6)] ring-1 ring-white/15 backdrop-blur print:hidden"
         >
           {Math.round(progress)}% · about{" "}
           {Math.max(1, Math.ceil(readingTime * (1 - progress / 100)))} min
@@ -149,9 +161,12 @@ export function ArticleBody({
       )}
 
       <style>{`
-        /* Reading system — synced with app/globals.css; this layer adds
-           the drop cap, opening paragraph and dark reading mode. */
-        .article-body { font-size: calc(1.075rem * var(--reading-scale, 1)); max-width: 70ch; margin-inline: auto; }
+        /* Reading-system deltas only. Base article typography lives in
+           app/globals.css (single source of truth); this layer adds the
+           text-size scale, drop cap, opening paragraph and dark mode. */
+        .article-body { font-size: calc(1.075rem * var(--reading-scale, 1)); }
+        .article-body h2 { font-size: calc(1.75rem * var(--reading-scale, 1)); }
+        .article-body h3 { font-size: calc(1.3rem * var(--reading-scale, 1)); }
         /* The opening paragraph carries a little more presence. */
         .article-body > p:first-child {
           font-size: 1.12em;
@@ -171,106 +186,9 @@ export function ArticleBody({
           background-clip: text;
           color: transparent;
         }
-        .article-body h2 {
-          position: relative;
-          font-size: calc(1.75rem * var(--reading-scale, 1));
-          line-height: 1.25;
-          font-weight: 800;
-          letter-spacing: -0.02em;
-          margin: 3.25rem 0 1rem;
-          padding-top: 2rem;
-          color: #111827;
-          scroll-margin-top: 6.5rem;
-        }
-        .article-body h2::before {
-          content: "";
-          position: absolute;
-          top: 0; left: 0;
-          width: 3rem; height: 3px;
-          border-radius: 999px;
-          background: linear-gradient(90deg, #2563eb, #8b5cf6);
-        }
-        .article-body h2:first-child { padding-top: 0; margin-top: 0; }
-        .article-body h2:first-child::before { content: none; }
-        .article-body h3 {
-          font-size: calc(1.3rem * var(--reading-scale, 1));
-          line-height: 1.35;
-          font-weight: 700;
-          letter-spacing: -0.01em;
-          margin: 2.5rem 0 0.75rem;
-          padding-left: 0.9rem;
-          border-left: 3px solid #dbeafe;
-          color: #111827;
-          scroll-margin-top: 6.5rem;
-        }
-        .article-body p { margin: 0 0 1.35rem; line-height: 1.85; color: #334155; }
-        .article-body ul, .article-body ol { margin: 0 0 1.35rem 1.35rem; line-height: 1.8; color: #334155; }
-        .article-body li { margin-bottom: 0.5rem; padding-left: 0.2rem; }
-        .article-body li::marker { color: #2563eb; font-weight: 700; }
-        .article-body strong { color: #111827; font-weight: 700; }
-        .article-body a {
-          color: #2563eb;
-          text-decoration: underline;
-          text-decoration-color: #93c5fd;
-          text-decoration-thickness: 1px;
-          text-underline-offset: 3px;
-          transition: color 0.15s ease, text-decoration-color 0.15s ease;
-        }
-        .article-body a:hover { color: #1d4ed8; text-decoration-color: #2563eb; }
-        .article-body a:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; border-radius: 2px; }
-        .article-body code {
-          font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-          background-color: #f1f5f9;
-          border: 1px solid #e2e8f0;
-          border-radius: 0.375rem;
-          padding: 0.1em 0.35em;
-          font-size: 0.875em;
-          color: #111827;
-          overflow-wrap: break-word;
-        }
-        .article-body pre {
-          margin: 1.75rem 0; padding: 1.15rem 1.25rem;
-          overflow-x: auto; border-radius: 1rem;
-          background: #111827; color: #e2e8f0;
-          font-size: 0.9rem; line-height: 1.7;
-        }
-        .article-body pre code { background: transparent; border: 0; padding: 0; color: inherit; font-size: inherit; }
-        .article-body img { max-width: 100%; height: auto; border-radius: 1rem; border: 1px solid #e2e8f0; }
-        .article-body figure { margin: 2rem 0; }
-        .article-body figcaption { margin-top: 0.75rem; font-size: 0.85rem; line-height: 1.6; color: #64748b; text-align: center; }
-        .article-body blockquote {
-          margin: 2rem 0;
-          padding: 1.25rem 1.5rem;
-          border-left: 3px solid #2563eb;
-          border-radius: 0 1rem 1rem 0;
-          background: linear-gradient(90deg, rgb(37 99 235 / 0.07), rgb(139 92 246 / 0.04) 60%, transparent);
-          color: #334155;
-          font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-          font-size: 1.12em; font-style: italic; line-height: 1.7;
-        }
-        .article-body blockquote p { margin-bottom: 0; color: inherit; }
-        .article-body hr {
-          position: relative; height: 1px; margin: 2.75rem auto; border: 0;
-          background: linear-gradient(90deg, transparent, #cbd5e1 25%, #cbd5e1 75%, transparent);
-          overflow: visible;
-        }
-        .article-body hr::after {
-          content: ""; position: absolute; top: 50%; left: 50%;
-          width: 7px; height: 7px; background: #2563eb;
-          transform: translate(-50%, -50%) rotate(45deg);
-        }
-        .article-body .table-wrap { margin: 1.75rem 0; border-radius: 1rem; box-shadow: 0 1px 2px rgb(17 24 39 / 0.05), 0 10px 30px -18px rgb(17 24 39 / 0.22); }
-        .article-body table { font-size: 1rem; line-height: 1.6; }
-        .article-body thead th {
-          position: sticky; top: 0; z-index: 1;
-          font-size: 0.8125rem; font-weight: 800;
-          letter-spacing: 0.06em; text-transform: uppercase;
-        }
-        .article-body tbody tr { transition: background-color 0.15s ease; }
-        .article-body tbody tr:hover td { background-color: #f8fafc; }
-        .article-body tbody tr:last-child td { border-bottom: 0; }
 
-        /* Dark reading mode (scoped to the article body only). */
+        /* Dark reading mode (article body; surrounding panels are
+           restyled via .reading-dark-scope in globals.css). */
         .reading-dark {
           background:
             radial-gradient(36rem 16rem at 15% 0%, rgb(37 99 235 / 0.14), transparent 65%),
@@ -289,6 +207,7 @@ export function ArticleBody({
         .reading-dark .article-body h3 { border-left-color: #1e3a5f; }
         .reading-dark .article-body p,
         .reading-dark .article-body li { color: #cbd5e1; }
+        .reading-dark .article-body li::marker { color: #93c5fd; }
         .reading-dark .article-body strong { color: #f8fafc; }
         .reading-dark .article-body a { color: #93c5fd; text-decoration-color: #1d4ed8; }
         .reading-dark .article-body a:hover { color: #bfdbfe; text-decoration-color: #93c5fd; }
@@ -307,34 +226,28 @@ export function ArticleBody({
         .reading-dark .table-wrap { border-color: #334155; }
         .reading-dark ::selection { background: #1d4ed8; color: #eff6ff; }
 
-        /* Print: clean article only. Site chrome and interactive
-           controls are hidden; dark mode prints as plain ink on white. */
+        /* Print: dark mode prints as plain ink on white. (Site chrome
+           and interactive controls are hidden globally in globals.css.) */
         @media print {
-          header.sticky, footer { display: none !important; }
           .reading-dark { background: #fff !important; box-shadow: none !important; }
-          .article-body { max-width: none; font-size: 11pt; }
-          .article-body p, .article-body li, .article-body strong,
-          .article-body h2, .article-body h3,
           .reading-dark .article-body p, .reading-dark .article-body li,
           .reading-dark .article-body strong,
           .reading-dark .article-body h2, .reading-dark .article-body h3,
           .reading-dark .article-body > p:first-child { color: #111827 !important; }
-          .article-body a { color: #1d4ed8 !important; }
-          .article-body h2, .article-body h3 { break-after: avoid; }
-          .article-body blockquote, .article-body pre, .article-body img { break-inside: avoid; }
-          .article-body pre { background: #f1f5f9 !important; color: #111827 !important; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .article-body a { transition: none; }
+          .reading-dark .article-body a { color: #1d4ed8 !important; }
+          .reading-dark .article-body pre { background: #f1f5f9 !important; color: #111827 !important; }
+          .reading-dark .article-body th, .reading-dark .article-body td {
+            background: #fff !important; color: #111827 !important; border-color: #cbd5e1 !important;
+          }
         }
       `}</style>
 
       {/* Reading toolbar: text size, bookmark, dark mode. */}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-3 print:hidden">
+      <div ref={toolbarRef} className="reading-toolbar mt-8 flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div
           role="group"
           aria-label="Text size"
-          className="inline-flex items-center overflow-hidden rounded-full border border-slate-200 bg-white/90 shadow-sm backdrop-blur"
+          className={`inline-flex items-center overflow-hidden rounded-full border shadow-sm backdrop-blur ${dark ? "border-slate-700 bg-[#111827]" : "border-slate-200 bg-white/90"}`}
         >
           {(
             [
@@ -349,7 +262,7 @@ export function ArticleBody({
               onClick={() => chooseTextSize(size)}
               aria-pressed={textSize === size}
               aria-label={aria}
-              className={`min-h-9 px-3.5 py-1.5 font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 motion-reduce:transition-none ${
+              className={`min-h-10 px-3.5 py-1.5 font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 motion-reduce:transition-none ${
                 size === "small"
                   ? "text-[13px]"
                   : size === "large"
@@ -357,8 +270,12 @@ export function ArticleBody({
                     : "text-sm"
               } ${
                 textSize === size
-                  ? "bg-[#111827] text-white"
-                  : "text-slate-600 hover:bg-blue-50 hover:text-blue-700"
+                  ? dark
+                    ? "bg-blue-600 text-white"
+                    : "bg-[#111827] text-white"
+                  : dark
+                    ? "text-slate-300 hover:bg-slate-800 hover:text-white"
+                    : "text-slate-600 hover:bg-blue-50 hover:text-blue-700"
               }`}
             >
               {label}
@@ -375,10 +292,12 @@ export function ArticleBody({
                 ? "Remove this article from your saved list on this device"
                 : "Save this article on this device to read later"
             }
-            className={`inline-flex min-h-9 items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] font-bold shadow-sm backdrop-blur transition hover:-translate-y-px hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 motion-reduce:transform-none ${
+            className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] font-bold shadow-sm backdrop-blur transition hover:-translate-y-px hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 motion-reduce:transform-none ${
               saved
                 ? "border-blue-600 bg-blue-600 text-white hover:bg-blue-700"
-                : "border-slate-200 bg-white/90 text-slate-700 hover:border-blue-300 hover:text-blue-700"
+                : dark
+                  ? "border-slate-700 bg-[#111827] text-slate-200 hover:border-blue-400 hover:text-blue-200"
+                  : "border-slate-200 bg-white/90 text-slate-700 hover:border-blue-300 hover:text-blue-700"
             }`}
           >
             <svg
@@ -399,7 +318,7 @@ export function ArticleBody({
           type="button"
           onClick={toggleDark}
           aria-pressed={dark}
-          className="inline-flex min-h-9 items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3.5 py-1.5 text-[13px] font-bold text-slate-700 shadow-sm backdrop-blur transition hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 motion-reduce:transform-none"
+          className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] font-bold shadow-sm backdrop-blur transition hover:-translate-y-px hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 motion-reduce:transform-none ${dark ? "border-slate-700 bg-[#111827] text-slate-200 hover:border-blue-400 hover:text-blue-200" : "border-slate-200 bg-white/90 text-slate-700 hover:border-blue-300 hover:text-blue-700"}`}
         >
           {dark ? (
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-3.5 w-3.5 text-amber-600" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -471,7 +390,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
   return (
     <nav
       aria-label="Table of contents"
-      className="mt-10 overflow-hidden rounded-3xl border border-slate-200/90 bg-gradient-to-b from-white to-slate-50/70 shadow-card print:hidden"
+      className="article-toc mt-10 overflow-hidden rounded-3xl border border-slate-200/90 bg-gradient-to-b from-white to-slate-50/70 shadow-card print:hidden"
     >
       <span aria-hidden="true" className="signal-stripe block h-[3px]" />
       <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
@@ -576,7 +495,7 @@ export function ShareBar({ url, title }: { url: string; title: string }) {
     "inline-flex min-h-10 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 motion-reduce:transform-none";
 
   return (
-    <div className="mt-12 border-t border-slate-200 pt-8 print:hidden">
+    <div className="share-bar mt-12 border-t border-slate-200 pt-8 print:hidden">
       <p className="flex items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.2em] text-[#111827]">
         <span aria-hidden="true" className="inline-block h-2 w-2 bg-blue-600" />
         Share this article

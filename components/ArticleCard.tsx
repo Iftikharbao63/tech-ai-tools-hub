@@ -13,14 +13,15 @@ export function ArticleCard({ article }: { article: Article }) {
       {image ? (
         <Link
           href={`/blog/${article.slug}`}
-          aria-label={article.title}
+          tabIndex={-1}
+          aria-hidden="true"
           className="relative block overflow-hidden focus:outline-none"
         >
           <img
             src={image}
-            alt={article.title}
+            alt=""
             width={1200}
-            height={630}
+            height={675}
             loading="lazy"
             decoding="async"
             className="aspect-[16/9] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transform-none"
@@ -37,7 +38,7 @@ export function ArticleCard({ article }: { article: Article }) {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(24rem_12rem_at_85%_0%,rgb(37_99_235/0.35),transparent_65%),radial-gradient(18rem_10rem_at_10%_100%,rgb(139_92_246/0.3),transparent_65%)]"
           />
-          <span className="relative rounded-full bg-white/90 px-2.5 py-1 text-[13px] font-bold text-blue-700">
+          <span className="relative inline-flex min-h-9 items-center rounded-full bg-white/90 px-3 py-1.5 text-[13px] font-bold text-blue-700">
             {article.category}
           </span>
         </div>
@@ -46,7 +47,7 @@ export function ArticleCard({ article }: { article: Article }) {
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
           <Link
             href={`/blog?category=${encodeURIComponent(article.category)}`}
-            className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-extrabold uppercase tracking-[0.08em] text-blue-700 ring-1 ring-inset ring-blue-100 transition hover:bg-blue-100 hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            className="inline-flex min-h-9 items-center rounded-full bg-blue-50 px-3 py-1.5 text-[13px] font-extrabold uppercase tracking-[0.08em] text-blue-700 ring-1 ring-inset ring-blue-100 transition hover:bg-blue-100 hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             {article.category}
           </Link>

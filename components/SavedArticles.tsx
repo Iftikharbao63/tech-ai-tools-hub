@@ -56,7 +56,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
 
   if (saved === null) {
     return (
-      <p className="mt-10 text-sm text-slate-500" aria-live="polite">
+      <p className="mt-10 text-sm text-slate-600" aria-live="polite">
         Loading your saved articles…
       </p>
     );
@@ -91,7 +91,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
         </p>
         <Link
           href="/blog"
-          className="mt-5 inline-flex rounded-full bg-[#2563EB] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+          className="mt-5 inline-flex min-h-11 items-center rounded-full bg-[#2563EB] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
         >
           Browse all articles
         </Link>
@@ -104,14 +104,14 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
   return (
     <>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-slate-500" aria-live="polite">
+        <p className="text-sm font-medium text-slate-600" aria-live="polite">
           {items.length} saved {items.length === 1 ? "article" : "articles"} ·{" "}
           {totalMinutes} min of reading
         </p>
         <button
           type="button"
           onClick={clearAll}
-          className="rounded-full border border-[#E5E7EB] bg-white px-4 py-1.5 text-sm font-semibold text-slate-600 transition hover:border-red-200 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+          className="inline-flex min-h-10 items-center rounded-full border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-red-200 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
         >
           Clear all
         </button>
@@ -126,14 +126,15 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
             {article.image ? (
               <Link
                 href={`/blog/${article.slug}`}
-                aria-label={article.title}
+                tabIndex={-1}
+                aria-hidden="true"
                 className="relative block overflow-hidden focus:outline-none"
               >
                 <img
                   src={article.image}
-                  alt={article.title}
+                  alt=""
                   width={1200}
-                  height={630}
+                  height={675}
                   loading="lazy"
                   decoding="async"
                   className="aspect-[16/9] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transform-none"
@@ -142,23 +143,23 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
             ) : null}
             <div className="flex flex-1 flex-col p-5 sm:p-6">
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.08em] text-blue-700 ring-1 ring-inset ring-blue-100">
+                <span className="inline-flex min-h-9 items-center rounded-full bg-blue-50 px-3 py-1.5 text-[13px] font-extrabold uppercase tracking-[0.08em] text-blue-700 ring-1 ring-inset ring-blue-100">
                   {article.category}
                 </span>
-                <span className="text-xs text-slate-500">
+                <span className="text-[13px] font-semibold text-slate-600">
                   {article.readingTime} min read
                 </span>
               </div>
               <h2 className="mt-3 text-lg font-bold leading-snug text-[#111827]">
-                <Link href={`/blog/${article.slug}`} className="hover:text-[#2563EB]">
+                <Link href={`/blog/${article.slug}`} className="rounded transition hover:text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
                   {article.title}
                 </Link>
               </h2>
-              <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">
+              <p className="mt-2 line-clamp-3 text-[0.95rem] leading-[1.65] text-slate-600">
                 {article.description}
               </p>
               <div className="mt-4 flex items-center justify-between gap-3 pt-1">
-                <span className="text-xs text-slate-400">
+                <span className="text-[13px] font-medium text-slate-600">
                   Saved{" "}
                   {new Date(entry.savedAt).toLocaleDateString("en-GB", {
                     day: "numeric",
@@ -170,7 +171,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
                   type="button"
                   onClick={() => remove(article.slug)}
                   aria-label={`Remove ${article.title} from saved articles`}
-                  className="rounded-full border border-[#E5E7EB] px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-red-200 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                  className="inline-flex min-h-10 items-center rounded-full border border-[#E5E7EB] px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-red-200 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
                 >
                   Remove
                 </button>
@@ -179,7 +180,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
           </li>
         ))}
       </ul>
-      <p className="mt-8 text-sm text-slate-500">
+      <p className="mt-8 text-sm leading-relaxed text-slate-600">
         Saved articles are stored only in this browser on this device — they
         are not synced to an account and disappear if you clear site data.
       </p>

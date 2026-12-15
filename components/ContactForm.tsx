@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 
-// The site does not publish a contact email address, so no recipient is
-// set here. When the site owner publishes a contact address, set it below
-// and the form will address the draft to it automatically.
+// Recipient for the mailto draft this form composes. Submitting opens a
+// ready-written draft in the visitor's own email app addressed here;
+// nothing is sent or stored until the visitor sends that email.
 const CONTACT_EMAIL = "iftikharbao63@gmail.com";
 
 const TOPICS = [
@@ -107,7 +107,7 @@ export function ContactForm() {
   }
 
   const inputCls =
-    "w-full rounded-xl border border-[#E5E7EB] bg-[#FAFBFD] px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-[#2563EB] focus:bg-white focus:ring-4 focus:ring-blue-100";
+    "w-full rounded-xl border border-[#E5E7EB] bg-[#FAFBFD] px-4 py-3 text-base text-slate-900 outline-none transition focus:border-[#2563EB] focus:bg-white focus:ring-4 focus:ring-blue-100";
 
   return (
     <form onSubmit={submit} noValidate className="space-y-5">
