@@ -1,0 +1,195 @@
+/**
+ * Shared site search: one lightweight index over articles + Lab tools,
+ * used by the header search, homepage search, and blog search helpers.
+ * Everything runs in the browser; recent searches stay in localStorage.
+ */
+
+export type SearchItem = {
+  kind: "article" | "tool";
+  title: string;
+  href: string;
+  /** Category for articles, "The Lab" for tools. */
+  group: string;
+  excerpt: string;
+  tags: string[];
+};
+
+export const LAB_TOOLS: SearchItem[] = [
+  { kind: "tool", title: "AI Subscription Cost Calculator", href: "/tools/ai-cost-calculator", group: "The Lab", excerpt: "What do my AI subscriptions really add up to?", tags: ["chatgpt", "claude", "cost", "price", "subscription", "calculator"] },
+  { kind: "tool", title: "Password Strength Checker", href: "/tools/password-strength", group: "The Lab", excerpt: "Would my password survive a real attack?", tags: ["password", "security", "passphrase", "generator", "strength"] },
+  { kind: "tool", title: "Reading Time Calculator", href: "/tools/reading-time", group: "The Lab", excerpt: "How long will this actually take to read?", tags: ["reading", "speaking", "words", "time", "readability"] },
+  { kind: "tool", title: "Image Compressor", href: "/tools/image-compressor", group: "The Lab", excerpt: "How small can this image get?", tags: ["image", "compress", "photo", "resize", "jpg", "png", "webp"] },
+  { kind: "tool", title: "Word Counter", href: "/tools/word-counter", group: "The Lab", excerpt: "How many words is that, exactly?", tags: ["words", "characters", "count", "keyword", "density", "essay"] },
+  { kind: "tool", title: "QR Code Generator", href: "/tools/qr-code-generator", group: "The Lab", excerpt: "Turn a link or Wi-Fi details into a scannable code.", tags: ["qr", "code", "wifi", "scan", "generator"] },
+  { kind: "tool", title: "JSON Formatter & Validator", href: "/tools/json-formatter", group: "The Lab", excerpt: "Is this JSON valid, and can I read it?", tags: ["json", "format", "validate", "minify", "developer"] },
+  { kind: "tool", title: "Color Contrast Checker", href: "/tools/color-contrast-checker", group: "The Lab", excerpt: "Can everyone actually read this text?", tags: ["color", "colour", "contrast", "wcag", "accessibility", "hex"] },
+  { kind: "tool", title: "Percentage Calculator", href: "/tools/percentage-calculator", group: "The Lab", excerpt: "Percentages without the headache.", tags: ["percentage", "percent", "discount", "tip", "calculator", "maths"] },
+  { kind: "tool", title: "AI Token Counter", href: "/tools/ai-token-counter", group: "The Lab", excerpt: "How many tokens is this prompt?", tags: ["token", "ai", "prompt", "api", "cost", "context"] },
+];
+
+type ArticleLike = {
+  title: string;
+  slug: string;
+  category: string;
+  excerpt: string;
+  tags: string[];
+};
+
+export function buildSearchIndex(articles: ArticleLike[]): SearchItem[] {
+  const articleItems: SearchItem[] = articles.map((a) => ({
+    kind: "article",
+    title: a.title,
+    href: `/blog/${a.slug}`,
+    group: a.category,
+    excerpt: a.excerpt,
+    tags: a.tags,
+  }));
+  return [...LAB_TOOLS, ...articleItems];
+}
+
+function normalize(s: string): string {
+  return s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+}
+
+/** Small Levenshtein check: true when edit distance <= 1 (for typo tolerance). */
+function withinOneEdit(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  let j = 0;
+  let edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      i++;
+      j++;
+    } else {
+      edits++;
+      if (edits > 1) return false;
+      if (a.length > b.length) i++;
+      else if (b.length > a.length) j++;
+      else {
+        i++;
+        j++;
+      }
+    }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
+}
+
+function termScore(item: SearchItem, term: string): number {
+  const title = normalize(item.title);
+  const group = normalize(item.group);
+  const excerpt = normalize(item.excerpt);
+  const tags = item.tags.map(normalize);
+  if (title === term) return 100;
+  if (title.startsWith(term)) return 60;
+  if (title.split(/[^a-z0-9]+/).some((w) => w.startsWith(term))) return 45;
+  if (title.includes(term)) return 35;
+  if (tags.some((t) => t === term)) return 30;
+  if (tags.some((t) => t.includes(term))) return 20;
+  if (group.includes(term)) return 15;
+  if (excerpt.includes(term)) return 10;
+  // Typo tolerance for longer terms: one edit away from a title/tag word.
+  if (term.length >= 5) {
+    const words = [...title.split(/[^a-z0-9]+/), ...tags];
+    if (words.some((w) => w.length >= 5 && withinOneEdit(w, term))) return 8;
+  }
+  return 0;
+}
+
+export type SearchResult = { item: SearchItem; score: number };
+
+/**
+ * Ranked search: every term must match somewhere (AND semantics, like the
+ * blog search), title matches outrank tag/category/excerpt matches, and
+ * tools get a small boost so "word counter" finds the tool first.
+ */
+export function searchItems(
+  index: SearchItem[],
+  query: string,
+  limit = 8,
+): SearchResult[] {
+  const terms = normalize(query).split(/\s+/).filter(Boolean);
+  if (terms.length === 0) return [];
+  const results: SearchResult[] = [];
+  for (const item of index) {
+    let score = 0;
+    let matched = true;
+    for (const term of terms) {
+      const s = termScore(item, term);
+      if (s === 0) {
+        matched = false;
+        break;
+      }
+      score += s;
+    }
+    if (matched) {
+      if (item.kind === "tool") score += 5;
+      results.push({ item, score });
+    }
+  }
+  return results.sort((a, b) => b.score - a.score).slice(0, limit);
+}
+
+/** Split text into parts, flagging the ones matching any query term. */
+export function highlightParts(
+  text: string,
+  query: string,
+): { text: string; match: boolean }[] {
+  const terms = normalize(query).split(/\s+/).filter((t) => t.length >= 2);
+  if (terms.length === 0) return [{ text, match: false }];
+  const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  const pattern = new RegExp(`(${escaped})`, "gi");
+  const tester = new RegExp(`^(${escaped})$`, "i");
+  return text
+    .split(pattern)
+    .filter((part) => part.length > 0)
+    .map((part) => ({ text: part, match: tester.test(part) }));
+}
+
+/* ---------------- Recent searches (localStorage only) ---------------- */
+
+const RECENT_KEY = "recent-searches";
+const RECENT_MAX = 6;
+
+export function readRecentSearches(): string[] {
+  try {
+    const raw = window.localStorage.getItem(RECENT_KEY);
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed)
+      ? parsed.filter((x): x is string => typeof x === "string").slice(0, RECENT_MAX)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveRecentSearch(query: string): string[] {
+  const q = query.trim();
+  if (!q) return readRecentSearches();
+  const next = [q, ...readRecentSearches().filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, RECENT_MAX);
+  try {
+    window.localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+  } catch {
+    /* storage unavailable — search still works */
+  }
+  return next;
+}
+
+export function clearRecentSearches(): void {
+  try {
+    window.localStorage.removeItem(RECENT_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+export const POPULAR_SEARCHES = [
+  "VPN",
+  "ChatGPT",
+  "password manager",
+  "QR code",
+  "word counter",
+  "two-factor authentication",
+  "free AI tools",
+  "image compressor",
+];
