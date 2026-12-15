@@ -6,7 +6,7 @@ import PasswordStrengthChecker from "@/components/tools/PasswordStrengthChecker"
 export const metadata: Metadata = {
   title: "Password Strength Checker",
   description:
-    "Check how strong a password is, estimate its entropy, and generate a random passphrase. Everything runs only in your browser — nothing is sent, stored, or logged.",
+    "Check how strong a password is, estimate its entropy, and generate a random passphrase. Everything runs in your browser — nothing is sent, stored, or logged.",
   alternates: { canonical: `${SITE_URL}/tools/password-strength` },
   openGraph: {
     title: `Password Strength Checker | ${SITE_NAME}`,
@@ -14,6 +14,25 @@ export const metadata: Metadata = {
       "Check a password's strength with an honest checklist. It never leaves your browser — nothing is sent, stored, or logged.",
     url: `${SITE_URL}/tools/password-strength`,
     type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Password Strength Checker | ${SITE_NAME}`,
+    description: "Check a password's strength with an honest checklist. It never leaves your browser — nothing is sent, stored, or logged.",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
   },
 };
 
