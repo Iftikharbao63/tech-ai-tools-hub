@@ -23,8 +23,8 @@ import { NewsletterForm } from "@/components/NewsletterForm";
 function Kicker({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
     <p
-      className={`flex items-center gap-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.22em] ${
-        dark ? "text-blue-300" : "text-blue-600"
+      className={`flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.22em] ${
+        dark ? "text-blue-300" : "text-blue-700"
       }`}
     >
       <span
@@ -70,8 +70,8 @@ function SectionHeader({
           <div className="flex items-center gap-3">
             <span
               aria-hidden="true"
-              className={`font-mono text-[11px] font-bold tracking-[0.22em] ${
-                dark ? "text-slate-400" : "text-slate-500"
+              className={`font-mono text-[13px] font-bold tracking-[0.22em] ${
+                dark ? "text-slate-300" : "text-slate-600"
               }`}
             >
               {index}
@@ -87,7 +87,7 @@ function SectionHeader({
             {title}
           </h2>
           {subhead && (
-            <p className={`mt-3 max-w-xl text-base leading-relaxed sm:text-[1.05rem] ${dark ? "text-slate-300" : "text-slate-500"}`}>
+            <p className={`mt-3 max-w-xl text-base leading-relaxed sm:text-[1.05rem] ${dark ? "text-slate-300" : "text-slate-600"}`}>
               {subhead}
             </p>
           )}
@@ -98,7 +98,7 @@ function SectionHeader({
             aria-label={`${linkLabel} — ${eyebrow}`}
             className={`group/link inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-bold ring-1 transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
               dark
-                ? "bg-white/5 text-blue-200 ring-white/20 hover:bg-white/10 hover:text-white focus-visible:ring-offset-[#111827]"
+                ? "bg-white/5 text-blue-200 ring-white/20 hover:bg-white/10 hover:text-white focus-visible:ring-blue-400 focus-visible:ring-offset-[#111827]"
                 : "bg-white text-blue-700 ring-slate-200 hover:-translate-y-0.5 hover:text-blue-800 hover:shadow-[0_10px_24px_-12px_rgba(37,99,235,0.45)] hover:ring-blue-300"
             }`}
           >
@@ -116,7 +116,7 @@ function SectionHeader({
 /** Byline row shared by the spotlight and shortlist entries. */
 function Byline({ article }: { article: Article }) {
   return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-medium text-slate-500">
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-medium text-slate-600">
       <Link
         href={`/blog?category=${encodeURIComponent(article.category)}`}
         className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-100 transition duration-300 hover:bg-blue-100 hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
@@ -160,7 +160,7 @@ function Spotlight({ article, related }: { article: Article; related: Article[] 
         className="pointer-events-none absolute -left-24 top-1/2 -z-10 h-72 w-72 -translate-y-1/2 rounded-full bg-blue-500/10 blur-3xl"
       />
       <div>
-        <p className="inline-flex items-center gap-2.5 rounded-full bg-[#111827] py-1.5 pl-3 pr-4 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-blue-300 shadow-[0_10px_24px_-12px_rgba(17,24,39,0.6)]">
+        <p className="inline-flex items-center gap-2.5 rounded-full bg-[#111827] py-1.5 pl-3 pr-4 font-mono text-xs font-bold uppercase tracking-[0.22em] text-blue-300 shadow-[0_10px_24px_-12px_rgba(17,24,39,0.6)]">
           <span aria-hidden="true" className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-60" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-400" />
@@ -180,7 +180,7 @@ function Spotlight({ article, related }: { article: Article; related: Article[] 
         </p>
         {article.description && article.description !== article.excerpt && (
           <div className="mt-6 max-w-xl rounded-2xl bg-blue-50/70 px-5 py-4 ring-1 ring-blue-100">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-blue-700">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-blue-700">
               Why read this
             </p>
             <p className="mt-1.5 text-[0.95rem] leading-relaxed text-slate-700">
@@ -202,7 +202,7 @@ function Spotlight({ article, related }: { article: Article; related: Article[] 
         </Link>
         {related.length > 0 && (
           <div className="mt-8 max-w-xl">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-slate-600">
               Related reading
             </p>
             <ul className="mt-3 space-y-2.5">
@@ -219,7 +219,7 @@ function Spotlight({ article, related }: { article: Article; related: Article[] 
                     >
                       {a.title}
                     </Link>{" "}
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                    <span className="font-mono text-[13px] font-semibold uppercase tracking-[0.12em] text-slate-600">
                       {a.category} · {a.readingTime} min
                     </span>
                   </span>
@@ -259,7 +259,7 @@ function Spotlight({ article, related }: { article: Article; related: Article[] 
               →
             </span>
           </Link>
-          <figcaption className="mt-3.5 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500">
+          <figcaption className="mt-3.5 flex items-center justify-between gap-4 font-mono text-[13px] uppercase tracking-[0.18em] text-slate-600">
             <span>Fig. 01 — Original illustration</span>
             <span className="hidden sm:inline">Tech &amp; AI Tools Hub</span>
           </figcaption>
@@ -287,13 +287,13 @@ function Shortlist({ articles }: { articles: Article[] }) {
             />
             <div className="flex gap-5 px-3 py-7 transition duration-300 group-hover:translate-x-1 sm:gap-8 sm:px-5 sm:py-8">
               <span
-                className="font-display bg-gradient-to-b from-blue-500 to-violet-400 bg-clip-text text-6xl font-black leading-[0.9] text-transparent opacity-35 transition duration-300 group-hover:opacity-90 sm:text-7xl"
+                className="font-display bg-gradient-to-b from-blue-700 to-violet-600 bg-clip-text text-6xl font-black leading-[0.9] text-transparent opacity-70 transition duration-300 group-hover:opacity-100 sm:text-7xl"
                 aria-hidden="true"
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-blue-600">
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-blue-700">
                   <Link
                     href={`/blog?category=${encodeURIComponent(a.category)}`}
                     aria-label={`More in ${a.category}`}
@@ -313,7 +313,7 @@ function Shortlist({ articles }: { articles: Article[] }) {
                 <p className="mt-2.5 max-w-2xl border-l-2 border-blue-100 pl-4 text-base leading-relaxed text-slate-600">
                   {a.excerpt}
                 </p>
-                <p className="mt-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                <p className="mt-3.5 font-mono text-[13px] font-semibold uppercase tracking-[0.16em] text-slate-600">
                   <time dateTime={a.date}>{formatDate(a.date)}</time>{" "}
                   <span aria-hidden="true" className="mx-1 text-slate-300">·</span> {a.readingTime} min read
                 </p>
@@ -369,7 +369,7 @@ function VersusCard({ article }: { article: Article }) {
           aria-hidden="true"
           className="pointer-events-none absolute -right-10 top-1/2 h-36 w-36 -translate-y-1/2 rounded-full bg-violet-600/25 blur-3xl transition duration-500 group-hover:bg-violet-600/40"
         />
-        <p className="relative mb-5 text-center font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-blue-300/80">
+        <p className="relative mb-5 text-center font-mono text-[11px] font-bold uppercase tracking-[0.3em] text-blue-300">
           Head to head
         </p>
         <div className="relative flex flex-wrap items-center justify-center gap-x-3 gap-y-3">
@@ -377,7 +377,7 @@ function VersusCard({ article }: { article: Article }) {
             <span key={n + i} className="flex items-center gap-3">
               {i > 0 && (
                 <span
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-violet-600 text-xs font-black tracking-widest text-white shadow-[0_0_0_5px_rgba(37,99,235,0.22),0_12px_24px_-8px_rgba(37,99,235,0.8)] transition duration-300 group-hover:scale-110"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-violet-600 text-xs font-black tracking-widest text-white shadow-[0_0_0_5px_rgba(37,99,235,0.22),0_12px_24px_-8px_rgba(37,99,235,0.8)] transition duration-300 group-hover:scale-110"
                   aria-hidden="true"
                 >
                   VS
@@ -391,7 +391,7 @@ function VersusCard({ article }: { article: Article }) {
         </div>
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-blue-600">
+        <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-blue-700">
           <Link
             href={`/blog?category=${encodeURIComponent(article.category)}`}
             aria-label={`More in ${article.category}`}
@@ -412,7 +412,7 @@ function VersusCard({ article }: { article: Article }) {
           {article.excerpt}
         </p>
         <div className="mt-5 flex items-center justify-between gap-4 border-t border-slate-100 pt-4">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+          <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-slate-600">
             <time dateTime={article.date}>{formatDate(article.date)}</time> · {article.readingTime} min read
           </p>
           <Link
@@ -444,7 +444,7 @@ function FreshList({ articles }: { articles: Article[] }) {
           <div className="flex items-center gap-x-5 gap-y-2 px-3 py-5 transition duration-300 group-hover:bg-white group-focus-within:bg-white sm:px-4">
             <time
               dateTime={a.date}
-              className="hidden w-32 shrink-0 font-mono text-[11px] font-bold uppercase leading-relaxed tracking-[0.14em] text-slate-500 sm:block"
+              className="hidden w-32 shrink-0 font-mono text-[13px] font-bold uppercase leading-relaxed tracking-[0.14em] text-slate-600 sm:block"
             >
               {formatDate(a.date)}
             </time>
@@ -461,7 +461,7 @@ function FreshList({ articles }: { articles: Article[] }) {
                   {a.title}
                 </Link>
               </h3>
-              <p className="mt-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 sm:hidden">
+              <p className="mt-1 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-slate-600 sm:hidden">
                 <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.category}
               </p>
             </div>
@@ -472,7 +472,7 @@ function FreshList({ articles }: { articles: Article[] }) {
             >
               {a.category}
             </Link>
-            <span className="shrink-0 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+            <span className="shrink-0 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-slate-600">
               {a.readingTime} min
             </span>
             <span
@@ -552,15 +552,15 @@ function TaskTile({
         >
           {task.glyph}
         </span>
-        <span aria-hidden="true" className="font-mono text-[11px] font-bold tracking-[0.22em] text-slate-300 transition duration-300 group-hover:text-blue-400">
+        <span aria-hidden="true" className="font-mono text-[13px] font-bold tracking-[0.22em] text-slate-500 transition duration-300 group-hover:text-blue-600">
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>
       <h3 className="font-display mt-5 text-[1.4rem] font-black tracking-tight text-[#111827]">
         {task.label}
       </h3>
-      <p className="mt-1.5 text-sm leading-relaxed text-slate-500">{task.blurb}</p>
-      <p className="mt-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-blue-700">
+      <p className="mt-1.5 text-[0.95rem] leading-relaxed text-slate-600">{task.blurb}</p>
+      <p className="mt-3 font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-blue-700">
         {allMatches.length} {allMatches.length === 1 ? "guide" : "guides"} for this job
       </p>
       <ul className="mt-4 flex-1 space-y-3.5 border-t border-slate-100 pt-5">
@@ -574,7 +574,7 @@ function TaskTile({
               >
                 {a.title}
               </Link>{" "}
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+              <span className="font-mono text-[13px] font-semibold uppercase tracking-[0.12em] text-slate-600">
                 {a.readingTime} min
               </span>
             </span>
@@ -622,7 +622,7 @@ function LabExperiment({
         >
           {numeral}
         </span>
-        <span className="rounded-full px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-blue-300 ring-1 ring-blue-400/30">
+        <span className="rounded-full px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-blue-300 ring-1 ring-blue-400/30">
           Experiment
         </span>
       </div>
@@ -634,10 +634,10 @@ function LabExperiment({
           {title}
         </Link>
       </h3>
-      <p className="relative mt-2.5 text-sm italic leading-relaxed text-blue-200/90">
+      <p className="relative mt-2.5 text-[0.95rem] italic leading-relaxed text-blue-200/90">
         {question}
       </p>
-      <p className="relative mt-2.5 text-sm leading-relaxed text-slate-300">
+      <p className="relative mt-2.5 text-[0.95rem] leading-relaxed text-slate-300">
         {blurb}
       </p>
       <Link
@@ -681,7 +681,7 @@ function TopicStrip({ articles }: { articles: Article[] }) {
                   <span className="font-display block text-lg font-black tracking-tight text-[#111827] transition duration-300 group-hover/topic:text-blue-700">
                     {category}
                   </span>
-                  <span className="mt-1 block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                  <span className="mt-1 block font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-slate-600">
                     {inCategory.length} {inCategory.length === 1 ? "guide" : "guides"} · {minutes} min of reading
                   </span>
                 </span>
@@ -767,7 +767,7 @@ export default function HomePage() {
         />
         <div className="relative mx-auto max-w-6xl px-4">
           {/* Dateline */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 py-3.5 font-mono text-[13px] font-semibold uppercase tracking-[0.2em] text-slate-600">
             <DateLine />
             <span>
               {articles.length} in-depth articles{" "}
@@ -779,9 +779,9 @@ export default function HomePage() {
           </div>
           <div className="animate-fade-up py-14 sm:py-20">
             <Kicker>Tech &amp; AI Tools Hub</Kicker>
-            <h1 className="font-display mt-5 max-w-4xl text-[3.4rem] font-black leading-[0.98] tracking-tight text-[#111827] sm:text-7xl lg:text-[5.25rem]">
+            <h1 className="font-display mt-5 max-w-4xl text-[3.4rem] font-black leading-[1.02] tracking-tight text-[#111827] sm:text-7xl lg:text-[5.25rem]">
               AI tools and tech,{" "}
-              <span className="bg-gradient-to-r from-blue-700 via-blue-600 to-violet-600 bg-clip-text italic text-transparent">
+              <span className="bg-gradient-to-r from-blue-700 via-blue-600 to-violet-600 bg-clip-text pr-2 italic text-transparent">
                 explained simply.
               </span>
             </h1>
@@ -796,7 +796,7 @@ export default function HomePage() {
               <label htmlFor="home-search" className="sr-only">
                 Search articles
               </label>
-              <span aria-hidden="true" className="hidden pl-3 text-slate-400 sm:block">
+              <span aria-hidden="true" className="hidden pl-3 text-slate-500 sm:block">
                 <svg width="17" height="17" viewBox="0 0 20 20" fill="none">
                   <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.8" />
                   <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -807,7 +807,7 @@ export default function HomePage() {
                 name="q"
                 type="search"
                 placeholder="Search guides, tools and reviews…"
-                className="min-w-0 flex-1 rounded-full bg-transparent px-4 py-2.5 text-[0.95rem] text-slate-900 outline-none placeholder:text-slate-400 sm:px-1"
+                className="min-w-0 flex-1 rounded-full bg-transparent px-4 py-2.5 text-[0.95rem] text-slate-900 outline-none placeholder:text-slate-500 sm:px-1"
               />
               <button
                 type="submit"
@@ -817,7 +817,7 @@ export default function HomePage() {
               </button>
             </form>
             <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-slate-600">
                 Popular
               </span>
               <Link
@@ -880,11 +880,11 @@ export default function HomePage() {
                   <div className="flex items-center justify-between gap-3">
                     <span
                       aria-hidden="true"
-                      className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-50 font-mono text-[10px] font-bold text-blue-700 ring-1 ring-blue-100 transition duration-300 group-hover/intent:bg-blue-600 group-hover/intent:text-white"
+                      className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-50 font-mono text-[11px] font-bold text-blue-700 ring-1 ring-blue-100 transition duration-300 group-hover/intent:bg-blue-600 group-hover/intent:text-white"
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+                    <span className="font-mono text-[13px] font-bold uppercase tracking-[0.14em] text-slate-600">
                       {count} {count === 1 ? "guide" : "guides"}
                     </span>
                   </div>
@@ -897,10 +897,10 @@ export default function HomePage() {
                       {t.label}
                     </Link>
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-500">{t.blurb}</p>
+                  <p className="mt-1 text-[0.95rem] leading-relaxed text-slate-600">{t.blurb}</p>
                   {start && (
                     <p className="mt-3.5 flex-1 border-t border-slate-100 pt-3.5 text-sm leading-snug">
-                      <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-blue-700">
+                      <span className="font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-blue-700">
                         Start here ·{" "}
                       </span>
                       <Link
@@ -909,7 +909,7 @@ export default function HomePage() {
                       >
                         {start.title}
                       </Link>{" "}
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                      <span className="font-mono text-[13px] font-semibold uppercase tracking-[0.12em] text-slate-600">
                         {start.category} · {start.readingTime} min
                       </span>
                     </p>
@@ -993,7 +993,7 @@ export default function HomePage() {
                 />
                 <span
                   aria-hidden="true"
-                  className="font-display bg-gradient-to-b from-blue-500 to-violet-400 bg-clip-text text-5xl font-black leading-none text-transparent opacity-40 transition duration-300 group-hover:opacity-90"
+                  className="font-display bg-gradient-to-b from-blue-700 to-violet-600 bg-clip-text text-5xl font-black leading-none text-transparent opacity-70 transition duration-300 group-hover:opacity-100"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -1005,10 +1005,10 @@ export default function HomePage() {
                     {a.title}
                   </Link>
                 </h3>
-                <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
+                <p className="mt-2 line-clamp-3 flex-1 text-[0.95rem] leading-relaxed text-slate-600">
                   {a.excerpt}
                 </p>
-                <p className="mt-4 border-t border-slate-100 pt-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                <p className="mt-4 border-t border-slate-100 pt-3.5 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-slate-600">
                   <Link
                     href={`/blog?category=${encodeURIComponent(a.category)}`}
                     aria-label={`More in ${a.category}`}
@@ -1063,7 +1063,7 @@ export default function HomePage() {
             linkLabel="Enter the Lab"
             dark
           />
-          <ol className="mt-10 grid gap-5 sm:grid-cols-3 lg:gap-6">
+          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             <LabExperiment
               numeral="01"
               href="/tools/ai-cost-calculator"
@@ -1127,10 +1127,10 @@ export default function HomePage() {
               </div>
             </div>
             <div className="rounded-3xl bg-white/[0.045] p-6 ring-1 ring-white/10 backdrop-blur-sm sm:p-7">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-blue-300">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-blue-300">
                 This week&apos;s reading
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-slate-300">
                 While the newsletter is on its way, start with our three newest guides.
               </p>
               <ul className="mt-5 space-y-4">
@@ -1149,7 +1149,7 @@ export default function HomePage() {
                       >
                         {a.title}
                       </Link>
-                      <span className="mt-1 block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                      <span className="mt-1 block font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-slate-300">
                         {a.category} · <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.readingTime} min read
                       </span>
                     </span>
