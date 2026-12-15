@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CATEGORIES, SITE_NAME, SITE_URL, formatDate, getAllArticles } from "@/lib/articles";
 
 export const metadata: Metadata = {
@@ -77,7 +78,7 @@ export default function AuthorPage() {
           We cover six areas — AI Tools, Tech Guides, Software &amp; Apps,
           How-To, Reviews and Tech News. What each category includes is
           described on our{" "}
-          <a href="/about#what-we-write-about">About page</a>.
+          <Link href="/about#what-we-write-about">About page</Link>.
         </p>
         <h2 id="how-we-work" className="scroll-mt-24">How we work</h2>
         <p>
@@ -97,16 +98,16 @@ export default function AuthorPage() {
         <p>
           Our full standards — how we choose topics, research articles,
           handle corrections, and stay independent from advertisers — are set
-          out in our <a href="/editorial-policy">Editorial Policy</a>. In
+          out in our <Link href="/editorial-policy">Editorial Policy</Link>. In
           short: we write original content, we do not invent tests, results
           or credentials, and no advertiser influences what we write.
         </p>
         <h2 id="contact-the-team" className="scroll-mt-24">Contact the team</h2>
         <p>
           Questions, corrections or suggestions for a future guide? Please
-          use our <a href="/contact">contact page</a>. We read every message.
+          use our <Link href="/contact">contact page</Link>. We read every message.
           You can also learn more about the site on our{" "}
-          <a href="/about">About page</a>.
+          <Link href="/about">About page</Link>.
         </p>
       </div>
       <section aria-label="Articles by the Editorial Team" className="mt-10">
@@ -130,10 +131,10 @@ export default function AuthorPage() {
               <ul className="mt-3 divide-y divide-slate-100 overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-sm">
                 {inCategory.map((article) => (
                   <li key={article.slug}>
-                    <a href={`/blog/${article.slug}`} className="block px-4 py-3 transition-colors hover:bg-[#FAFBFD]">
+                    <Link href={`/blog/${article.slug}`} className="block px-4 py-3 transition-colors hover:bg-[#FAFBFD]">
                       <span className="block text-sm font-semibold text-[#111827] hover:text-[#2563EB]">{article.title}</span>
                       <span className="mt-0.5 block text-[13px] text-slate-600">{formatDate(article.date)} · {article.readingTime} min read</span>
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -144,9 +145,9 @@ export default function AuthorPage() {
       <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-[#F1F5F9] px-5 py-5 sm:px-6">
         <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">More from Tech &amp; AI Tools Hub</p>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-          <a href="/about" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the site</a>
-          <a href="/editorial-policy" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Editorial Policy</a>
-          <a href="/contact" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Contact us</a>
+          <Link href="/about" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the site</Link>
+          <Link href="/editorial-policy" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Editorial Policy</Link>
+          <Link href="/contact" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Contact us</Link>
         </div>
       </div>
     </div>
