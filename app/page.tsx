@@ -2,6 +2,8 @@ import Link from "next/link";
 import { CATEGORIES, SITE_TAGLINE, formatDate, getAllArticles, resolveFeaturedImage, type Article } from "@/lib/articles";
 import { DateLine } from "@/components/DateLine";
 import { NewsletterForm } from "@/components/NewsletterForm";
+import { SearchBox } from "@/components/SearchBox";
+import { buildSearchIndex } from "@/lib/search";
 
 /**
  * Original editorial concept for an AI tools publication — not a
@@ -512,13 +514,12 @@ function taskMatches(task: (typeof TASKS)[number], articles: Article[]): Article
  * front, and newest wins remaining ties (matches arrive newest-first). */
 /** Count of results the linked /blog?q= search will actually return,
  * using the blog page's exact word-based matching (every query term in
- * title/excerpt/description/category/body; tags are not exposed on the
- * Article type, so the blog search does not use them either). */
+ * title/excerpt/description/category/tags/body). */
 function searchResultCount(query: string, articles: Article[]): number {
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
   if (terms.length === 0) return articles.length;
   return articles.filter((a) => {
-    const haystack = [a.title, a.excerpt, a.description, a.category, a.content]
+    const haystack = [a.title, a.excerpt, a.description, a.category, a.tags.join(" "), a.content]
       .join("\n")
       .toLowerCase();
     return terms.every((term) => haystack.includes(term));
@@ -775,7 +776,7 @@ export default function HomePage() {
   return (
     <div>
       {/* Masthead — newspaper dateline + display headline */}
-      <section className="relative overflow-hidden border-b border-slate-200/80 bg-[#fafbfd]">
+      <section className="relative border-b border-slate-200/80 bg-[#fafbfd]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(52rem_24rem_at_85%_-10%,rgba(37,99,235,0.10),transparent_60%),radial-gradient(40rem_20rem_at_-10%_110%,rgba(139,92,246,0.08),transparent_60%)]"
@@ -803,34 +804,11 @@ export default function HomePage() {
             <p className="mt-6 max-w-2xl text-xl leading-relaxed text-slate-600">
               {SITE_TAGLINE}
             </p>
-            <form
-              action="/blog"
-              method="get"
-              className="mt-9 flex max-w-xl flex-col gap-2 rounded-[1.4rem] bg-white p-2 shadow-[0_1px_3px_rgba(17,24,39,0.05),0_24px_48px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 focus-within:ring-2 focus-within:ring-blue-600 sm:flex-row sm:items-center sm:rounded-full"
-            >
-              <label htmlFor="home-search" className="sr-only">
-                Search articles
-              </label>
-              <span aria-hidden="true" className="hidden pl-3 text-slate-500 sm:block">
-                <svg width="17" height="17" viewBox="0 0 20 20" fill="none">
-                  <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.8" />
-                  <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                </svg>
-              </span>
-              <input
-                id="home-search"
-                name="q"
-                type="search"
-                placeholder="Search guides, tools and reviews…"
-                className="min-w-0 flex-1 rounded-full bg-transparent px-4 py-2.5 text-base text-slate-900 outline-none placeholder:text-slate-500 sm:px-1"
-              />
-              <button
-                type="submit"
-                className="shrink-0 rounded-full bg-gradient-to-r from-blue-700 to-blue-600 px-7 py-3 text-sm font-bold text-white shadow-[0_12px_24px_-10px_rgba(37,99,235,0.7)] transition duration-300 hover:-translate-y-px hover:shadow-[0_16px_30px_-12px_rgba(37,99,235,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-              >
-                Search
-              </button>
-            </form>
+            <SearchBox
+              index={buildSearchIndex(articles)}
+              variant="home"
+              inputId="home-search"
+            />
             <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
               <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-slate-600">
                 Popular
