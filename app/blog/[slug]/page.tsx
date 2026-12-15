@@ -52,13 +52,15 @@ export async function generateMetadata({
       modifiedTime: article.updated,
       authors: [article.author],
       tags: [article.category],
-      ...(image ? { images: [{ url: image, alt: article.title }] } : {}),
+      ...(image
+        ? { images: [{ url: image, width: 1600, height: 900, alt: article.title }] }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: article.title,
       description: article.description,
-      ...(image ? { images: [image] } : {}),
+      ...(image ? { images: [{ url: image, alt: article.title }] } : {}),
     },
   };
 }
@@ -102,11 +104,11 @@ export default async function ArticlePage({
     description: article.description,
     datePublished: article.date,
     dateModified: article.updated,
-    // Author is the site's editorial team byline (see /author). Typed as
-    // Person per the site's author schema; no job title, degree, or other
-    // credential is claimed anywhere.
+    // Author is the site's editorial team byline (see /author), typed as
+    // an Organization since the byline is a team, not a named individual;
+    // no job title, degree, or other credential is claimed anywhere.
     author: {
-      "@type": "Person",
+      "@type": "Organization",
       name: article.author,
       url: `${SITE_URL}/author`,
     },
@@ -114,6 +116,10 @@ export default async function ArticlePage({
       "@type": "Organization",
       name: SITE_NAME,
       url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/apple-touch-icon.png`,
+      },
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     articleSection: article.category,
@@ -151,16 +157,22 @@ export default async function ArticlePage({
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16 print:max-w-none print:px-0 print:py-0">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       {faqJsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
         />
       )}
       <nav
@@ -276,8 +288,9 @@ export default async function ArticlePage({
             src={imagePath}
             alt={article.title}
             width={1200}
-            height={630}
+            height={675}
             loading="eager"
+            fetchPriority="high"
             decoding="async"
             className="aspect-[16/9] w-full rounded-[2rem] object-cover shadow-[0_28px_60px_-28px_rgba(17,24,39,0.5)] ring-1 ring-slate-900/10"
           />
