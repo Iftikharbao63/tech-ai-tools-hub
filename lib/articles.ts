@@ -65,12 +65,13 @@ function escapeHtml(s: string): string {
   return s
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 /** Only http(s), site-relative, or anchor URLs are rendered as links/images. */
 function isSafeHref(href: string): boolean {
-  return /^(https?:\/\/|\/|#)/.test(href) && !/[\s<>"]/.test(href);
+  return /^(https?:\/\/|\/(?!\/)|#)/.test(href) && !/[\s<>"]/.test(href);
 }
 
 /** Strip link/image Markdown down to its visible text (for headings/TOC). */
