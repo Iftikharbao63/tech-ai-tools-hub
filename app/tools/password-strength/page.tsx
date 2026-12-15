@@ -20,10 +20,10 @@ export const metadata: Metadata = {
 export default function PasswordStrengthPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-      <p className="flex flex-wrap items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.22em] text-blue-700">
+      <p className="flex flex-wrap items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
         <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
         <Link href="/tools" className="rounded transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">The Lab</Link>
-        <span aria-hidden="true" className="text-slate-300">/</span>
+        <span aria-hidden="true" className="text-slate-500">/</span>
         <span className="text-slate-500">Experiment 02</span>
       </p>
       <h1 className="font-display mt-5 text-balance text-4xl font-black leading-[1.05] tracking-tight text-[#111827] sm:text-5xl">
@@ -33,7 +33,7 @@ export default function PasswordStrengthPage() {
         A strong password is long, varied, and not something anyone else would guess. Type one below and get an
         honest score — with a checklist showing exactly what to improve.
       </p>
-      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80">
+      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80">
         <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
         Last updated: 12 December 2026 · Private by design
       </p>
