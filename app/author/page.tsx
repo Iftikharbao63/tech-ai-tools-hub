@@ -12,31 +12,50 @@ export const metadata: Metadata = {
       "About the Tech & AI Tools Hub Editorial Team: who writes our AI and technology guides, what we cover, and the editorial standards we follow.",
     url: `${SITE_URL}/author`,
     type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `About the Author | ${SITE_NAME}`,
+    description: "About the Tech & AI Tools Hub Editorial Team: who writes our AI and technology guides, what we cover, and the editorial standards we follow.",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
   },
 };
 
 export default function AuthorPage() {
   const articles = getAllArticles();
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
       <div className="flex items-center gap-4">
         <img src="/logo-mark.svg" alt="Tech & AI Tools Hub" width="120" height="120" className="h-16 w-16" />
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2563EB]">Editorial team</p>
-          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">About the Author</h1>
+          <p className="font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">Editorial team</p>
+          <h1 className="font-display mt-2 text-balance text-4xl font-black leading-[1.05] tracking-tight text-[#111827] sm:text-5xl">About the Author</h1>
         </div>
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <p className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm">
+        <p className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 ring-1 ring-slate-200/80 shadow-sm">
           <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
           Last updated: 11 December 2026
         </p>
-        <p className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm">
+        <p className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 ring-1 ring-slate-200/80 shadow-sm">
           {articles.length} articles · {CATEGORIES.length} categories
         </p>
       </div>
       <nav aria-label="On this page" className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-4 shadow-sm sm:px-6">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">On this page</p>
+        <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">On this page</p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           <li><a href="#what-we-cover" className="text-sm font-medium text-[#2563EB] hover:underline">What we cover</a></li>
           <li><a href="#how-we-work" className="text-sm font-medium text-[#2563EB] hover:underline">How we work</a></li>
@@ -54,14 +73,12 @@ export default function AuthorPage() {
           rather than by a single named writer.
         </p>
         <h2 id="what-we-cover" className="scroll-mt-24">What we cover</h2>
-        <ul>
-          <li><strong>AI Tools:</strong> what the most useful AI assistants and apps can actually do, and how to use them well.</li>
-          <li><strong>Tech Guides:</strong> simple explanations of technology, from artificial intelligence to online safety.</li>
-          <li><strong>Software &amp; Apps:</strong> free and affordable tools for editing photos and videos, writing, and getting organised.</li>
-          <li><strong>How-To:</strong> step-by-step tutorials you can follow in a few minutes.</li>
-          <li><strong>Reviews:</strong> honest comparisons that focus on real use, not hype.</li>
-          <li><strong>Tech News:</strong> what is changing in technology, and what it means for everyday work.</li>
-        </ul>
+        <p>
+          We cover six areas — AI Tools, Tech Guides, Software &amp; Apps,
+          How-To, Reviews and Tech News. What each category includes is
+          described on our{" "}
+          <a href="/about#what-we-write-about">About page</a>.
+        </p>
         <h2 id="how-we-work" className="scroll-mt-24">How we work</h2>
         <p>
           We write in plain English, show practical steps, and say clearly
@@ -93,7 +110,7 @@ export default function AuthorPage() {
         </p>
       </div>
       <section aria-label="Articles by the Editorial Team" className="mt-10">
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#111827]">Articles by the Editorial Team</h2>
+        <h2 className="font-display text-3xl font-black tracking-tight text-[#111827]">Articles by the Editorial Team</h2>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
           Every article on this site is written by the Editorial Team. The
           full archive is listed below, grouped by category — {articles.length}{" "}
@@ -106,7 +123,7 @@ export default function AuthorPage() {
             <div key={category} className="mt-6">
               <h3 className="flex items-center gap-2 text-base font-bold text-[#111827]">
                 {category}
-                <span className="rounded-full bg-[#F1F5F9] px-2 py-0.5 text-xs font-bold text-slate-600 ring-1 ring-[#E5E7EB]">
+                <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-[13px] font-bold text-slate-600 ring-1 ring-[#E5E7EB]">
                   {inCategory.length} {inCategory.length === 1 ? "article" : "articles"}
                 </span>
               </h3>
@@ -115,7 +132,7 @@ export default function AuthorPage() {
                   <li key={article.slug}>
                     <a href={`/blog/${article.slug}`} className="block px-4 py-3 transition-colors hover:bg-[#FAFBFD]">
                       <span className="block text-sm font-semibold text-[#111827] hover:text-[#2563EB]">{article.title}</span>
-                      <span className="mt-0.5 block text-xs text-slate-500">{formatDate(article.date)} · {article.readingTime} min read</span>
+                      <span className="mt-0.5 block text-[13px] text-slate-600">{formatDate(article.date)} · {article.readingTime} min read</span>
                     </a>
                   </li>
                 ))}
@@ -125,7 +142,7 @@ export default function AuthorPage() {
         })}
       </section>
       <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-[#F1F5F9] px-5 py-5 sm:px-6">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">More from Tech &amp; AI Tools Hub</p>
+        <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">More from Tech &amp; AI Tools Hub</p>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
           <a href="/about" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the site</a>
           <a href="/editorial-policy" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Editorial Policy</a>
