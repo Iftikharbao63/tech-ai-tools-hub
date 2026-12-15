@@ -10,3 +10,11 @@ out/
 ADSENSE-READINESS.md
 GITHUB-PUSH-PLAN.md
 media-generation-*.json
+
+# Secrets / credentials — never commit
+*.pem
+*.key
+credentials*.json
+*.log
+# Media-generation receipts must never be published from public/
+public/images/media-generation-*.json

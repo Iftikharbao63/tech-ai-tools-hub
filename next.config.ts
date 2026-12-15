@@ -26,10 +26,33 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+          // Site is HTTPS-only on its own domain; pin browsers to HTTPS.
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains",
+          },
+          // Isolate browsing context; allow-popups keeps future
+          // ad/payment popups working when AdSense units go live.
+          {
+            key: "Cross-Origin-Opener-Policy",
+            value: "same-origin-allow-popups",
+          },
+          { key: "X-DNS-Prefetch-Control", value: "on" },
         ],
       },
       {
         source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+      {
+        // Root public assets (logo, icons, OG image): rarely change,
+        // safe to cache for a day with a week of stale-while-revalidate.
+        source: "/:file(logo\\.svg|logo-mark\\.svg|favicon\\.svg|favicon\\.ico|apple-touch-icon\\.png|icon-192\\.png|icon-512\\.png|og-image\\.png)",
         headers: [
           {
             key: "Cache-Control",
