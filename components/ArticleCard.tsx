@@ -1,7 +1,33 @@
 import Link from "next/link";
 import { formatDate, resolveFeaturedImage, type Article } from "@/lib/articles";
+import { highlightParts } from "@/lib/search";
 
-export function ArticleCard({ article }: { article: Article }) {
+/** Render text with query terms wrapped in <mark> (search results only). */
+function Highlighted({ text, query }: { text: string; query?: string }) {
+  if (!query) return <>{text}</>;
+  return (
+    <>
+      {highlightParts(text, query).map((part, i) =>
+        part.match ? (
+          <mark key={i} className="rounded bg-blue-100 px-0.5 text-inherit">
+            {part.text}
+          </mark>
+        ) : (
+          <span key={i}>{part.text}</span>
+        ),
+      )}
+    </>
+  );
+}
+
+export function ArticleCard({
+  article,
+  highlight,
+}: {
+  article: Article;
+  /** Search query to highlight in title/excerpt (blog search results). */
+  highlight?: string;
+}) {
   // Prefers the frontmatter `image` (.jpg); falls back to the .svg
   // for the slug when the .jpg file does not exist.
   const image = resolveFeaturedImage(article);
@@ -74,11 +100,11 @@ export function ArticleCard({ article }: { article: Article }) {
             href={`/blog/${article.slug}`}
             className="decoration-blue-300 decoration-2 underline-offset-4 transition group-hover:text-blue-800 group-hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
-            {article.title}
+            <Highlighted text={article.title} query={highlight} />
           </Link>
         </h3>
         <p className="mt-2.5 line-clamp-2 flex-1 text-[0.95rem] leading-[1.65] text-slate-600">
-          {article.excerpt}
+          <Highlighted text={article.excerpt} query={highlight} />
         </p>
         <div className="mt-5 flex items-center gap-2.5 border-t border-slate-100 pt-4 text-[13px] font-medium text-slate-600">
           <img

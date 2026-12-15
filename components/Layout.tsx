@@ -2,8 +2,10 @@
 
 import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { DateLine } from "@/components/DateLine";
+import { SearchBox } from "@/components/SearchBox";
+import type { SearchItem } from "@/lib/search";
 
 /* NOTE: this is a client component (mobile menu state), so it must not
  * import "@/lib/articles" — that module uses Node's `fs` and is
@@ -99,14 +101,6 @@ const FOOTER_START_HERE = [
     label: "Editorial Policy",
     note: "How we research, write and correct our guides.",
   },
-];
-
-/** Suggested searches — real topics covered by articles on this site.
- *  No search history is stored; these are the same for every reader. */
-const SEARCH_SUGGESTIONS = [
-  { label: "AI productivity tools", href: "/blog?q=AI+productivity+tools" },
-  { label: "ChatGPT vs Claude vs Gemini", href: "/blog?q=ChatGPT+vs+Claude+vs+Gemini" },
-  { label: "Password managers", href: "/blog?q=password+managers" },
 ];
 
 const FOCUS_RING =
@@ -295,7 +289,7 @@ function NavLinksFallback({ items }: { items: NavItem[] }) {
 }
 
 const SHORTCUTS: { keys: string; action: string }[] = [
-  { keys: "/", action: "Go to article search" },
+  { keys: "/", action: "Open search" },
   { keys: "?", action: "Open this shortcut help" },
   { keys: "Esc", action: "Close dialogs and menus" },
 ];
@@ -494,16 +488,23 @@ function FloatingBackToTop() {
   );
 }
 
-export function Header({ articleCount }: { articleCount: number }) {
+export function Header({
+  articleCount,
+  searchIndex,
+}: {
+  articleCount: number;
+  searchIndex: SearchItem[];
+}) {
   const STATS = statsFor(articleCount);
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const router = useRouter();
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileSearchButtonRef = useRef<HTMLButtonElement>(null);
+  const searchPanelRef = useRef<HTMLDivElement>(null);
   /* Height of the EXPANDED header, reserved by the in-flow spacer below
      so condensing the fixed header never shifts page content (CLS). */
   const [spacerHeight, setSpacerHeight] = useState<number | null>(null);
@@ -558,23 +559,45 @@ export function Header({ articleCount }: { articleCount: number }) {
     }
   }, [pathname]);
 
-  /* Esc closes the mobile menu / search suggestions. */
+  /* Esc closes the mobile menu / search panel. The SearchBox handles Esc
+     first while its dropdown is open (and preventDefaults), so this only
+     fires when focus is elsewhere in the panel or menu. */
   useEffect(() => {
     if (!open && !searchOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (searchOpen) {
-          setSearchOpen(false);
-          searchButtonRef.current?.focus();
-        } else if (open) {
-          setOpen(false);
-          menuButtonRef.current?.focus();
-        }
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      if (searchOpen) {
+        setSearchOpen(false);
+        (window.innerWidth >= 768
+          ? searchButtonRef
+          : mobileSearchButtonRef
+        ).current?.focus();
+      } else if (open) {
+        setOpen(false);
+        menuButtonRef.current?.focus();
       }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open, searchOpen]);
+
+  /* Clicking outside the search panel (and its toggle buttons) closes it. */
+  useEffect(() => {
+    if (!searchOpen) return;
+    const onDown = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (
+        searchPanelRef.current?.contains(target) ||
+        searchButtonRef.current?.contains(target) ||
+        mobileSearchButtonRef.current?.contains(target)
+      ) {
+        return;
+      }
+      setSearchOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [searchOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -583,7 +606,8 @@ export function Header({ articleCount }: { articleCount: number }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* "/" opens article search, like a publication's keyboard shortcut. */
+  /* "/" opens the header search and focuses its input, like a
+     publication's keyboard shortcut. Pauses while typing in a field. */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -598,11 +622,15 @@ export function Header({ articleCount }: { articleCount: number }) {
         return;
       }
       e.preventDefault();
-      router.push("/blog");
+      setOpen(false);
+      setSearchOpen(true);
+      requestAnimationFrame(() => {
+        document.getElementById("header-search-input")?.focus();
+      });
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [router]);
+  }, []);
 
   return (
     <>
@@ -686,78 +714,33 @@ export function Header({ articleCount }: { articleCount: number }) {
         </a>
 
         <div className="flex items-center gap-2.5">
-          {/* Search — opens suggested searches (same for everyone, nothing
-              is stored). Pressing "/" anywhere goes straight to search. */}
-          <div
-            className="relative hidden md:block"
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-                setSearchOpen(false);
-              }
+          {/* Search — pill opens the live search panel (articles + Lab
+              tools). Pressing "/" anywhere opens it too. */}
+          <button
+            ref={searchButtonRef}
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              setSearchOpen((v) => !v);
             }}
+            aria-expanded={searchOpen}
+            aria-haspopup="true"
+            aria-controls="header-search-panel"
+            aria-label="Search guides and tools (or press / )"
+            className={`hidden min-h-10 items-center gap-2.5 rounded-full border border-[#e5e7eb] bg-white py-2 pl-4 pr-2 text-sm font-semibold text-slate-600 shadow-[0_1px_3px_rgba(17,24,39,0.06)] transition-all duration-300 hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 hover:shadow-[0_10px_24px_-12px_rgba(37,99,235,0.55)] md:flex ${FOCUS_RING}`}
           >
-            <button
-              ref={searchButtonRef}
-              type="button"
-              onClick={() => setSearchOpen((v) => !v)}
-              aria-expanded={searchOpen}
-              aria-haspopup="true"
-              aria-controls="search-suggestions"
-              aria-label="Search articles — show suggested searches (or press / )"
-              className={`flex min-h-10 items-center gap-2.5 rounded-full border border-[#e5e7eb] bg-white py-2 pl-4 pr-2 text-sm font-semibold text-slate-600 shadow-[0_1px_3px_rgba(17,24,39,0.06)] transition-all duration-300 hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 hover:shadow-[0_10px_24px_-12px_rgba(37,99,235,0.55)] ${FOCUS_RING}`}
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.8" />
+              <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+            Search guides &amp; tools
+            <kbd
+              aria-hidden="true"
+              className="rounded-md border border-[#e5e7eb] bg-[#f8fafc] px-2 py-0.5 font-mono text-[13px] font-bold text-slate-600"
             >
-              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.8" />
-                <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-              Search articles
-              <kbd
-                aria-hidden="true"
-                className="rounded-md border border-[#e5e7eb] bg-[#f8fafc] px-2 py-0.5 font-mono text-[13px] font-bold text-slate-600"
-              >
-                /
-              </kbd>
-            </button>
-            {searchOpen && (
-              <div
-                id="search-suggestions"
-                className="animate-dialog-in absolute right-0 top-full z-50 mt-2.5 w-72 overflow-hidden rounded-2xl bg-white shadow-[0_28px_56px_-20px_rgba(17,24,39,0.4)] ring-1 ring-[#e5e7eb]"
-              >
-                <div
-                  aria-hidden="true"
-                  className="h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-[#7c3aed]"
-                />
-                <p className="px-4 pb-1 pt-3.5 font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-slate-600">
-                  Suggested searches
-                </p>
-                <ul className="p-2">
-                  {SEARCH_SUGGESTIONS.map((s) => (
-                    <li key={s.href}>
-                      <Link
-                        href={s.href}
-                        onClick={() => setSearchOpen(false)}
-                        className={`group flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700 ${FOCUS_RING}`}
-                      >
-                        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true" className="shrink-0 text-slate-500 group-hover:text-blue-700">
-                          <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.8" />
-                          <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                        </svg>
-                        {s.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/blog"
-                  onClick={() => setSearchOpen(false)}
-                  className={`flex items-center justify-between border-t border-[#f1f5f9] px-4 py-3 text-sm font-bold text-blue-700 transition hover:bg-blue-50 ${FOCUS_RING}`}
-                >
-                  Browse all articles
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            )}
-          </div>
+              /
+            </kbd>
+          </button>
 
           {/* Keyboard shortcut help */}
           <button
@@ -770,23 +753,34 @@ export function Header({ articleCount }: { articleCount: number }) {
             ?
           </button>
 
-          {/* Mobile search */}
-          <Link
-            href="/blog"
-            aria-label="Search articles"
+          {/* Mobile search — opens the same live search panel, full-width */}
+          <button
+            ref={mobileSearchButtonRef}
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              setSearchOpen((v) => !v);
+            }}
+            aria-expanded={searchOpen}
+            aria-haspopup="true"
+            aria-controls="header-search-panel"
+            aria-label="Search guides and tools"
             className={`rounded-full border border-slate-200 bg-white p-2.5 text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 md:hidden ${FOCUS_RING}`}
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.8" />
               <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
-          </Link>
+          </button>
 
           {/* Mobile menu button */}
           <button
             ref={menuButtonRef}
             type="button"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => {
+              setSearchOpen(false);
+              setOpen((v) => !v);
+            }}
             aria-expanded={open}
             aria-controls="main-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -825,6 +819,34 @@ export function Header({ articleCount }: { articleCount: number }) {
         aria-hidden="true"
         className="h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-[#7c3aed]"
       />
+
+      {/* Live search panel — full-width on mobile, right-aligned card on
+          desktop. Anchored below the whole header so it never collides
+          with the masthead or nav. */}
+      {searchOpen && (
+        <div className="relative mx-auto max-w-6xl px-4">
+          <div
+            ref={searchPanelRef}
+            id="header-search-panel"
+            className="animate-dialog-in absolute inset-x-4 top-2 z-50 md:left-auto md:right-4 md:w-[28rem]"
+          >
+            <SearchBox
+              index={searchIndex}
+              variant="header"
+              inputId="header-search-input"
+              autoFocus
+              onNavigate={() => setSearchOpen(false)}
+              onRequestClose={() => {
+                setSearchOpen(false);
+                (window.innerWidth >= 768
+                  ? searchButtonRef
+                  : mobileSearchButtonRef
+                ).current?.focus();
+              }}
+            />
+          </div>
+        </div>
+      )}
 
       {/* Mobile nav — elegant full-width panel, sections then topic chips */}
       <div
