@@ -289,14 +289,14 @@ export default async function BlogPage({
             type="search"
             defaultValue={rawQuery}
             placeholder="Search articles…"
-            className="min-h-[52px] w-full rounded-2xl border border-slate-200 bg-[#fafbfd] py-3.5 pl-4 pr-12 text-[15px] text-[#111827] outline-none transition placeholder:text-slate-500 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 sm:pl-11"
+            className="min-h-[52px] w-full rounded-2xl border border-slate-200 bg-[#fafbfd] py-3.5 pl-4 pr-14 text-base text-[#111827] outline-none transition placeholder:text-slate-500 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 sm:pl-11"
           />
           {rawQuery && (
             <Link
               href={blogHref({ ...filters, q: "" })}
               aria-label="Clear search"
               title="Clear search"
-              className="absolute right-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-lg leading-none text-slate-600 transition hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="absolute right-1.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-lg leading-none text-slate-600 transition hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               <span aria-hidden="true">×</span>
             </Link>
@@ -409,6 +409,7 @@ export default async function BlogPage({
 
       {filtered.length > 0 ? (
         <>
+          <h2 className="sr-only">Articles</h2>
           <div className="mt-6 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {pageArticles.map((a) => (
               <ArticleCard key={a.slug} article={a} />
