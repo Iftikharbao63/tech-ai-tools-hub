@@ -225,7 +225,7 @@ export function SearchBox({
           key={`${label}-${value}`}
           type="button"
           onClick={() => pickSuggestion(value)}
-          className={`inline-flex min-h-9 items-center rounded-full bg-[#f8fafc] px-3 py-1.5 text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-200 transition hover:bg-blue-50 hover:text-blue-700 hover:ring-blue-300 ${FOCUS_RING}`}
+          className={`inline-flex min-h-10 items-center rounded-full bg-[#f8fafc] px-3 py-1.5 text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-200 transition hover:bg-blue-50 hover:text-blue-700 hover:ring-blue-300 ${FOCUS_RING}`}
         >
           {value}
         </button>
@@ -253,7 +253,7 @@ export function SearchBox({
                     clearRecentSearches();
                     setRecent([]);
                   }}
-                  className={`rounded-md px-2 py-1 text-[13px] font-bold text-blue-700 transition hover:bg-blue-50 ${FOCUS_RING}`}
+                  className={`inline-flex min-h-10 items-center rounded-md px-2.5 py-1 text-[13px] font-bold text-blue-700 transition hover:bg-blue-50 ${FOCUS_RING}`}
                 >
                   Clear all
                 </button>
@@ -343,6 +343,7 @@ export function SearchBox({
                   data-search-index={i}
                   role="option"
                   aria-selected={i === active}
+                  aria-label={`${item.title} — ${item.group}`}
                   onMouseEnter={() => setActive(i)}
                   onClick={() => openResult(item)}
                   className={`flex min-h-10 w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition ${
@@ -417,7 +418,8 @@ export function SearchBox({
       type="search"
       role="combobox"
       aria-expanded={open}
-      aria-controls={listboxId}
+      aria-haspopup="listbox"
+      aria-controls={showResults && ordered.length > 0 ? listboxId : undefined}
       aria-activedescendant={
         open && active >= 0 ? `${listboxId}-option-${active}` : undefined
       }
@@ -438,8 +440,8 @@ export function SearchBox({
       }
       className={
         variant === "home"
-          ? "min-w-0 flex-1 rounded-full bg-transparent px-4 py-2.5 text-base text-slate-900 outline-none placeholder:text-slate-500 sm:px-1"
-          : "min-w-0 flex-1 bg-transparent px-1 py-2.5 text-base text-slate-900 outline-none placeholder:text-slate-500"
+          ? "min-w-0 flex-1 rounded-full bg-transparent py-2.5 pl-4 pr-12 text-base text-slate-900 outline-none placeholder:text-slate-500 [&::-webkit-search-cancel-button]:hidden sm:px-1 sm:pr-1"
+          : "min-w-0 flex-1 bg-transparent px-1 py-2.5 text-base text-slate-900 outline-none placeholder:text-slate-500 [&::-webkit-search-cancel-button]:hidden"
       }
     />
   );
@@ -453,7 +455,7 @@ export function SearchBox({
         setActive(-1);
         inputRef.current?.focus();
       }}
-      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 ${FOCUS_RING}`}
+      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 ${FOCUS_RING}`}
     >
       <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -463,13 +465,13 @@ export function SearchBox({
 
   if (variant === "home") {
     return (
-      <div ref={rootRef} className="relative mt-9 max-w-xl">
+      <div ref={rootRef} className="relative mt-9 max-w-xl print:hidden">
         <form
           action="/blog"
           method="get"
           role="search"
           onSubmit={onSubmit}
-          className="flex flex-col gap-2 rounded-[1.4rem] bg-white p-2 shadow-[0_1px_3px_rgba(17,24,39,0.05),0_24px_48px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 focus-within:ring-2 focus-within:ring-blue-600 sm:flex-row sm:items-center sm:rounded-full"
+          className="relative flex flex-col gap-2 rounded-[1.4rem] bg-white p-2 shadow-[0_1px_3px_rgba(17,24,39,0.05),0_24px_48px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-300 transition duration-300 focus-within:ring-2 focus-within:ring-blue-600 sm:flex-row sm:items-center sm:rounded-full"
         >
           <label htmlFor={inputId} className="sr-only">
             Search guides and tools
@@ -478,16 +480,18 @@ export function SearchBox({
             <SearchIcon size={17} />
           </span>
           {input}
-          {clearButton}
+          {clearButton && (
+            <span className="absolute right-3 top-3 sm:static">{clearButton}</span>
+          )}
           <button
             type="submit"
-            className="min-h-10 shrink-0 rounded-full bg-gradient-to-r from-blue-700 to-blue-600 px-7 py-3 text-sm font-bold text-white shadow-[0_12px_24px_-10px_rgba(37,99,235,0.7)] transition duration-300 hover:-translate-y-px hover:shadow-[0_16px_30px_-12px_rgba(37,99,235,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="min-h-11 w-full shrink-0 rounded-full bg-gradient-to-r from-blue-700 to-blue-600 px-7 py-3 text-sm font-bold text-white shadow-[0_12px_24px_-10px_rgba(37,99,235,0.7)] transition duration-300 hover:-translate-y-px motion-reduce:hover:translate-y-0 hover:shadow-[0_16px_30px_-12px_rgba(37,99,235,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:w-auto"
           >
             Search
           </button>
         </form>
         {open && (
-          <div className="animate-dialog-in absolute inset-x-0 top-[calc(100%+0.5rem)] z-50 overflow-hidden rounded-2xl bg-white text-left shadow-[0_28px_56px_-20px_rgba(17,24,39,0.4)] ring-1 ring-[#e5e7eb]">
+          <div className="animate-dialog-in absolute inset-x-0 top-[calc(100%+0.5rem)] z-50 max-h-[min(28rem,70dvh)] overflow-y-auto overscroll-contain rounded-2xl bg-white text-left shadow-[0_28px_56px_-20px_rgba(17,24,39,0.4)] ring-1 ring-[#e5e7eb]">
             <div
               aria-hidden="true"
               className="h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-[#7c3aed]"
@@ -503,7 +507,7 @@ export function SearchBox({
   return (
     <div
       ref={rootRef}
-      className="overflow-hidden rounded-2xl bg-white shadow-[0_28px_56px_-20px_rgba(17,24,39,0.4)] ring-1 ring-[#e5e7eb]"
+      className="max-h-[calc(100dvh-9rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-[0_28px_56px_-20px_rgba(17,24,39,0.4)] ring-1 ring-slate-300"
     >
       <div
         aria-hidden="true"

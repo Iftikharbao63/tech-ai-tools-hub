@@ -32,17 +32,12 @@ export function ArticleCard({
   // for the slug when the .jpg file does not exist.
   const image = resolveFeaturedImage(article);
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-card ring-1 ring-slate-200/80 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-card-hover hover:ring-blue-200 focus-within:ring-2 focus-within:ring-blue-600 motion-reduce:transform-none">
+    <article className="group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-card ring-1 ring-slate-200/80 transition duration-300 ease-out hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-card-hover hover:ring-blue-200 focus-within:ring-2 focus-within:ring-blue-600 motion-reduce:transform-none">
       {/* Signal stripe — the publication's brand mark on every card.
           It drifts navy → blue → violet as the card is hovered. */}
       <span aria-hidden="true" className="signal-stripe block h-[3px] shrink-0" />
       {image ? (
-        <Link
-          href={`/blog/${article.slug}`}
-          tabIndex={-1}
-          aria-hidden="true"
-          className="relative block overflow-hidden focus:outline-none"
-        >
+        <div aria-hidden="true" className="relative block overflow-hidden">
           <img
             src={image}
             alt=""
@@ -57,14 +52,14 @@ export function ArticleCard({
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#111827]/25 to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-100"
           />
-        </Link>
+        </div>
       ) : (
         <div className="relative flex aspect-[16/9] items-end overflow-hidden bg-[#111827] p-5">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(24rem_12rem_at_85%_0%,rgb(37_99_235/0.35),transparent_65%),radial-gradient(18rem_10rem_at_10%_100%,rgb(139_92_246/0.3),transparent_65%)]"
           />
-          <span className="relative inline-flex min-h-9 items-center rounded-full bg-white/90 px-3 py-1.5 text-[13px] font-bold text-blue-700">
+          <span className="relative inline-flex min-h-10 items-center rounded-full bg-white/90 px-3 py-1.5 text-[13px] font-bold text-blue-700">
             {article.category}
           </span>
         </div>
@@ -73,7 +68,7 @@ export function ArticleCard({
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
           <Link
             href={`/blog?category=${encodeURIComponent(article.category)}`}
-            className="inline-flex min-h-9 items-center rounded-full bg-blue-50 px-3 py-1.5 text-[13px] font-extrabold uppercase tracking-[0.08em] text-blue-700 ring-1 ring-inset ring-blue-100 transition hover:bg-blue-100 hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            className="relative z-10 inline-flex min-h-10 items-center rounded-full bg-blue-50 px-3.5 py-1.5 text-[13px] font-extrabold uppercase tracking-[0.08em] text-blue-700 ring-1 ring-inset ring-blue-100 transition hover:bg-blue-100 hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             {article.category}
           </Link>
@@ -98,7 +93,7 @@ export function ArticleCard({
         <h3 className="font-display mt-3.5 text-[1.35rem] font-black leading-[1.22] text-[#111827]">
           <Link
             href={`/blog/${article.slug}`}
-            className="decoration-blue-300 decoration-2 underline-offset-4 transition group-hover:text-blue-800 group-hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="rounded decoration-blue-300 decoration-2 underline-offset-4 transition after:absolute after:inset-0 after:content-[''] group-hover:text-blue-800 group-hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             <Highlighted text={article.title} query={highlight} />
           </Link>
@@ -119,7 +114,7 @@ export function ArticleCard({
           <span className="min-w-0 truncate">
             <Link
               href="/author"
-              className="font-semibold text-slate-700 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="relative z-10 -my-2 inline-block rounded py-2 font-semibold text-slate-700 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               {article.author}
             </Link>
@@ -130,7 +125,7 @@ export function ArticleCard({
           </span>
           <span
             aria-hidden="true"
-            className="ml-auto flex h-7 w-7 shrink-0 translate-x-1 items-center justify-center rounded-full bg-blue-50 text-sm font-bold text-blue-700 opacity-0 ring-1 ring-inset ring-blue-100 transition duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:transform-none"
+            className="ml-auto flex h-7 w-7 shrink-0 translate-x-1 items-center justify-center rounded-full bg-blue-50 text-sm font-bold text-blue-700 opacity-0 ring-1 ring-inset ring-blue-100 transition duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100 motion-reduce:transform-none"
           >
             →
           </span>

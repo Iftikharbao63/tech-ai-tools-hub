@@ -25,10 +25,14 @@ export function ContactForm() {
   const [composed, setComposed] = useState("");
 
   function buildDraft() {
-    const subject = `[Tech & AI Tools Hub] ${topic} — ${name.trim()}`;
+    // Single-line fields: strip CR/LF so a crafted name/email cannot
+    // inject extra headers/lines into the mailto subject or body.
+    const cleanName = name.replace(/[\r\n]+/g, " ").trim().slice(0, 100);
+    const cleanEmail = email.replace(/[\r\n\s]+/g, "").slice(0, 254);
+    const subject = `[Tech & AI Tools Hub] ${topic} — ${cleanName}`;
     const body = [
-      `Name: ${name.trim()}`,
-      `Email: ${email.trim()}`,
+      `Name: ${cleanName}`,
+      `Email: ${cleanEmail}`,
       `Topic: ${topic}`,
       "",
       "Message:",
@@ -113,11 +117,11 @@ export function ContactForm() {
     <form onSubmit={submit} noValidate className="space-y-5">
       <div>
         <label htmlFor="contact-name" className="mb-1.5 block text-sm font-semibold text-[#111827]">Your name</label>
-        <input id="contact-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className={inputCls} />
+        <input id="contact-name" autoComplete="name" maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className={inputCls} />
       </div>
       <div>
         <label htmlFor="contact-email" className="mb-1.5 block text-sm font-semibold text-[#111827]">Email address</label>
-        <input id="contact-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={inputCls} />
+        <input id="contact-email" type="email" autoComplete="email" maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={inputCls} />
       </div>
       <div>
         <label htmlFor="contact-topic" className="mb-1.5 block text-sm font-semibold text-[#111827]">Topic</label>
@@ -129,7 +133,7 @@ export function ContactForm() {
       </div>
       <div>
         <label htmlFor="contact-message" className="mb-1.5 block text-sm font-semibold text-[#111827]">Message</label>
-        <textarea id="contact-message" rows={6} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="How can we help?" className={inputCls} />
+        <textarea id="contact-message" rows={6} maxLength={5000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="How can we help?" className={inputCls} />
       </div>
       {error && <p role="alert" className="text-sm font-medium text-red-600">{error}</p>}
       <button type="submit" className="rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1d4ed8]">

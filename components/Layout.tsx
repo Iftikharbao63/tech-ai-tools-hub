@@ -126,7 +126,7 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
       <Link
         href={item.href}
         aria-current={active ? "page" : undefined}
-        className={`group relative ml-1 inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-sm font-bold uppercase tracking-[0.12em] transition-all duration-300 ${FOCUS_RING} ${
+        className={`group relative ml-1 inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 py-2 font-mono text-sm font-bold uppercase tracking-[0.12em] transition-all duration-300 ${FOCUS_RING} ${
           active
             ? "bg-gradient-to-r from-[#111827] via-[#2563eb] to-[#7c3aed] text-white shadow-[0_8px_20px_-8px_rgba(37,99,235,0.7)]"
             : "bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-200 hover:bg-blue-100 hover:ring-blue-300"
@@ -134,7 +134,7 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
       >
         <span
           aria-hidden="true"
-          className={`h-1.5 w-1.5 rounded-full transition ${active ? "bg-white" : "bg-blue-600 group-hover:scale-125"}`}
+          className={`h-1.5 w-1.5 rounded-full transition ${active ? "bg-white" : "bg-blue-600 group-hover:scale-125 motion-reduce:group-hover:scale-100"}`}
         />
         {item.label}
       </Link>
@@ -197,7 +197,7 @@ function MobileNavLink({
       )}
       <span
         aria-hidden="true"
-        className="ml-auto text-slate-500 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-blue-600"
+        className="ml-auto text-slate-500 transition-all duration-300 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:hover:translate-x-0 group-hover:text-blue-600"
       >
         →
       </span>
@@ -244,10 +244,10 @@ function NavLinks({
               href={item.href}
               aria-current={active ? "page" : undefined}
               onClick={onNavigate}
-              className={`inline-flex min-h-9 items-center rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-inset transition ${FOCUS_RING} ${
+              className={`inline-flex min-h-10 items-center rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-inset transition ${FOCUS_RING} ${
                 active
                   ? "bg-[#111827] text-white ring-[#111827]"
-                  : "bg-white text-slate-700 ring-[#e5e7eb] hover:text-blue-700 hover:ring-blue-300"
+                  : "bg-white text-slate-700 ring-slate-300 hover:text-blue-700 hover:ring-blue-300"
               }`}
             >
               {item.label}
@@ -401,7 +401,7 @@ function ShortcutHelp() {
             type="button"
             onClick={close}
             aria-label="Close keyboard shortcut help"
-            className={`rounded-full border border-[#e5e7eb] bg-white p-2 text-slate-600 transition hover:border-blue-300 hover:text-blue-700 ${FOCUS_RING}`}
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-600 transition hover:border-blue-300 hover:text-blue-700 ${FOCUS_RING}`}
           >
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -458,7 +458,7 @@ function FloatingBackToTop() {
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
       }}
-      className={`fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#111827] text-white shadow-[0_18px_36px_-14px_rgba(17,24,39,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1f2937] print:hidden ${FOCUS_RING} ${
+      className={`fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#111827] text-white shadow-[0_18px_36px_-14px_rgba(17,24,39,0.65)] transition-all duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:bg-[#1f2937] print:hidden ${FOCUS_RING} ${
         visible ? "visible translate-y-0 opacity-100" : "invisible pointer-events-none translate-y-3 opacity-0"
       }`}
     >
@@ -720,7 +720,7 @@ export function Header({ articleCount }: { articleCount: number }) {
             aria-haspopup="true"
             aria-controls="header-search-panel"
             aria-label="Search guides and tools (or press / )"
-            className={`hidden min-h-10 items-center gap-2.5 rounded-full border border-[#e5e7eb] bg-white py-2 pl-4 pr-2 text-sm font-semibold text-slate-600 shadow-[0_1px_3px_rgba(17,24,39,0.06)] transition-all duration-300 hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 hover:shadow-[0_10px_24px_-12px_rgba(37,99,235,0.55)] md:flex ${FOCUS_RING}`}
+            className={`hidden min-h-10 items-center gap-2.5 rounded-full border border-slate-300 bg-white py-2 pl-4 pr-2 text-sm font-semibold text-slate-600 shadow-[0_1px_3px_rgba(17,24,39,0.06)] transition-all duration-300 hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 hover:shadow-[0_10px_24px_-12px_rgba(37,99,235,0.55)] md:flex ${FOCUS_RING}`}
           >
             <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.8" />
@@ -741,7 +741,7 @@ export function Header({ articleCount }: { articleCount: number }) {
             onClick={() => window.dispatchEvent(new Event("open-shortcut-help"))}
             aria-label="Keyboard shortcuts (press ? )"
             aria-haspopup="dialog"
-            className={`hidden h-10 w-10 items-center justify-center rounded-full border border-[#e5e7eb] bg-white font-mono text-base font-bold text-slate-600 shadow-[0_1px_3px_rgba(17,24,39,0.06)] transition-all duration-300 hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 md:flex ${FOCUS_RING}`}
+            className={`hidden h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white font-mono text-base font-bold text-slate-600 shadow-[0_1px_3px_rgba(17,24,39,0.06)] transition-all duration-300 hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 md:flex ${FOCUS_RING}`}
           >
             ?
           </button>
@@ -758,7 +758,7 @@ export function Header({ articleCount }: { articleCount: number }) {
             aria-haspopup="true"
             aria-controls="header-search-panel"
             aria-label="Search guides and tools"
-            className={`rounded-full border border-slate-200 bg-white p-2.5 text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 md:hidden ${FOCUS_RING}`}
+            className={`flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 md:hidden ${FOCUS_RING}`}
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="1.8" />
@@ -777,7 +777,7 @@ export function Header({ articleCount }: { articleCount: number }) {
             aria-expanded={open}
             aria-controls="main-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            className={`rounded-full border border-slate-200 bg-white p-2.5 text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 lg:hidden ${FOCUS_RING}`}
+            className={`flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 lg:hidden ${FOCUS_RING}`}
           >
             <span className="sr-only">Menu</span>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -850,6 +850,7 @@ export function Header({ articleCount }: { articleCount: number }) {
           id="main-nav"
           aria-label="Mobile navigation"
           aria-hidden={!open}
+          inert={!open}
           className="max-h-[calc(100dvh-7rem)] min-h-0 overflow-y-auto overscroll-contain bg-white/95 shadow-[0_24px_40px_-24px_rgba(17,24,39,0.35)] backdrop-blur-xl"
         >
           <div className="mx-auto max-w-6xl px-4 py-5">
@@ -883,10 +884,10 @@ export function Header({ articleCount }: { articleCount: number }) {
 function FooterHeading({ children }: { children: React.ReactNode }) {
   return (
     <div>
-      <p className="flex items-center gap-2 font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-white">
+      <h2 className="flex items-center gap-2 font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-white">
         <span aria-hidden="true" className="h-1.5 w-1.5 bg-blue-500" />
         {children}
-      </p>
+      </h2>
       <span
         aria-hidden="true"
         className="mt-3 block h-px w-full bg-gradient-to-r from-blue-600/70 via-white/15 to-transparent"
@@ -896,11 +897,11 @@ function FooterHeading({ children }: { children: React.ReactNode }) {
 }
 
 function FooterLinkList({ items }: { items: { href: string; label: string }[] }) {
-  const cls = `group inline-flex min-h-9 items-center gap-1.5 rounded-md py-1.5 text-slate-300 transition-all duration-300 hover:translate-x-0.5 hover:text-white ${FOCUS_RING_DARK}`;
+  const cls = `group inline-flex min-h-10 items-center gap-1.5 rounded-md py-2 text-slate-300 transition-all duration-300 hover:translate-x-0.5 motion-reduce:hover:translate-x-0 hover:text-white ${FOCUS_RING_DARK}`;
   const arrow = (
     <span
       aria-hidden="true"
-      className="text-blue-400 opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"
+      className="text-blue-400 opacity-0 transition-all duration-300 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:hover:translate-x-0 group-hover:opacity-100"
     >
       →
     </span>
@@ -932,7 +933,7 @@ export function Footer({ articleCount }: { articleCount: number }) {
   return (
     <>
     <footer
-      className="relative mt-20 overflow-hidden bg-[#111827] text-slate-300"
+      className="relative mt-20 overflow-hidden bg-[#111827] text-slate-300 print:hidden"
       style={{
         backgroundImage:
           "radial-gradient(720px 320px at 12% -10%, rgba(37,99,235,0.22), transparent 60%), radial-gradient(640px 300px at 88% -10%, rgba(124,58,237,0.18), transparent 60%)",
@@ -982,7 +983,7 @@ export function Footer({ articleCount }: { articleCount: number }) {
             </div>
             <Link
               href="/blog"
-              className={`rounded-full bg-gradient-to-r from-blue-600 to-[#7c3aed] px-6 py-3 text-sm font-bold text-white shadow-[0_14px_30px_-12px_rgba(37,99,235,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-12px_rgba(124,58,237,0.8)] ${FOCUS_RING_DARK}`}
+              className={`rounded-full bg-gradient-to-r from-blue-600 to-[#7c3aed] px-6 py-3 text-sm font-bold text-white shadow-[0_14px_30px_-12px_rgba(37,99,235,0.8)] transition-all duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:shadow-[0_18px_36px_-12px_rgba(124,58,237,0.8)] ${FOCUS_RING_DARK}`}
             >
               Browse all articles →
             </Link>
@@ -997,7 +998,7 @@ export function Footer({ articleCount }: { articleCount: number }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`group rounded-2xl bg-white/[0.04] p-5 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.07] hover:ring-blue-500/40 ${FOCUS_RING_DARK}`}
+                className={`group rounded-2xl bg-white/[0.04] p-5 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:bg-white/[0.07] hover:ring-blue-500/40 ${FOCUS_RING_DARK}`}
               >
                 <span className="font-mono text-[13px] font-bold tracking-widest text-blue-300">
                   {String(i + 1).padStart(2, "0")}
@@ -1006,7 +1007,7 @@ export function Footer({ articleCount }: { articleCount: number }) {
                   {item.label}
                   <span
                     aria-hidden="true"
-                    className="text-blue-400 transition-transform duration-300 group-hover:translate-x-0.5"
+                    className="text-blue-400 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:hover:translate-x-0"
                   >
                     →
                   </span>
@@ -1082,7 +1083,7 @@ export function Footer({ articleCount }: { articleCount: number }) {
               type="button"
               onClick={() => window.dispatchEvent(new Event("open-shortcut-help"))}
               aria-haspopup="dialog"
-              className={`inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/5 px-4 py-2 font-semibold text-slate-300 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white ${FOCUS_RING_DARK}`}
+              className={`inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/5 px-4 py-2 font-semibold text-slate-300 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:bg-white/10 hover:text-white ${FOCUS_RING_DARK}`}
             >
               Shortcuts
               <kbd
@@ -1094,7 +1095,7 @@ export function Footer({ articleCount }: { articleCount: number }) {
             </button>
             <a
               href="#top"
-              className={`inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/5 px-4 py-2 font-semibold text-slate-300 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white ${FOCUS_RING_DARK}`}
+              className={`inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/5 px-4 py-2 font-semibold text-slate-300 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:bg-white/10 hover:text-white ${FOCUS_RING_DARK}`}
             >
               Back to top <span aria-hidden="true">↑</span>
             </a>
