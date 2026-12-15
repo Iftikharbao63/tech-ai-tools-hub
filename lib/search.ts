@@ -193,3 +193,30 @@ export const POPULAR_SEARCHES = [
   "free AI tools",
   "image compressor",
 ];
+
+/* ---------------- Lazy index loading (browser only) ---------------- */
+
+let indexPromise: Promise<SearchItem[]> | null = null;
+
+/**
+ * Fetch the search index from /api/search-index on first use. The promise
+ * is cached at module level, so the header and homepage search boxes share
+ * one request per page load. On failure it resolves to the Lab tools only,
+ * so tool search keeps working and article search falls back to /blog?q=.
+ */
+export function loadSearchIndex(): Promise<SearchItem[]> {
+  if (!indexPromise) {
+    indexPromise = fetch("/api/search-index")
+      .then((res) => {
+        if (!res.ok) throw new Error(`search index ${res.status}`);
+        return res.json() as Promise<{ items: SearchItem[] }>;
+      })
+      .then((data) =>
+        Array.isArray(data.items) && data.items.length > 0
+          ? data.items
+          : LAB_TOOLS,
+      )
+      .catch(() => LAB_TOOLS);
+  }
+  return indexPromise;
+}
