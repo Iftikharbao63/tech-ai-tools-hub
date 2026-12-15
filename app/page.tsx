@@ -1073,7 +1073,7 @@ export default function HomePage() {
             index="06"
             eyebrow="The Lab"
             title="Step into the Lab"
-            subhead="Three hands-on experiments you run yourself — no sign-up, no tracking, nothing you type ever leaves your browser."
+            subhead="Ten hands-on experiments you run yourself — no sign-up, no tracking, nothing you type ever leaves your browser."
             href="/tools"
             linkLabel="Enter the Lab"
             dark
@@ -1094,12 +1094,59 @@ export default function HomePage() {
               blurb="An honest score with a checklist of what to fix — checked only in your browser, never sent anywhere."
             />
             <LabExperiment
-              numeral="03"
-              href="/tools/reading-time"
-              title="Reading Time Calculator"
-              question="How long will this actually take to read?"
-              blurb="Paste any text and get its word count and reading time at 200 words per minute."
+              numeral="04"
+              href="/tools/image-compressor"
+              title="Image Compressor"
+              question="How small can this image get?"
+              blurb="Shrink photos and screenshots with quality, width, and format controls — privately, with no upload."
             />
+            <LabExperiment
+              numeral="05"
+              href="/tools/word-counter"
+              title="Word Counter"
+              question="How long is this, really?"
+              blurb="Words, characters, keyword density, and a word-limit helper — counted instantly as you type."
+            />
+            <LabExperiment
+              numeral="06"
+              href="/tools/qr-code-generator"
+              title="QR Code Generator"
+              question="Can I share this with one scan?"
+              blurb="QR codes for links, Wi-Fi, email, and phone numbers — no sign-up, no expiry, no tracking service."
+            />
+            <LabExperiment
+              numeral="10"
+              href="/tools/ai-token-counter"
+              title="AI Token Counter"
+              question="How many tokens is this — and what would it cost?"
+              blurb="Estimate tokens, check context-window fit, and work out API input cost at your own rate."
+            />
+            <li className="group relative overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-blue-700 via-blue-600 to-violet-600 p-6 ring-1 ring-white/20 transition duration-300 hover:-translate-y-1 sm:col-span-2 sm:p-7">
+              <p className="font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-100">
+                Experiments 03 · 07 · 08 · 09
+              </p>
+              <h3 className="font-display mt-4 text-[1.4rem] font-black leading-snug tracking-tight text-white">
+                <Link
+                  href="/tools"
+                  className="transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-700"
+                >
+                  View all 10 experiments
+                </Link>
+              </h3>
+              <p className="mt-2.5 text-[0.95rem] leading-relaxed text-blue-50">
+                Reading time, JSON formatting, colour contrast, percentages — plus search and
+                category filters to find the right tool fast.
+              </p>
+              <Link
+                href="/tools"
+                className="relative mt-6 inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-blue-700 shadow-md transition hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-700"
+              >
+                Enter the Lab
+                <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
+                  →
+                </span>
+              </Link>
+            </li>
           </ol>
         </div>
       </section>
