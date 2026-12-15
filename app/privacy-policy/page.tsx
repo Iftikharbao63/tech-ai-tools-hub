@@ -12,20 +12,39 @@ export const metadata: Metadata = {
       "Privacy Policy for Tech & AI Tools Hub: what data we do and do not collect, and how cookies and advertising would work if introduced.",
     url: `${SITE_URL}/privacy-policy`,
     type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Privacy Policy | ${SITE_NAME}`,
+    description: "Privacy Policy for Tech & AI Tools Hub: what data we do and do not collect, and how cookies and advertising would work if introduced.",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
   },
 };
 
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2563EB]">Legal · Privacy</p>
-      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">Privacy Policy</h1>
-      <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm">
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <p className="font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">Legal · Privacy</p>
+      <h1 className="font-display mt-5 text-balance text-4xl font-black leading-[1.05] tracking-tight text-[#111827] sm:text-5xl">Privacy Policy</h1>
+      <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 ring-1 ring-slate-200/80 shadow-sm">
         <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
         Last updated: 11 December 2026
       </p>
       <nav aria-label="On this page" className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-4 shadow-sm sm:px-6">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">On this page</p>
+        <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">On this page</p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           <li><a href="#information-we-collect" className="text-sm font-medium text-[#2563EB] hover:underline">Information we collect</a></li>
           <li><a href="#cookies-and-advertising" className="text-sm font-medium text-[#2563EB] hover:underline">Cookies and advertising</a></li>
@@ -80,10 +99,10 @@ export default function PrivacyPage() {
           Google’s use of advertising cookies enables it and its partners to
           serve ads to you based on your visit to this site and/or other sites
           on the internet. You may opt out of personalised advertising by
-          visiting Google Ads Settings at adssettings.google.com. You may also
+          visiting Google Ads Settings at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a>. You may also
           opt out of a third-party vendor’s use of cookies for personalised
-          advertising by visiting aboutads.info/choices. You can learn more in
-          Google’s Privacy &amp; Terms at policies.google.com/technologies/ads.
+          advertising by visiting <a href="https://aboutads.info/choices" target="_blank" rel="noopener noreferrer">aboutads.info/choices</a>. You can learn more in
+          Google’s Privacy &amp; Terms at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/ads</a>.
         </p>
         <h2 id="consent" className="scroll-mt-24">Consent</h2>
         <p>
@@ -93,8 +112,8 @@ export default function PrivacyPage() {
           future, we will ask for your consent first where required, and this
           policy will be updated to explain what is collected and how to opt
           out. For personalised advertising specifically, you can opt out at
-          any time through Google Ads Settings at adssettings.google.com or
-          at aboutads.info/choices, as described above — opting out does not
+          any time through Google Ads Settings at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a> or
+          at <a href="https://aboutads.info/choices" target="_blank" rel="noopener noreferrer">aboutads.info/choices</a>, as described above — opting out does not
           remove advertising from the site, but the ads you see will no
           longer be personalised.
         </p>
@@ -134,7 +153,7 @@ export default function PrivacyPage() {
         </p>
       </div>
       <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-[#F1F5F9] px-5 py-5 sm:px-6">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">More from Tech &amp; AI Tools Hub</p>
+        <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">More from Tech &amp; AI Tools Hub</p>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
           <a href="/terms" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Terms of Service</a>
           <a href="/disclaimer" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Disclaimer</a>
