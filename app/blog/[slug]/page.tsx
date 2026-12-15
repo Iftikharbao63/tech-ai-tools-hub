@@ -173,21 +173,21 @@ export default async function ArticlePage({
         >
           Home
         </Link>
-        <span aria-hidden="true" className="text-slate-300">›</span>
+        <span aria-hidden="true" className="text-slate-500">›</span>
         <Link
           href="/blog"
           className="transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         >
           Blog
         </Link>
-        <span aria-hidden="true" className="text-slate-300">›</span>
+        <span aria-hidden="true" className="text-slate-500">›</span>
         <Link
           href={`/blog?category=${encodeURIComponent(article.category)}`}
           className="transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         >
           {article.category}
         </Link>
-        <span aria-hidden="true" className="text-slate-300">›</span>
+        <span aria-hidden="true" className="text-slate-500">›</span>
         <span aria-current="page" className="max-w-[16rem] truncate text-slate-700 sm:max-w-xs">
           {article.title}
         </span>
@@ -195,7 +195,7 @@ export default async function ArticlePage({
 
       <header className="mt-10">
         {/* Terminal-style kicker: our own tech-native eyebrow. */}
-        <p className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
+        <p className="flex flex-wrap items-center gap-2 font-mono text-[13px] font-bold uppercase tracking-[0.2em] text-slate-500">
           <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
           <Link
             href={`/blog?category=${encodeURIComponent(article.category)}`}
@@ -203,7 +203,7 @@ export default async function ArticlePage({
           >
             {article.category}
           </Link>
-          <span aria-hidden="true" className="text-slate-300">/</span>
+          <span aria-hidden="true" className="text-slate-500">/</span>
           <span>Tech &amp; AI Tools Hub</span>
         </p>
         <h1 className="font-display mt-6 text-balance text-[2.75rem] font-black leading-[1.04] tracking-[-0.02em] text-[#111827] sm:text-[3.5rem]">
@@ -213,7 +213,7 @@ export default async function ArticlePage({
         <div className="relative mt-8 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#111827] via-[#13233f] to-[#2a1e4f] p-6 shadow-[0_24px_50px_-24px_rgba(17,24,39,0.55)] ring-1 ring-white/10 sm:p-8 print:rounded-none print:bg-none print:p-0 print:shadow-none print:ring-0">
           <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-blue-500 via-violet-400 to-transparent" />
           <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-blue-600/20 blur-3xl" />
-          <p className="relative flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-blue-300">
+          <p className="relative flex items-center gap-3 font-mono text-[13px] font-bold uppercase tracking-[0.24em] text-blue-300">
             The brief
             <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-blue-400/50 to-transparent" />
           </p>
@@ -238,13 +238,13 @@ export default async function ArticlePage({
               <span className="block font-bold leading-snug text-[#111827] hover:text-blue-700">
                 {article.author}
               </span>
-              <span className="mt-0.5 block font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
+              <span className="mt-0.5 block font-mono text-[13px] font-bold uppercase tracking-[0.2em] text-slate-500">
                 Editorial Team
               </span>
             </span>
           </Link>
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
+            <p className="font-mono text-[13px] font-bold uppercase tracking-[0.2em] text-slate-500">
               Published
             </p>
             <p className="mt-1.5 text-sm font-bold text-[#111827]">
@@ -252,7 +252,7 @@ export default async function ArticlePage({
             </p>
           </div>
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
+            <p className="font-mono text-[13px] font-bold uppercase tracking-[0.2em] text-slate-500">
               Updated
             </p>
             <p className="mt-1.5 text-sm font-bold text-[#111827]">
@@ -260,7 +260,7 @@ export default async function ArticlePage({
             </p>
           </div>
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
+            <p className="font-mono text-[13px] font-bold uppercase tracking-[0.2em] text-slate-500">
               Read time
             </p>
             <p className="mt-1.5 text-sm font-bold text-[#111827]">
@@ -281,7 +281,7 @@ export default async function ArticlePage({
             decoding="async"
             className="aspect-[16/9] w-full rounded-[2rem] object-cover shadow-[0_28px_60px_-28px_rgba(17,24,39,0.5)] ring-1 ring-slate-900/10"
           />
-          <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3.5 font-mono text-[13px] font-semibold uppercase tracking-wider text-slate-500">
             <span>Fig. 01 — Original illustration for Tech &amp; AI Tools Hub</span>
             <span>{article.category}</span>
           </figcaption>
@@ -293,7 +293,7 @@ export default async function ArticlePage({
           aria-label="Key takeaways"
           className="mt-12 border-y-2 border-[#111827] py-8"
         >
-          <p className="flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.24em] text-blue-700">
+          <p className="flex items-center gap-3 font-mono text-[13px] font-bold uppercase tracking-[0.24em] text-blue-700">
             Key takeaways
             <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-blue-600/40 to-transparent" />
           </p>
@@ -302,7 +302,7 @@ export default async function ArticlePage({
               <li key={t} className="flex items-start gap-4 sm:gap-5">
                 <span
                   aria-hidden="true"
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-blue-50 to-violet-50 font-mono text-xs font-bold text-blue-700 ring-1 ring-blue-100"
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-blue-50 to-violet-50 font-mono text-[13px] font-bold text-blue-700 ring-1 ring-blue-100"
                 >
                   0{i + 1}
                 </span>
@@ -339,7 +339,7 @@ export default async function ArticlePage({
 
       {(previous || next) && (
         <nav aria-label="Previous and next articles" className="mt-16 print:hidden">
-          <p className="flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.22em] text-slate-500">
+          <p className="flex items-center gap-3 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-slate-500">
             Continue reading
             <span aria-hidden="true" className="h-px flex-1 bg-slate-200" />
           </p>
@@ -349,13 +349,13 @@ export default async function ArticlePage({
                 href={`/blog/${previous.slug}`}
                 className="group relative overflow-hidden rounded-[1.75rem] bg-white p-6 shadow-sm ring-1 ring-slate-200/80 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(17,24,39,0.35)] hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:p-7"
               >
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-blue-700">
+                <span className="font-mono text-[13px] font-bold uppercase tracking-[0.2em] text-blue-700">
                   ← Previous
                 </span>
                 <span className="font-display mt-3 block text-xl font-black leading-snug tracking-tight text-[#111827] transition group-hover:text-blue-700">
                   {previous.title}
                 </span>
-                <span className="mt-2 block text-xs font-medium text-slate-500">
+                <span className="mt-2 block text-[13px] font-medium text-slate-500">
                   {previous.category} · {previous.readingTime} min read
                 </span>
               </Link>
@@ -367,13 +367,13 @@ export default async function ArticlePage({
                 href={`/blog/${next.slug}`}
                 className="group relative overflow-hidden rounded-[1.75rem] bg-white p-6 text-right shadow-sm ring-1 ring-slate-200/80 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(17,24,39,0.35)] hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:p-7"
               >
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-blue-700">
+                <span className="font-mono text-[13px] font-bold uppercase tracking-[0.2em] text-blue-700">
                   Next →
                 </span>
                 <span className="font-display mt-3 block text-xl font-black leading-snug tracking-tight text-[#111827] transition group-hover:text-blue-700">
                   {next.title}
                 </span>
-                <span className="mt-2 block text-xs font-medium text-slate-500">
+                <span className="mt-2 block text-[13px] font-medium text-slate-500">
                   {next.category} · {next.readingTime} min read
                 </span>
               </Link>
@@ -386,7 +386,7 @@ export default async function ArticlePage({
         <section className="mt-20 border-t border-slate-200/80 pt-12 print:hidden">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.22em] text-blue-700">
+              <p className="flex items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
                 <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
                 Keep reading
               </p>
