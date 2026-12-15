@@ -5,7 +5,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/articles";
 export const metadata: Metadata = {
   title: "The Lab — Free Interactive Tools",
   description:
-    "The Lab at Tech & AI Tools Hub: hands-on experiments you can run yourself — work out what your AI subscriptions really cost, test a password's strength, count reading time. No sign-up, no tracking — everything runs in your browser.",
+    "The Lab at Tech & AI Tools Hub: hands-on experiments — AI subscription costs, password strength, reading time. No sign-up, no tracking.",
   alternates: { canonical: `${SITE_URL}/tools` },
   openGraph: {
     title: `The Lab — Free Interactive Tools | ${SITE_NAME}`,
@@ -13,6 +13,25 @@ export const metadata: Metadata = {
       "The Lab: hands-on experiments — an AI subscription cost calculator, a password strength checker, a reading time calculator. No sign-up, no tracking.",
     url: `${SITE_URL}/tools`,
     type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `The Lab — Free Interactive Tools | ${SITE_NAME}`,
+    description: "The Lab: hands-on experiments — an AI subscription cost calculator, a password strength checker, a reading time calculator. No sign-up, no tracking.",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
   },
 };
 
