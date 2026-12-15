@@ -51,7 +51,8 @@ export async function generateMetadata({
       publishedTime: article.date,
       modifiedTime: article.updated,
       authors: [article.author],
-      tags: [article.category],
+      section: article.category,
+      tags: [article.category, ...article.tags],
       ...(image
         ? { images: [{ url: image, width: 1600, height: 900, alt: article.title }] }
         : {}),
@@ -123,7 +124,19 @@ export default async function ArticlePage({
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     articleSection: article.category,
-    ...(image ? { image } : {}),
+    keywords: article.tags.join(", "),
+    inLanguage: "en-GB",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    ...(image
+      ? {
+          image: {
+            "@type": "ImageObject",
+            url: image,
+            width: 1600,
+            height: 900,
+          },
+        }
+      : {}),
   };
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
