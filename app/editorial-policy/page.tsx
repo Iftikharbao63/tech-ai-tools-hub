@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SITE_NAME, SITE_URL } from "@/lib/articles";
 
 export const metadata: Metadata = {
@@ -138,7 +139,7 @@ export default function EditorialPolicyPage() {
           This site may display third-party advertising, including through
           Google AdSense. Advertisers do not influence our editorial content,
           and advertising is kept separate from our articles. See our{" "}
-          <a href="/privacy-policy">Privacy Policy</a> for how advertising
+          <Link href="/privacy-policy">Privacy Policy</Link> for how advertising
           cookies work.
         </p>
         <h2 id="corrections-and-updates" className="scroll-mt-24">Corrections and updates</h2>
@@ -147,13 +148,13 @@ export default function EditorialPolicyPage() {
           learn that something in an article is wrong or has changed, we
           correct it and update the article&apos;s updated date. Significant
           corrections are noted in the article itself. If you spot a mistake,
-          please tell us through our <a href="/contact">contact page</a> — we
+          please tell us through our <Link href="/contact">contact page</Link> — we
           read every message and correct verified errors.
         </p>
         <h2 id="corrections-policy" className="scroll-mt-24">Corrections policy</h2>
         <p>
           If you spot an error in an article, please report it through our{" "}
-          <a href="/contact">contact page</a>, saying which article it is,
+          <Link href="/contact">contact page</Link>, saying which article it is,
           what is wrong, and where the correct information can be checked.
           We read every report.
         </p>
@@ -174,15 +175,15 @@ export default function EditorialPolicyPage() {
           This is a publishing site only. We do not sell products, accounts or
           services, and we do not offer financial advice. Our editorial
           decisions are made by the editorial team alone. You can read more
-          about the team on our <a href="/author">author page</a>.
+          about the team on our <Link href="/author">author page</Link>.
         </p>
       </div>
       <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-[#F1F5F9] px-5 py-5 sm:px-6">
         <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">More from Tech &amp; AI Tools Hub</p>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-          <a href="/author" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the author</a>
-          <a href="/about" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the site</a>
-          <a href="/contact" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Contact us</a>
+          <Link href="/author" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the author</Link>
+          <Link href="/about" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the site</Link>
+          <Link href="/contact" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Contact us</Link>
         </div>
       </div>
     </div>
