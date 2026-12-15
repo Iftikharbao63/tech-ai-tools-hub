@@ -16,7 +16,7 @@ export const metadata: Metadata = {
       { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico", sizes: "any" },
     ],
-    apple: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-touch-icon.png", type: "image/png" }],
   },
   openGraph: {
     type: "website",
@@ -59,7 +59,7 @@ export default function RootLayout({
         name: SITE_NAME,
         url: SITE_URL,
         description: SITE_TAGLINE,
-        logo: `${SITE_URL}/og-image.png`,
+        logo: `${SITE_URL}/apple-touch-icon.png`,
       },
       {
         "@type": "WebSite",
@@ -77,12 +77,14 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body className="min-h-screen bg-[#fafbfd] text-[#111827] antialiased">
         <Header articleCount={articleCount} />
-        <main>{children}</main>
+        <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer articleCount={articleCount} />
       </body>
     </html>

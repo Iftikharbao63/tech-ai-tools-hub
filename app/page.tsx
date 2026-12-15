@@ -233,12 +233,11 @@ function Spotlight({ article, related }: { article: Article; related: Article[] 
         <figure>
           <Link
             href={`/blog/${article.slug}`}
-            aria-label={article.title}
             className="relative block overflow-hidden rounded-[2rem] shadow-[0_2px_6px_rgba(17,24,39,0.08),0_32px_64px_-24px_rgba(17,24,39,0.45)] ring-1 ring-slate-900/10 transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-4"
           >
             <img
               src={image}
-              alt={article.title}
+              alt={`Original illustration for “${article.title}”`}
               width={1200}
               height={675}
               loading="eager"
@@ -321,8 +320,8 @@ function Shortlist({ articles }: { articles: Article[] }) {
               {image && (
                 <Link
                   href={`/blog/${a.slug}`}
-                  aria-label={a.title}
                   tabIndex={-1}
+                  aria-hidden="true"
                   className="hidden w-44 shrink-0 self-center overflow-hidden rounded-2xl shadow-[0_16px_32px_-18px_rgba(17,24,39,0.45)] ring-1 ring-slate-900/10 md:block lg:w-52"
                 >
                   <img
@@ -511,6 +510,21 @@ function taskMatches(task: (typeof TASKS)[number], articles: Article[]): Article
 /** The single best "start here" guide for a task: a keyword in the title
  * beats one buried in the excerpt, editor-featured breaks toward the
  * front, and newest wins remaining ties (matches arrive newest-first). */
+/** Count of results the linked /blog?q= search will actually return,
+ * using the blog page's exact word-based matching (every query term in
+ * title/excerpt/description/category/body; tags are not exposed on the
+ * Article type, so the blog search does not use them either). */
+function searchResultCount(query: string, articles: Article[]): number {
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (terms.length === 0) return articles.length;
+  return articles.filter((a) => {
+    const haystack = [a.title, a.excerpt, a.description, a.category, a.content]
+      .join("\n")
+      .toLowerCase();
+    return terms.every((term) => haystack.includes(term));
+  }).length;
+}
+
 function taskStartHere(task: (typeof TASKS)[number], articles: Article[]): Article | undefined {
   let best: Article | undefined;
   let bestScore = -1;
@@ -536,6 +550,7 @@ function TaskTile({
 }) {
   const allMatches = taskMatches(task, articles);
   const matches = allMatches.slice(0, 2);
+  const searchCount = searchResultCount(task.query, articles);
   return (
     <section
       className="group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-within:ring-2 focus-within:ring-blue-600 sm:p-7"
@@ -561,7 +576,7 @@ function TaskTile({
       </h3>
       <p className="mt-1.5 text-[0.95rem] leading-relaxed text-slate-600">{task.blurb}</p>
       <p className="mt-3 font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-blue-700">
-        {allMatches.length} {allMatches.length === 1 ? "guide" : "guides"} for this job
+        {searchCount} {searchCount === 1 ? "guide" : "guides"} for this job
       </p>
       <ul className="mt-4 flex-1 space-y-3.5 border-t border-slate-100 pt-5">
         {matches.map((a) => (
@@ -586,7 +601,7 @@ function TaskTile({
         aria-label={`See all guides for “${task.label}”`}
         className="group/all mt-6 inline-flex items-center gap-1.5 rounded text-sm font-bold text-blue-600 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
       >
-        See all {allMatches.length} {allMatches.length === 1 ? "guide" : "guides"}
+        See all {searchCount} {searchCount === 1 ? "guide" : "guides"}
         <span aria-hidden="true" className="transition-transform duration-300 group-hover/all:translate-x-1">
           →
         </span>
@@ -807,7 +822,7 @@ export default function HomePage() {
                 name="q"
                 type="search"
                 placeholder="Search guides, tools and reviews…"
-                className="min-w-0 flex-1 rounded-full bg-transparent px-4 py-2.5 text-[0.95rem] text-slate-900 outline-none placeholder:text-slate-500 sm:px-1"
+                className="min-w-0 flex-1 rounded-full bg-transparent px-4 py-2.5 text-base text-slate-900 outline-none placeholder:text-slate-500 sm:px-1"
               />
               <button
                 type="submit"
@@ -871,7 +886,7 @@ export default function HomePage() {
           <div className="relative mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {TASKS.map((t, i) => {
               const start = taskStartHere(t, articles);
-              const count = taskMatches(t, articles).length;
+              const count = searchResultCount(t.query, articles);
               return (
                 <div
                   key={t.label}
@@ -1122,8 +1137,8 @@ export default function HomePage() {
                 Join readers who want practical AI and tech advice without the hype.
                 No spam, unsubscribe anytime.
               </p>
-              <div className="mt-7 max-w-xl [&_input]:border-slate-300 [&_input]:bg-white [&_p]:text-slate-300">
-                <NewsletterForm />
+              <div className="mt-7 max-w-xl">
+                <NewsletterForm variant="dark" />
               </div>
             </div>
             <div className="rounded-3xl bg-white/[0.045] p-6 ring-1 ring-white/10 backdrop-blur-sm sm:p-7">

@@ -30,8 +30,9 @@
 
 html {
   scroll-behavior: smooth;
-  /* Keep anchored headings clear of the sticky masthead. */
-  scroll-padding-top: 6.5rem;
+  /* Keep anchored headings clear of the fixed (condensed) masthead:
+     condensed header is ~6.75rem tall on desktop, less on mobile. */
+  scroll-padding-top: 7.25rem;
 }
 
 body {
@@ -243,6 +244,12 @@ button {
   font-size: 1.075rem;
   max-width: 70ch;
   margin-inline: auto;
+  /* Long words/URLs must never force horizontal scrolling. */
+  overflow-wrap: break-word;
+}
+/* Any anchored section/heading lands below the fixed masthead. */
+:where(section[id], div[id], h1[id], h2[id], h3[id], h4[id]) {
+  scroll-margin-top: 7.25rem;
 }
 .article-body h2 {
   position: relative;
@@ -253,7 +260,7 @@ button {
   padding-top: 2rem;
   letter-spacing: -0.02em;
   color: var(--navy);
-  scroll-margin-top: 6.5rem;
+  scroll-margin-top: 7.25rem;
 }
 /* Signal tick: a short blue→violet rule crowning each section */
 .article-body h2::before {
@@ -282,7 +289,7 @@ button {
   padding-left: 0.9rem;
   border-left: 3px solid var(--blue-pale);
   color: var(--navy);
-  scroll-margin-top: 6.5rem;
+  scroll-margin-top: 7.25rem;
 }
 .article-body p {
   margin: 0 0 1.35rem;
@@ -322,6 +329,7 @@ button {
   color: inherit;
 }
 .article-body a {
+  overflow-wrap: anywhere;
   color: var(--blue);
   text-decoration: underline;
   text-decoration-color: #60a5fa;
@@ -430,9 +438,6 @@ button {
   line-height: 1.6;
 }
 .article-body thead th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
   font-size: 0.8125rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -446,6 +451,108 @@ button {
 }
 .article-body tbody tr:last-child td {
   border-bottom: 0;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Dark reading mode, extended beyond the article body. ArticleBody    */
+/* toggles .reading-dark-scope on the article container; these rules   */
+/* restyle the surrounding panels (contents, key takeaways, share,     */
+/* previous/next, related cards) to match the dark body panel.         */
+/* ------------------------------------------------------------------ */
+.reading-dark-scope nav[aria-label="Table of contents"] {
+  background: #111827 !important;
+  border-color: #1e293b !important;
+  color: #cbd5e1;
+}
+.reading-dark-scope nav[aria-label="Table of contents"] summary,
+.reading-dark-scope nav[aria-label="Table of contents"] summary span {
+  color: #f1f5f9 !important;
+}
+.reading-dark-scope nav[aria-label="Table of contents"] summary:hover {
+  background: #1e293b !important;
+}
+.reading-dark-scope nav[aria-label="Table of contents"] a {
+  color: #cbd5e1 !important;
+}
+.reading-dark-scope nav[aria-label="Table of contents"] a:hover,
+.reading-dark-scope nav[aria-label="Table of contents"] a[aria-current="location"] {
+  background: #1e293b !important;
+  color: #bfdbfe !important;
+}
+.reading-dark-scope nav[aria-label="Table of contents"] li {
+  border-color: #334155 !important;
+}
+.reading-dark-scope aside[aria-label="Key takeaways"] {
+  border-color: #334155 !important;
+}
+.reading-dark-scope aside[aria-label="Key takeaways"] p {
+  color: #cbd5e1 !important;
+}
+.reading-dark-scope aside[aria-label="Key takeaways"] > p {
+  color: #93c5fd !important;
+}
+.reading-dark-scope aside[aria-label="Key takeaways"] li > span {
+  background: #1e293b !important;
+  color: #93c5fd !important;
+  --tw-ring-color: #334155 !important;
+}
+.reading-dark-scope .share-bar {
+  border-color: #334155 !important;
+}
+.reading-dark-scope .share-bar > p {
+  color: #f1f5f9 !important;
+}
+.reading-dark-scope .share-bar a,
+.reading-dark-scope .share-bar button {
+  background: #111827 !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+.reading-dark-scope .share-bar a:hover,
+.reading-dark-scope .share-bar button:hover {
+  background: #1e293b !important;
+  color: #bfdbfe !important;
+}
+.reading-dark-scope nav[aria-label="Previous and next articles"] > p {
+  color: #94a3b8 !important;
+}
+.reading-dark-scope nav[aria-label="Previous and next articles"] a {
+  background: #111827 !important;
+  --tw-ring-color: #1e293b !important;
+}
+.reading-dark-scope nav[aria-label="Previous and next articles"] a:hover {
+  --tw-ring-color: #2563eb !important;
+}
+.reading-dark-scope nav[aria-label="Previous and next articles"] a span {
+  color: #cbd5e1 !important;
+}
+.reading-dark-scope nav[aria-label="Previous and next articles"] a span:first-child {
+  color: #93c5fd !important;
+}
+.reading-dark-scope nav[aria-label="Previous and next articles"] a span:nth-child(2) {
+  color: #f1f5f9 !important;
+}
+/* Related-articles section (the section after previous/next nav). */
+.reading-dark-scope nav[aria-label="Previous and next articles"] + section {
+  border-color: #334155 !important;
+}
+.reading-dark-scope nav[aria-label="Previous and next articles"] + section h2 {
+  color: #f1f5f9 !important;
+}
+.reading-dark-scope nav[aria-label="Previous and next articles"] + section article {
+  background: #111827 !important;
+  --tw-ring-color: #1e293b !important;
+}
+.reading-dark-scope nav[aria-label="Previous and next articles"] + section article h3 a {
+  color: #f1f5f9 !important;
+}
+.reading-dark-scope nav[aria-label="Previous and next articles"] + section article p,
+.reading-dark-scope nav[aria-label="Previous and next articles"] + section article time {
+  color: #cbd5e1 !important;
+}
+.reading-dark .article-body li::marker {
+  color: #93c5fd;
 }
 
 /* ------------------------------------------------------------------ */
@@ -468,6 +575,36 @@ button {
   }
   main {
     padding: 0 !important;
+  }
+  /* Flatten dark/gradient bands (home Lab + newsletter, article brief,
+     tool heroes) to ink on white, and drop interactive controls. */
+  [class*="bg-gradient"],
+  [class*="bg-[#111827]"],
+  [class*="bg-[#16233f]"],
+  [class*="bg-[#13233f]"],
+  [class*="bg-[#1e1b4b]"],
+  [class*="bg-[#2a1e4f]"] {
+    background: #fff !important;
+    background-image: none !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+  }
+  [class*="text-white"],
+  [class*="text-slate-300"],
+  [class*="text-slate-200"],
+  [class*="text-blue-300"],
+  [class*="text-blue-200"] {
+    color: #111827 !important;
+  }
+  section,
+  article,
+  div {
+    box-shadow: none !important;
+  }
+  form,
+  button,
+  [class*="fixed"] {
+    display: none !important;
   }
   .article-body {
     max-width: none;
