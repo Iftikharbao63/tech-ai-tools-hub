@@ -25,7 +25,10 @@ export type Article = {
   /** Last-updated date. Falls back to `date` when frontmatter has no `updated`. */
   updated: string;
   author: string;
+  /** Auto-computed from body word count (200 wpm, rounded up, min 1). */
   readingTime: number;
+  /** Frontmatter tags, split into individual terms for search. */
+  tags: string[];
   excerpt: string;
   /** Featured-image path, e.g. `/images/<slug>.svg`. Falls back to the
       per-article SVG when frontmatter has no `image`. */
@@ -423,23 +426,44 @@ export function extractKeyTakeaways(md: string): string[] {
   return takeaways.length >= 2 ? takeaways : [];
 }
 
-/** Extract FAQ pairs from a "## Frequently Asked Questions" section. */
+/**
+ * Extract FAQ pairs from a "## Frequently Asked Questions" section.
+ * Questions may be bold lines (**Question?**) or ### headings. Extraction
+ * stops at the next ## heading (e.g. Sources & Further Reading), and
+ * Markdown link/emphasis syntax is stripped from answers so the FAQ
+ * schema carries clean plain text.
+ */
 export function extractFaq(md: string): { question: string; answer: string }[] {
   const faq: { question: string; answer: string }[] = [];
-  const section = md.split(/## Frequently Asked Questions/i)[1];
-  if (!section) return faq;
-  const lines = section.split("\n").map((l) => l.trim());
+  const lines = md.split("\n").map((l) => l.trim());
+  let inFaq = false;
   let current: { question: string; answer: string } | null = null;
+  const push = () => {
+    if (current) faq.push(current);
+    current = null;
+  };
   for (const line of lines) {
-    const q = line.match(/^\*\*(.+?)\*\*$/);
-    if (q) {
-      if (current) faq.push(current);
-      current = { question: q[1].replace(/\?$/, "") + "?", answer: "" };
+    if (/^##\s+Frequently Asked Questions\b/i.test(line)) {
+      inFaq = true;
+      continue;
+    }
+    if (!inFaq) continue;
+    if (/^##\s+/.test(line)) break; // next section ends the FAQ
+    const headingQ = line.match(/^###\s+(.+)$/);
+    const boldQ = line.match(/^\*\*(.+?)\*\*$/);
+    const rawQ = headingQ?.[1] ?? boldQ?.[1];
+    if (rawQ) {
+      push();
+      const question = stripInlineMd(rawQ).trim().replace(/\?$/, "") + "?";
+      current = { question, answer: "" };
     } else if (current && line) {
-      current.answer = current.answer ? `${current.answer} ${line}` : line;
+      const clean = stripInlineMd(line).trim();
+      if (clean) {
+        current.answer = current.answer ? `${current.answer} ${clean}` : clean;
+      }
     }
   }
-  if (current) faq.push(current);
+  push();
   return faq.filter((f) => f.question && f.answer);
 }
 
@@ -460,7 +484,14 @@ export function getAllArticles(): Article[] {
       date: String(data.date || "2026-12-11"),
       updated: String(data.updated || data.date || "2026-12-11"),
       author: String(data.author || "Tech & AI Tools Hub Editorial Team"),
-      readingTime: Number(data.readingTime || 6),
+      readingTime: Math.max(
+        1,
+        Math.ceil(body.split(/\s+/).filter(Boolean).length / 200),
+      ),
+      tags: String(data.tags || "")
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean),
       excerpt: String(data.excerpt || data.description || ""),
       image: String(
         data.image ||
