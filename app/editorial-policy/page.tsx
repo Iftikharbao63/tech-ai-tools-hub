@@ -12,20 +12,39 @@ export const metadata: Metadata = {
       "Editorial Policy for Tech & AI Tools Hub: how we choose topics, research and review articles, use AI assistance, and correct mistakes.",
     url: `${SITE_URL}/editorial-policy`,
     type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Editorial Policy | ${SITE_NAME}`,
+    description: "Editorial Policy for Tech & AI Tools Hub: how we choose topics, research and review articles, use AI assistance, and correct mistakes.",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
   },
 };
 
 export default function EditorialPolicyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#2563EB]">Trust &amp; transparency</p>
-      <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl">Editorial Policy</h1>
-      <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3 py-1 text-xs font-semibold text-slate-600 shadow-sm">
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <p className="font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">Trust &amp; transparency</p>
+      <h1 className="font-display mt-5 text-balance text-4xl font-black leading-[1.05] tracking-tight text-[#111827] sm:text-5xl">Editorial Policy</h1>
+      <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 ring-1 ring-slate-200/80 shadow-sm">
         <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
         Last updated: 11 December 2026
       </p>
       <nav aria-label="On this page" className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-4 shadow-sm sm:px-6">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">On this page</p>
+        <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">On this page</p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           <li><a href="#what-we-publish" className="text-sm font-medium text-[#2563EB] hover:underline">What we publish</a></li>
           <li><a href="#how-articles-are-researched" className="text-sm font-medium text-[#2563EB] hover:underline">How articles are researched</a></li>
@@ -159,7 +178,7 @@ export default function EditorialPolicyPage() {
         </p>
       </div>
       <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-[#F1F5F9] px-5 py-5 sm:px-6">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">More from Tech &amp; AI Tools Hub</p>
+        <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">More from Tech &amp; AI Tools Hub</p>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
           <a href="/author" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the author</a>
           <a href="/about" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the site</a>
