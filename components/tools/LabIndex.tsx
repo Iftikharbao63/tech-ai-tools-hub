@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { LAB_TOOLS, highlightParts } from "@/lib/search";
 
 type LabTool = {
   href: string;
@@ -140,6 +141,26 @@ export default function LabIndex() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>("All");
   const [recent, setRecent] = useState<LabTool[]>([]);
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  // "/" focuses the Lab search (unless already typing somewhere).
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      const typing =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        target?.isContentEditable;
+      if (typing) return;
+      e.preventDefault();
+      searchRef.current?.focus();
+      searchRef.current?.select();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   useEffect(() => {
     try {
@@ -163,8 +184,10 @@ export default function LabIndex() {
     return TOOLS.filter((tool) => {
       if (category !== "All" && tool.category !== category) return false;
       if (!q) return true;
+      const tags =
+        LAB_TOOLS.find((t) => t.href === tool.href)?.tags.join(" ") ?? "";
       const haystack =
-        `${tool.name} ${tool.question} ${tool.blurb} ${tool.does} ${tool.category}`.toLowerCase();
+        `${tool.name} ${tool.question} ${tool.blurb} ${tool.does} ${tool.category} ${tags}`.toLowerCase();
       return q.split(/\s+/).every((term) => haystack.includes(term));
     });
   }, [query, category]);
@@ -196,14 +219,44 @@ export default function LabIndex() {
         <label htmlFor="lab-search" className="sr-only">
           Search the Lab experiments
         </label>
-        <input
-          id="lab-search"
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search experiments — try “password”, “QR”, “tokens”…"
-          className="min-h-[48px] w-full rounded-full bg-white px-5 py-3 text-base text-slate-800 shadow-sm ring-1 ring-slate-200/80 transition placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600"
-        />
+        <div className="relative">
+          <input
+            id="lab-search"
+            ref={searchRef}
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                setQuery("");
+                e.currentTarget.blur();
+              }
+            }}
+            placeholder="Search experiments — try “password”, “QR”, “tokens”…"
+            className="min-h-[48px] w-full rounded-full bg-white py-3 pl-5 pr-14 text-base text-slate-800 shadow-sm ring-1 ring-slate-200/80 transition placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600"
+          />
+          {query ? (
+            <button
+              type="button"
+              aria-label="Clear Lab search"
+              title="Clear search"
+              onClick={() => {
+                setQuery("");
+                searchRef.current?.focus();
+              }}
+              className="absolute right-1.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-lg leading-none text-slate-600 transition hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          ) : (
+            <kbd
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 rounded-md bg-slate-100 px-2 py-1 font-mono text-[13px] font-bold text-slate-600 ring-1 ring-slate-200 sm:block"
+            >
+              /
+            </kbd>
+          )}
+        </div>
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter experiments by category">
           {CATEGORIES.map((cat) => {
             const active = category === cat;
@@ -276,7 +329,17 @@ export default function LabIndex() {
               </p>
               <h2 className="font-display mt-3 text-2xl font-black leading-snug tracking-tight text-[#111827] sm:text-[1.7rem]">
                 <Link href={tool.href} className="transition group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
-                  {tool.name}
+                  {query.trim()
+                    ? highlightParts(tool.name, query).map((part, i) =>
+                        part.match ? (
+                          <mark key={i} className="rounded bg-blue-100 px-0.5 text-inherit">
+                            {part.text}
+                          </mark>
+                        ) : (
+                          <span key={i}>{part.text}</span>
+                        ),
+                      )
+                    : tool.name}
                 </Link>
               </h2>
               <p className="mt-2.5 text-base leading-relaxed text-slate-600">{tool.blurb}</p>
