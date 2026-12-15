@@ -17,9 +17,59 @@ export const metadata: Metadata = {
   },
 };
 
+const FAQ = [
+  {
+    question: "Which format should I choose?",
+    answer:
+      "JPEG for photographs, WebP for the smallest files on modern websites, and PNG when you need transparency or crisp text and logos — though PNG files are usually larger.",
+  },
+  {
+    question: "Will compressing ruin my image?",
+    answer:
+      "At 80% quality most people cannot see a difference. Very low quality settings can add visible blur and blockiness, so check the preview before downloading, and keep your original file.",
+  },
+  {
+    question: "Is my image uploaded to a server?",
+    answer:
+      "No. There is no server involved — the compression runs in your browser tab, which is also why it works instantly and why there is no file-size limit from us.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "The Lab", item: `${SITE_URL}/tools` },
+    { "@type": "ListItem", position: 3, name: "Image Compressor", item: `${SITE_URL}/tools/image-compressor` },
+  ],
+};
+
 export default function ImageCompressorPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <p className="flex flex-wrap items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.22em] text-blue-700">
         <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
         <Link href="/tools" className="rounded transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">The Lab</Link>
