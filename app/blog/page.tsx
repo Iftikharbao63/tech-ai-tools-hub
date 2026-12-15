@@ -164,8 +164,8 @@ function chipClass(active: boolean): string {
 
 function chipCountClass(active: boolean): string {
   return active
-    ? "rounded-full bg-white/15 px-1.5 py-0.5 font-mono text-[11px] leading-none text-blue-100"
-    : "rounded-full bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] leading-none text-slate-500";
+    ? "rounded-full bg-white/15 px-1.5 py-0.5 font-mono text-xs leading-none text-blue-100"
+    : "rounded-full bg-slate-100 px-1.5 py-0.5 font-mono text-xs leading-none text-slate-600";
 }
 
 const selectClass =
@@ -258,7 +258,7 @@ export default async function BlogPage({
           <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
           The blog
           <span aria-hidden="true" className="h-px w-10 bg-gradient-to-r from-blue-600 to-violet-400" />
-          <span className="text-slate-500">{all.length} articles · {CATEGORIES.length} topics</span>
+          <span className="text-[13px] text-slate-600">{all.length} articles · {CATEGORIES.length} topics</span>
         </p>
         <h1 className="font-display mt-5 text-5xl font-black leading-[1.02] tracking-tight text-[#111827] sm:text-6xl">
           All articles
@@ -280,7 +280,7 @@ export default async function BlogPage({
         {length && <input type="hidden" name="length" value={length} />}
         <div className="relative min-w-[220px] flex-1">
           <label htmlFor="blog-search" className="sr-only">Search articles</label>
-          <span aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 hidden -translate-y-1/2 text-slate-400 sm:block">
+          <span aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 hidden -translate-y-1/2 text-slate-500 sm:block">
             ⌕
           </span>
           <input
@@ -289,14 +289,14 @@ export default async function BlogPage({
             type="search"
             defaultValue={rawQuery}
             placeholder="Search articles…"
-            className="min-h-[52px] w-full rounded-2xl border border-slate-200 bg-[#fafbfd] py-3.5 pl-4 pr-12 text-[15px] text-[#111827] outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 sm:pl-11"
+            className="min-h-[52px] w-full rounded-2xl border border-slate-200 bg-[#fafbfd] py-3.5 pl-4 pr-12 text-[15px] text-[#111827] outline-none transition placeholder:text-slate-500 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 sm:pl-11"
           />
           {rawQuery && (
             <Link
               href={blogHref({ ...filters, q: "" })}
               aria-label="Clear search"
               title="Clear search"
-              className="absolute right-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-lg leading-none text-slate-400 transition hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="absolute right-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-lg leading-none text-slate-600 transition hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               <span aria-hidden="true">×</span>
             </Link>
@@ -368,7 +368,7 @@ export default async function BlogPage({
 
       {/* Reading-time filter chips (counts reflect search + category) */}
       <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by reading time">
-        <span aria-hidden="true" className="mr-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
+        <span aria-hidden="true" className="mr-1 font-mono text-xs font-bold uppercase tracking-[0.18em] text-slate-600">
           Reading time
         </span>
         {LENGTH_OPTIONS.map((o) => (
@@ -450,7 +450,7 @@ export default async function BlogPage({
             </nav>
           )}
           {totalPages > 1 && (
-            <p className="mt-5 text-center font-mono text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+            <p className="mt-5 text-center font-mono text-[13px] font-semibold uppercase tracking-[0.16em] text-slate-600">
               Page {currentPage} of {totalPages} · {filtered.length}{" "}
               {filtered.length === 1 ? "article" : "articles"}
             </p>
@@ -468,7 +468,7 @@ export default async function BlogPage({
           <p className="font-display mt-6 text-2xl font-black tracking-tight text-[#111827]">
             No articles found
           </p>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-slate-600">
+          <p className="mx-auto mt-2 max-w-md text-[0.95rem] leading-relaxed text-slate-600">
             We couldn&apos;t find anything
             {rawQuery ? ` matching “${rawQuery}”` : ""}
             {category ? ` in ${category}` : ""}
@@ -477,14 +477,14 @@ export default async function BlogPage({
           </p>
           {suggestions.length > 0 && (
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
                 Popular topics:
               </span>
               {suggestions.map((term) => (
                 <Link
                   key={term}
                   href={blogHref({ q: term, category: "", sort: "newest", length: "" })}
-                  className="inline-flex min-h-[40px] items-center rounded-full bg-[#f1f5f9] px-4 py-2 text-xs font-bold capitalize text-slate-700 transition hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  className="inline-flex min-h-[40px] items-center rounded-full bg-[#f1f5f9] px-4 py-2 text-[13px] font-bold capitalize text-slate-700 transition hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 >
                   {term}
                 </Link>
