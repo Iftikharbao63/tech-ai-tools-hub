@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SITE_NAME, SITE_URL } from "@/lib/articles";
 
 export const metadata: Metadata = {
@@ -149,15 +150,15 @@ export default function PrivacyPage() {
         <h2 id="contact" className="scroll-mt-24">Contact</h2>
         <p>
           If you have any questions about this Privacy Policy, please contact us
-          through our <a href="/contact">contact page</a>.
+          through our <Link href="/contact">contact page</Link>.
         </p>
       </div>
       <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-[#F1F5F9] px-5 py-5 sm:px-6">
         <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">More from Tech &amp; AI Tools Hub</p>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-          <a href="/terms" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Terms of Service</a>
-          <a href="/disclaimer" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Disclaimer</a>
-          <a href="/contact" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Contact us</a>
+          <Link href="/terms" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Terms of Service</Link>
+          <Link href="/disclaimer" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Disclaimer</Link>
+          <Link href="/contact" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Contact us</Link>
         </div>
       </div>
     </div>
