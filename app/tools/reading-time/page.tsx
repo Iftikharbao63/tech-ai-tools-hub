@@ -36,9 +36,59 @@ export const metadata: Metadata = {
   },
 };
 
+const FAQ = [
+  {
+    question: "Why 200 words per minute?",
+    answer:
+      "It is the commonly used average adult reading speed for ordinary prose, and it is the same rate this site uses for the reading time shown on every article. It is an average, not a rule — dense or technical writing takes longer.",
+  },
+  {
+    question: "How accurate is the result?",
+    answer:
+      "It is a guide. Real reading time depends on the person, the subject, and how carefully you read. Skimming a familiar topic is faster; studying a manual is slower. Use the slow and fast speeds on the page to get a realistic range.",
+  },
+  {
+    question: "What counts as a word?",
+    answer:
+      "Any run of characters separated by spaces or line breaks. The calculator counts words the same way most word processors do.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "The Lab", item: `${SITE_URL}/tools` },
+    { "@type": "ListItem", position: 3, name: "Reading Time Calculator", item: `${SITE_URL}/tools/reading-time` },
+  ],
+};
+
 export default function ReadingTimePage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <p className="flex flex-wrap items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
         <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
         <Link href="/tools" className="rounded transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">The Lab</Link>
