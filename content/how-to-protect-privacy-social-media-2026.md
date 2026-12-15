@@ -4,11 +4,12 @@ slug: "how-to-protect-privacy-social-media-2026"
 image: "/images/how-to-protect-privacy-social-media-2026.jpg"
 description: "Practical steps to protect your privacy on social media in 2026 — profile settings, what not to post, location, third-party apps, and two-factor authentication."
 category: "Tech Guides"
-updated: "2026-12-14"
+updated: "2026-12-15"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
 excerpt: "Your social media accounts reveal more than you think. These practical steps will help you take control of who sees what — without giving up the apps you enjoy."
+tags: "social media privacy, online privacy, account security, privacy settings"
 featured: false
 ---
 

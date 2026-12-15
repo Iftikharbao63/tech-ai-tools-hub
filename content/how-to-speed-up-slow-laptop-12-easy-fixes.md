@@ -4,11 +4,12 @@ slug: "how-to-speed-up-slow-laptop-12-easy-fixes"
 image: "/images/how-to-speed-up-slow-laptop-12-easy-fixes.jpg"
 description: "A slow laptop is usually fixable in under an hour. These 12 easy fixes, ordered simplest first, will make your Windows or Mac feel fast again."
 category: "Tech Guides"
-updated: "2026-12-14"
+updated: "2026-12-15"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 6
 excerpt: "Before you buy a new laptop, try these 12 fixes. Most slow laptops just need a restart, fewer startup apps, and some freed-up storage — and you can do all of it today."
+tags: "slow laptop, laptop speed, SSD upgrade, Windows, Mac, tech guides"
 featured: false
 ---
 
@@ -54,7 +55,7 @@ To see what is actually taking up space, check before you delete. On Windows, go
 
 ## 9. Upgrade Your Storage to an SSD
 
-**Why it helps:** This is the single biggest hardware upgrade for an older laptop, because a solid-state drive loads the system and apps several times faster than an old spinning hard drive. If your laptop still has a traditional hard drive, replacing it with an SSD is the most cost-effective speed boost available, and many repair shops can do the swap and move your files for a modest fee.
+**Why it helps:** This is the single biggest hardware upgrade for an older laptop, because a solid-state drive loads the system and apps several times faster than an old spinning hard drive. If your laptop still has a traditional hard drive, replacing it with an SSD is the most cost-effective speed boost available, and many repair shops can do the swap and move your files for a modest fee. Not sure which drive type you have? [SSD vs HDD explained](/blog/ssd-vs-hdd-explained-2026) compares speed, capacity and cost.
 
 ## 10. Add More RAM
 

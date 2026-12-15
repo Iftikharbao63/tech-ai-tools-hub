@@ -4,6 +4,7 @@ slug: "best-free-ai-transcription-tools-2026"
 image: "/images/best-free-ai-transcription-tools-2026.jpg"
 description: "Compare free AI transcription tools in 2026 — Whisper, Otter.ai, TurboScribe, Descript and Notta — by real free-plan minutes, caps and export limits."
 category: "Reviews"
+updated: "2026-12-15"
 date: "2026-12-15"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -56,7 +57,7 @@ Free Descript is a way to learn text-based editing on a short project, not a gen
 
 Notta's pricing page lists 120 free transcription minutes a month, 50 file uploads and 10 AI summaries, with no credit card required. The decisive limit: up to 3 minutes per conversation. Transcript export is listed as a Pro feature; Pro costs $8.17 a month billed annually ($97.99 a year) for 1,800 minutes and recordings up to 5 hours.
 
-Free Notta lets you check the interface and summaries on short clips, but cannot transcribe a normal meeting in full. Treat it as an evaluation step. Once transcripts pile up, our guide on [how to summarize long documents with AI](/blog/how-to-summarize-long-documents-with-ai-2026) helps turn them into notes.
+Free Notta lets you check the interface and summaries on short clips, but cannot transcribe a normal meeting in full. Treat it as an evaluation step. Once transcripts pile up, our guide on [how to summarise long documents with AI](/blog/how-to-summarize-long-documents-with-ai-2026) helps turn them into notes.
 
 ## How to choose
 
@@ -96,8 +97,8 @@ It depends on which cap you hit. If the per-file limit blocks your normal record
 
 ## Sources & Further Reading
 
-- OpenAI Whisper repository and license: https://github.com/openai/whisper
-- Otter.ai published plan summary: https://otter.ai/blog/ai-notetakers-for-zoom
-- TurboScribe pricing and FAQ: https://turboscribe.ai/l/cockatoo-alternative
-- Descript pricing: https://www.descript.com/pricing
-- Notta pricing: https://www.notta.ai/en/pricing
+- [OpenAI Whisper repository and licence](https://github.com/openai/whisper)
+- [Otter.ai pricing](https://otter.ai/pricing)
+- [TurboScribe homepage](https://turboscribe.ai/)
+- [Descript pricing](https://www.descript.com/pricing)
+- [Notta pricing](https://www.notta.ai/en/pricing)

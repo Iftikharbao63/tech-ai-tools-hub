@@ -4,11 +4,12 @@ slug: "how-ai-is-changing-everyday-work"
 image: "/images/how-ai-is-changing-everyday-work.jpg"
 description: "Discover how AI tools are changing everyday work in 2026, from writing and meetings to design and data, with practical tips and examples you can use."
 category: "Tech News"
-updated: "2026-12-14"
+updated: "2026-12-15"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
 excerpt: "AI is no longer a future promise — it is already reshaping ordinary workdays. Here is how people use AI tools for writing, meetings, design, and data, plus practical tips to get started."
+tags: "AI at work, artificial intelligence, workplace technology, productivity, automation"
 featured: false
 ---
 
@@ -113,7 +114,7 @@ If some of the terms here are new, our explainer on [what artificial intelligenc
 ## Sources & Further Reading
 
 - Google AI — [https://ai.google](https://ai.google)
-- IBM: What is artificial intelligence? — [https://www.ibm.com/topics/artificial-intelligence](https://www.ibm.com/topics/artificial-intelligence)
+- IBM: What is artificial intelligence? — [https://www.ibm.com/think/topics/artificial-intelligence](https://www.ibm.com/topics/artificial-intelligence)
 - Microsoft AI — [https://www.microsoft.com/en-us/ai](https://www.microsoft.com/en-us/ai)
 - Microsoft 365 Copilot — [https://www.microsoft.com/en-us/microsoft-365/copilot](https://www.microsoft.com/en-us/microsoft-365/copilot)
 - OpenAI — [https://openai.com](https://openai.com)

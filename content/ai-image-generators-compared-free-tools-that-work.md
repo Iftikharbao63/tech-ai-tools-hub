@@ -4,11 +4,12 @@ slug: "ai-image-generators-compared-free-tools-that-work"
 image: "/images/ai-image-generators-compared-free-tools-that-work.jpg"
 description: "A comparison of 7 free AI image generators on quality, free limits, ease of use, and commercial rights — so you can pick the right one for your project."
 category: "Reviews"
-updated: "2026-12-14"
+updated: "2026-12-15"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
 excerpt: "Free AI image generators range from impressive to unusable. This guide compares seven of them to show which ones are worth your time — and which to use for what."
+tags: "AI image generators, ChatGPT, Gemini, Adobe Firefly, Ideogram, free AI tools"
 featured: false
 ---
 
@@ -17,7 +18,7 @@ Type a sentence, get a picture — but the free versions vary wildly. Some produ
 ## The Seven Tools at a Glance
 
 - **ChatGPT** — OpenAI's image tool in the chat assistant. Great at detailed instructions and image editing.
-- **Gemini (Imagen)** — Google's image generator. Fast, free, and good at realistic scenes.
+- **Gemini (Imagen)** — Google's image generator. Fast, free, and good at realistic scenes. Google's newer model is covered in [Nano Banana 3 in Gemini explained](/blog/nano-banana-3-gemini-explained-2026).
 - **Microsoft Designer** — Microsoft's free design tool, with generous daily credits.
 - **Adobe Firefly** — Adobe's image generator, trained on licensed content. The safest commercial choice.
 - **Leonardo AI** — A creator platform with fine control over style and settings.
@@ -56,7 +57,7 @@ Most AI image generators still struggle with text. Ask for a poster that says "S
 
 ## How to Write Better Prompts
 
-Good images start with good prompts, and the same habits work across all seven tools. Be specific about the subject, the setting, the style, and the mood. Instead of "a cat", try "a ginger cat sitting on a sunny windowsill, soft morning light, photorealistic style".
+Good images start with good prompts, and the same habits work across all seven tools, and they apply to chatbots too, as [our guide to what a prompt is](/blog/what-is-a-prompt-ai-beginners-guide-2026) explains. Be specific about the subject, the setting, the style, and the mood. Instead of "a cat", try "a ginger cat sitting on a sunny windowsill, soft morning light, photorealistic style".
 
 - **Name the style:** photorealistic, watercolour, flat illustration, 3D render, or vintage poster.
 - **Set the scene:** the place, the time of day, and the lighting.
@@ -126,7 +127,7 @@ New to how these tools work under the hood? Start with [our beginner's guide to 
 
 ## Sources & Further Reading
 
-- OpenAI — ChatGPT: [https://openai.com/chatgpt](https://openai.com/chatgpt)
+- OpenAI — ChatGPT: [chatgpt.com](https://chatgpt.com)
 - Google — Gemini: [https://gemini.google.com](https://gemini.google.com)
 - Microsoft Designer: [https://designer.microsoft.com](https://designer.microsoft.com)
 - Adobe Firefly: [https://firefly.adobe.com](https://firefly.adobe.com)

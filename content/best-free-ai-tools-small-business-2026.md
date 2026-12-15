@@ -4,7 +4,7 @@ slug: "best-free-ai-tools-small-business-2026"
 image: "/images/best-free-ai-tools-small-business-2026.jpg"
 description: "The best free AI tools for small business in 2026 — writing, design, customers, social media and automation, with honest free-plan limits."
 category: "AI Tools"
-updated: "2026-12-14"
+updated: "2026-12-15"
 date: "2026-12-13"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -106,7 +106,7 @@ Owners new to AI should first read [our beginner's guide to artificial intellige
 - Canva pricing
   - [canva.com/en_gb/pricing](https://www.canva.com/en_gb/pricing/)
 - HubSpot free tools pricing
-  - [hubspot.com/pricing/crm](https://www.hubspot.com/pricing/crm?currencyCode=CAD&term=annual)
+  - [hubspot.com/pricing/crm](https://www.hubspot.com/pricing/crm?term=annual)
 - Buffer pricing and features
   - [support.buffer.com](https://support.buffer.com/articles/buffer-pricing-and-features-6pJrOPuzIt)
 - Zapier pricing

@@ -4,7 +4,7 @@ slug: "how-to-use-chatgpt-for-job-hunting-2026"
 image: "/images/how-to-use-chatgpt-for-job-hunting-2026.jpg"
 description: "Learn how to use ChatGPT for job hunting — write a stronger resume, tailor cover letters, and prepare for interviews without losing your own voice."
 category: "How-To"
-updated: "2026-12-14"
+updated: "2026-12-15"
 date: "2026-12-12"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -108,7 +108,7 @@ New to AI assistants? Read [our beginner's guide to artificial intelligence](/bl
 ## Sources & Further Reading
 
 - OpenAI — ChatGPT
-  - [openai.com/chatgpt](https://openai.com/chatgpt)
+  - [chatgpt.com](https://chatgpt.com)
 - OpenAI Help Center
   - [help.openai.com](https://help.openai.com/en/)
 - Indeed Career Guide

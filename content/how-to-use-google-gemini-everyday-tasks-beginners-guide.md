@@ -4,11 +4,12 @@ slug: "how-to-use-google-gemini-everyday-tasks-beginners-guide"
 image: "/images/how-to-use-google-gemini-everyday-tasks-beginners-guide.jpg"
 description: "A beginner's guide to Google Gemini — what it is, where to find it, and how to use it for emails, planning, learning, and everyday tasks."
 category: "How-To"
-updated: "2026-12-14"
+updated: "2026-12-15"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
 excerpt: "Google Gemini is already in your Gmail, Docs, and phone — this beginner's guide shows you how to use it for emails, planning, learning, and daily life."
+tags: "Google Gemini, AI assistant, beginners guide, everyday tasks, AI tools"
 featured: false
 ---
 
@@ -118,7 +119,7 @@ Wondering how Gemini compares with its rivals? See [ChatGPT vs Claude vs Gemini]
 - Gemini Help Center
   - [support.google.com/gemini](https://support.google.com/gemini)
 - Google Account — Activity controls for Gemini
-  - [myaccount.google.com](https://myaccount.google.com)
+  - [google.com/account/about](https://www.google.com/account/about/)
 - Google Privacy Policy
   - [policies.google.com/privacy](https://policies.google.com/privacy)
 

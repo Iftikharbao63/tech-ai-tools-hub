@@ -4,7 +4,7 @@ slug: "best-free-ai-meeting-assistants-2026"
 image: "/images/best-free-ai-meeting-assistants-2026.jpg"
 description: "Compare the best free AI meeting assistants in 2026 — Otter.ai, Fireflies.ai, Fathom and tl;dv — by free-plan minutes, storage, summaries and limits."
 category: "AI Tools"
-updated: "2026-12-14"
+updated: "2026-12-15"
 date: "2026-12-13"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -63,13 +63,13 @@ Start with your meeting load, not the feature list:
 - **Short calls and live transcripts:** Otter Basic, if conversations finish within 30 minutes and 300 minutes a month is enough.
 - **Video first, summaries second:** tl;dv Free, if 3-month retention and 10 fully AI-noted meetings are acceptable.
 
-Also check platform support, downloads, CRM sync, retention needs, and whether a visible bot is acceptable to participants.
+Also check platform support, downloads, CRM sync, retention needs, and whether a visible bot is acceptable to participants. If you mainly need a transcript from a recording you already have, compare [the best free AI transcription tools](/blog/best-free-ai-transcription-tools-2026) instead.
 
 ## Privacy and recording consent
 
 Recording is not just a settings choice. Consent laws and workplace policies vary by country, state, and organisation, and some places require agreement from everyone recorded. Tell participants before recording starts, explain why, and stop if anyone objects. Be extra careful with client calls, interviews, and sensitive personal, financial, or health information, and review each vendor's privacy and retention terms before uploading recordings. AI summaries can misread names, numbers, and decisions, so check important details against the transcript before sharing.
 
-## Frequently asked questions
+## Frequently Asked Questions
 
 ### Which free AI meeting assistant has no minute limit?
 

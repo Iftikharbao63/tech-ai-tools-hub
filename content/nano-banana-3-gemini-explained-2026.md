@@ -4,6 +4,7 @@ slug: "nano-banana-3-gemini-explained-2026"
 image: "/images/nano-banana-3-gemini-explained-2026.jpg"
 description: "Google's Nano Banana 3 adds object-level edits, layers and transparent backgrounds to Gemini. Here is what Google announced and who can use it."
 category: "Tech News"
+updated: "2026-12-15"
 date: "2026-12-15"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -14,7 +15,7 @@ featured: false
 
 On December 8, 2026, Google introduced Nano Banana 3, which it calls its "best and most precise image model yet." The headline idea is not simply generating a prettier picture from a prompt. According to Google, the model understands the separate objects inside an image, so you can change one piece at a time instead of starting over whenever something is slightly wrong.
 
-Many generators still behave like a slot machine: if the headline text is wrong or one object is the wrong color, you regenerate and hope the rest survives. Google says Nano Banana 3 turns that into an editing workflow, with layers, transparent backgrounds, and edits that hold up over repeated changes. This explainer is based on Google's announcement, not hands-on testing by our team. New to the assistant? Start with [how to use Google Gemini for everyday tasks](/blog/how-to-use-google-gemini-everyday-tasks-beginners-guide).
+Many generators still behave like a slot machine: if the headline text is wrong or one object is the wrong colour, you regenerate and hope the rest survives. Google says Nano Banana 3 turns that into an editing workflow, with layers, transparent backgrounds, and edits that hold up over repeated changes. This explainer is based on Google's announcement, not hands-on testing by our team. New to the assistant? Start with [how to use Google Gemini for everyday tasks](/blog/how-to-use-google-gemini-everyday-tasks-beginners-guide).
 
 ## What Nano Banana 3 is
 
@@ -26,13 +27,13 @@ Google says the model recognizes individual objects and details and can separate
 
 ### Edit one object, leave the rest alone
 
-Google says Nano Banana 3 uses spatial understanding to identify an object's pixel boundaries from a tap, doodle, or prompt, then edits only that object while the rest of the scene stays untouched. That could mean changing a shirt color or fixing one element in a social graphic without regenerating everything. Whether detection is as clean in real use as in Google's demos remains to be seen.
+Google says Nano Banana 3 uses spatial understanding to identify an object's pixel boundaries from a tap, doodle, or prompt, then edits only that object while the rest of the scene stays untouched. That could mean changing a shirt colour or fixing one element in a social graphic without regenerating everything. Whether detection is as clean in real use as in Google's demos remains to be seen.
 
 ### Split a flat image into layers
 
 Google also says you can prompt a flat image into separate layers — background, objects, and text — with the model filling in what was hidden behind each piece, so you can move a headline or swap a background without disturbing the rest. In the Gemini API or Google Flow, Google says you can request SVG outputs where text stays live and editable, with effects such as shadows shifting when objects move. Note: Google ties SVG output to the API and Flow, not every Gemini app edit.
 
-### Color, font, and transparent backgrounds
+### Colour, font, and transparent backgrounds
 
 Google says you can recolor an object with a specific hex code and restyle text by naming a font. Any background can be made transparent, it says, for stickers, icons, and design assets — essential for logos, and a historical weak point for flat-output generators.
 
@@ -40,7 +41,7 @@ Google says you can recolor an object with a specific hex code and restyle text 
 
 - **Multi-turn consistency:** the model follows evolving requests more closely over step-by-step refinements, Google says, while the rest of the composition stays the same.
 - **Subject consistency:** characters and products stay recognizable from scene to scene, useful for stories, comics, and product mockups.
-- **Text rendering and localization:** crisper, more legible text, plus translation of copy inside existing visuals.
+- **Text rendering and localisation:** crisper, more legible text, plus translation of copy inside existing visuals.
 - **Visual quality and resolution:** richer lighting and finer textures across native 1K and 2K outputs, with options to upscale up to 4K and 8K, depending on product and plan.
 - **Brand, style, and format control:** reference images can keep visuals following one design system, and images can be adapted between aspect ratios. Google also says grounding in Gemini's knowledge and web search helps specific subjects render more accurately.
 
@@ -68,7 +69,7 @@ Google says every generated or edited image carries its imperceptible SynthID wa
 
 ## What to watch before you rely on it
 
-Google's claims — "best," "most precise," edits that leave the rest of a scene untouched — are Google's own characterizations, supported by its demos and evaluations rather than independent testing here. Features vary by product, so a capability shown for the API or Flow may not appear in the free Gemini app. Rollout is gradual, so not seeing the new experience yet does not necessarily mean your account is excluded. Subscription limits also apply, so heavy users should expect caps that differ between free and paid plans.
+Google's claims — "best," "most precise," edits that leave the rest of a scene untouched — are Google's own characterisations, supported by its demos and evaluations rather than independent testing here. Features vary by product, so a capability shown for the API or Flow may not appear in the free Gemini app. Rollout is gradual, so not seeing the new experience yet does not necessarily mean your account is excluded. Subscription limits also apply, so heavy users should expect caps that differ between free and paid plans.
 
 Still, the direction is useful: the biggest gains are about control. Try a low-stakes project first, such as a sticker or simple poster, and judge results yourself before client or commercial work.
 

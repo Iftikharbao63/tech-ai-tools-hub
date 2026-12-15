@@ -4,11 +4,12 @@ slug: "best-free-video-editing-software-2026"
 image: "/images/best-free-video-editing-software-2026.jpg"
 description: "Compare the best free video editing software for Windows and Mac in 2026, from DaVinci Resolve to CapCut, and find the right editor for your projects."
 category: "Reviews"
-updated: "2026-12-14"
+updated: "2026-12-15"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
 excerpt: "You do not need an expensive subscription to edit great videos. This guide compares the leading free editors for Windows and Mac to help you pick the one that fits your skill level and your projects."
+tags: "video editing software, DaVinci Resolve, CapCut, iMovie, Shotcut, free software"
 featured: false
 ---
 
@@ -149,7 +150,7 @@ Before you edit, capture clean footage with [the best free screen recording soft
 
 - Blackmagic Design — DaVinci Resolve: [https://www.blackmagicdesign.com/products/davinciresolve](https://www.blackmagicdesign.com/products/davinciresolve)
 - CapCut: [https://www.capcut.com](https://www.capcut.com)
-- Apple — iMovie: [https://www.apple.com/imovie](https://www.apple.com/imovie)
+- Apple — iMovie: [support.apple.com/imovie](https://support.apple.com/imovie)
 - Shotcut: [https://shotcut.org](https://shotcut.org)
 - Apple — iMovie support: [https://support.apple.com/guide/imovie](https://support.apple.com/guide/imovie)
 

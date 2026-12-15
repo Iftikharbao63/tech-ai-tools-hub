@@ -3,13 +3,13 @@ title: "How to Back Up Your Phone: Android and iPhone Guide for 2026"
 slug: "how-to-back-up-your-phone-android-iphone-2026"
 image: "/images/how-to-back-up-your-phone-android-iphone-2026.jpg"
 description: "Back up your Android or iPhone safely in 2026: step-by-step Google and iCloud instructions, free storage limits, and how to check it worked."
-category: "Tech Guides"
-updated: "2026-12-14"
+category: "How-To"
+updated: "2026-12-15"
 date: "2026-12-13"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
 excerpt: "A lost, broken, or reset phone does not have to mean lost photos and messages. Here is how to back up an Android phone or iPhone properly, what each backup covers, and how to confirm it worked."
-tags: "phone backup, android, iphone, icloud, google one, tech guides"
+tags: "phone backup, Android, iPhone, iCloud, Google One, tech guides"
 featured: false
 ---
 
@@ -120,8 +120,8 @@ Backups are easier when you have space — see [how to free up storage on Androi
 
 ## Sources & Further Reading
 
-- [Google Support — Back up or restore data on your Android device](https://support.google.com/nexus/answer/2819582?hl=en-GB)
-- [Google Drive Help — How your Google storage works](https://support.google.com/drive/answer/9312312?hl=en)
+- [Google Support — Back up or restore data on your Android device](https://support.google.com/nexus/answer/2819582)
+- [Google Drive Help — How your Google storage works](https://support.google.com/drive/answer/9312312)
 - [Apple Support — Back up your iPhone or iPad to iCloud](https://support.apple.com/guide/icloud/back-up-your-iphone-or-ipad-mmab848634c8/icloud)
 - [Apple Support — What does iCloud back up?](https://support.apple.com/en-us/108771)
-- [Apple Support — Manage your iCloud storage](https://support.apple.com/en-sg/108922)
+- [Apple Support — Manage your iCloud storage](https://support.apple.com/108922)

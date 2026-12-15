@@ -4,21 +4,22 @@ slug: "how-to-summarize-long-documents-with-ai-2026"
 image: "/images/how-to-summarize-long-documents-with-ai-2026.jpg"
 description: "Compare NotebookLM, ChatGPT and Claude for summarizing long documents, with verified free-plan limits, a step-by-step workflow and example prompts."
 category: "AI Tools"
+updated: "2026-12-15"
 date: "2026-12-14"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 8
-excerpt: "NotebookLM, ChatGPT and Claude can all summarize long documents, but their free limits and workflows differ. Here is how to choose one and get a summary you can trust."
-tags: "AI document summary, NotebookLM, ChatGPT, Claude, summarize PDF with AI, AI tools"
+excerpt: "NotebookLM, ChatGPT and Claude can all summarise long documents, but their free limits and workflows differ. Here is how to choose one and get a summary you can trust."
+tags: "AI document summary, NotebookLM, ChatGPT, Claude, summarise PDF with AI, AI tools"
 featured: false
 ---
 
-A long report or research paper can take hours to read properly. AI tools can shorten that first pass to minutes — but summary quality depends less on the tool than on how you use it. A vague "summarize this" prompt produces a vague summary, and every AI summary can miss or distort details.
+A long report or research paper can take hours to read properly. AI tools can shorten that first pass to minutes — but summary quality depends less on the tool than on how you use it. A vague "summarise this" prompt produces a vague summary, and every AI summary can miss or distort details.
 
 This guide compares Google's NotebookLM (Google's help pages now label it Gemini Notebook), ChatGPT, and Claude, using limits from each company's official help pages, then gives a workflow that works in any of them. New to the technology? Start with [what is artificial intelligence](/blog/what-is-artificial-intelligence-beginners-guide).
 
 ## NotebookLM vs ChatGPT vs Claude for document summaries
 
-All three tools accept uploaded documents on their free plans, but they are built around different ideas. NotebookLM is organized around a set of sources you add to a notebook, and it answers from those sources. ChatGPT and Claude are general assistants: you attach files to a chat, or keep them in a project for repeated use.
+All three tools accept uploaded documents on their free plans, but they are built around different ideas. NotebookLM is organised around a set of sources you add to a notebook, and it answers from those sources. ChatGPT and Claude are general assistants: you attach files to a chat, or keep them in a project for repeated use.
 
 | Tool | Free access | Upload / source limits (as verified) | Best fit |
 | --- | --- | --- | --- |
@@ -34,7 +35,7 @@ For a broader look at how these assistants differ beyond documents, see our comp
 
 ### 1. Prepare the document
 
-Start with a clean, readable file: a text-based PDF or DOCX works better than scanned page images, because the tool needs to extract the words. If the document is enormous, split it by chapter, summarize each part, then combine the summaries. Remove anything the AI does not need to see, and never upload confidential material without checking the provider's privacy policy and your organization's rules.
+Start with a clean, readable file: a text-based PDF or DOCX works better than scanned page images, because the tool needs to extract the words. If the document is enormous, split it by chapter, summarise each part, then combine the summaries. Remove anything the AI does not need to see, and never upload confidential material without checking the provider's privacy policy and your organisation's rules.
 
 ### 2. Ask for a structured summary, not just a summary
 
@@ -52,15 +53,15 @@ Check names, numbers, dates, and quotations against the original before relying 
 
 For a first structured summary:
 
-> Summarize the attached document for a busy manager. Use these headings: Purpose, Key findings, Evidence, Risks or limitations, and Recommended actions. Keep it under 400 words. Only use information from the document, and say "not stated" where the document does not cover a heading.
+> Summarise the attached document for a busy manager. Use these headings: Purpose, Key findings, Evidence, Risks or limitations, and Recommended actions. Keep it under 400 words. Only use information from the document, and say "not stated" where the document does not cover a heading.
 
 For studying or research:
 
-> Summarize this paper in plain language. Then list: the research question, the method, the main results with their numbers, and the limitations the authors mention. Quote the exact sentence that states the main result.
+> Summarise this paper in plain language. Then list: the research question, the method, the main results with their numbers, and the limitations the authors mention. Quote the exact sentence that states the main result.
 
 For comparing documents:
 
-> I have attached two reports. Summarize where they agree, where they disagree, and which claims appear in only one of them. Refer to each report by name so I can check your answer.
+> I have attached two reports. Summarise where they agree, where they disagree, and which claims appear in only one of them. Refer to each report by name so I can check your answer.
 
 For checking your understanding:
 
@@ -72,17 +73,17 @@ Students may also find our [free AI writing tools for students](/blog/best-free-
 
 - **Trusting the summary as the document.** A summary is a map, not the territory. Decisions with legal, financial, medical, or academic consequences should be based on the original text.
 - **Uploading sensitive files casually.** Check the provider's data policy, your account settings, and any workplace rules before uploading contracts, customer data, or unpublished research.
-- **Asking one giant question.** "Summarize everything and tell me what to do" invites a shallow answer. Structured prompts and follow-ups produce better results.
+- **Asking one giant question.** "Summarise everything and tell me what to do" invites a shallow answer. Structured prompts and follow-ups produce better results.
 - **Ignoring unreadable parts.** Scanned pages, handwriting, dense tables, and charts may be skipped or misread. Ask the tool which parts it could not process, and check those sections yourself.
 - **Assuming free limits are fixed.** Upload caps and usage allowances change. If an upload fails, check the official help page rather than relying on an old blog post — including this one.
 
-## Frequently asked questions
+## Frequently Asked Questions
 
-### Which tool is best for summarizing a very long PDF?
+### Which tool is best for summarising a very long PDF?
 
 It depends on the file. Claude's help page allows chat uploads up to 500MB per file and PDFs up to 1,000 pages, while NotebookLM allows each source up to 500,000 words or 200MB for uploaded files. If your document fits either limit, both are reasonable; NotebookLM suits a set of related sources, while Claude suits a single document you want to discuss in depth.
 
-### Can I summarize documents for free?
+### Can I summarise documents for free?
 
 Yes. All three tools offer free access with limits: NotebookLM lets free users include up to 50 sources per notebook, ChatGPT's free tier includes file uploads with separate usage limits, and Claude's free plan has limited usage that resets over time. Expect to hit usage limits sooner on free plans, especially with large files.
 
@@ -92,7 +93,7 @@ Not guaranteed. Summaries can omit important caveats, distort emphasis, or state
 
 ### Is it safe to upload confidential documents?
 
-Only if you have checked the provider's privacy policy, your account and workspace settings, and your organization's rules — and the document is one you are permitted to share with a third-party service. When in doubt, do not upload it.
+Only if you have checked the provider's privacy policy, your account and workspace settings, and your organisation's rules — and the document is one you are permitted to share with a third-party service. When in doubt, do not upload it.
 
 ### What file types can these tools read?
 

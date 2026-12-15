@@ -4,11 +4,12 @@ slug: "how-to-free-up-storage-android-iphone-2026"
 image: "/images/how-to-free-up-storage-android-iphone-2026.jpg"
 description: "Free up storage on Android and iPhone safely: check what is using space, remove downloads and duplicates, offload apps, and use cloud options wisely."
 category: "How-To"
+updated: "2026-12-15"
 date: "2026-12-14"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
 excerpt: "A full phone blocks updates, photos, and new apps. This step-by-step guide shows Android and iPhone owners how to find the biggest space users, clear them safely, and avoid deleting anything important."
-tags: "free up storage, android, iphone, phone storage, google photos, icloud, how-to"
+tags: "free up storage, Android, iPhone, phone storage, Google Photos, iCloud, how-to"
 featured: false
 ---
 
@@ -20,7 +21,7 @@ This guide works from the least risky steps to the more permanent ones. Before d
 
 Do not guess. A few large videos, offline downloads, or one heavy app often matter more than hundreds of small files.
 
-**On iPhone:** Open **Settings**, tap **General**, then **iPhone Storage**. Apple says this screen shows available storage, recommendations for optimizing storage, and apps listed by the space each uses. Tap **Show All** to review the recommendations, then **Enable** one you want, or tap a recommendation to review content you can delete. Tap an app name for its details.
+**On iPhone:** Open **Settings**, tap **General**, then **iPhone Storage**. Apple says this screen shows available storage, recommendations for optimising storage, and apps listed by the space each uses. Tap **Show All** to review the recommendations, then **Enable** one you want, or tap a recommendation to review content you can delete. Tap an app name for its details.
 
 **On Android:** Open **Settings** and tap **Storage**, then select a category to see what is inside. Menu names vary by manufacturer, so if Storage is not in the main list, search for "storage" at the top of Settings. Look at apps, images, videos, audio, documents, and downloads.
 
@@ -105,5 +106,5 @@ Keep some headroom rather than running at zero. Apple advises at least 1 GB free
 - Apple Support — [How to check the storage on your iPhone and iPad](https://support.apple.com/en-us/108429)
 - Apple Support — [Manage your photo and video storage](https://support.apple.com/en-us/105061)
 - Android Help — [Free up storage on your Android device](https://support.google.com/android/answer/7431795)
-- Google Photos Help — [Free up space on your device](https://support.google.com/photos/answer/6128843?hl=en-IN)
+- Google Photos Help — [Free up space on your device](https://support.google.com/photos/answer/6128843)
 - Files by Google Help — [Clear your junk files](https://support.google.com/files/answer/9713869)

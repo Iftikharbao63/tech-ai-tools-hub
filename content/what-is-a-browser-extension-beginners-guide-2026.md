@@ -4,6 +4,7 @@ slug: "what-is-a-browser-extension-beginners-guide-2026"
 image: "/images/what-is-a-browser-extension-beginners-guide-2026.jpg"
 description: "Learn what browser extensions are, how permissions work, and how to install, limit, disable, or remove extensions safely in Chrome, Firefox, and Edge."
 category: "Tech Guides"
+updated: "2026-12-15"
 date: "2026-12-14"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -18,11 +19,11 @@ That convenience has a trade-off. Some extensions need to read pages you visit o
 
 ## What Is a Browser Extension and How Does It Work?
 
-Think of your browser as the main app and an extension as an optional tool attached to it. Mozilla describes Firefox extensions as add-ons that add new features or modify existing ones. Microsoft describes Edge extensions, also called add-ons, as tools that customize the browser and give you more control over browsing. Google lets desktop Chrome users customize Chrome by adding extensions from the Chrome Web Store.
+Think of your browser as the main app and an extension as an optional tool attached to it. Mozilla describes Firefox extensions as add-ons that add new features or modify existing ones. Microsoft describes Edge extensions, also called add-ons, as tools that customise the browser and give you more control over browsing. Google lets desktop Chrome users customise Chrome by adding extensions from the Chrome Web Store.
 
 An extension may add a toolbar icon, a menu, a settings page, or changes inside web pages. Behind the scenes it runs its developer's code, limited by the browser and the permissions you grant.
 
-Permissions are the key idea. A permission is a specific kind of access, such as reading and changing data on websites, seeing open tabs, or managing downloads. A simple timer needs very little; a page translator reasonably needs to read page text. A [password manager](/blog/best-free-password-managers-2026) needs sensitive access to recognize login forms, so its publisher deserves extra scrutiny.
+Permissions are the key idea. A permission is a specific kind of access, such as reading and changing data on websites, seeing open tabs, or managing downloads. A simple timer needs very little; a page translator reasonably needs to read page text. A [password manager](/blog/best-free-password-managers-2026) needs sensitive access to recognise login forms, so its publisher deserves extra scrutiny.
 
 Permissions are not automatically dangerous — the question is whether they match the job. A wallpaper extension asking to read every site deserves a pause. Extensions can also slow page loading or break websites, especially when several overlap; disabling them one at a time helps find the cause.
 
@@ -35,7 +36,7 @@ A small set that solves real problems is usually better than a crowded toolbar. 
 - **Password and form tools**, if you choose the publisher carefully.
 - **Accessibility tools** that enlarge text or change contrast.
 - **Productivity tools** such as timers, tab organizers, and screenshot tools.
-- **AI assistants** that summarize pages. New to the technology? Start with [what is artificial intelligence](/blog/what-is-artificial-intelligence-beginners-guide), then ask whether an AI extension needs access to every page.
+- **AI assistants** that summarise pages. New to the technology? Start with [what is artificial intelligence](/blog/what-is-artificial-intelligence-beginners-guide), then ask whether an AI extension needs access to every page.
 
 These are types, not recommendations: two extensions in one category can handle data very differently.
 
@@ -55,7 +56,7 @@ A listing is a filter, not a guarantee. Extensions change after updates, so your
 
 ### 1. Start in the official store
 
-In Chrome, open the Chrome Web Store and select **Add to Chrome** (Google notes extensions cannot be added in Incognito mode or as a guest, and work or school organizations may block some). In Firefox, use the Add-ons Manager or addons.mozilla.org and select **Add to Firefox**. In Edge, select the **Extensions** icon, choose **Get Extensions for Microsoft Edge**, then **Get**. Avoid download buttons on unfamiliar sites, and check publisher names — lookalike listings are a common trap.
+In Chrome, open the Chrome Web Store and select **Add to Chrome** (Google notes extensions cannot be added in Incognito mode or as a guest, and work or school organisations may block some). In Firefox, use the Add-ons Manager or addons.mozilla.org and select **Add to Firefox**. In Edge, select the **Extensions** icon, choose **Get Extensions for Microsoft Edge**, then **Get**. Avoid download buttons on unfamiliar sites, and check publisher names — lookalike listings are a common trap.
 
 ### 2. Read the listing before installing
 
@@ -82,7 +83,7 @@ Be cautious if an extension:
 - Has no clear privacy policy explaining data collection.
 - Changes your search engine, homepage, or new tab page without a clear reason.
 - Shows unexpected pop-ups, fake virus warnings, or extra ads after installation.
-- Claims to be "managed by your organization" on a personal computer. Microsoft warns this can sometimes be malware and recommends a full antivirus scan.
+- Claims to be "managed by your organisation" on a personal computer. Microsoft warns this can sometimes be malware and recommends a full antivirus scan.
 - Suddenly asks for broader permissions after an update.
 
 If something feels wrong, disable the extension, then remove it if the problem stops, and reset any changed search or new tab settings.
@@ -115,7 +116,7 @@ It may be managed by your work or school — ask IT. On a personal computer, tha
 
 ## Sources & Further Reading
 
-- [Install and manage extensions — Chrome Web Store Help](https://support.google.com/chrome_webstore/answer/2664769?hl=en-IE)
+- [Install and manage extensions — Chrome Web Store Help](https://support.google.com/chrome_webstore/answer/2664769)
 - [Chrome Web Store review process — Chrome for Developers](https://developer.chrome.com/docs/webstore/review-process)
 - [Find and install add-ons to add features to Firefox — Mozilla Support](https://support.mozilla.org/en-US/kb/find-and-install-add-ons-add-features-to-firefox/revision/298816)
 - [Recommended Extensions program — Mozilla Support](https://support.mozilla.org/en-US/kb/recommended-extensions-program)

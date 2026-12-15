@@ -4,7 +4,7 @@ slug: "how-to-use-notion-ai-productivity-2026"
 image: "/images/how-to-use-notion-ai-productivity-2026.jpg"
 description: "Learn how to use Notion AI for notes, tasks, meetings and databases, with practical prompts, honest limits and current plan pricing."
 category: "How-To"
-updated: "2026-12-14"
+updated: "2026-12-15"
 date: "2026-12-13"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -97,9 +97,9 @@ For more ways AI can help at work, read [how AI is changing everyday work](/blog
 ## Sources & Further Reading
 
 - Notion Help — What is Notion AI?
-  - [notion.com/en-gb/help/notion-ai-faqs](https://www.notion.com/en-gb/help/notion-ai-faqs)
+  - [notion.com/help/notion-ai-faqs](https://www.notion.com/help/notion-ai-faqs)
 - Notion Help — AI Autofill for databases
-  - [notion.com/en-gb/help/autofill](https://www.notion.com/en-gb/help/autofill)
+  - [notion.com/help/autofill](https://www.notion.com/help/autofill)
 - Notion Help — Business plan trial guide
   - [notion.com/en-GB/help/guides/get-the-most-out-of-your-business-trial-with-notion-ai](https://www.notion.com/en-GB/help/guides/get-the-most-out-of-your-business-trial-with-notion-ai)
 - Notion Help — Change your Notion plan
