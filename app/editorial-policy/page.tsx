@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_NAME, SITE_URL } from "@/lib/articles";
+import { SITE_NAME, SITE_URL, getAllArticles } from "@/lib/articles";
 
 export const metadata: Metadata = {
   title: "Editorial Policy",
@@ -36,13 +36,36 @@ export const metadata: Metadata = {
 };
 
 export default function EditorialPolicyPage() {
+  const articleCount = getAllArticles().length;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/editorial-policy#webpage`,
+        url: `${SITE_URL}/editorial-policy`,
+        name: `Editorial Policy | ${SITE_NAME}`,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en-GB",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Editorial Policy", item: `${SITE_URL}/editorial-policy` },
+        ],
+      },
+    ],
+  };
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <p className="font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">Trust &amp; transparency</p>
       <h1 className="font-display mt-5 text-balance text-4xl font-black leading-[1.05] tracking-tight text-[#111827] sm:text-5xl">Editorial Policy</h1>
       <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 ring-1 ring-slate-200/80 shadow-sm">
         <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
-        Last updated: 11 December 2026
+        Last updated: 18 December 2026
       </p>
       <nav aria-label="On this page" className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-4 shadow-sm sm:px-6">
         <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">On this page</p>
@@ -62,9 +85,12 @@ export default function EditorialPolicyPage() {
       </nav>
       <div className="article-body mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-6 shadow-sm sm:px-8 sm:py-8">
         <p>
-          Tech &amp; AI Tools Hub is an independent technology publication.
-          This policy explains how we choose what to write about, how our
-          articles are researched and checked, and how we handle mistakes.
+          Tech &amp; AI Tools Hub is an independent technology publication,
+          founded and run by Iftikhar Ahmad. This policy explains how we
+          choose what to write about, how our {articleCount} articles are
+          researched and checked, and how we handle mistakes. It applies to
+          every article and to the free tools in{" "}
+          <Link href="/tools">The Lab</Link>.
         </p>
         <h2 id="what-we-publish" className="scroll-mt-24">What we publish</h2>
         <p>
@@ -83,6 +109,19 @@ export default function EditorialPolicyPage() {
           sources so readers can verify key facts for themselves. Where a
           feature or price is unclear or may have changed, we say so rather
           than guessing.
+        </p>
+        <p>Our source standards, in order of preference:</p>
+        <ol>
+          <li><strong>Official documentation, pricing and help pages</strong> from the tool&apos;s provider — the primary source for features, limits and prices.</li>
+          <li><strong>Official announcements</strong> for news and feature changes, checked on the provider&apos;s own site before we report them.</li>
+          <li><strong>Reliable independent sources</strong> where they exist, used to cross-check rather than to copy.</li>
+        </ol>
+        <p>
+          Every article ends with a Sources &amp; Further Reading section
+          linking to the specific official pages behind its claims — not
+          just homepages — so any reader can trace a fact back to where we
+          found it. If a claim cannot be traced to a source we can link,
+          it does not go in the article.
         </p>
         <h2 id="ai-assistance-and-human-review" className="scroll-mt-24">AI assistance and human review</h2>
         <p>
