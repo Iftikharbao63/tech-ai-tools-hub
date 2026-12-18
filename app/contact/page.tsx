@@ -37,8 +37,30 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "@id": `${SITE_URL}/contact#webpage`,
+        url: `${SITE_URL}/contact`,
+        name: `Contact | ${SITE_NAME}`,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en-GB",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Contact", item: `${SITE_URL}/contact` },
+        ],
+      },
+    ],
+  };
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <p className="font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">Contact</p>
       <h1 className="font-display mt-5 text-balance text-4xl font-black leading-[1.05] tracking-tight text-[#111827] sm:text-5xl">Contact us</h1>
       <p className="mt-4 leading-relaxed text-slate-600">
@@ -46,8 +68,21 @@ export default function ContactPage() {
         cover a tool or topic? Fill in the form below and it will open a
         ready-written draft in your email app — you send it from your own
         email account. This site has no mail server of its own, so nothing
-        is sent or stored until you send the email yourself.
+        is sent or stored until you send the email yourself. You can also
+        email us directly at{" "}
+        <a href="mailto:iftikharbao63@gmail.com" className="font-semibold text-[#2563EB] hover:underline">iftikharbao63@gmail.com</a>.
+        We read every message.
       </p>
+      <div className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-5 shadow-sm sm:px-6">
+        <h2 className="font-display text-xl font-black tracking-tight text-[#111827]">Reporting a correction?</h2>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          Please include the article title or link, what is wrong, and where
+          the correct information can be checked (ideally the tool&apos;s
+          official documentation). We verify every report against official
+          sources and correct confirmed errors — see our{" "}
+          <Link href="/editorial-policy#corrections-policy" className="font-semibold text-[#2563EB] hover:underline">corrections policy</Link>.
+        </p>
+      </div>
       <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm sm:p-8">
         <h2 className="font-display mb-5 text-2xl font-black tracking-tight text-[#111827]">Send a message</h2>
         <ContactForm />
