@@ -4,7 +4,7 @@ slug: "best-free-ai-tools-teachers-2026"
 image: "/images/best-free-ai-tools-teachers-2026.jpg"
 description: "The best free AI tools for teachers in 2026 — lesson plans, grading help, leveled reading, and safe student AI, with honest free-plan limits."
 category: "AI Tools"
-updated: "2026-12-15"
+updated: "2026-12-18"
 date: "2026-12-12"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -100,7 +100,7 @@ Gemini is free and lives inside Google Docs, Gmail, and Drive, so it suits schoo
 
 ## A Simple Weekly Workflow
 
-You do not need all eight tools — two or three, used in order, cover most of a teacher's week. Plan on Sunday with MagicSchool or Khanmigo. On Monday, run the main reading through Diffit at two levels and let Brisk work on last week's essays. Midweek, run one Curipod session or launch a SchoolAI Space for the discussion lesson. On Friday, draft parent emails and handouts with Gemini or Canva Magic Write.
+You do not need all eight tools — two or three, used in order, cover most of a teacher's week. Plan on Sunday with MagicSchool or Khanmigo. On Monday, run the main reading through Diffit at two levels and let Brisk work on last week's essays. Midweek, run one Curipod session or launch a SchoolAI Space for the discussion lesson — and if a student is joining from home, [free screen-sharing apps for remote help](/blog/best-free-screen-sharing-apps-remote-help) covers the simple options. For slide decks, compare [AI presentation makers and their free plans](/blog/ai-presentation-makers-compared-free-plans). On Friday, draft parent emails and handouts with Gemini or Canva Magic Write.
 
 Free plans change, so check the pricing page before building a whole term's workflow around one free tier, and keep your best materials saved outside the tool.
 
@@ -112,14 +112,14 @@ Teachers who want the basics first can start with [our beginner's guide to artif
 
 ## Sources & Further Reading
 
-- MagicSchool
-  - [magicschool.ai](https://magicschool.ai)
+- MagicSchool — pricing and free plan
+  - [magicschool.ai/pricing](https://www.magicschool.ai/pricing)
 - Brisk Teaching
   - [briskteaching.com](https://www.briskteaching.com)
 - Diffit
   - [diffit.me](https://web.diffit.me)
-- Khanmigo
-  - [khanmigo.ai](https://www.khanmigo.ai)
+- Khan Academy — Khanmigo free for teachers
+  - [blog.khanacademy.org](https://blog.khanacademy.org/khanmigo-for-teachers-is-free-for-all-us-teachers-thanks-to-support-from-microsoft/)
 - Curipod
   - [curipod.com](https://curipod.com)
 - SchoolAI

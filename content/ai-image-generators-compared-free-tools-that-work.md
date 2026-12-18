@@ -4,7 +4,7 @@ slug: "ai-image-generators-compared-free-tools-that-work"
 image: "/images/ai-image-generators-compared-free-tools-that-work.jpg"
 description: "A comparison of 7 free AI image generators on quality, free limits, ease of use, and commercial rights — so you can pick the right one for your project."
 category: "Reviews"
-updated: "2026-12-15"
+updated: "2026-12-18"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -24,6 +24,20 @@ Type a sentence, get a picture — but the free versions vary wildly. Some produ
 - **Leonardo AI** — A creator platform with fine control over style and settings.
 - **Ideogram** — The best free option for images with readable text, such as posters and logos.
 - **Canva (Magic Media)** — AI image generation inside Canva's editor, ideal if you design in Canva already.
+
+## The Seven Tools Compared
+
+| Tool | Standout strength | Free-plan shape | Watch out for |
+| --- | --- | --- | --- |
+| ChatGPT | Detailed instructions and image editing | Small number of generations per day | Free daily limit runs out on bulk work |
+| Gemini (Imagen) | Fast, photographic scenes | Generous daily free tier | Weaker readable text than Ideogram |
+| Microsoft Designer | Generous daily allowance | Daily image-generation boosts that reset | Text handling only reasonable |
+| Adobe Firefly | Commercial safety, licensed training content | Monthly generative credits | Credits can run out before the month ends |
+| Leonardo AI | Fine control over style and settings | Daily allowance for a handful of images | Steepest learning curve here |
+| Ideogram | Readable text in posters and logos | Modest weekly allowance | Less of an all-rounder |
+| Canva (Magic Media) | Designing inside Canva's editor | Smallest free allowance of the seven | Weakest pure image quality; add text yourself |
+
+Free limits change often, so check each tool's pricing page before relying on a limit for a project. Whatever you generate, readable text matters: [what is colour contrast?](/blog/what-is-colour-contrast-readable-text-guide) explains why some colour combinations are hard to read.
 
 ## Image Quality: Which Ones Look Best?
 
@@ -127,11 +141,11 @@ New to how these tools work under the hood? Start with [our beginner's guide to 
 
 ## Sources & Further Reading
 
-- OpenAI — ChatGPT: [chatgpt.com](https://chatgpt.com)
+- OpenAI — ChatGPT plans and pricing: [chatgpt.com/pricing](https://chatgpt.com/pricing)
 - Google — Gemini: [https://gemini.google.com](https://gemini.google.com)
 - Microsoft Designer: [https://designer.microsoft.com](https://designer.microsoft.com)
-- Adobe Firefly: [https://firefly.adobe.com](https://firefly.adobe.com)
-- Ideogram: [https://ideogram.ai](https://ideogram.ai)
+- Adobe — Firefly plans and generative credits: [adobe.com/products/firefly/plans.html](https://www.adobe.com/products/firefly/plans.html)
+- Ideogram — pricing and credits: [ideogram.ai/pricing](https://ideogram.ai/pricing)
 
 Worth knowing alongside generation: [how to check if an image was made by AI](/blog/how-to-check-if-an-image-was-made-by-ai), and if you want moving pictures, [AI video generators for beginners](/blog/ai-video-generators-for-beginners).
 

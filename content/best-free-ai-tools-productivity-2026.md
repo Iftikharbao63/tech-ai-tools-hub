@@ -4,7 +4,7 @@ slug: "best-free-ai-tools-productivity-2026"
 image: "/images/best-free-ai-tools-productivity-2026.jpg"
 description: "Discover the 10 best free AI tools for productivity in 2026 — writing, notes, scheduling, and focus apps that save hours every week at no cost."
 category: "AI Tools"
-updated: "2026-12-15"
+updated: "2026-12-18"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -109,7 +109,7 @@ Do not install all ten at once. Pick one tool for your biggest time sink — usu
 
 Tools save the most time when they are chained into a routine, rather than opened at random. Here is a simple workflow using three free tools:
 
-- **Morning:** Open your task manager and let it suggest the order of your day, then pick your top three tasks. Everything else is a bonus.
+- **Morning:** Open your task manager and let it suggest the order of your day, then pick your top three tasks. Everything else is a bonus. For a fuller routine, see [how to use AI to plan your week](/blog/use-ai-to-plan-your-week).
 - **During the day:** Draft emails and documents with your AI assistant, and let your meeting transcriber capture calls so you stay present.
 - **End of day:** Spend five minutes moving the day's notes into your note-taking app and asking the AI to pull out tomorrow's action items, so you start the next morning with a plan.
 
@@ -121,16 +121,16 @@ The point is not to use more tools, but to give each one a fixed job in your day
 - **Always review the output.** AI tools make confident mistakes, especially with numbers, names, and dates.
 - **Keep sensitive information out.** No passwords, private customer data, or confidential documents in a free AI tool.
 - **Build a small habit.** Attach the tool to something you already do, like your morning email check.
-- **Check the free plan limits before an important deadline, not during it.** Most limits reset monthly or daily.
+- **Check the free plan limits before an important deadline, not during it.** Most limits reset monthly or daily — and if a tool meters usage by tokens, [what a token is in AI](/blog/what-is-a-token-in-ai-explained) explains what you are actually spending.
 
 For the bigger picture behind these tools, read [how AI is changing everyday work](/blog/how-ai-is-changing-everyday-work) and [our beginner's guide to artificial intelligence](/blog/what-is-artificial-intelligence-beginners-guide).
 
 ## Sources & Further Reading
 
-- ChatGPT: [https://chatgpt.com](https://chatgpt.com)
-- Claude: [https://claude.com](https://claude.com)
+- OpenAI — ChatGPT plans and pricing: [chatgpt.com/pricing](https://chatgpt.com/pricing)
+- Anthropic — Claude plans and pricing: [claude.com/pricing](https://claude.com/pricing)
 - Google Gemini: [https://gemini.google.com](https://gemini.google.com)
-- Notion: [https://www.notion.com](https://www.notion.com)
+- Notion — pricing and plan limits: [notion.com/pricing](https://www.notion.com/pricing)
 - Microsoft Copilot: [copilot.com](https://copilot.com)
 
 ## Frequently Asked Questions

@@ -4,7 +4,7 @@ slug: "best-free-ai-writing-tools-students-2026"
 image: "/images/best-free-ai-writing-tools-students-2026.jpg"
 description: "The best free AI writing tools for students in 2026 — grammar, essays, research, citations, and summarising, with academic-integrity tips."
 category: "AI Tools"
-updated: "2026-12-15"
+updated: "2026-12-18"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -97,6 +97,21 @@ Scribbr offers free citation generators, a plagiarism checker with limited use, 
 
 **Tip:** Check every generated citation against your university's style guide — generators get small details wrong.
 
+## Which Tool for Which Job?
+
+| Job | Tool | Why it fits |
+| --- | --- | --- |
+| Grammar and punctuation | Grammarly | Checks almost everywhere you type |
+| Brainstorming and explanations | ChatGPT | Flexible assistant for angles and concepts |
+| Editing long drafts | Claude | Strong on structure and weak arguments |
+| Paraphrasing and summarising | QuillBot | Built for tightening wordy writing |
+| Research with citations | Perplexity | Answers link to sources you can check |
+| References and bibliography | Zotero | Saves sources and formats citations |
+| Work inside Google Docs | Google Gemini | Summarises without switching apps |
+| Readability | Hemingway Editor | Highlights hard-to-read sentences |
+| Notes and deadlines | Notion AI | Organises modules and revision checklists |
+| Citation formatting | Scribbr's free tools | Correctly formatted references in seconds |
+
 ## A Practical Workflow for One Essay
 
 Knowing the tools is one thing; using them in order is another. Here is a simple workflow for a typical essay, from blank page to submission:
@@ -125,15 +140,19 @@ AI tools are powerful, and that is exactly why your school or university has rul
 
 - **Combine two or three tools.** A common student stack is ChatGPT or Claude for planning, Grammarly for polishing, and Zotero for references.
 - **Never trust a reference the AI invented.** AI tools sometimes produce citations that look real but do not exist. Verify every source before you submit.
-- **Keep your drafts.** Save your outlines and early drafts. They show your thinking, and they protect you if anyone questions how the work was done.
+- **Keep your drafts.** Save your outlines and early drafts. They show your thinking, and they protect you if anyone questions how the work was done. If your files are scattered, [organise your downloads folder](/blog/organise-your-downloads-folder) is a 30-minute reset.
 - **Know your reading load.** When a reading list looks endless, our free [reading time calculator](/tools/reading-time) estimates how long an article or chapter will take, so you can plan your study sessions realistically.
 
 Not sure which assistant fits your coursework? Compare [ChatGPT, Claude and Gemini](/blog/chatgpt-vs-claude-vs-gemini-2026) and [our beginner's guide to artificial intelligence](/blog/what-is-artificial-intelligence-beginners-guide).
 
 ## Sources & Further Reading
 
-- Grammarly
-  - [www.grammarly.com](https://www.grammarly.com)
+- Grammarly — plans and free-plan limits
+  - [grammarly.com/plans](https://www.grammarly.com/plans)
+- OpenAI — ChatGPT plans and pricing
+  - [chatgpt.com/pricing](https://chatgpt.com/pricing)
+- Anthropic — Claude plans and pricing
+  - [claude.com/pricing](https://claude.com/pricing)
 - Zotero
   - [www.zotero.org](https://www.zotero.org)
 - QuillBot

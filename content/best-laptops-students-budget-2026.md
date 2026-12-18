@@ -4,7 +4,7 @@ slug: "best-laptops-students-budget-2026"
 image: "/images/best-laptops-students-budget-2026.jpg"
 description: "The best budget laptops for students in 2026, with picks for study, programming, design, and all-day battery life — plus the specs that actually matter."
 category: "Reviews"
-updated: "2026-12-15"
+updated: "2026-12-18"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -25,6 +25,18 @@ Before you look at any model, get these four things right.
 - **Storage: 512GB of SSD storage.** A fast SSD makes the whole laptop feel responsive, and 512GB leaves room for lecture recordings, projects, and apps. Avoid older hard drives entirely — [SSD vs HDD explained](/blog/ssd-vs-hdd-explained-2026) shows why the difference matters.
 - **Screen: a bright, sharp display.** Look for a Full HD (1920 x 1080) screen or better. You will stare at this screen for hours, and a dim, washed-out panel causes real eye strain.
 - **Weight: under 1.5kg if you carry it daily.** A heavy laptop stays in your room, which defeats the purpose.
+
+## Spec Targets by Student Type
+
+| Student type | RAM | Storage | Screen priority |
+| --- | --- | --- | --- |
+| General study | 16GB (8GB only for light use) | 512GB SSD | Bright Full HD (1920 x 1080) or better |
+| Programming | 16GB minimum; 32GB for virtual machines | Fast SSD, 512GB | Sharp 14-inch or larger, good keyboard |
+| Design and creative | 16GB essential | 512GB minimum, external drive later | Close to 100% sRGB colour coverage |
+| Long battery life | 16GB | 512GB SSD | Brightness you can turn down; efficient processor matters more |
+| Tightest budget | 8GB acceptable if upgradeable | 256GB SSD, never a hard drive | Decent Full HD panel over a cheap dim one |
+
+Not sure how much memory you actually need? [What is RAM, and how much do you need?](/blog/what-is-ram-how-much-memory-you-need) explains the trade-offs in plain terms.
 
 ## Check Your Course Requirements First
 
@@ -84,7 +96,7 @@ If money is really tight, a budget laptop with 8GB of RAM and 256GB of storage c
 
 ## Refurbished Laptops: A Smart Way to Save
 
-A certified refurbished laptop is one of the best deals in student computing — usually a business laptop returned after a year or two of light office use, inspected, repaired, and sold with a warranty. To see exactly how much a discount saves you compared with the new price, our free [percentage calculator](/tools/percentage-calculator) works out the percentage difference in seconds.
+A certified refurbished laptop is one of the best deals in student computing — usually a business laptop returned after a year or two of light office use, inspected, repaired, and sold with a warranty. To see exactly how much a discount saves you compared with the new price, our free [percentage calculator](/tools/percentage-calculator) works out the percentage difference in seconds — and [percentage change explained with examples](/blog/percentage-change-explained-with-examples) shows the maths behind sale prices step by step.
 
 - **Buy certified refurbished, not just "used."** Certified means the machine was tested, the battery checked, and a warranty included.
 - **Business laptops age well.** They are built to higher standards than consumer models, with better keyboards and sturdier hinges.
