@@ -11,41 +11,82 @@ import {
 import { ArticleCard } from "@/components/ArticleCard";
 import { LAB_TOOLS, searchItems } from "@/lib/search";
 
-export const metadata: Metadata = {
-  title: "Blog — All Articles",
-  description:
-    "Browse every article on Tech & AI Tools Hub: AI tools, tech guides, software reviews, how-to tutorials and tech news.",
-  alternates: { canonical: `${SITE_URL}/blog` },
-  openGraph: {
-    title: `Blog — All Articles | ${SITE_NAME}`,
-    description:
-      "Browse every article on Tech & AI Tools Hub: AI tools, tech guides, software reviews, how-to tutorials and tech news.",
-    url: `${SITE_URL}/blog`,
-    type: "website",
-    images: [
-      {
-        url: `${SITE_URL}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Blog — All Articles | ${SITE_NAME}`,
-    description:
-      "Browse every article on Tech & AI Tools Hub: AI tools, tech guides, software reviews, how-to tutorials and tech news.",
-    images: [
-      {
-        url: `${SITE_URL}/og-image.png`,
-        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
-      },
-    ],
-  },
-};
-
 const PAGE_SIZE = 9;
+
+const BLOG_DESCRIPTION =
+  "Browse every article on Tech & AI Tools Hub: AI tools, tech guides, software reviews, how-to tutorials and tech news.";
+
+/**
+ * Canonical: plain pagination is self-referencing (/blog?page=N for
+ * page > 1) so deeper listing pages can be indexed in their own right,
+ * while search/filter/sort views canonicalize to /blog to avoid
+ * duplicate filtered URLs competing with the main listing.
+ */
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    q?: string;
+    category?: string;
+    page?: string;
+    sort?: string;
+    length?: string;
+  }>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const hasFilters = Boolean(
+    (params.q || "").trim() ||
+      ((CATEGORIES as readonly string[]).includes(params.category || "") &&
+        params.category) ||
+      (params.sort && params.sort !== "newest") ||
+      params.length,
+  );
+  const requestedPage = parseInt(params.page || "1", 10);
+  const totalPages = Math.max(
+    1,
+    Math.ceil(getAllArticles().length / PAGE_SIZE),
+  );
+  const page = hasFilters
+    ? 1
+    : Math.min(
+        totalPages,
+        Math.max(1, Number.isNaN(requestedPage) ? 1 : requestedPage),
+      );
+  const canonical =
+    page > 1 ? `${SITE_URL}/blog?page=${page}` : `${SITE_URL}/blog`;
+  const title =
+    page > 1 ? `Blog — All Articles, Page ${page}` : "Blog — All Articles";
+  return {
+    title,
+    description: BLOG_DESCRIPTION,
+    alternates: { canonical },
+    openGraph: {
+      title: `${title} | ${SITE_NAME}`,
+      description: BLOG_DESCRIPTION,
+      url: canonical,
+      type: "website",
+      images: [
+        {
+          url: `${SITE_URL}/og-image.png`,
+          width: 1200,
+          height: 630,
+          alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${SITE_NAME}`,
+      description: BLOG_DESCRIPTION,
+      images: [
+        {
+          url: `${SITE_URL}/og-image.png`,
+          alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+        },
+      ],
+    },
+  };
+}
 
 /* ------------------------------------------------------------------ */
 /* Filter state — everything lives in the URL so views are shareable.  */
