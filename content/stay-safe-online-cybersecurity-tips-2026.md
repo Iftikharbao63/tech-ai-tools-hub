@@ -69,6 +69,8 @@ Two habits give the biggest protection boost: [using a free password manager](/b
 - Google Safety Center — [https://safety.google/](https://safety.google/)
 - Microsoft Security — [https://www.microsoft.com/en-us/security](https://www.microsoft.com/en-us/security)
 
+Two short explainers deepen the basics here: [what the HTTPS padlock really means](/blog/what-is-https-padlock-explained) and [end-to-end encryption explained](/blog/what-is-encryption-end-to-end-explained).
+
 ## Frequently Asked Questions
 
 **What should I do if I clicked a phishing link?**

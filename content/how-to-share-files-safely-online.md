@@ -67,7 +67,7 @@ Same tools, different settings: sensitivity decides.
 
 After a project ends, review the sharing or manage-access panel: remove former collaborators, downgrade editors who no longer edit, and switch old anyone-with-the-link files back to restricted. Access rarely ends by itself on personal accounts.
 
-Protect the account behind the files, too: use a strong, unique password — our [password strength checker](/tools/password-strength-checker) gives a quick sense of length and variety — and turn on [two-factor authentication](/blog/how-to-set-up-two-factor-authentication-2026). Treat unexpected "a file was shared with you" emails cautiously; [how to spot a phishing email](/blog/how-to-spot-a-phishing-email-warning-signs) explains the signs, and opening your drive directly is safer than following a surprising link. For highly sensitive or regulated material, use your organisation's approved system rather than a personal drive.
+Protect the account behind the files, too: use a strong, unique password — our [password strength checker](/tools/password-strength) gives a quick sense of length and variety — and turn on [two-factor authentication](/blog/how-to-set-up-two-factor-authentication-2026). Treat unexpected "a file was shared with you" emails cautiously; [how to spot a phishing email](/blog/how-to-spot-a-phishing-email-warning-signs) explains the signs, and opening your drive directly is safer than following a surprising link. For highly sensitive or regulated material, use your organisation's approved system rather than a personal drive.
 
 ## Common mistakes
 

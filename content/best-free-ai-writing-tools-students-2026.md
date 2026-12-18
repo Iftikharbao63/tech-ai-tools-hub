@@ -143,6 +143,8 @@ Not sure which assistant fits your coursework? Compare [ChatGPT, Claude and Gemi
 - Perplexity
   - [www.perplexity.ai](https://www.perplexity.ai)
 
+For the final polish pass, see our comparison of [free grammar checkers and their honest limits](/blog/free-grammar-checkers-compared-honest-limits).
+
 ## Frequently Asked Questions
 
 **Is it cheating to use AI writing tools for schoolwork?**

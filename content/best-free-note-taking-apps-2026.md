@@ -1,5 +1,5 @@
 ---
-title: "Best Free Note-Taking Apps in 2026: Obsidian, Joplin, OneNote and Google Keep Compared"
+title: "Best Free Note-Taking Apps in 2026, Compared"
 slug: "best-free-note-taking-apps-2026"
 image: "/images/best-free-note-taking-apps-2026.jpg"
 description: "Compare Obsidian, Joplin, Microsoft OneNote and Google Keep free tiers in 2026: sync limits, storage, platforms, offline use and who each app suits."

@@ -1,5 +1,5 @@
 ---
-title: "How to Free Up Storage on Android and iPhone in 2026: A Step-by-Step Guide"
+title: "How to Free Up Storage on Android and iPhone (2026)"
 slug: "how-to-free-up-storage-android-iphone-2026"
 image: "/images/how-to-free-up-storage-android-iphone-2026.jpg"
 description: "Free up storage on Android and iPhone safely: check what is using space, remove downloads and duplicates, offload apps, and use cloud options wisely."

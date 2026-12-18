@@ -49,7 +49,7 @@ The person being helped generates a code on Google's Remote Desktop support page
 
 Both are free for personal, non-commercial use as of December 2026 — check official pages, as terms change. Helping family or reaching your own devices counts as personal; work, colleagues, clients, or a job device need a licence, and both can restrict accounts suspected of commercial use.
 
-Prefer attended, code-based sessions over unattended access with a permanent password. If you set one, make it strong and unique — our [Password Strength Checker](/tools/password-strength-checker) can help you judge it — add [two-factor authentication](/blog/how-to-set-up-two-factor-authentication-2026), and store it in a [password manager](/blog/best-free-password-managers-2026).
+Prefer attended, code-based sessions over unattended access with a permanent password. If you set one, make it strong and unique — our [Password Strength Checker](/tools/password-strength) can help you judge it — add [two-factor authentication](/blog/how-to-set-up-two-factor-authentication-2026), and store it in a [password manager](/blog/best-free-password-managers-2026).
 
 ### Video-Call Sharing: Google Meet and Zoom
 

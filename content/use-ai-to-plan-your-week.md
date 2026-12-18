@@ -54,7 +54,7 @@ Time-blocking means giving important tasks a home in your calendar instead of le
 
 > "Turn the must-do tasks into a draft plan for Monday to Friday. Put deep-focus work in my best hours, [times]. Keep blocks under 90 minutes, leave buffers between them, and leave at least one evening free. Show a table with day, time, task, and duration. Mark anything that does not fit as 'not scheduled' rather than forcing it in."
 
-Edit the draft yourself. Protect sleep, meals, exercise, and family time as firmly as work. If a task involves reading a long document, our free [Reading Time Calculator](/tools/reading-time-calculator) can help estimate that block.
+Edit the draft yourself. Protect sleep, meals, exercise, and family time as firmly as work. If a task involves reading a long document, our free [Reading Time Calculator](/tools/reading-time) can help estimate that block.
 
 Buffers absorb delays and unwell days; without them, one surprise can knock the week sideways.
 

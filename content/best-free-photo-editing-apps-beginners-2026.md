@@ -175,6 +175,8 @@ Once your edit looks right, shrink the file before sharing it — large photos a
 - GIMP: [https://www.gimp.org](https://www.gimp.org)
 - Adobe Lightroom: [https://www.adobe.com/products/photoshop-lightroom.html](https://www.adobe.com/products/photoshop-lightroom.html)
 
+Before editing, it helps to pick the right format — [JPG vs PNG vs WebP](/blog/jpg-vs-png-vs-webp-which-image-format) explains when each wins.
+
 ## Frequently Asked Questions
 
 **What is the best completely free photo editing app for beginners?**

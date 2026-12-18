@@ -1,5 +1,5 @@
 ---
-title: "What Is a Browser Extension? A Beginner's Guide to Installing Them Safely in 2026"
+title: "What Is a Browser Extension? Beginner's Guide (2026)"
 slug: "what-is-a-browser-extension-beginners-guide-2026"
 image: "/images/what-is-a-browser-extension-beginners-guide-2026.jpg"
 description: "Learn what browser extensions are, how permissions work, and how to install, limit, disable, or remove extensions safely in Chrome, Firefox, and Edge."

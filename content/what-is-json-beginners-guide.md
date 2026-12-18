@@ -146,6 +146,8 @@ This is for anyone who exports data, follows technical instructions, or uses aut
 
 JSON is strict but friendly: objects label values, arrays keep lists in order, and only six kinds of value are allowed. Read from the outside in, follow the labels, and respect double quotes and commas. When a file looks like a wall of text, format it first, validate it second, and only then edit a backed-up copy.
 
+JSON usually travels through APIs — our [beginner's guide to what an API is](/blog/what-is-an-api-beginners-guide) shows how the two fit together.
+
 ## Frequently Asked Questions
 
 ### Is JSON a programming language?

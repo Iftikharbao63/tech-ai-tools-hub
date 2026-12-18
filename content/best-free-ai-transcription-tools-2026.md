@@ -77,6 +77,8 @@ Every cloud tool here sends audio to a vendor's servers. That is often acceptabl
 
 Whisper run locally avoids the question: audio never leaves your machine, at the cost of your time and hardware. A sensible split is cloud tools for everyday meetings, local transcription for anything sensitive.
 
+If your recordings are short voice memos rather than meetings, our guide to [turning voice notes into clean text with AI](/blog/turn-voice-notes-into-clean-text-with-ai) covers the simpler workflow.
+
 ## Frequently Asked Questions
 
 ### Which free transcription tool gives the most minutes?

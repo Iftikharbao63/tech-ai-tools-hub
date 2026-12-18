@@ -97,6 +97,8 @@ This is worthwhile for anyone using AI chatbots for work or study, because token
 
 An LLM is a text-prediction engine trained at very large scale, wrapped in products like chatbots and agents. It reads and writes in tokens, holds limited text in its context window, and can hallucinate because sounding right and being right differ. Use it as a fast drafting and thinking partner, with a human check on facts that matter.
 
+Two natural next reads: [what an AI agent is](/blog/what-is-an-ai-agent-beginners-guide) and [machine learning vs AI vs deep learning](/blog/machine-learning-vs-ai-vs-deep-learning-explained), which untangles the terms people mix up most.
+
 ## Frequently Asked Questions
 
 ### Is an LLM the same as AI?

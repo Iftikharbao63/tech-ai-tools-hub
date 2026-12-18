@@ -133,6 +133,8 @@ New to how these tools work under the hood? Start with [our beginner's guide to 
 - Adobe Firefly: [https://firefly.adobe.com](https://firefly.adobe.com)
 - Ideogram: [https://ideogram.ai](https://ideogram.ai)
 
+Worth knowing alongside generation: [how to check if an image was made by AI](/blog/how-to-check-if-an-image-was-made-by-ai), and if you want moving pictures, [AI video generators for beginners](/blog/ai-video-generators-for-beginners).
+
 ## Frequently Asked Questions
 
 **Are free AI image generators really free?**

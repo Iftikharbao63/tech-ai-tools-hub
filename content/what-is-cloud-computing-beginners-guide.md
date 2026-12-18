@@ -115,7 +115,7 @@ Cloud storage is one part: storing files on a provider's servers for access from
 
 ### Is cloud computing safe?
 
-It can be, but safety is shared. Providers protect facilities and platforms; you protect accounts with [strong passwords](/tools/password-strength-checker), two-factor authentication, sensible sharing, and backups.
+It can be, but safety is shared. Providers protect facilities and platforms; you protect accounts with [strong passwords](/tools/password-strength), two-factor authentication, sensible sharing, and backups.
 
 ### Do beginners need to understand IaaS and PaaS?
 
