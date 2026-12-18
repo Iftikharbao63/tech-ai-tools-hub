@@ -7,7 +7,9 @@ import {
   type CSSProperties,
   type MouseEvent as ReactMouseEvent,
 } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { LAB_TOOLS } from "@/lib/search";
 import type { TocItem } from "@/lib/articles";
 
 /**
@@ -42,6 +44,38 @@ function readSaved(): SavedArticle[] {
   } catch {
     return [];
   }
+}
+
+
+/** Pick 3 Lab tools relevant to this article by slug/title keywords,
+ *  falling back to popular tools. Honest, free, browser-only tools. */
+const TOOL_KEYWORDS: Record<string, string[]> = {
+  "/tools/password-strength": ["password", "security", "two-factor", "2fa", "passkey", "phishing", "privacy", "vpn", "encryption", "safe"],
+  "/tools/ai-cost-calculator": ["chatgpt", "claude", "gemini", "subscription", "cost", "price", "ai-tools", "business"],
+  "/tools/reading-time": ["reading", "summarize", "document", "writing", "student", "essay"],
+  "/tools/image-compressor": ["image", "photo", "jpg", "png", "webp", "storage", "screenshot"],
+  "/tools/word-counter": ["word", "writing", "essay", "grammar", "character", "resume", "email"],
+  "/tools/qr-code-generator": ["qr", "wifi", "wi-fi", "share", "link"],
+  "/tools/json-formatter": ["json", "api", "developer", "code"],
+  "/tools/color-contrast-checker": ["color", "colour", "contrast", "accessibility", "design", "readable"],
+  "/tools/percentage-calculator": ["percentage", "discount", "budget", "laptop", "price", "ssd", "hdd"],
+  "/tools/ai-token-counter": ["token", "prompt", "llm", "ai-agent", "chatgpt", "claude"],
+};
+const FALLBACK_TOOLS = ["/tools/word-counter", "/tools/password-strength", "/tools/qr-code-generator"];
+
+function relevantTools(slug: string, title: string) {
+  const hay = `${slug} ${title}`.toLowerCase();
+  const scored = LAB_TOOLS.map((tool) => ({
+    tool,
+    score: (TOOL_KEYWORDS[tool.href] ?? []).filter((k) => hay.includes(k)).length,
+  })).sort((a, b) => b.score - a.score);
+  const picked = scored.filter((x) => x.score > 0).map((x) => x.tool);
+  for (const href of FALLBACK_TOOLS) {
+    if (picked.length >= 3) break;
+    const t = LAB_TOOLS.find((x) => x.href === href);
+    if (t && !picked.includes(t)) picked.push(t);
+  }
+  return picked.slice(0, 3);
 }
 
 export function ArticleBody({
@@ -144,7 +178,8 @@ export function ArticleBody({
 
   const toggleSaved = () => {
     const list = readSaved();
-    const next = saved
+    const isSaved = list.some((a) => a.slug === slug);
+    const next = isSaved
       ? list.filter((a) => a.slug !== slug)
       : [{ slug, title, savedAt: new Date().toISOString() }, ...list];
     try {
@@ -152,7 +187,7 @@ export function ArticleBody({
     } catch {
       // Storage unavailable — still reflect the choice for this view.
     }
-    setSaved(!saved);
+    setSaved(!isSaved);
   };
 
   useEffect(() => {
@@ -179,15 +214,13 @@ export function ArticleBody({
   }, []);
 
   const toggleDark = () => {
-    setDark((prev) => {
-      const next = !prev;
-      try {
-        sessionStorage.setItem("reading-dark", next ? "1" : "0");
-      } catch {
-        // Storage unavailable — the in-memory choice still applies.
-      }
-      return next;
-    });
+    const next = !dark;
+    setDark(next);
+    try {
+      sessionStorage.setItem("reading-dark", next ? "1" : "0");
+    } catch {
+      // Storage unavailable — the in-memory choice still applies.
+    }
   };
 
   return (
@@ -408,6 +441,46 @@ export function ArticleBody({
           dangerouslySetInnerHTML={{ __html: html }}
         />
       </div>
+
+      {/* Free Lab tools strip: relevant, honest, browser-only tools. */}
+      <section
+        aria-label="Free tools from The Lab"
+        className={`mt-12 rounded-3xl border p-5 print:hidden sm:p-6 ${dark ? "border-slate-700 bg-[#111827]" : "border-slate-200 bg-gradient-to-b from-white to-blue-50/60 shadow-card"}`}
+      >
+        <p className={`flex items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.2em] ${dark ? "text-slate-100" : "text-[#111827]"}`}>
+          <span aria-hidden="true" className="inline-block h-2 w-2 bg-blue-600" />
+          Free tools from The Lab
+        </p>
+        <p className={`mt-2 text-sm leading-relaxed ${dark ? "text-slate-300" : "text-slate-600"}`}>
+          No sign-up, nothing uploaded — these run entirely in your browser.
+        </p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+          {relevantTools(slug, title).map((tool) => (
+            <li key={tool.href}>
+              <Link
+                href={tool.href}
+                className={`group flex min-h-10 h-full flex-col rounded-2xl border p-4 transition hover:-translate-y-0.5 hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 motion-reduce:transform-none ${dark ? "border-slate-700 bg-slate-900 hover:border-blue-400" : "border-slate-200 bg-white hover:border-blue-300"}`}
+              >
+                <span className={`text-sm font-bold ${dark ? "text-slate-100 group-hover:text-blue-200" : "text-[#111827] group-hover:text-blue-700"}`}>
+                  {tool.title}
+                </span>
+                <span className={`mt-1 text-[13px] leading-relaxed ${dark ? "text-slate-300" : "text-slate-600"}`}>
+                  {tool.excerpt}
+                </span>
+                <span className={`mt-2 text-[13px] font-bold ${dark ? "text-blue-300" : "text-blue-700"}`}>
+                  Try it free <span aria-hidden="true">→</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link
+          href="/tools"
+          className={`mt-4 inline-flex min-h-10 items-center text-sm font-bold underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${dark ? "text-blue-300" : "text-blue-700"}`}
+        >
+          See all 10 Lab experiments
+        </Link>
+      </section>
     </>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 /**
@@ -130,13 +131,14 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
                 aria-hidden="true"
                 className="relative block overflow-hidden focus:outline-none"
               >
-                <img
+                <Image
                   src={article.image}
                   alt=""
                   width={1200}
                   height={675}
-                  loading="lazy"
-                  decoding="async"
+                  sizes="(max-width: 640px) 100vw, 480px"
+                  quality={80}
+                  unoptimized={article.image.endsWith(".svg")}
                   className="aspect-[16/9] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transform-none"
                 />
               </Link>

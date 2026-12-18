@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { formatDate, resolveFeaturedImage, type Article } from "@/lib/articles";
 import { highlightParts } from "@/lib/search";
@@ -38,13 +39,14 @@ export function ArticleCard({
       <span aria-hidden="true" className="signal-stripe block h-[3px] shrink-0" />
       {image ? (
         <div aria-hidden="true" className="relative block overflow-hidden">
-          <img
+          <Image
             src={image}
             alt=""
             width={1200}
             height={675}
-            loading="lazy"
-            decoding="async"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+            quality={80}
+            unoptimized={image.endsWith(".svg")}
             className="aspect-[16/9] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transform-none"
           />
           {/* Soft navy fall-off at the foot of the image, deepening on hover */}

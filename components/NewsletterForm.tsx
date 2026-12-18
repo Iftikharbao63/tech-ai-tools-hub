@@ -27,8 +27,15 @@ export function NewsletterForm({
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
           We are working on a short weekly roundup of our newest AI and tech
           guides. It is not available yet, so we are not collecting email
-          addresses for it. Please check back soon.
+          addresses for it. Until then, you can follow every new guide with
+          our free RSS feed — no account needed.
         </p>
+        <a
+          href="/feed.xml"
+          className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2 text-sm font-bold text-blue-700 transition hover:border-blue-400 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 motion-reduce:transition-none"
+        >
+          Follow via RSS <span aria-hidden="true">→</span>
+        </a>
       </div>
     );
   }
@@ -41,8 +48,15 @@ export function NewsletterForm({
       <p className="mt-2 text-sm leading-relaxed text-slate-300">
         We are working on a short weekly roundup of our newest AI and tech
         guides. It is not available yet, so we are not collecting email
-        addresses for it. Please check back soon.
+        addresses for it. Until then, you can follow every new guide with
+        our free RSS feed — no account needed.
       </p>
+      <a
+        href="/feed.xml"
+        className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:border-blue-300 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111827] motion-reduce:transition-none"
+      >
+        Follow via RSS <span aria-hidden="true">→</span>
+      </a>
     </div>
   );
 }
