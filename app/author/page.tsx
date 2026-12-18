@@ -37,8 +37,39 @@ export const metadata: Metadata = {
 
 export default function AuthorPage() {
   const articles = getAllArticles();
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": `${SITE_URL}/author#webpage`,
+        url: `${SITE_URL}/author`,
+        name: `About the Author | ${SITE_NAME}`,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        mainEntity: { "@id": `${SITE_URL}/author#person` },
+        inLanguage: "en-GB",
+      },
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/author#person`,
+        name: "Iftikhar Ahmad",
+        url: `${SITE_URL}/author`,
+        description:
+          "Founder of Tech & AI Tools Hub, an independent publication of practical AI and technology guides reviewed by a human editor before publication.",
+        worksFor: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "About the Author", item: `${SITE_URL}/author` },
+        ],
+      },
+    ],
+  };
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <div className="flex items-center gap-4">
         <img src="/logo-mark.svg" alt="Tech & AI Tools Hub" width="120" height="120" className="h-16 w-16" />
         <div>
@@ -49,7 +80,7 @@ export default function AuthorPage() {
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <p className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 ring-1 ring-slate-200/80 shadow-sm">
           <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
-          Last updated: 11 December 2026
+          Last updated: 18 December 2026
         </p>
         <p className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 ring-1 ring-slate-200/80 shadow-sm">
           {articles.length} articles · {CATEGORIES.length} categories
@@ -69,9 +100,12 @@ export default function AuthorPage() {
           Articles on Tech &amp; AI Tools Hub are written by the{" "}
           <strong>Tech &amp; AI Tools Hub Editorial Team</strong> — a small
           team that writes about practical technology for everyday readers.
-          We write under the team name because the work is collaborative:
-          articles are researched, drafted and reviewed by the team together,
-          rather than by a single named writer.
+          The site was founded and is run by <strong>Iftikhar Ahmad</strong>,
+          who is responsible for what it publishes. We write under the team
+          name because the work is collaborative: articles are researched,
+          drafted and reviewed by the team together, rather than by a single
+          named writer, and every article is reviewed by a human editor
+          before it is published.
         </p>
         <h2 id="what-we-cover" className="scroll-mt-24">What we cover</h2>
         <p>
@@ -83,10 +117,18 @@ export default function AuthorPage() {
         <h2 id="how-we-work" className="scroll-mt-24">How we work</h2>
         <p>
           We write in plain English, show practical steps, and say clearly
-          when a tool has limits. We check facts against official
-          documentation before publishing, and we update articles when tools
-          and features change. AI tools may help with drafting, but every
-          article is reviewed by a human editor before it is published.
+          when a tool has limits. Research starts from official sources —
+          the tool&apos;s own documentation, pricing and help pages — and
+          articles link to those sources so readers can verify claims.
+          AI tools may help with drafting, but every article is reviewed by
+          a human editor before it is published, and we update articles
+          when tools and features change.
+        </p>
+        <p>
+          The team also builds <Link href="/tools">The Lab</Link>, our set of
+          10 free browser-based tools (password strength checker, word
+          counter, QR code generator and more). They run entirely on your
+          device, and guides link to them where they genuinely help.
         </p>
         <p>
           We do not claim qualifications, degrees or professional titles we
