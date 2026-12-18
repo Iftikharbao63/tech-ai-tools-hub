@@ -488,6 +488,18 @@ function FreshList({ articles }: { articles: Article[] }) {
   );
 }
 
+/** Evergreen essentials — proven foundational guides pinned on the
+ * homepage so they always receive a homepage internal link, however
+ * many newer articles publish. They are excluded from every other
+ * homepage section, so each appears exactly once. */
+const EVERGREEN_SLUGS = [
+  "what-is-artificial-intelligence-beginners-guide",
+  "how-ai-is-changing-everyday-work",
+  "best-free-password-managers-2026",
+  "chatgpt-vs-claude-vs-gemini-2026",
+  "what-is-a-vpn-beginners-guide-2026",
+];
+
 /** Pick by task — start from the job, not the tool. Each tile matches
  * articles by keyword and links to the matching search. */
 const TASKS: { label: string; blurb: string; query: string; keywords: string[]; glyph: string }[] = [
@@ -543,13 +555,20 @@ function TaskTile({
   task,
   index,
   articles,
+  excludeSlugs,
 }: {
   task: (typeof TASKS)[number];
   index: number;
   articles: Article[];
+  /** Slugs already linked elsewhere on the homepage (evergreen pins);
+      excluded from tile links so no guide is linked twice. Counts
+      still use the full library, matching the linked search. */
+  excludeSlugs?: Set<string>;
 }) {
   const allMatches = taskMatches(task, articles);
-  const matches = allMatches.slice(0, 2);
+  const matches = allMatches
+    .filter((a) => !excludeSlugs?.has(a.slug))
+    .slice(0, 2);
   const searchCount = searchResultCount(task.query, articles);
   return (
     <section
@@ -723,19 +742,31 @@ export default function HomePage() {
   const spotlight = articles[0];
   const rest = articles.slice(1);
 
+  // Evergreen essentials = the pinned foundational guides, in pin
+  // order. Excluded from every other section below (and from the
+  // intent/task picks and newsletter list) so each is linked exactly
+  // once; if one ever becomes the spotlight it is dropped from the
+  // pins row, since the spotlight already links it.
+  const evergreen = EVERGREEN_SLUGS.map((slug) =>
+    articles.find((a) => a.slug === slug),
+  ).filter((a): a is Article => Boolean(a));
+  const evergreenSlugs = new Set(evergreen.map((a) => a.slug));
+  const evergreenPins = evergreen.filter((a) => a.slug !== spotlight?.slug);
+  const pool = rest.filter((a) => !evergreenSlugs.has(a.slug));
+
   // The Shortlist = editor-selected featured articles (excluding spotlight).
-  const shortlist = rest.filter((a) => a.featured).slice(0, 3);
+  const shortlist = pool.filter((a) => a.featured).slice(0, 3);
   const shortlistSlugs = new Set(shortlist.map((a) => a.slug));
 
   // Versus = comparison articles ("X vs Y"), excluding spotlight/shortlist.
-  const versus = rest
+  const versus = pool
     .filter((a) => !shortlistSlugs.has(a.slug) && /\s+vs\s+/i.test(a.title))
     .slice(0, 3);
   const versusSlugs = new Set(versus.map((a) => a.slug));
 
   // Fresh = the next newest articles after spotlight, shortlist, versus.
   const usedSlugs = new Set([...shortlistSlugs, ...versusSlugs]);
-  const freshPool = rest.filter((a) => !usedSlugs.has(a.slug));
+  const freshPool = pool.filter((a) => !usedSlugs.has(a.slug));
   const fresh = freshPool.slice(0, 8);
   const freshSlugs = new Set(fresh.map((a) => a.slug));
 
@@ -769,8 +800,11 @@ export default function HomePage() {
   // Honest library totals for the masthead dateline.
   const totalReadingMinutes = articles.reduce((sum, a) => sum + a.readingTime, 0);
 
-  // This week's reading for the newsletter card = the three newest guides.
-  const newestThree = articles.slice(0, 3);
+  // This week's reading for the newsletter card = the three newest
+  // guides (evergreen pins excluded — already linked above).
+  const newestThree = articles
+    .filter((a) => !evergreenSlugs.has(a.slug))
+    .slice(0, 3);
 
   return (
     <div>
@@ -861,7 +895,10 @@ export default function HomePage() {
           </div>
           <div className="relative mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {TASKS.map((t, i) => {
-              const start = taskStartHere(t, articles);
+              const start = taskStartHere(
+                t,
+                articles.filter((a) => !evergreenSlugs.has(a.slug)),
+              );
               const count = searchResultCount(t.query, articles);
               return (
                 <div
@@ -912,9 +949,65 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Evergreen essentials — pinned foundational guides, always
+          linked from the homepage however new the rest of the page is */}
+      {evergreenPins.length > 0 && (
+        <section
+          className="mx-auto max-w-6xl px-4 pb-16 pt-14 sm:pb-20"
+          aria-label="Evergreen essentials"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <div>
+              <Kicker>Start here · Evergreen essentials</Kicker>
+              <h2 className="font-display mt-3 text-3xl font-black tracking-tight text-[#111827] sm:text-4xl">
+                Five essentials to start with
+              </h2>
+              <p className="mt-2.5 max-w-xl text-base leading-relaxed text-slate-600">
+                The foundational guides new readers ask for most — AI basics,
+                work, passwords, chatbots and privacy.
+              </p>
+            </div>
+          </div>
+          <ol className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {evergreenPins.map((a, i) => (
+              <li
+                key={a.slug}
+                className="group relative flex flex-col overflow-hidden rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:shadow-[0_16px_32px_-16px_rgba(37,99,235,0.5)] hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-600"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400"
+                />
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-[13px] font-bold tracking-[0.22em] text-blue-700"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="font-display mt-2.5 text-lg font-black leading-snug tracking-tight text-[#111827]">
+                  <Link
+                    href={`/blog/${a.slug}`}
+                    className="rounded transition duration-300 group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  >
+                    {a.title}
+                  </Link>
+                </h3>
+                <p className="mt-3 border-t border-slate-100 pt-3 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-slate-600">
+                  <span className="font-bold text-blue-700">{a.category}</span>{" "}
+                  · {a.readingTime} min read
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       {/* The Shortlist — ranked picks with verdicts, on a soft-grey band */}
       {shortlist.length > 0 && (
-        <section className="mt-14 bg-[#f1f5f9]/70" aria-label="The Shortlist">
+        <section
+          className={`bg-[#f1f5f9]/70 ${evergreenPins.length > 0 ? "" : "mt-14"}`}
+          aria-label="The Shortlist"
+        >
           <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
             <SectionHeader
               index="01"
@@ -1030,7 +1123,13 @@ export default function HomePage() {
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {TASKS.map((t, i) => (
-              <TaskTile key={t.label} task={t} index={i} articles={articles} />
+              <TaskTile
+                key={t.label}
+                task={t}
+                index={i}
+                articles={articles}
+                excludeSlugs={evergreenSlugs}
+              />
             ))}
           </div>
         </div>
