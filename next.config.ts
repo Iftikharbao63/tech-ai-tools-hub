@@ -7,6 +7,13 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Gzip/Brotli for HTML/JS/CSS (Next default; pinned so it can't regress).
   compress: true,
+  images: {
+    // Modern formats for card/hero images via next/image; local
+    // /images/*.jpg only, so no remotePatterns needed. Optimised
+    // variants are immutable per source file — cache them for a day.
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 86400,
+  },
   experimental: {
     // Client router cache: reuse a dynamic page (the /blog search/filter
     // route) for 30s so repeat clicks and back/forward feel instant
