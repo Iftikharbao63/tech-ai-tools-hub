@@ -17,6 +17,8 @@ import { ArticleCard } from "@/components/ArticleCard";
 import { ArticleBody, ShareBar, TableOfContents } from "@/components/ArticleBody";
 import { NewsletterForm } from "@/components/NewsletterForm";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return getAllArticles().map((a) => ({ slug: a.slug }));
 }
