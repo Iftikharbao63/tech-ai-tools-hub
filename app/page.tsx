@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CATEGORIES, SITE_TAGLINE, formatDate, getAllArticles, resolveFeaturedImage, type Article } from "@/lib/articles";
 import { DateLine } from "@/components/DateLine";
@@ -237,14 +238,15 @@ function Spotlight({ article, related }: { article: Article; related: Article[] 
             aria-label={`Read the guide: ${article.title}`}
             className="relative block overflow-hidden rounded-[2rem] shadow-[0_2px_6px_rgba(17,24,39,0.08),0_32px_64px_-24px_rgba(17,24,39,0.45)] ring-1 ring-slate-900/10 transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-4"
           >
-            <img
+            <Image
               src={image}
               alt=""
               width={1200}
               height={675}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
+              sizes="(max-width: 1024px) 100vw, 640px"
+              quality={80}
+              priority
+              unoptimized={image.endsWith(".svg")}
               className="aspect-[16/9] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.035] motion-reduce:group-hover:scale-100"
             />
             <span
@@ -325,13 +327,14 @@ function Shortlist({ articles }: { articles: Article[] }) {
                   aria-hidden="true"
                   className="hidden w-44 shrink-0 self-center overflow-hidden rounded-2xl shadow-[0_16px_32px_-18px_rgba(17,24,39,0.45)] ring-1 ring-slate-900/10 md:block lg:w-52"
                 >
-                  <img
+                  <Image
                     src={image}
                     alt=""
                     width={1200}
                     height={675}
-                    loading="lazy"
-                    decoding="async"
+                    sizes="208px"
+                    quality={80}
+                    unoptimized={image.endsWith(".svg")}
                     className="aspect-[16/9] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.05] motion-reduce:group-hover:scale-100"
                   />
                 </div>
