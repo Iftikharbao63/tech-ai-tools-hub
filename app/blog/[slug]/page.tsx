@@ -83,15 +83,47 @@ export default async function ArticlePage({
   const url = `${SITE_URL}/blog/${article.slug}`;
   const all = getAllArticles();
 
-  // Related: same category first, then the rest — never the article itself,
-  // and never a duplicate.
-  const sameCategory = all.filter(
-    (a) => a.slug !== article.slug && a.category === article.category,
-  );
-  const others = all.filter(
-    (a) => a.slug !== article.slug && a.category !== article.category,
-  );
-  const relatedList = [...sameCategory, ...others].slice(0, 3);
+  // Related: topical relevance first — shared tags outweigh a shared
+  // category, recency only breaks the balance — never the article
+  // itself, and never a duplicate. At least one slot is reserved for
+  // an older guide (outside the newest 10) when a topical older match
+  // exists, so proven evergreen articles keep receiving internal links
+  // instead of related slots always going to the newest posts.
+  const articleTags = new Set(article.tags.map((t) => t.toLowerCase()));
+  const latestSlugs = new Set(all.slice(0, 10).map((a) => a.slug));
+  const scoredRelated = all
+    .map((a, index) => {
+      const tagOverlap = a.tags.filter((t) =>
+        articleTags.has(t.toLowerCase()),
+      ).length;
+      const sameCategory = a.category === article.category;
+      // Recency bonus: 2 for the newest article fading to 0 for the
+      // oldest — enough to prefer fresh guides among equals, never
+      // enough to beat a shared tag (10) or category (3).
+      const recency =
+        all.length > 1 ? 2 * (1 - index / (all.length - 1)) : 0;
+      return {
+        a,
+        index,
+        topical: tagOverlap > 0 || sameCategory,
+        score: tagOverlap * 10 + (sameCategory ? 3 : 0) + recency,
+      };
+    })
+    .filter(({ a }) => a.slug !== article.slug)
+    .sort((x, y) => y.score - x.score || x.index - y.index);
+  const relatedList = scoredRelated.slice(0, 3).map(({ a }) => a);
+  if (
+    relatedList.length === 3 &&
+    relatedList.every((a) => latestSlugs.has(a.slug))
+  ) {
+    const olderTopical = scoredRelated.find(
+      ({ a, topical }) =>
+        topical &&
+        !latestSlugs.has(a.slug) &&
+        !relatedList.some((r) => r.slug === a.slug),
+    );
+    if (olderTopical) relatedList[2] = olderTopical.a;
+  }
 
   // Previous / next in the newest-first list: previous = older, next = newer.
   const idx = all.findIndex((a) => a.slug === article.slug);
