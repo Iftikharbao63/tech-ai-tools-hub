@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -331,14 +332,15 @@ export default async function ArticlePage({
 
       {imagePath && (
         <figure className="mt-12">
-          <img
+          <Image
             src={imagePath}
             alt={article.title}
             width={1200}
             height={675}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
+            sizes="(max-width: 896px) 100vw, 896px"
+            quality={80}
+            priority
+            unoptimized={imagePath.endsWith(".svg")}
             className="aspect-[16/9] w-full rounded-[2rem] object-cover shadow-[0_28px_60px_-28px_rgba(17,24,39,0.5)] ring-1 ring-slate-900/10"
           />
           <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3.5 font-mono text-[13px] font-semibold uppercase tracking-wider text-slate-500">
