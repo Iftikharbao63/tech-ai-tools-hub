@@ -61,25 +61,25 @@ export default function ToolsIndexPage() {
           __html: JSON.stringify(itemListJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <p className="flex items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
+      <p className="animate-fade-up flex items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
         <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
         The Lab
         <span aria-hidden="true" className="h-px w-10 bg-gradient-to-r from-blue-600 to-violet-400" />
         <span className="text-slate-500">10 experiments</span>
       </p>
-      <h1 className="font-display mt-5 text-5xl font-black leading-[1.02] tracking-tight text-[#111827] sm:text-6xl">The Lab</h1>
-      <p className="mt-5 text-lg leading-relaxed text-slate-600">
+      <h1 style={{ animationDelay: "60ms" }} className="font-display animate-fade-up mt-5 text-5xl font-black leading-[1.02] tracking-tight text-[#111827] sm:text-6xl">The Lab</h1>
+      <p style={{ animationDelay: "120ms" }} className="animate-fade-up mt-5 text-lg leading-relaxed text-slate-600">
         Don&apos;t just read about AI tools — put them to the test. Each experiment below answers one honest
         question, and you run it yourself: no account, no sign-up, and nothing you type ever leaves your browser.
       </p>
-      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80">
+      <p style={{ animationDelay: "180ms" }} className="animate-fade-up mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80">
         <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
         Last updated: 15 December 2026
       </p>
 
       <LabIndex />
 
-      <div className="article-body relative mt-10 overflow-hidden rounded-[1.75rem] bg-white px-5 py-7 pt-8 shadow-[0_18px_45px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/80 sm:px-9 sm:py-9 sm:pt-10">
+      <div className="article-body animate-fade-up relative mt-10 overflow-hidden rounded-[1.75rem] bg-white px-5 py-7 pt-8 shadow-[0_18px_45px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/80 sm:px-9 sm:py-9 sm:pt-10">
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400" />
         <h2>How the Lab works</h2>
         <p>
