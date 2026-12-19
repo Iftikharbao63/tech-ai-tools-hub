@@ -295,18 +295,18 @@ function popularSearches(articles: Article[]): string[] {
 
 function chipClass(active: boolean): string {
   return active
-    ? "inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#111827] px-4 py-2 text-[13px] font-bold text-white shadow-md shadow-slate-900/15 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-    : "inline-flex min-h-[40px] items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-bold text-slate-600 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-px hover:text-blue-700 hover:shadow hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2";
+    ? "inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#111827] px-4 py-2 text-[13px] font-bold text-white shadow-md shadow-slate-900/20 ring-1 ring-blue-600/30 transition duration-300 hover:-translate-y-px hover:bg-blue-700 active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+    : "inline-flex min-h-[40px] items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-bold text-slate-600 shadow-sm ring-1 ring-slate-200/80 transition duration-300 hover:-translate-y-0.5 hover:text-blue-700 hover:shadow-md hover:ring-blue-300 active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2";
 }
 
 function chipCountClass(active: boolean): string {
   return active
-    ? "rounded-full bg-white/15 px-1.5 py-0.5 font-mono text-xs leading-none text-blue-100"
-    : "rounded-full bg-slate-100 px-1.5 py-0.5 font-mono text-xs leading-none text-slate-600";
+    ? "rounded-full bg-white/15 px-1.5 transition-colors duration-300 py-0.5 font-mono text-xs leading-none text-blue-100"
+    : "rounded-full bg-slate-100 px-1.5 transition-colors duration-300 py-0.5 font-mono text-xs leading-none text-slate-600";
 }
 
 const selectClass =
-  "min-h-[52px] rounded-2xl border border-slate-200 bg-[#fafbfd] px-3.5 py-3.5 text-sm font-medium text-[#111827] outline-none transition focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10";
+  "min-h-[52px] rounded-2xl border border-slate-200 bg-[#fafbfd] px-3.5 py-3.5 text-sm font-medium text-[#111827] outline-none transition duration-300 hover:border-blue-300 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10";
 
 /* ------------------------------------------------------------------ */
 /* Page                                                                */
@@ -402,7 +402,7 @@ export default async function BlogPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <header className="max-w-3xl">
+      <header className="animate-fade-up max-w-3xl">
         <p className="flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.22em] text-blue-700">
           <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
           The blog
@@ -421,7 +421,7 @@ export default async function BlogPage({
       <form
         action="/blog"
         method="get"
-        className="relative mt-10 flex flex-col gap-3 overflow-hidden rounded-[1.75rem] bg-white p-4 pt-5 shadow-[0_18px_45px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/80 sm:flex-row sm:flex-wrap sm:items-center sm:p-5 sm:pt-6"
+        style={{ animationDelay: "80ms" }} className="animate-fade-up relative mt-10 flex flex-col gap-3 overflow-hidden rounded-[1.75rem] bg-white p-4 pt-5 shadow-[0_18px_45px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/80 sm:flex-row sm:flex-wrap sm:items-center sm:p-5 sm:pt-6"
       >
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400" />
         {/* Preserve the length filter when searching/sorting via the form.
@@ -438,14 +438,14 @@ export default async function BlogPage({
             type="search"
             defaultValue={rawQuery}
             placeholder="Search articles…"
-            className="min-h-[52px] w-full rounded-2xl border border-slate-200 bg-[#fafbfd] py-3.5 pl-4 pr-14 text-base text-[#111827] outline-none transition placeholder:text-slate-500 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 sm:pl-11"
+            className="min-h-[52px] w-full rounded-2xl border border-slate-200 bg-[#fafbfd] py-3.5 pl-4 pr-14 text-base text-[#111827] outline-none transition duration-300 hover:border-blue-300 placeholder:text-slate-500 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 sm:pl-11"
           />
           {rawQuery && (
             <Link
               href={blogHref({ ...filters, q: "" })}
               aria-label="Clear search"
               title="Clear search"
-              className="absolute right-1.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-lg leading-none text-slate-600 transition hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="absolute right-1.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-lg leading-none text-slate-600 transition duration-300 hover:rotate-90 hover:bg-blue-50 hover:text-blue-700 active:scale-90 motion-reduce:hover:rotate-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               <span aria-hidden="true">×</span>
             </Link>
@@ -476,14 +476,14 @@ export default async function BlogPage({
         </select>
         <button
           type="submit"
-          className="min-h-[52px] rounded-2xl bg-[#111827] px-7 py-3.5 text-sm font-bold text-white shadow-md shadow-slate-900/10 transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          className="min-h-[52px] rounded-2xl bg-[#111827] px-7 py-3.5 text-sm font-bold text-white shadow-md shadow-slate-900/10 transition duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-[0_16px_32px_-14px_rgba(37,99,235,0.7)] active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           Filter
         </button>
         {hasFilters && (
           <Link
             href="/blog"
-            className="inline-flex min-h-[52px] items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-3.5 text-center text-sm font-bold text-slate-700 transition hover:border-blue-200 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="inline-flex min-h-[52px] items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-3.5 text-center text-sm font-bold text-slate-700 transition duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-700 active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             Clear all
           </Link>
@@ -491,7 +491,7 @@ export default async function BlogPage({
       </form>
 
       {/* Category quick-filter chips (counts reflect the current search) */}
-      <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
+      <div style={{ animationDelay: "140ms" }} className="animate-fade-up mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
         <Link
           href={blogHref({ ...filters, category: "" })}
           aria-current={!category ? "true" : undefined}
@@ -516,7 +516,7 @@ export default async function BlogPage({
       </div>
 
       {/* Reading-time filter chips (counts reflect search + category) */}
-      <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by reading time">
+      <div style={{ animationDelay: "190ms" }} className="animate-fade-up mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by reading time">
         <span aria-hidden="true" className="mr-1 font-mono text-xs font-bold uppercase tracking-[0.18em] text-slate-600">
           Reading time
         </span>
@@ -536,7 +536,7 @@ export default async function BlogPage({
       </div>
 
       <p
-        className="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80"
+        style={{ animationDelay: "240ms" }} className="animate-fade-in mt-10 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80"
         role="status"
         aria-live="polite"
       >
@@ -564,16 +564,17 @@ export default async function BlogPage({
             Tools matching your search
           </h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            {toolMatches.map(({ item }) => (
+            {toolMatches.map(({ item }, i) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="group rounded-[1.25rem] bg-[#111827] p-4 ring-1 ring-slate-900/10 transition hover:bg-[#16233f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}
+                className="animate-fade-up group rounded-[1.25rem] bg-[#111827] p-4 ring-1 ring-slate-900/10 transition duration-300 hover:-translate-y-1 hover:bg-[#16233f] hover:shadow-[0_20px_40px_-18px_rgba(37,99,235,0.65)] hover:ring-blue-400/40 active:scale-[0.99] motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
               >
                 <span className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-blue-300">
                   The Lab
                 </span>
-                <span className="font-display mt-1 block text-lg font-black leading-snug text-white group-hover:underline group-hover:decoration-blue-400 group-hover:underline-offset-4">
+                <span className="font-display mt-1 block text-lg font-black leading-snug text-white transition-colors duration-300 group-hover:text-blue-200 group-hover:underline group-hover:decoration-blue-400 group-hover:underline-offset-4">
                   {item.title}
                 </span>
                 <span className="mt-1 block text-sm leading-relaxed text-slate-300">
@@ -589,10 +590,11 @@ export default async function BlogPage({
         <>
           <h2 className="sr-only">Articles</h2>
           <div className="mt-6 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {pageArticles.map((a) => (
+            {pageArticles.map((a, i) => (
               <ArticleCard
                 key={a.slug}
                 article={a}
+                index={i}
                 highlight={rawQuery || undefined}
               />
             ))}
@@ -602,7 +604,7 @@ export default async function BlogPage({
               {currentPage > 1 && (
                 <Link
                   href={blogHref(filters, currentPage - 1)}
-                  className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-px hover:border-blue-200 hover:text-blue-700 hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                  className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700 hover:shadow-md active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                 >
                   ← Previous
                 </Link>
@@ -615,8 +617,8 @@ export default async function BlogPage({
                   aria-label={`Page ${p} of ${totalPages}`}
                   className={
                     p === currentPage
-                      ? "flex h-11 w-11 items-center justify-center rounded-full bg-[#111827] text-sm font-bold text-white shadow-md shadow-slate-900/20 ring-2 ring-blue-600/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-                      : "flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-px hover:border-blue-200 hover:text-blue-700 hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                      ? "flex h-11 w-11 items-center justify-center rounded-full bg-[#111827] text-sm font-bold text-white shadow-md shadow-slate-900/20 ring-2 ring-blue-600/30 transition duration-300 hover:-translate-y-0.5 hover:bg-blue-700 active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                      : "flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-sm font-bold text-slate-700 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700 hover:shadow-md active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                   }
                 >
                   {p}
@@ -625,7 +627,7 @@ export default async function BlogPage({
               {currentPage < totalPages && (
                 <Link
                   href={blogHref(filters, currentPage + 1)}
-                  className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-px hover:border-blue-200 hover:text-blue-700 hover:shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                  className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700 hover:shadow-md active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                 >
                   Next →
                 </Link>
@@ -640,11 +642,11 @@ export default async function BlogPage({
           )}
         </>
       ) : (
-        <div className="relative mt-8 overflow-hidden rounded-[2rem] bg-white px-6 py-16 text-center shadow-[0_18px_45px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/80">
+        <div className="animate-fade-up relative mt-8 overflow-hidden rounded-[2rem] bg-white px-6 py-16 text-center shadow-[0_18px_45px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/80">
           <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400" />
           <span
             aria-hidden="true"
-            className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-blue-50 to-violet-50 text-2xl text-blue-600 ring-1 ring-blue-100"
+            style={{ animationDelay: "90ms" }} className="animate-scale-in mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-blue-50 to-violet-50 text-2xl text-blue-600 ring-1 ring-blue-100"
           >
             ⌕
           </span>
@@ -679,7 +681,7 @@ export default async function BlogPage({
                 <Link
                   key={term}
                   href={blogHref({ q: term, category: "", sort: "newest", length: "" })}
-                  className="inline-flex min-h-[40px] items-center rounded-full bg-[#f1f5f9] px-4 py-2 text-[13px] font-bold capitalize text-slate-700 transition hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  className="inline-flex min-h-[40px] items-center rounded-full bg-[#f1f5f9] px-4 py-2 text-[13px] font-bold capitalize text-slate-700 transition duration-300 hover:-translate-y-0.5 hover:bg-blue-50 hover:text-blue-700 hover:shadow active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 >
                   {term}
                 </Link>
@@ -688,7 +690,7 @@ export default async function BlogPage({
           )}
           <Link
             href="/blog"
-            className="mt-8 inline-flex min-h-[48px] items-center rounded-full bg-[#111827] px-7 py-3 text-sm font-bold text-white shadow-md shadow-slate-900/15 transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="mt-8 inline-flex min-h-[48px] items-center rounded-full bg-[#111827] px-7 py-3 text-sm font-bold text-white shadow-md shadow-slate-900/15 transition duration-300 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-[0_16px_32px_-14px_rgba(37,99,235,0.7)] active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             Clear all filters
           </Link>
