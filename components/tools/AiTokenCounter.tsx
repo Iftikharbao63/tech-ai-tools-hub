@@ -62,13 +62,24 @@ export default function AiTokenCounter() {
     const words = trimmed === "" ? 0 : trimmed.split(/\s+/).length;
     // Heuristic: ~4 chars/token and ~0.75 words/token (words x 1.33).
     // Take the larger estimate; code/numbers push the true count up.
-    const estimate = chars === 0 ? 0 : Math.max(1, Math.round(Math.max(words * 1.33, chars / 4)));
+    // Whitespace-only input is empty, not a token count.
+    const hasText = trimmed.length > 0;
+    const estimate = !hasText ? 0 : Math.max(1, Math.round(Math.max(words * 1.33, chars / 4)));
+    // The heuristic is calibrated for English. For mostly non-ASCII
+    // text (many tokenizers use roughly a token per CJK character),
+    // widen the top of the range instead of implying false precision.
+    const nonAscii = (text.match(/[^\x00-\x7F]/g) || []).length;
+    const mostlyNonAscii = chars > 0 && nonAscii / chars > 0.2;
     return {
       chars,
       words,
+      hasText,
+      mostlyNonAscii,
       estimate,
       low: Math.round(estimate * 0.85),
-      high: Math.round(estimate * 1.15),
+      high: mostlyNonAscii
+        ? Math.round(Math.max(estimate * 1.15, nonAscii))
+        : Math.round(estimate * 1.15),
       perWord: words > 0 ? estimate / words : 0,
     };
   }, [text]);
@@ -143,7 +154,7 @@ export default function AiTokenCounter() {
       </div>
 
       {/* Result */}
-      {stats.chars > 0 ? (
+      {stats.hasText ? (
         <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50/60 p-5 sm:p-6" aria-live="polite">
           <p className="text-[13px] font-bold uppercase tracking-widest text-blue-700">
             Estimated tokens
@@ -154,6 +165,13 @@ export default function AiTokenCounter() {
               likely {num(stats.low)}–{num(stats.high)}
             </span>
           </p>
+          {stats.mostlyNonAscii ? (
+            <p className="mt-2 text-[13px] leading-relaxed text-slate-600">
+              This text is mostly non-English characters, where the
+              English-based estimate is weakest — the range above is
+              widened, and the true count may sit near its top.
+            </p>
+          ) : null}
           <dl className="mt-4 grid grid-cols-3 gap-3 text-center">
             {[
               { label: "Words", value: num(stats.words) },

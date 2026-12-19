@@ -183,7 +183,7 @@ export default function ImageCompressor() {
         <>
           <div className="mt-6 grid gap-5 sm:grid-cols-3">
             <label className="block">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-blue-700">
+              <span className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-blue-700">
                 Quality — {quality}%
               </span>
               <input
@@ -195,14 +195,14 @@ export default function ImageCompressor() {
                 onChange={(e) => setQuality(Number(e.target.value))}
                 className="mt-2 w-full accent-blue-600 disabled:opacity-40"
               />
-              <span className="mt-1 block text-xs text-slate-500">
+              <span className="mt-1 block text-[13px] text-slate-500">
                 {format === "image/png"
                   ? "PNG is lossless, so quality does not apply."
                   : "80% is a good balance for most photos."}
               </span>
             </label>
             <label className="block">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-blue-700">
+              <span className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-blue-700">
                 Max width
               </span>
               <select
@@ -215,12 +215,12 @@ export default function ImageCompressor() {
                 <option value={1280}>1280px — web &amp; email</option>
                 <option value={800}>800px — small &amp; fast</option>
               </select>
-              <span className="mt-1 block text-xs text-slate-500">
+              <span className="mt-1 block text-[13px] text-slate-500">
                 Smaller images are never enlarged.
               </span>
             </label>
             <label className="block">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-blue-700">
+              <span className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-blue-700">
                 Output format
               </span>
               <select
@@ -234,7 +234,7 @@ export default function ImageCompressor() {
                   </option>
                 ))}
               </select>
-              <span className="mt-1 block text-xs text-slate-500">
+              <span className="mt-1 block text-[13px] text-slate-500">
                 JPEG flattens transparency onto white.
               </span>
             </label>

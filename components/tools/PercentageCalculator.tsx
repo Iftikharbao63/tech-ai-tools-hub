@@ -197,7 +197,9 @@ export default function PercentageCalculator() {
   const r4 = useMemo(() => {
     const amount = parse(m4Amount);
     const p = parse(m4Percent);
-    if (amount === null || p === null) return null;
+    // Discounts and tips on a negative amount or percentage are
+    // meaningless; the min="0" attribute alone does not stop typing.
+    if (amount === null || p === null || amount < 0 || p < 0) return null;
     const part = (p / 100) * amount;
     const people = parse(m4People);
     return {

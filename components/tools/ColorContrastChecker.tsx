@@ -75,9 +75,18 @@ function shiftColour(colour: Rgb, amount: number): Rgb {
  */
 function nearestPassingShade(fg: Rgb, bg: Rgb, target: number): { colour: Rgb; ratio: number; direction: string } | null {
   if (contrastRatio(fg, bg) >= target) return null;
+  // Round candidates to whole RGB values first: the UI displays and
+  // applies a hex colour, so the ratio must be tested on the exact
+  // rounded colour, not the unrounded float (which can pass on paper
+  // and fail once rounded to hex).
+  const roundColour = (c: Rgb): Rgb => ({
+    r: Math.round(c.r),
+    g: Math.round(c.g),
+    b: Math.round(c.b),
+  });
   for (let step = 1; step <= 100; step++) {
-    const darker = shiftColour(fg, -step / 100);
-    const lighter = shiftColour(fg, step / 100);
+    const darker = roundColour(shiftColour(fg, -step / 100));
+    const lighter = roundColour(shiftColour(fg, step / 100));
     const darkerRatio = contrastRatio(darker, bg);
     const lighterRatio = contrastRatio(lighter, bg);
     const darkerPasses = darkerRatio >= target;
