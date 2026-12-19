@@ -195,7 +195,7 @@ export default function LabIndex() {
   return (
     <div>
       {recent.length > 0 && (
-        <div className="mt-8 rounded-[1.5rem] bg-[#111827] p-5 ring-1 ring-slate-900/10 sm:p-6">
+        <div className="animate-fade-up mt-8 rounded-[1.5rem] bg-[#111827] p-5 ring-1 ring-slate-900/10 sm:p-6">
           <p className="font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-300">
             Recently used
           </p>
@@ -204,10 +204,10 @@ export default function LabIndex() {
               <li key={tool.href}>
                 <Link
                   href={tool.href}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-white ring-1 ring-white/15 transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                  className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-white ring-1 ring-white/15 transition duration-200 hover:-translate-y-px hover:bg-white/20 active:scale-95 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                 >
                   {tool.name}
-                  <span aria-hidden="true">→</span>
+                  <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none">→</span>
                 </Link>
               </li>
             ))}
@@ -233,7 +233,7 @@ export default function LabIndex() {
               }
             }}
             placeholder="Search experiments — try “password”, “QR”, “tokens”…"
-            className="min-h-[48px] w-full rounded-full bg-white py-3 pl-5 pr-14 text-base text-slate-800 shadow-sm ring-1 ring-slate-200/80 transition placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="min-h-[48px] w-full rounded-full bg-white py-3 pl-5 pr-14 text-base text-slate-800 shadow-sm ring-1 ring-slate-200/80 transition duration-300 ease-out placeholder:text-slate-500 focus:scale-[1.01] focus:shadow-[0_14px_36px_-16px_rgb(37_99_235/0.45)] focus:outline-none focus:ring-2 focus:ring-blue-600 motion-reduce:transform-none"
           />
           {query ? (
             <button
@@ -244,7 +244,7 @@ export default function LabIndex() {
                 setQuery("");
                 searchRef.current?.focus();
               }}
-              className="absolute right-1.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-lg leading-none text-slate-600 transition hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="animate-scale-in absolute right-1.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-lg leading-none text-slate-600 transition duration-200 hover:bg-blue-50 active:scale-90 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               <span aria-hidden="true">×</span>
             </button>
@@ -268,7 +268,7 @@ export default function LabIndex() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(cat)}
-                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold transition duration-200 hover:-translate-y-px active:scale-95 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
                   active
                     ? "bg-[#111827] text-white shadow-md shadow-slate-900/15"
                     : "bg-white text-slate-700 ring-1 ring-slate-200/80 hover:ring-blue-300"
@@ -294,7 +294,7 @@ export default function LabIndex() {
       </div>
 
       {visible.length === 0 ? (
-        <div className="mt-6 rounded-[1.75rem] bg-white p-8 text-center shadow-[0_18px_45px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/80">
+        <div className="animate-scale-in mt-6 rounded-[1.75rem] bg-white p-8 text-center shadow-[0_18px_45px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/80">
           <p className="font-display text-xl font-black text-[#111827]">No experiment matches that yet</p>
           <p className="mx-auto mt-2 max-w-md text-base leading-relaxed text-slate-600">
             Try a shorter search, or clear the filter to see all {TOOLS.length} experiments.
@@ -305,19 +305,20 @@ export default function LabIndex() {
               setQuery("");
               setCategory("All");
             }}
-            className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-[#111827] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-[#111827] px-5 py-2.5 text-sm font-bold text-white transition duration-200 hover:-translate-y-px hover:bg-blue-700 active:scale-95 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             Show all experiments
           </button>
         </div>
       ) : (
         <div className="mt-6 space-y-5">
-          {visible.map((tool) => (
+          {visible.map((tool, i) => (
             <article
               key={tool.href}
-              className="group relative overflow-hidden rounded-[1.75rem] bg-white p-6 pt-7 shadow-[0_18px_45px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/80 transition duration-300 hover:-translate-y-1 hover:shadow-[0_26px_55px_-24px_rgba(17,24,39,0.4)] hover:ring-blue-200 sm:p-8 sm:pt-9"
+              style={{ animationDelay: `${Math.min(i, 6) * 60}ms` }}
+              className="group animate-fade-up relative overflow-hidden rounded-[1.75rem] bg-white p-6 pt-7 shadow-[0_18px_45px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/80 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_28px_60px_-24px_rgba(37,99,235,0.45)] hover:ring-blue-200 motion-reduce:transform-none sm:p-8 sm:pt-9"
             >
-              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400" />
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-75 bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400 transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transform-none" />
               <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
                 <span className="flex flex-wrap items-center gap-2.5">
                   <span className="font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">{tool.experiment}</span>
@@ -359,10 +360,10 @@ export default function LabIndex() {
               </dl>
               <Link
                 href={tool.href}
-                className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#111827] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-slate-900/15 transition group-hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#111827] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-slate-900/15 transition duration-200 group-hover:bg-blue-700 active:scale-95 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
               >
                 Run the experiment
-                <span aria-hidden="true" className="transition group-hover:translate-x-0.5">→</span>
+                <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none">→</span>
               </Link>
             </article>
           ))}
