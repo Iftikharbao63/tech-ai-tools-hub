@@ -21,6 +21,10 @@ import { SearchBox } from "@/components/SearchBox";
  * restrained navy → electric-blue → violet gradients.
  */
 
+/** Capped entrance stagger (transform/opacity only, no CLS). Content
+ * ends fully visible; the global reduced-motion rule stills it. */
+const stagger = (i: number) => ({ animationDelay: `${Math.min(i, 8) * 70}ms` });
+
 /** Mono signal kicker used across the homepage. */
 function Kicker({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
@@ -58,9 +62,9 @@ function SectionHeader({
   dark?: boolean;
 }) {
   return (
-    <div>
+    <div className="animate-fade-up">
       <div
-        className={`h-[3px] rounded-full bg-gradient-to-r ${
+        className={`h-[3px] origin-left rounded-full bg-gradient-to-r ${
           dark
             ? "from-blue-500 via-blue-400/60 to-violet-500/40"
             : "from-[#111827] via-[#2563eb] to-violet-400"
@@ -100,8 +104,8 @@ function SectionHeader({
             aria-label={`${linkLabel} — ${eyebrow}`}
             className={`group/link inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-bold ring-1 transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
               dark
-                ? "bg-white/5 text-blue-200 ring-white/20 hover:bg-white/10 hover:text-white focus-visible:ring-blue-400 focus-visible:ring-offset-[#111827]"
-                : "bg-white text-blue-700 ring-slate-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:text-blue-800 hover:shadow-[0_10px_24px_-12px_rgba(37,99,235,0.45)] hover:ring-blue-300"
+                ? "bg-white/5 text-blue-200 ring-white/20 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:ring-blue-400 focus-visible:ring-offset-[#111827]"
+                : "bg-white text-blue-700 ring-slate-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:text-blue-800 hover:shadow-[0_10px_24px_-12px_rgba(37,99,235,0.45)] hover:ring-blue-300 active:scale-95"
             }`}
           >
             {linkLabel}
@@ -161,7 +165,7 @@ function Spotlight({ article, related }: { article: Article; related: Article[] 
         aria-hidden="true"
         className="pointer-events-none absolute -left-24 top-1/2 -z-10 h-72 w-72 -translate-y-1/2 rounded-full bg-blue-500/10 blur-3xl"
       />
-      <div>
+      <div className="animate-fade-up">
         <p className="inline-flex items-center gap-2.5 rounded-full bg-[#111827] py-1.5 pl-3 pr-4 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-300 shadow-[0_10px_24px_-12px_rgba(17,24,39,0.6)]">
           <span aria-hidden="true" className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-60" />
@@ -195,7 +199,7 @@ function Spotlight({ article, related }: { article: Article; related: Article[] 
         </div>
         <Link
           href={`/blog/${article.slug}`}
-          className="group/cta mt-7 inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-blue-700 via-blue-600 to-violet-600 px-6 py-3 text-sm font-bold text-white shadow-[0_14px_30px_-12px_rgba(37,99,235,0.65)] transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:shadow-[0_20px_38px_-14px_rgba(37,99,235,0.7)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          className="group/cta mt-7 inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-blue-700 via-blue-600 to-violet-600 px-6 py-3 text-sm font-bold text-white shadow-[0_14px_30px_-12px_rgba(37,99,235,0.65)] transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:shadow-[0_20px_38px_-14px_rgba(37,99,235,0.7)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           Read the guide
           <span aria-hidden="true" className="transition-transform duration-300 group-hover/cta:translate-x-1 motion-reduce:group-hover/cta:translate-x-0">
@@ -236,7 +240,7 @@ function Spotlight({ article, related }: { article: Article; related: Article[] 
           <Link
             href={`/blog/${article.slug}`}
             aria-label={`Read the guide: ${article.title}`}
-            className="relative block overflow-hidden rounded-[2rem] shadow-[0_2px_6px_rgba(17,24,39,0.08),0_32px_64px_-24px_rgba(17,24,39,0.45)] ring-1 ring-slate-900/10 transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-4"
+            className="relative block overflow-hidden rounded-[2rem] shadow-[0_2px_6px_rgba(17,24,39,0.08),0_32px_64px_-24px_rgba(17,24,39,0.45)] ring-1 ring-slate-900/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_4px_10px_rgba(17,24,39,0.08),0_40px_72px_-24px_rgba(37,99,235,0.5)] active:scale-[0.99] motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-4"
           >
             <Image
               src={image}
@@ -283,7 +287,8 @@ function Shortlist({ articles }: { articles: Article[] }) {
         return (
           <li
             key={a.slug}
-            className="group relative border-b border-slate-200/80 transition duration-300 hover:bg-white focus-within:bg-white"
+            style={stagger(i)}
+            className="animate-fade-up group relative border-b border-slate-200/80 transition duration-300 hover:bg-white focus-within:bg-white"
           >
             <span
               aria-hidden="true"
@@ -358,10 +363,10 @@ function versusNames(title: string): string[] {
 }
 
 /** Versus — head-to-head comparisons as duel cards with a big VS mark. */
-function VersusCard({ article }: { article: Article }) {
+function VersusCard({ article, index = 0 }: { article: Article; index?: number }) {
   const names = versusNames(article.title);
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_1px_3px_rgba(17,24,39,0.05),0_18px_40px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1.5 motion-reduce:hover:translate-y-0 hover:shadow-[0_24px_48px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-within:ring-2 focus-within:ring-blue-600">
+    <article style={stagger(index)} className="animate-fade-up group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[0_1px_3px_rgba(17,24,39,0.05),0_18px_40px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1.5 motion-reduce:hover:translate-y-0 hover:shadow-[0_24px_48px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-within:ring-2 focus-within:ring-blue-600">
       {/* Arena header — deep navy with a restrained blue/violet glow. */}
       <div className="relative overflow-hidden bg-[#111827] px-6 py-9">
         <div
@@ -442,8 +447,8 @@ function VersusCard({ article }: { article: Article }) {
 function FreshList({ articles }: { articles: Article[] }) {
   return (
     <ul className="mt-10 border-t border-slate-200">
-      {articles.map((a) => (
-        <li key={a.slug} className="group border-b border-slate-200/80">
+      {articles.map((a, i) => (
+        <li key={a.slug} style={stagger(i)} className="animate-fade-up group border-b border-slate-200/80">
           <div className="flex items-center gap-x-5 gap-y-2 px-3 py-5 transition duration-300 group-hover:bg-white group-focus-within:bg-white sm:px-4">
             <time
               dateTime={a.date}
@@ -480,7 +485,7 @@ function FreshList({ articles }: { articles: Article[] }) {
             </span>
             <span
               aria-hidden="true"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-blue-600 ring-1 ring-slate-200 transition duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-blue-600 ring-1 ring-slate-200 transition duration-300 group-hover:translate-x-0.5 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600 motion-reduce:group-hover:translate-x-0"
             >
               →
             </span>
@@ -575,7 +580,8 @@ function TaskTile({
   const searchCount = searchResultCount(task.query, articles);
   return (
     <section
-      className="group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-within:ring-2 focus-within:ring-blue-600 sm:p-7"
+      style={stagger(index)}
+      className="animate-fade-up group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-within:ring-2 focus-within:ring-blue-600 sm:p-7"
       aria-labelledby={`task-tile-${index}`}
     >
       <span
@@ -585,7 +591,7 @@ function TaskTile({
       <div className="flex items-start justify-between gap-4">
         <span
           aria-hidden="true"
-          className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#111827] to-blue-700 text-lg text-white shadow-[0_12px_24px_-12px_rgba(37,99,235,0.8)] transition duration-300 group-hover:scale-105 motion-reduce:group-hover:scale-100"
+          className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#111827] to-blue-700 text-lg text-white shadow-[0_12px_24px_-12px_rgba(37,99,235,0.8)] transition duration-300 group-hover:-rotate-3 group-hover:scale-110 motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100"
         >
           {task.glyph}
         </span>
@@ -634,12 +640,14 @@ function TaskTile({
 
 /** One Lab experiment card, presented on the deep-navy band. */
 function LabExperiment({
+  index = 0,
   numeral,
   href,
   title,
   question,
   blurb,
 }: {
+  index?: number;
   numeral: string;
   href: string;
   title: string;
@@ -647,15 +655,15 @@ function LabExperiment({
   blurb: string;
 }) {
   return (
-    <li className="group relative overflow-hidden rounded-[1.5rem] bg-white/[0.045] p-6 ring-1 ring-white/10 backdrop-blur-sm transition duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:bg-white/[0.07] hover:ring-blue-400/40 focus-within:ring-2 focus-within:ring-blue-400 sm:p-7">
+    <li style={stagger(index)} className="animate-fade-up group relative overflow-hidden rounded-[1.5rem] bg-white/[0.045] p-6 ring-1 ring-white/10 backdrop-blur-sm transition duration-300 hover:-translate-y-1.5 motion-reduce:hover:translate-y-0 hover:bg-white/[0.07] hover:shadow-[0_24px_48px_-20px_rgba(37,99,235,0.65)] hover:ring-blue-400/50 focus-within:-translate-y-1.5 focus-within:ring-2 focus-within:ring-blue-400 sm:p-7">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-blue-500/15 blur-2xl transition duration-500 group-hover:bg-blue-500/25"
+        className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-blue-500/15 blur-2xl transition duration-500 group-hover:scale-125 group-hover:bg-blue-500/30 motion-reduce:group-hover:scale-100"
       />
       <div className="relative flex items-center justify-between gap-4">
         <span
           aria-hidden="true"
-          className="font-display bg-gradient-to-b from-blue-300 to-violet-400 bg-clip-text text-5xl font-black leading-none text-transparent"
+          className="font-display origin-left bg-gradient-to-b from-blue-300 to-violet-400 bg-clip-text text-5xl font-black leading-none text-transparent transition duration-300 group-hover:scale-105 motion-reduce:group-hover:scale-100"
         >
           {numeral}
         </span>
@@ -704,15 +712,15 @@ function TopicStrip({ articles }: { articles: Article[] }) {
         linkLabel="View all articles"
       />
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {CATEGORIES.map((category) => {
+        {CATEGORIES.map((category, i) => {
           const inCategory = articles.filter((a) => a.category === category);
           const minutes = inCategory.reduce((sum, a) => sum + a.readingTime, 0);
           return (
-            <li key={category}>
+            <li key={category} style={stagger(i)} className="animate-fade-up">
               <Link
                 href={`/blog?category=${encodeURIComponent(category)}`}
                 aria-label={`Browse ${inCategory.length} ${category} guides`}
-                className="group/topic flex items-center justify-between gap-4 rounded-[1.5rem] bg-white px-6 py-5 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="group/topic flex items-center justify-between gap-4 rounded-[1.5rem] bg-white px-6 py-5 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 <span>
                   <span className="font-display block text-lg font-black tracking-tight text-[#111827] transition duration-300 group-hover/topic:text-blue-700">
@@ -724,7 +732,7 @@ function TopicStrip({ articles }: { articles: Article[] }) {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-blue-600 ring-1 ring-slate-300 transition duration-300 group-hover/topic:bg-blue-600 group-hover/topic:text-white group-hover/topic:ring-blue-600"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-blue-600 ring-1 ring-slate-300 transition duration-300 group-hover/topic:translate-x-0.5 group-hover/topic:bg-blue-600 group-hover/topic:text-white group-hover/topic:ring-blue-600 motion-reduce:group-hover/topic:translate-x-0"
                 >
                   →
                 </span>
@@ -829,40 +837,39 @@ export default function HomePage() {
               {totalReadingMinutes} min of reading
             </span>
           </div>
-          <div className="animate-fade-up py-14 sm:py-20">
+          <div className="py-14 sm:py-20">
             <Kicker>Tech &amp; AI Tools Hub</Kicker>
-            <h1 className="font-display mt-5 max-w-4xl text-[3.4rem] font-black leading-[1.08] sm:leading-[1.02] tracking-tight text-[#111827] sm:text-7xl lg:text-[5.25rem]">
+            <h1 className="animate-fade-up font-display mt-5 max-w-4xl text-[3.4rem] font-black leading-[1.08] sm:leading-[1.02] tracking-tight text-[#111827] sm:text-7xl lg:text-[5.25rem]">
               AI tools and tech,{" "}
               <span className="bg-gradient-to-r from-blue-700 via-blue-600 to-violet-600 bg-clip-text pr-2 italic text-transparent">
                 explained simply.
               </span>
             </h1>
-            <p className="mt-6 max-w-2xl text-xl leading-relaxed text-slate-600">
+            <p style={stagger(1)} className="animate-fade-up mt-6 max-w-2xl text-xl leading-relaxed text-slate-600">
               {SITE_TAGLINE}
             </p>
-            <SearchBox
-              variant="home"
-              inputId="home-search"
-            />
-            <div className="mt-5 flex flex-wrap items-center gap-2 text-sm print:hidden">
+            <div style={stagger(2)} className="animate-fade-up">
+              <SearchBox variant="home" inputId="home-search" />
+            </div>
+            <div style={stagger(3)} className="animate-fade-up mt-5 flex flex-wrap items-center gap-2 text-sm print:hidden">
               <span className="font-mono text-[13px] font-bold uppercase tracking-[0.2em] text-slate-600">
                 Popular
               </span>
               <Link
                 href="/blog?q=AI+productivity+tools"
-                className="inline-flex min-h-10 items-center rounded-full bg-white px-3.5 py-1.5 font-semibold text-slate-600 ring-1 ring-slate-300 transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:text-blue-700 hover:ring-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="inline-flex min-h-10 items-center rounded-full bg-white px-3.5 py-1.5 font-semibold text-slate-600 ring-1 ring-slate-300 transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:text-blue-700 hover:ring-blue-300 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 AI productivity tools
               </Link>
               <Link
                 href="/blog?q=ChatGPT+vs+Claude+vs+Gemini"
-                className="inline-flex min-h-10 items-center rounded-full bg-white px-3.5 py-1.5 font-semibold text-slate-600 ring-1 ring-slate-300 transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:text-blue-700 hover:ring-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="inline-flex min-h-10 items-center rounded-full bg-white px-3.5 py-1.5 font-semibold text-slate-600 ring-1 ring-slate-300 transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:text-blue-700 hover:ring-blue-300 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 ChatGPT vs Claude vs Gemini
               </Link>
               <Link
                 href="/blog?q=online+safety"
-                className="inline-flex min-h-10 items-center rounded-full bg-white px-3.5 py-1.5 font-semibold text-slate-600 ring-1 ring-slate-300 transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:text-blue-700 hover:ring-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="inline-flex min-h-10 items-center rounded-full bg-white px-3.5 py-1.5 font-semibold text-slate-600 ring-1 ring-slate-300 transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:text-blue-700 hover:ring-blue-300 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 online safety
               </Link>
@@ -906,12 +913,13 @@ export default function HomePage() {
               return (
                 <div
                   key={t.label}
-                  className="group/intent flex flex-col rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:shadow-[0_16px_32px_-16px_rgba(37,99,235,0.5)] hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-600"
+                  style={stagger(i)}
+                  className="animate-fade-up group/intent flex flex-col rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 focus-within:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_16px_32px_-16px_rgba(37,99,235,0.5)] hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-600"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span
                       aria-hidden="true"
-                      className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-50 font-mono text-[13px] font-bold text-blue-700 ring-1 ring-blue-100 transition duration-300 group-hover/intent:bg-blue-600 group-hover/intent:text-white"
+                      className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-50 font-mono text-[13px] font-bold text-blue-700 ring-1 ring-blue-100 transition duration-300 group-hover/intent:scale-110 group-hover/intent:bg-blue-600 group-hover/intent:text-white motion-reduce:group-hover/intent:scale-100"
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -975,7 +983,8 @@ export default function HomePage() {
             {evergreenPins.map((a, i) => (
               <li
                 key={a.slug}
-                className="group relative flex flex-col overflow-hidden rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:shadow-[0_16px_32px_-16px_rgba(37,99,235,0.5)] hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-600"
+                style={stagger(i)}
+                className="animate-fade-up group relative flex flex-col overflow-hidden rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 focus-within:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_16px_32px_-16px_rgba(37,99,235,0.5)] hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-600"
               >
                 <span
                   aria-hidden="true"
@@ -1037,8 +1046,8 @@ export default function HomePage() {
             linkLabel="All comparisons"
           />
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:gap-8">
-            {versus.map((a) => (
-              <VersusCard key={a.slug} article={a} />
+            {versus.map((a, i) => (
+              <VersusCard key={a.slug} article={a} index={i} />
             ))}
           </div>
         </section>
@@ -1074,7 +1083,8 @@ export default function HomePage() {
             {worthYourTime.map((a, i) => (
               <li
                 key={a.slug}
-                className="group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-within:ring-2 focus-within:ring-blue-600"
+                style={stagger(i)}
+                className="animate-fade-up group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-within:-translate-y-1 focus-within:ring-2 focus-within:ring-blue-600"
               >
                 <span
                   aria-hidden="true"
@@ -1082,7 +1092,7 @@ export default function HomePage() {
                 />
                 <span
                   aria-hidden="true"
-                  className="font-display bg-gradient-to-b from-blue-700 to-violet-600 bg-clip-text text-5xl font-black leading-none text-transparent opacity-70 transition duration-300 group-hover:opacity-100"
+                  className="font-display origin-left bg-gradient-to-b from-blue-700 to-violet-600 bg-clip-text text-5xl font-black leading-none text-transparent opacity-70 transition duration-300 group-hover:opacity-100"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -1160,6 +1170,7 @@ export default function HomePage() {
           />
           <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             <LabExperiment
+              index={0}
               numeral="01"
               href="/tools/ai-cost-calculator"
               title="AI Subscription Cost Calculator"
@@ -1167,6 +1178,7 @@ export default function HomePage() {
               blurb="Add up ChatGPT Plus, Claude Pro, Google AI Pro and more — monthly and yearly, with the maths shown."
             />
             <LabExperiment
+              index={1}
               numeral="02"
               href="/tools/password-strength"
               title="Password Strength Checker"
@@ -1174,6 +1186,7 @@ export default function HomePage() {
               blurb="An honest score with a checklist of what to fix — checked only in your browser, never sent anywhere."
             />
             <LabExperiment
+              index={2}
               numeral="04"
               href="/tools/image-compressor"
               title="Image Compressor"
@@ -1181,6 +1194,7 @@ export default function HomePage() {
               blurb="Shrink photos and screenshots with quality, width, and format controls — privately, with no upload."
             />
             <LabExperiment
+              index={3}
               numeral="05"
               href="/tools/word-counter"
               title="Word Counter"
@@ -1188,6 +1202,7 @@ export default function HomePage() {
               blurb="Words, characters, keyword density, and a word-limit helper — counted instantly as you type."
             />
             <LabExperiment
+              index={4}
               numeral="06"
               href="/tools/qr-code-generator"
               title="QR Code Generator"
@@ -1195,13 +1210,14 @@ export default function HomePage() {
               blurb="QR codes for links, Wi-Fi, email, and phone numbers — no sign-up, no expiry, no tracking service."
             />
             <LabExperiment
+              index={5}
               numeral="10"
               href="/tools/ai-token-counter"
               title="AI Token Counter"
               question="How many tokens is this — and what would it cost?"
               blurb="Estimate tokens, check context-window fit, and work out API input cost at your own rate."
             />
-            <li className="group relative overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-blue-700 via-blue-600 to-violet-600 p-6 ring-1 ring-white/20 transition duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 sm:col-span-2 sm:p-7">
+            <li style={stagger(6)} className="animate-fade-up group relative overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-blue-700 via-blue-600 to-violet-600 p-6 ring-1 ring-white/20 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgba(37,99,235,0.8)] motion-reduce:hover:translate-y-0 sm:col-span-2 sm:p-7">
               <p className="font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-100">
                 Experiments 03 · 07 · 08 · 09
               </p>
@@ -1237,7 +1253,7 @@ export default function HomePage() {
       {/* Newsletter — refined gradient card, honest coming-soon state,
           plus this week's reading so the card is useful today */}
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:pb-20">
-        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#111827] via-[#16233f] to-[#1e1b4b] px-6 py-12 shadow-[0_32px_64px_-32px_rgba(17,24,39,0.7)] ring-1 ring-white/10 sm:px-12 sm:py-14">
+        <div className="animate-fade-up relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#111827] via-[#16233f] to-[#1e1b4b] px-6 py-12 shadow-[0_32px_64px_-32px_rgba(17,24,39,0.7)] ring-1 ring-white/10 sm:px-12 sm:py-14">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-blue-400/20"
@@ -1269,7 +1285,7 @@ export default function HomePage() {
                 <NewsletterForm variant="dark" />
               </div>
             </div>
-            <div className="rounded-3xl bg-white/[0.045] p-6 ring-1 ring-white/10 backdrop-blur-sm sm:p-7">
+            <div style={stagger(1)} className="animate-fade-up rounded-3xl bg-white/[0.045] p-6 ring-1 ring-white/10 backdrop-blur-sm transition duration-300 hover:bg-white/[0.07] hover:ring-blue-400/30 sm:p-7">
               <p className="font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-300">
                 This week&apos;s reading
               </p>
@@ -1278,7 +1294,7 @@ export default function HomePage() {
               </p>
               <ul className="mt-5 space-y-4">
                 {newestThree.map((a, i) => (
-                  <li key={a.slug} className="flex items-baseline gap-3.5">
+                  <li key={a.slug} style={stagger(i)} className="animate-fade-up flex items-baseline gap-3.5">
                     <span
                       aria-hidden="true"
                       className="font-display bg-gradient-to-b from-blue-300 to-violet-400 bg-clip-text text-2xl font-black leading-none text-transparent"
