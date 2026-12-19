@@ -255,7 +255,7 @@ export default async function ArticlePage({
 
       <header className="mt-10">
         {/* Terminal-style kicker: our own tech-native eyebrow. */}
-        <p className="flex flex-wrap items-center gap-2 font-mono text-[13px] font-bold uppercase tracking-[0.2em] text-slate-500">
+        <p className="animate-fade-up flex flex-wrap items-center gap-2 font-mono text-[13px] font-bold uppercase tracking-[0.2em] text-slate-500">
           <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
           <Link
             href={`/blog?category=${encodeURIComponent(article.category)}`}
@@ -266,11 +266,11 @@ export default async function ArticlePage({
           <span aria-hidden="true" className="text-slate-500">/</span>
           <span>Tech &amp; AI Tools Hub</span>
         </p>
-        <h1 className="font-display mt-6 text-balance text-[2.75rem] font-black leading-[1.04] tracking-[-0.02em] text-[#111827] sm:text-[3.5rem]">
+        <h1 style={{ animationDelay: "60ms" }} className="font-display animate-fade-up mt-6 text-balance text-[2.75rem] font-black leading-[1.04] tracking-[-0.02em] text-[#111827] sm:text-[3.5rem]">
           {article.title}
         </h1>
         {/* The brief — the standfirst set as a deep-navy panel. */}
-        <div className="relative mt-8 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#111827] via-[#13233f] to-[#2a1e4f] p-6 shadow-[0_24px_50px_-24px_rgba(17,24,39,0.55)] ring-1 ring-white/10 sm:p-8 print:rounded-none print:bg-none print:p-0 print:shadow-none print:ring-0">
+        <div style={{ animationDelay: "120ms" }} className="animate-fade-up relative mt-8 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#111827] via-[#13233f] to-[#2a1e4f] p-6 shadow-[0_24px_50px_-24px_rgba(17,24,39,0.55)] ring-1 ring-white/10 sm:p-8 print:rounded-none print:bg-none print:p-0 print:shadow-none print:ring-0">
           <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-blue-500 via-violet-400 to-transparent" />
           <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-blue-600/20 blur-3xl" />
           <p className="relative flex items-center gap-3 font-mono text-[13px] font-bold uppercase tracking-[0.24em] text-blue-300">
@@ -282,7 +282,7 @@ export default async function ArticlePage({
           </p>
         </div>
         {/* Spec-sheet byline: mono labels, hairline rules. */}
-        <div className="mt-8 flex flex-wrap items-center gap-x-9 gap-y-5 border-y border-slate-200/80 py-6">
+        <div style={{ animationDelay: "180ms" }} className="animate-fade-up mt-8 flex flex-wrap items-center gap-x-9 gap-y-5 border-y border-slate-200/80 py-6">
           <Link
             href="/author"
             className="flex items-center gap-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
@@ -331,7 +331,7 @@ export default async function ArticlePage({
       </header>
 
       {imagePath && (
-        <figure className="mt-12">
+        <figure style={{ animationDelay: "220ms" }} className="animate-fade-in mt-12">
           <Image
             src={imagePath}
             alt={article.title}
@@ -353,7 +353,7 @@ export default async function ArticlePage({
       {takeaways.length > 0 && (
         <aside
           aria-label="Key takeaways"
-          className="mt-12 border-y-2 border-[#111827] py-8"
+          className="animate-fade-up mt-12 border-y-2 border-[#111827] py-8"
         >
           <p className="flex items-center gap-3 font-mono text-[13px] font-bold uppercase tracking-[0.24em] text-blue-700">
             Key takeaways
@@ -409,7 +409,7 @@ export default async function ArticlePage({
             {previous ? (
               <Link
                 href={`/blog/${previous.slug}`}
-                className="group relative overflow-hidden rounded-[1.75rem] bg-white p-6 shadow-sm ring-1 ring-slate-200/80 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(17,24,39,0.35)] hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:p-7"
+                className="group relative overflow-hidden rounded-[1.75rem] bg-white p-6 shadow-sm ring-1 ring-slate-200/80 transition duration-300 ease-out hover:-translate-x-1 hover:shadow-[0_20px_40px_-20px_rgba(37,99,235,0.4)] active:scale-[0.99] motion-reduce:transform-none hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:p-7"
               >
                 <span className="font-mono text-[13px] font-bold uppercase tracking-[0.2em] text-blue-700">
                   ← Previous
@@ -427,7 +427,7 @@ export default async function ArticlePage({
             {next && (
               <Link
                 href={`/blog/${next.slug}`}
-                className="group relative overflow-hidden rounded-[1.75rem] bg-white p-6 text-right shadow-sm ring-1 ring-slate-200/80 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(17,24,39,0.35)] hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:p-7"
+                className="group relative overflow-hidden rounded-[1.75rem] bg-white p-6 text-right shadow-sm ring-1 ring-slate-200/80 transition duration-300 ease-out hover:translate-x-1 hover:shadow-[0_20px_40px_-20px_rgba(37,99,235,0.4)] active:scale-[0.99] motion-reduce:transform-none hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:p-7"
               >
                 <span className="font-mono text-[13px] font-bold uppercase tracking-[0.2em] text-blue-700">
                   Next →
@@ -445,7 +445,7 @@ export default async function ArticlePage({
       )}
 
       {relatedList.length > 0 && (
-        <section className="mt-20 border-t border-slate-200/80 pt-12 print:hidden">
+        <section className="animate-fade-up mt-20 border-t border-slate-200/80 pt-12 print:hidden">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="flex items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
@@ -458,7 +458,7 @@ export default async function ArticlePage({
             </div>
             <Link
               href="/blog"
-              className="inline-flex min-h-[44px] items-center rounded-full bg-white px-5 py-2.5 text-sm font-bold text-blue-700 shadow-sm ring-1 ring-slate-200/80 transition hover:-translate-y-px hover:shadow hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="inline-flex min-h-[44px] items-center rounded-full bg-white px-5 py-2.5 text-sm font-bold text-blue-700 shadow-sm ring-1 ring-slate-200/80 transition duration-200 hover:-translate-y-px active:scale-95 motion-reduce:transform-none hover:shadow hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               View all articles →
             </Link>
