@@ -24,16 +24,22 @@ function Highlighted({ text, query }: { text: string; query?: string }) {
 export function ArticleCard({
   article,
   highlight,
+  index = 0,
 }: {
   article: Article;
   /** Search query to highlight in title/excerpt (blog search results). */
   highlight?: string;
+  /** Position in its grid — drives the capped entrance stagger. */
+  index?: number;
 }) {
   // Prefers the frontmatter `image` (.jpg); falls back to the .svg
   // for the slug when the .jpg file does not exist.
   const image = resolveFeaturedImage(article);
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-card ring-1 ring-slate-200/80 transition duration-300 ease-out hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-card-hover hover:ring-blue-200 focus-within:ring-2 focus-within:ring-blue-600 motion-reduce:transform-none">
+    <article
+      style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}
+      className="animate-fade-up group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-card ring-1 ring-slate-200/80 transition duration-300 ease-out hover:-translate-y-1.5 motion-reduce:hover:translate-y-0 hover:shadow-card-hover hover:ring-blue-200 focus-within:-translate-y-1.5 focus-within:ring-2 focus-within:ring-blue-600 motion-reduce:transform-none"
+    >
       {/* Signal stripe — the publication's brand mark on every card.
           It drifts navy → blue → violet as the card is hovered. */}
       <span aria-hidden="true" className="signal-stripe block h-[3px] shrink-0" />
@@ -70,7 +76,7 @@ export function ArticleCard({
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
           <Link
             href={`/blog?category=${encodeURIComponent(article.category)}`}
-            className="relative z-10 inline-flex min-h-10 items-center rounded-full bg-blue-50 px-3.5 py-1.5 text-[13px] font-extrabold uppercase tracking-[0.08em] text-blue-700 ring-1 ring-inset ring-blue-100 transition hover:bg-blue-100 hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            className="relative z-10 inline-flex min-h-10 items-center rounded-full bg-blue-50 px-3.5 py-1.5 text-[13px] font-extrabold uppercase tracking-[0.08em] text-blue-700 ring-1 ring-inset ring-blue-100 transition duration-300 hover:-translate-y-px hover:bg-blue-100 hover:ring-blue-200 active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             {article.category}
           </Link>
@@ -95,7 +101,7 @@ export function ArticleCard({
         <h3 className="font-display mt-3.5 text-[1.35rem] font-black leading-[1.22] text-[#111827]">
           <Link
             href={`/blog/${article.slug}`}
-            className="rounded decoration-blue-300 decoration-2 underline-offset-4 transition after:absolute after:inset-0 after:content-[''] group-hover:text-blue-800 group-hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="rounded decoration-blue-300 decoration-2 underline-offset-4 transition-colors duration-300 after:absolute after:inset-0 after:content-[''] group-hover:text-blue-800 group-hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             <Highlighted text={article.title} query={highlight} />
           </Link>

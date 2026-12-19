@@ -220,12 +220,13 @@ export function SearchBox({
 
   const suggestionChips = (values: string[], label: string) => (
     <div className="flex flex-wrap gap-1.5 px-3 pb-1">
-      {values.map((value) => (
+      {values.map((value, i) => (
         <button
           key={`${label}-${value}`}
           type="button"
           onClick={() => pickSuggestion(value)}
-          className={`inline-flex min-h-10 items-center rounded-full bg-[#f8fafc] px-3 py-1.5 text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-200 transition hover:bg-blue-50 hover:text-blue-700 hover:ring-blue-300 ${FOCUS_RING}`}
+          style={{ animationDelay: `${i * 30}ms` }}
+          className={`animate-fade-up inline-flex min-h-10 items-center rounded-full bg-[#f8fafc] px-3 py-1.5 text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-200 transition-all duration-300 hover:-translate-y-px hover:bg-blue-50 hover:text-blue-700 hover:ring-blue-300 active:translate-y-0 active:scale-[0.98] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 ${FOCUS_RING}`}
         >
           {value}
         </button>
@@ -240,7 +241,7 @@ export function SearchBox({
       </p>
 
       {showEmptyState && (
-        <div className="py-2">
+        <div className="animate-fade-up py-2">
           {recent.length > 0 && (
             <>
               <div className="flex items-center justify-between px-4 pb-1.5 pt-2">
@@ -271,10 +272,10 @@ export function SearchBox({
               close();
               onNavigate?.();
             }}
-            className={`mt-2 flex min-h-10 items-center justify-between border-t border-[#f1f5f9] px-4 py-2.5 text-sm font-bold text-blue-700 transition hover:bg-blue-50 ${FOCUS_RING}`}
+            className={`group mt-2 flex min-h-10 items-center justify-between border-t border-[#f1f5f9] px-4 py-2.5 text-sm font-bold text-blue-700 transition-colors duration-300 hover:bg-blue-50 ${FOCUS_RING}`}
           >
             Browse all articles
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0">→</span>
           </Link>
         </div>
       )}
@@ -286,7 +287,7 @@ export function SearchBox({
       )}
 
       {showResults && index && ordered.length === 0 && (
-        <div className="py-2">
+        <div className="animate-fade-up py-2">
           <p className="px-4 pb-1 pt-2.5 text-[15px] font-semibold text-slate-800">
             No matches for “{trimmed}”
           </p>
@@ -301,10 +302,10 @@ export function SearchBox({
               close();
               onNavigate?.();
             }}
-            className={`mt-2 flex min-h-10 items-center justify-between border-t border-[#f1f5f9] px-4 py-2.5 text-sm font-bold text-blue-700 transition hover:bg-blue-50 ${FOCUS_RING}`}
+            className={`group mt-2 flex min-h-10 items-center justify-between border-t border-[#f1f5f9] px-4 py-2.5 text-sm font-bold text-blue-700 transition-colors duration-300 hover:bg-blue-50 ${FOCUS_RING}`}
           >
             Search all guides for “{trimmed}”
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0">→</span>
           </Link>
         </div>
       )}
@@ -319,7 +320,12 @@ export function SearchBox({
             className="max-h-[min(24rem,60dvh)] overflow-y-auto overscroll-contain p-1.5"
           >
             {ordered.map(({ item }, i) => (
-              <li key={item.href} role="presentation">
+              <li
+                key={item.href}
+                role="presentation"
+                className="animate-fade-up"
+                style={{ animationDelay: `${Math.min(i, 8) * 35}ms` }}
+              >
                 {i === 0 && toolCount > 0 && (
                   <p
                     aria-hidden="true"
@@ -346,15 +352,15 @@ export function SearchBox({
                   aria-label={`${item.title} — ${item.group}`}
                   onMouseEnter={() => setActive(i)}
                   onClick={() => openResult(item)}
-                  className={`flex min-h-10 w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition ${
-                    i === active ? "bg-blue-50" : "bg-transparent"
+                  className={`flex min-h-10 w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-all duration-200 active:scale-[0.99] motion-reduce:active:scale-100 ${
+                    i === active ? "translate-x-0.5 bg-blue-50 motion-reduce:translate-x-0" : "bg-transparent"
                   } ${FOCUS_RING}`}
                 >
                   <span
                     aria-hidden="true"
-                    className={`mt-0.5 shrink-0 ${
-                      item.kind === "tool" ? "text-violet-600" : "text-slate-500"
-                    }`}
+                    className={`mt-0.5 shrink-0 transition-transform duration-200 ${
+                      i === active ? "scale-110 motion-reduce:scale-100" : ""
+                    } ${item.kind === "tool" ? "text-violet-600" : "text-slate-500"}`}
                   >
                     {item.kind === "tool" ? (
                       <svg width="15" height="15" viewBox="0 0 20 20" fill="none">
@@ -400,10 +406,10 @@ export function SearchBox({
               close();
               onNavigate?.();
             }}
-            className={`flex min-h-10 items-center justify-between border-t border-[#f1f5f9] px-4 py-2.5 text-sm font-bold text-blue-700 transition hover:bg-blue-50 ${FOCUS_RING}`}
+            className={`group flex min-h-10 items-center justify-between border-t border-[#f1f5f9] px-4 py-2.5 text-sm font-bold text-blue-700 transition-colors duration-300 hover:bg-blue-50 ${FOCUS_RING}`}
           >
             See all results for “{trimmed}”
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0">→</span>
           </Link>
         </>
       )}
@@ -455,7 +461,7 @@ export function SearchBox({
         setActive(-1);
         inputRef.current?.focus();
       }}
-      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 ${FOCUS_RING}`}
+      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-slate-500 transition-all duration-300 hover:rotate-90 hover:bg-slate-100 hover:text-slate-800 active:scale-95 motion-reduce:hover:rotate-0 motion-reduce:active:scale-100 ${FOCUS_RING}`}
     >
       <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -471,12 +477,12 @@ export function SearchBox({
           method="get"
           role="search"
           onSubmit={onSubmit}
-          className="relative flex flex-col gap-2 rounded-[1.4rem] bg-white p-2 shadow-[0_1px_3px_rgba(17,24,39,0.05),0_24px_48px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-300 transition duration-300 focus-within:ring-2 focus-within:ring-blue-600 sm:flex-row sm:items-center sm:rounded-full"
+          className="group relative flex flex-col gap-2 rounded-[1.4rem] bg-white p-2 shadow-[0_1px_3px_rgba(17,24,39,0.05),0_24px_48px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-300 transition duration-300 focus-within:ring-2 focus-within:ring-blue-600 sm:flex-row sm:items-center sm:rounded-full"
         >
           <label htmlFor={inputId} className="sr-only">
             Search guides and tools
           </label>
-          <span aria-hidden="true" className="hidden pl-3 text-slate-500 sm:block">
+          <span aria-hidden="true" className="hidden pl-3 text-slate-500 transition-all duration-300 group-focus-within:scale-110 group-focus-within:text-blue-700 motion-reduce:group-focus-within:scale-100 sm:block">
             <SearchIcon size={17} />
           </span>
           {input}
@@ -485,7 +491,7 @@ export function SearchBox({
           )}
           <button
             type="submit"
-            className="min-h-11 w-full shrink-0 rounded-full bg-gradient-to-r from-blue-700 to-blue-600 px-7 py-3 text-sm font-bold text-white shadow-[0_12px_24px_-10px_rgba(37,99,235,0.7)] transition duration-300 hover:-translate-y-px motion-reduce:hover:translate-y-0 hover:shadow-[0_16px_30px_-12px_rgba(37,99,235,0.75)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:w-auto"
+            className="min-h-11 w-full shrink-0 rounded-full bg-gradient-to-r from-blue-700 to-blue-600 px-7 py-3 text-sm font-bold text-white shadow-[0_12px_24px_-10px_rgba(37,99,235,0.7)] transition duration-300 hover:-translate-y-px motion-reduce:hover:translate-y-0 hover:shadow-[0_16px_30px_-12px_rgba(37,99,235,0.75)] active:translate-y-0 active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:w-auto"
           >
             Search
           </button>
@@ -507,7 +513,7 @@ export function SearchBox({
   return (
     <div
       ref={rootRef}
-      className="max-h-[calc(100dvh-9rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-[0_28px_56px_-20px_rgba(17,24,39,0.4)] ring-1 ring-slate-300"
+      className="group max-h-[calc(100dvh-9rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-[0_28px_56px_-20px_rgba(17,24,39,0.4)] ring-1 ring-slate-300 transition-shadow duration-300 focus-within:ring-2 focus-within:ring-blue-600"
     >
       <div
         aria-hidden="true"
@@ -523,7 +529,7 @@ export function SearchBox({
         <label htmlFor={inputId} className="sr-only">
           Search guides and tools
         </label>
-        <span aria-hidden="true" className="shrink-0 text-slate-500">
+        <span aria-hidden="true" className="shrink-0 text-slate-500 transition-all duration-300 group-focus-within:scale-110 group-focus-within:text-blue-700 motion-reduce:group-focus-within:scale-100">
           <SearchIcon size={16} />
         </span>
         {input}

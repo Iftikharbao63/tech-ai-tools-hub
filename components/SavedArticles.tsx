@@ -83,7 +83,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
 
   if (items.length === 0) {
     return (
-      <div className="mt-10 rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm sm:p-8">
+      <div className="animate-scale-in mt-10 rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm sm:p-8">
         <h2 className="text-lg font-bold text-[#111827]">Nothing saved yet</h2>
         <p className="mt-2 leading-relaxed text-slate-600">
           Open any guide and tap <strong>Save for later</strong> — it will
@@ -92,7 +92,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
         </p>
         <Link
           href="/blog"
-          className="mt-5 inline-flex min-h-11 items-center rounded-full bg-[#2563EB] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#1D4ED8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+          className="mt-5 inline-flex min-h-11 items-center rounded-full bg-[#2563EB] px-5 py-2.5 text-sm font-bold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-[#1D4ED8] hover:shadow-[0_14px_28px_-12px_rgba(37,99,235,0.65)] active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
         >
           Browse all articles
         </Link>
@@ -112,16 +112,17 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
         <button
           type="button"
           onClick={clearAll}
-          className="inline-flex min-h-10 items-center rounded-full border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-red-200 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+          className="inline-flex min-h-10 items-center rounded-full border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition duration-300 hover:-translate-y-px hover:border-red-200 hover:text-red-600 active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
         >
           Clear all
         </button>
       </div>
       <ul className="mt-6 grid gap-5 sm:grid-cols-2">
-        {items.map(({ entry, article }) => (
+        {items.map(({ entry, article }, i) => (
           <li
             key={article.slug}
-            className="group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-card ring-1 ring-slate-200/80 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-card-hover hover:ring-blue-200 motion-reduce:transform-none"
+            style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}
+            className="animate-fade-up group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-card ring-1 ring-slate-200/80 transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-card-hover hover:ring-blue-200 focus-within:-translate-y-1.5 focus-within:ring-2 focus-within:ring-blue-600 motion-reduce:transform-none"
           >
             <span aria-hidden="true" className="signal-stripe block h-[3px] shrink-0" />
             {article.image ? (
@@ -153,7 +154,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
                 </span>
               </div>
               <h2 className="mt-3 text-lg font-bold leading-snug text-[#111827]">
-                <Link href={`/blog/${article.slug}`} className="rounded transition hover:text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+                <Link href={`/blog/${article.slug}`} className="rounded transition-colors duration-300 group-hover:text-blue-700 hover:text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
                   {article.title}
                 </Link>
               </h2>
@@ -173,7 +174,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
                   type="button"
                   onClick={() => remove(article.slug)}
                   aria-label={`Remove ${article.title} from saved articles`}
-                  className="inline-flex min-h-10 items-center rounded-full border border-[#E5E7EB] px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-red-200 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                  className="inline-flex min-h-10 items-center rounded-full border border-[#E5E7EB] px-4 py-2 text-sm font-semibold text-slate-600 transition duration-300 hover:-translate-y-px hover:border-red-200 hover:text-red-600 active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
                 >
                   Remove
                 </button>
