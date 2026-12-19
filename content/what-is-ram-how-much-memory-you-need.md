@@ -95,6 +95,8 @@ Many thin laptops, though, have memory soldered to the board or integrated into 
 
 For a new computer, 16GB is the comfortable default for most people, 8GB remains workable for light use on a tight budget, and 32GB suits gaming, creative work and heavy multitasking. Check what you have and how hard it works before spending: if your machine rarely swaps, more RAM will not transform it. And if the machine you are buying has fixed memory, treat the RAM choice as permanent — because it is.
 
+Memory is only one part of performance, though. Our explainer on [CPU vs GPU](/blog/cpu-vs-gpu-explained) covers what each chip actually does and which tasks lean on which.
+
 ## Frequently Asked Questions
 
 ### Is 8GB of RAM enough in 2026?

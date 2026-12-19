@@ -92,6 +92,8 @@ Finally, ignore "best VPN" lists that are really adverts. Look for reviews from 
 
 Sign up on the provider's official website — never download a VPN app from a random link or unofficial store, where fake VPN apps spread malware. Download the app from the official site or your app store, sign in, and turn on the kill switch if it is off by default. Then tap connect: the app usually picks the fastest nearby server, or you can choose a country. Check it is still connected after restarting your device or switching networks.
 
+To understand what a VPN is hiding, it helps to know what is visible without one — our explainer on [IP addresses, IPv4 vs IPv6](/blog/ip-address-explained-ipv4-vs-ipv6) covers what an address can and cannot reveal.
+
 ## Frequently Asked Questions
 
 **What does VPN stand for?**

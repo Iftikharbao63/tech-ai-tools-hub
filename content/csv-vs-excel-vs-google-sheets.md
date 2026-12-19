@@ -105,6 +105,8 @@ If you run a small shop, club or household budget, you will probably use all thr
 
 CSV for moving plain values, Excel for the workbook with sheets and formulas, Sheets for working together in one living document. Keep a master, import CSVs deliberately, and check sharing permissions.
 
+One last check before you send any of the three: open the file the way the recipient will. If they will open it on a phone, a wide spreadsheet with frozen panes and filters can be painful to read, while a simple CSV or a shared sheet link opens cleanly. If the file contains anything sensitive, remember that a shared link keeps working after you send it, whereas an attached file is a fixed copy — choose the one that matches how much control you need to keep.
+
 ## Frequently Asked Questions
 
 ### Can Excel and Google Sheets open CSV files?

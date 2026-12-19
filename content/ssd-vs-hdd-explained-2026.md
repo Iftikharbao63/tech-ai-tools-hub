@@ -84,6 +84,8 @@ Back up important files somewhere separate first, and confirm the backup opens. 
 
 Use an SSD where speed and durability matter — system, apps, games, active projects — and an HDD where cheap capacity matters, such as backups and archives. That gives you a fast-feeling computer without paying premium prices for files you rarely open.
 
+Storage speed is only half the chain; the cable matters too. [USB-C explained](/blog/usb-c-explained) shows why one plug can mean very different speeds and how to read a cable rating.
+
 ## Frequently Asked Questions
 
 ### Is an SSD always better than an HDD?

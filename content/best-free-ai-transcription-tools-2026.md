@@ -1,5 +1,5 @@
 ---
-title: "Best Free AI Transcription Tools in 2026: Honest Free-Plan Limits"
+title: "Best Free AI Transcription Tools 2026: Honest Limits"
 slug: "best-free-ai-transcription-tools-2026"
 image: "/images/best-free-ai-transcription-tools-2026.jpg"
 description: "Compare free AI transcription tools in 2026 — Whisper, Otter.ai, TurboScribe, Descript and Notta — by real free-plan minutes, caps and export limits."

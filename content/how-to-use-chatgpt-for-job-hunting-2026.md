@@ -1,5 +1,5 @@
 ---
-title: "How to Use ChatGPT for Job Hunting: Resume, Cover Letters & Interview Prep"
+title: "How to Use ChatGPT for Job Hunting: CV & Interview Prep"
 slug: "how-to-use-chatgpt-for-job-hunting-2026"
 image: "/images/how-to-use-chatgpt-for-job-hunting-2026.jpg"
 description: "Learn how to use ChatGPT for job hunting — write a stronger resume, tailor cover letters, and prepare for interviews without losing your own voice."
@@ -117,6 +117,8 @@ New to AI assistants? Read [our beginner's guide to artificial intelligence](/bl
   - [glassdoor.com/blog](https://www.glassdoor.com/blog/)
 - The Muse — Job search advice
   - [themuse.com/advice](https://www.themuse.com/advice)
+
+Once the application wording is ready, choosing where to build the document itself matters too — our comparison of [AI resume builders and their free plans](/blog/best-ai-resume-builders-compared) covers which ones let you download without paying.
 
 ## Frequently Asked Questions
 

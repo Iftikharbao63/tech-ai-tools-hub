@@ -80,6 +80,8 @@ Relax about the detail: your browser checks certificates and warns you when some
 
 HTTPS gives you an encrypted, tamper-evident connection to the exact domain in your address bar, and the padlock confirms it. It cannot say whether that domain's owners deserve trust — scam sites have padlocks too. If it is missing or your browser warns you, stop; if present, still read the address before typing anything that matters.
 
+Before the padlock even appears, your browser has to find the site — [what DNS is](/blog/what-is-dns-explained) explains that lookup step and the records behind it.
+
 ## Frequently Asked Questions
 
 ### Can a scam website have HTTPS and a padlock?

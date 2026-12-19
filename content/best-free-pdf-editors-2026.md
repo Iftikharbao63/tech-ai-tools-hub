@@ -73,6 +73,8 @@ Start with the job. For merging, compressing and converting ordinary documents, 
 
 Inspect every output for missing pages, shifted tables and misplaced signatures. None of the official pages checked listed a watermark as a free limit, but rules can change. Keep the original file, as merging or flattening forms can be hard to undo.
 
+Often the document starts on paper, though. Our guide to [scanning documents with your phone](/blog/how-to-scan-documents-with-phone) covers the built-in iPhone and Android tools for turning pages into clean PDFs first.
+
 ## Frequently Asked Questions
 
 ### Which free PDF editor is best for changing existing text?

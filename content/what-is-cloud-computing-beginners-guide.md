@@ -103,6 +103,8 @@ Be careful with highly sensitive data under strict rules, poor connectivity, or 
 
 Cloud computing means renting computing power, storage, and software over the internet instead of owning all the hardware. SaaS gives finished applications, PaaS gives developers a platform, and IaaS rents building blocks. Public, private, and hybrid describe where services run. With strong account security, cost awareness, and backups, the cloud is practical. Used carelessly, it is someone else's computer with your problems on it.
 
+If you are putting a site of your own online, start with the two pieces people most often confuse: [domain name vs web hosting](/blog/domain-name-vs-web-hosting) explains what each one is and what you actually need to buy.
+
 ## Frequently Asked Questions
 
 ### Is the cloud a real place?

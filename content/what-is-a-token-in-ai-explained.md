@@ -1,5 +1,5 @@
 ---
-title: "What Is a Token in AI?"
+title: "What Is a Token in AI? A Beginner's Guide"
 slug: "what-is-a-token-in-ai-explained"
 image: "/images/what-is-a-token-in-ai-explained.jpg"
 description: "Tokens in AI explained: how text is split into subwords, context windows, and why tokens drive cost and limits in chatbots and APIs."

@@ -62,6 +62,8 @@ For the wider search routine, pair the builder with our guide to [using ChatGPT 
 
 **An experienced operations manager with a messy old resume** might try Rezi or Kickresume. AI rewriting can turn duties into clearer bullets, but every metric must be checked against real records. If a bullet says a process improved by a percentage, you should be able to explain how that figure was calculated.
 
+**A career changer applying to several roles at once** might prefer Teal, keeping one tailored version per job description alongside the application tracker. The risk to watch is keyword stuffing: mirroring a job advert's wording only helps where the experience behind it is real.
+
 ## Who should use which — and who should skip paying
 
 Choose Canva if design control and matching documents matter most. Choose Kickresume if you want unlimited free downloads and a matching cover letter within a small template set. Choose Rezi if AI drafting and keyword feedback are the priority for one base document. Choose Teal if you will maintain several versions and track applications.

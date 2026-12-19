@@ -102,6 +102,8 @@ These help only when devices support them and signal is strong. Upgrade if your 
 
 One last convenience tip: instead of reading your Wi-Fi password aloud to every guest, turn it into a scannable code with our free [QR Code Generator](/tools/qr-code-generator) — it builds the Wi-Fi QR code entirely in your browser, so your password is never uploaded anywhere.
 
+It also helps to know which wireless link to use for what — our comparison of [Bluetooth vs Wi-Fi](/blog/bluetooth-vs-wifi) explains where each one wins on range, speed and battery.
+
 ## Frequently Asked Questions
 
 ### Why is Wi-Fi fast in one room and slow in another?

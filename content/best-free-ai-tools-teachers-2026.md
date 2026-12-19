@@ -129,6 +129,8 @@ Teachers who want the basics first can start with [our beginner's guide to artif
 - Google Gemini
   - [gemini.google.com](https://gemini.google.com)
 
+The same tools work just as well for your own learning: our guide to [learning a skill 20 minutes a day with AI tools](/blog/best-ai-tools-learning-skill-20-minutes) shows a realistic daily routine built around them.
+
 ## Frequently Asked Questions
 
 **Are these AI tools really free for teachers?**

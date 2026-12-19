@@ -101,6 +101,8 @@ These formulas suit budgets, coursework, clubs and small businesses. If data is 
 
 **Bottom line:** learn SUM, AVERAGE, COUNT and COUNTA for summaries, IF for one decision, one lookup matching your software, and dollar signs whenever a reference must not move. Build the mini-budget, remove the locks deliberately, and fix the errors. That teaches more than reading a long function list.
 
+When the spreadsheet is finished, the format you send it in matters as much as the formulas — see [CSV vs Excel vs Google Sheets](/blog/csv-vs-excel-vs-google-sheets) for which file to send in each situation.
+
 ## Frequently Asked Questions
 
 ### Do these formulas work in Excel and Google Sheets?

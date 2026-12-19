@@ -1,5 +1,5 @@
 ---
-title: "Best Free Screen Recording Software for Windows and Mac in 2026"
+title: "Best Free Screen Recording Software in 2026"
 slug: "best-free-screen-recording-software-2026"
 image: "/images/best-free-screen-recording-software-2026.jpg"
 description: "Compare the best free screen recording software for Windows and Mac in 2026, from OBS Studio to Loom, and find the right recorder for your needs."
