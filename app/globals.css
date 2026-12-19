@@ -566,10 +566,264 @@ button {
 }
 
 /* ------------------------------------------------------------------ */
+/* Motion system — professional, restrained animation.                  */
+/* Transform/opacity only (compositor-friendly, 60fps, zero CLS),      */
+/* 200–700ms, one easing curve (--ease-out). Everything here is        */
+/* disabled under prefers-reduced-motion (block at end of section).    */
+/* ------------------------------------------------------------------ */
+
+/* --- Keyframes --- */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Skeleton shimmer: a soft highlight sweeping across a placeholder.
+   Background-position only — no layout, no paint of content. */
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+/* Slow brand-gradient drift for hero bands / gradient text. */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+/* Barely-there levitation for decorative marks (logo, badges). */
+@keyframes float-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+/* Expanding ring for live/active indicators. Uses a pseudo-element
+   scale+fade so the element itself never moves. */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  80%, 100% { transform: scale(2.1); opacity: 0; }
+}
+
+/* --- Entrance utilities (above-the-fold, run on load) --- */
+.animate-fade-in { animation: fade-in 0.45s var(--ease-out) both; }
+.animate-scale-in { animation: scale-in 0.4s var(--ease-out) both; }
+.animate-slide-down { animation: slide-down 0.35s var(--ease-out) both; }
+.animate-slide-up { animation: slide-up 0.55s var(--ease-out) both; }
+/* .animate-fade-up defined above (0.5s) — same family. */
+
+/* Stagger delays. Tailwind's delay-* sets transition-delay; these set
+   animation-delay, so the two compose without conflict. */
+.delay-100, .anim-delay-100 { animation-delay: 100ms; }
+.delay-200, .anim-delay-200 { animation-delay: 200ms; }
+.delay-300, .anim-delay-300 { animation-delay: 300ms; }
+.delay-400, .anim-delay-400 { animation-delay: 400ms; }
+.delay-500, .anim-delay-500 { animation-delay: 500ms; }
+.delay-700, .anim-delay-700 { animation-delay: 700ms; }
+
+/* --- Ambient / decorative --- */
+.animate-float { animation: float-subtle 5s ease-in-out infinite; }
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 9s ease-in-out infinite;
+}
+/* Animated brand gradient text (headlines, kickers). */
+.text-gradient-animated {
+  background-image: linear-gradient(90deg, var(--blue), var(--violet), var(--blue));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 7s ease-in-out infinite;
+}
+/* Live dot with pulse ring: <span class="pulse-dot"></span> */
+.pulse-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--blue);
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--blue);
+  animation: pulse-ring 2s var(--ease-out) infinite;
+}
+
+/* --- Loading skeletons --- */
+.skeleton {
+  border-radius: 0.75rem;
+  background-color: var(--grey-soft);
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.75) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* --- Hover micro-interactions --- */
+/* Card lift: pair with shadow-card / hover:shadow-card-hover. */
+.card-hover, .hover-lift {
+  transition:
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out),
+    border-color 0.25s ease;
+  will-change: transform;
+}
+.card-hover:hover, .hover-lift:hover {
+  transform: translateY(-4px);
+}
+.card-hover:active, .hover-lift:active {
+  transform: translateY(-1px);
+}
+/* Button lift + press. */
+.btn-lift {
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.btn-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -12px rgb(37 99 235 / 0.55);
+}
+.btn-lift:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+/* Image zoom inside a clipped frame: put .img-zoom on the wrapper
+   (needs overflow-hidden + radius from utilities) or on the img's
+   parent card with .group. */
+.img-zoom { overflow: hidden; }
+.img-zoom img,
+.group .img-zoom-target {
+  transition: transform 0.7s var(--ease-out);
+}
+.img-zoom:hover img,
+.group:hover .img-zoom-target {
+  transform: scale(1.05);
+}
+/* Animated underline that grows from the left (nav, inline links).
+   Colour inherits currentColor; .link-underline-blue forces brand. */
+.link-underline {
+  position: relative;
+  text-decoration: none;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 2px;
+  width: 100%;
+  border-radius: 999px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after,
+.link-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+.link-underline-blue::after {
+  background: linear-gradient(90deg, var(--blue), var(--violet));
+}
+/* Arrow nudge for "Read more →" style links inside .group. */
+.arrow-nudge {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-out);
+}
+.group:hover .arrow-nudge,
+a:hover > .arrow-nudge {
+  transform: translateX(4px);
+}
+
+/* Form fields ease their border/shadow on focus (ring baseline above;
+   a/button transitions already defined earlier in this file). */
+input, textarea, select {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.25s var(--ease-out),
+    background-color 0.2s ease;
+}
+
+/* --- Scroll reveal ---
+   Content is VISIBLE by default. It only starts hidden when an
+   IntersectionObserver script adds .js-reveal to <html> (proving JS
+   runs and the observer exists), then toggles .reveal-visible per
+   element. No JS / observer failure = everything simply shows.
+   Usage: <div class="reveal">, variants .reveal-left/-right/-scale,
+   stagger with .delay-100..500 (transition-delay via --reveal-delay). */
+.reveal {
+  --reveal-delay: 0ms;
+}
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s var(--ease-out) var(--reveal-delay),
+    transform 0.65s var(--ease-out) var(--reveal-delay);
+}
+.js-reveal .reveal-left { transform: translateX(-22px); }
+.js-reveal .reveal-right { transform: translateX(22px); }
+.js-reveal .reveal-scale { transform: scale(0.96); }
+.js-reveal .reveal.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal.delay-100 { --reveal-delay: 100ms; }
+.reveal.delay-200 { --reveal-delay: 200ms; }
+.reveal.delay-300 { --reveal-delay: 300ms; }
+.reveal.delay-400 { --reveal-delay: 400ms; }
+.reveal.delay-500 { --reveal-delay: 500ms; }
+
+/* --- Reduced motion: still everything, show everything --- */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in, .animate-scale-in, .animate-slide-down,
+  .animate-slide-up, .animate-float, .animate-gradient,
+  .text-gradient-animated, .skeleton, .pulse-dot::after {
+    animation: none !important;
+  }
+  .js-reveal .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card-hover:hover, .hover-lift:hover, .btn-lift:hover,
+  .img-zoom:hover img, .group:hover .img-zoom-target,
+  .group:hover .arrow-nudge {
+    transform: none;
+  }
+  .link-underline::after { transition: none; }
+}
+
+/* ------------------------------------------------------------------ */
 /* Print — articles should print like clean documents: no masthead,     */
 /* footer, dialogs or floating controls, dark text on white.            */
 /* ------------------------------------------------------------------ */
 @media print {
+  /* Never print reveal-hidden content. */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   header,
   footer,
   .skip-link {
