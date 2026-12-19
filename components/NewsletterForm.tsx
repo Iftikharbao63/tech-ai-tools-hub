@@ -1,5 +1,3 @@
-"use client";
-
 /**
  * Newsletter — coming soon.
  *

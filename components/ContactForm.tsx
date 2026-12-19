@@ -82,7 +82,7 @@ export function ContactForm() {
           If your email app didn&apos;t open, you can copy the message below
           and paste it into an email yourself.
         </p>
-        <pre className="mt-3 max-h-64 overflow-auto whitespace-pre-wrap rounded-xl border border-[#E5E7EB] bg-[#F1F5F9] px-4 py-3 text-xs leading-relaxed text-slate-700">
+        <pre className="mt-3 max-h-64 overflow-auto whitespace-pre-wrap rounded-xl border border-[#E5E7EB] bg-[#F1F5F9] px-4 py-3 text-[13px] leading-relaxed text-slate-700">
           {composed}
         </pre>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -139,7 +139,7 @@ export function ContactForm() {
       <button type="submit" className="rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1d4ed8]">
         Open in my email app
       </button>
-      <p className="text-xs leading-relaxed text-slate-500">
+      <p className="text-[13px] leading-relaxed text-slate-500">
         This form does not send your message itself. It prepares a draft in
         your email app, and you send it from your own email account. We do
         not receive or store anything you type here until you send the email
