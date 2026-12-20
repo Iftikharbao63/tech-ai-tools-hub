@@ -81,7 +81,7 @@ export function ArticleCard({
             {article.category}
           </Link>
           <span aria-hidden="true" className="h-1 w-1 rounded-full bg-slate-300" />
-          <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-600">
+          <span className="card-meta inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-600">
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -109,7 +109,7 @@ export function ArticleCard({
         <p className="mt-2.5 line-clamp-2 flex-1 text-[0.95rem] leading-[1.65] text-slate-600">
           <Highlighted text={article.excerpt} query={highlight} />
         </p>
-        <div className="mt-5 flex items-center gap-2.5 border-t border-slate-100 pt-4 text-[13px] font-medium text-slate-600">
+        <div className="card-meta mt-5 flex items-center gap-2.5 border-t border-slate-100 pt-4 text-[13px] font-medium text-slate-600">
           <img
             src="/logo-mark.svg"
             alt=""
