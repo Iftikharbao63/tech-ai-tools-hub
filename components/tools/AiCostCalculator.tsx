@@ -139,7 +139,7 @@ export default function AiCostCalculator() {
           type="button"
           onClick={() => setBilling("monthly")}
           aria-pressed={billing === "monthly"}
-          className={`rounded-full px-4 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${billing === "monthly" ? "bg-blue-600 text-white shadow-sm" : "bg-[#f1f5f9] text-slate-700 hover:bg-blue-50"}`}
+          className={`rounded-full inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${billing === "monthly" ? "bg-blue-600 text-white shadow-sm" : "bg-[#f1f5f9] text-slate-700 hover:bg-blue-50"}`}
         >
           Pay monthly
         </button>
@@ -147,7 +147,7 @@ export default function AiCostCalculator() {
           type="button"
           onClick={() => setBilling("annual")}
           aria-pressed={billing === "annual"}
-          className={`rounded-full px-4 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${billing === "annual" ? "bg-blue-600 text-white shadow-sm" : "bg-[#f1f5f9] text-slate-700 hover:bg-blue-50"}`}
+          className={`rounded-full inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${billing === "annual" ? "bg-blue-600 text-white shadow-sm" : "bg-[#f1f5f9] text-slate-700 hover:bg-blue-50"}`}
         >
           Pay annually
         </button>
@@ -213,7 +213,7 @@ export default function AiCostCalculator() {
 
       {/* Result */}
       {result ? (
-        <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50/60 p-5 sm:p-6" aria-live="polite">
+        <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50/60 p-5 sm:p-6">
           <p className="text-[13px] font-bold uppercase tracking-widest text-blue-600">
             Your total · {picked.length} {picked.length === 1 ? "subscription" : "subscriptions"} · {billing === "monthly" ? "monthly billing" : "annual billing"}
           </p>
@@ -245,7 +245,7 @@ export default function AiCostCalculator() {
               <button
                 type="button"
                 onClick={copySummary}
-                className="rounded-full bg-[#111827] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                className="rounded-full bg-[#111827] inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
               >
                 Copy summary
               </button>

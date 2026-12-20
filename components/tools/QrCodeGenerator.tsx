@@ -86,6 +86,7 @@ export default function QrCodeGenerator() {
         return text.trim();
       case "wifi": {
         if (!ssid.trim()) return "";
+        if (wifiSecurity !== "nopass" && !wifiPassword) return "";
         const parts = [`T:${wifiSecurity}`, `S:${escapeWifi(ssid.trim())}`];
         if (wifiSecurity !== "nopass" && wifiPassword) parts.push(`P:${escapeWifi(wifiPassword)}`);
         if (wifiHidden) parts.push("H:true");

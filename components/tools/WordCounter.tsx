@@ -42,12 +42,12 @@ const PRESETS: { label: string; target: number; mode: LimitMode }[] = [
 
 function formatDuration(totalMinutes: number): string {
   if (totalMinutes <= 0) return "0 seconds";
-  if (totalMinutes < 1) {
-    const seconds = Math.max(1, Math.round(totalMinutes * 60));
-    return `${seconds} ${seconds === 1 ? "second" : "seconds"}`;
+  const totalSeconds = Math.max(1, Math.round(totalMinutes * 60));
+  if (totalSeconds < 60) {
+    return `${totalSeconds} ${totalSeconds === 1 ? "second" : "seconds"}`;
   }
-  const minutes = Math.floor(totalMinutes);
-  const seconds = Math.round((totalMinutes - minutes) * 60);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
   if (seconds === 0) return `${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
   return `${minutes} min ${seconds} sec`;
 }
@@ -224,7 +224,7 @@ export default function WordCounter() {
             setText(SAMPLE_TEXT);
             setStatus("Sample text loaded. Paste your own text over it whenever you are ready.");
           }}
-          className="min-h-10 rounded-xl border border-[#e5e7eb] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          className="min-h-10 rounded-xl border border-[#e5e7eb] bg-white inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           Load sample text
         </button>
@@ -232,7 +232,7 @@ export default function WordCounter() {
           type="button"
           onClick={copySummary}
           disabled={stats.wordCount === 0}
-          className="min-h-10 rounded-xl border border-[#e5e7eb] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition enabled:hover:border-blue-300 enabled:hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          className="min-h-10 rounded-xl border border-[#e5e7eb] bg-white inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition enabled:hover:border-blue-300 enabled:hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           Copy stats summary
         </button>
@@ -243,7 +243,7 @@ export default function WordCounter() {
             setStatus("Text cleared.");
           }}
           disabled={!text}
-          className="min-h-10 rounded-xl border border-[#e5e7eb] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition enabled:hover:border-blue-300 enabled:hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          className="min-h-10 rounded-xl border border-[#e5e7eb] bg-white inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition enabled:hover:border-blue-300 enabled:hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           Clear text
         </button>
@@ -252,7 +252,6 @@ export default function WordCounter() {
 
       <div
         className="mt-2 overflow-hidden rounded-2xl bg-gradient-to-br from-[#111827] via-[#16233f] to-[#1e1b4b] p-5 sm:p-6"
-        aria-live="polite"
       >
         <div className="grid grid-cols-3 gap-4">
           {headlineStats.map((stat) => (
@@ -305,7 +304,7 @@ export default function WordCounter() {
               type="button"
               onClick={() => applyPreset(preset)}
               aria-pressed={hasTarget && target === preset.target && limitMode === preset.mode}
-              className="min-h-10 rounded-full border border-[#e5e7eb] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 aria-pressed:border-blue-600 aria-pressed:bg-blue-600 aria-pressed:text-white"
+              className="min-h-10 rounded-full border border-[#e5e7eb] bg-white inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 aria-pressed:border-blue-600 aria-pressed:bg-blue-600 aria-pressed:text-white"
             >
               {preset.label}
             </button>

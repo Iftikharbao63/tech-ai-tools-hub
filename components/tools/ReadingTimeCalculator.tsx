@@ -54,12 +54,12 @@ function readabilityLabel(score: number): string {
 }
 
 function formatMinutes(totalMinutes: number): string {
-  if (totalMinutes < 1) {
-    const seconds = Math.max(1, Math.round(totalMinutes * 60));
-    return `${seconds} ${seconds === 1 ? "second" : "seconds"}`;
+  const totalSeconds = Math.max(1, Math.round(totalMinutes * 60));
+  if (totalSeconds < 60) {
+    return `${totalSeconds} ${totalSeconds === 1 ? "second" : "seconds"}`;
   }
-  const whole = Math.floor(totalMinutes);
-  const seconds = Math.round((totalMinutes - whole) * 60);
+  const whole = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
   if (seconds === 0) return `${whole} ${whole === 1 ? "minute" : "minutes"}`;
   return `${whole} min ${seconds} sec`;
 }
@@ -132,7 +132,7 @@ export default function ReadingTimeCalculator() {
         <button
           type="button"
           onClick={() => setText(SAMPLE_TEXT)}
-          className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          className="rounded-xl bg-blue-600 inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           Load sample text
         </button>
@@ -140,14 +140,14 @@ export default function ReadingTimeCalculator() {
           <button
             type="button"
             onClick={() => setText("")}
-            className="rounded-xl border border-[#e5e7eb] bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="rounded-xl border border-[#e5e7eb] bg-white inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             Clear
           </button>
         )}
       </div>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2" aria-live="polite">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border border-blue-200 bg-blue-50/60 p-5">
           <p className="text-[13px] font-bold uppercase tracking-widest text-blue-600">Reading time · 200 wpm</p>
           <p className="mt-2 text-4xl font-black tracking-tight text-[#111827]">

@@ -39,11 +39,11 @@ const inputClass =
   "w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base font-semibold text-[#111827] shadow-sm transition placeholder:font-normal placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/40";
 const labelClass = "block text-sm font-bold text-[#111827]";
 const chipClass = (active: boolean) =>
-  `rounded-full px-3.5 py-1.5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
+  `rounded-full inline-flex min-h-10 items-center px-3.5 py-1.5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
     active ? "bg-blue-600 text-white shadow-sm" : "bg-[#f1f5f9] text-slate-700 hover:bg-blue-50"
   }`;
 const toggleClass = (active: boolean) =>
-  `rounded-full px-4 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
+  `rounded-full inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
     active ? "bg-blue-600 text-white shadow-sm" : "bg-[#f1f5f9] text-slate-700 hover:bg-blue-50"
   }`;
 
@@ -119,7 +119,7 @@ function ResultPanel({
     }
   };
   return (
-    <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50/60 p-5 sm:p-6" aria-live="polite">
+    <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50/60 p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-[13px] font-bold uppercase tracking-widest text-blue-700">{kicker}</p>
@@ -128,7 +128,7 @@ function ResultPanel({
         <button
           type="button"
           onClick={copy}
-          className="rounded-full bg-[#111827] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          className="rounded-full bg-[#111827] inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           Copy result
         </button>

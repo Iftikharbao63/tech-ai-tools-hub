@@ -112,7 +112,7 @@ export default function AiTokenCounter() {
   };
 
   const buttonClass =
-    "rounded-full bg-[#f1f5f9] px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2";
+    "rounded-full bg-[#f1f5f9] inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2";
 
   return (
     <div>
@@ -127,7 +127,7 @@ export default function AiTokenCounter() {
         <button
           type="button"
           onClick={() => setText("")}
-          className="rounded-full px-4 py-2 text-sm font-bold text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          className="rounded-full inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           Clear
         </button>
@@ -155,7 +155,7 @@ export default function AiTokenCounter() {
 
       {/* Result */}
       {stats.hasText ? (
-        <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50/60 p-5 sm:p-6" aria-live="polite">
+        <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50/60 p-5 sm:p-6">
           <p className="text-[13px] font-bold uppercase tracking-widest text-blue-700">
             Estimated tokens
           </p>
@@ -247,7 +247,7 @@ export default function AiTokenCounter() {
               <button
                 type="button"
                 onClick={copySummary}
-                className="rounded-full bg-[#111827] px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                className="rounded-full bg-[#111827] inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
               >
                 Copy summary
               </button>

@@ -331,7 +331,6 @@ export default function ColorContrastChecker() {
 
       <div
         className="mt-6 overflow-hidden rounded-2xl bg-gradient-to-br from-[#111827] via-[#16233f] to-[#1e1b4b] px-5 py-6 text-white shadow-[0_24px_55px_-26px_rgba(17,24,39,0.7)] ring-1 ring-white/10 sm:px-7"
-        aria-live="polite"
       >
         <p className="font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-300">Contrast ratio</p>
         <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -388,7 +387,7 @@ export default function ColorContrastChecker() {
       </div>
 
       {suggestion && (
-        <div className="mt-6 rounded-2xl border border-violet-200 bg-violet-50/60 p-5 sm:p-6" aria-live="polite">
+        <div className="mt-6 rounded-2xl border border-violet-200 bg-violet-50/60 p-5 sm:p-6">
           <p className="text-[13px] font-bold uppercase tracking-widest text-violet-700">Nearest passing shade</p>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             This pair fails AA for normal text. Keeping the same hue, the closest text colour that passes is{" "}
