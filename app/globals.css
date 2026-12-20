@@ -494,7 +494,11 @@ button {
   border-color: #334155 !important;
 }
 .reading-dark-scope aside[aria-label="Key takeaways"] {
+  background: #111827 !important;
   border-color: #334155 !important;
+  border-radius: 1rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
 .reading-dark-scope aside[aria-label="Key takeaways"] p {
   color: #cbd5e1 !important;
@@ -508,7 +512,10 @@ button {
   --tw-ring-color: #334155 !important;
 }
 .reading-dark-scope .share-bar {
+  background: #111827 !important;
   border-color: #334155 !important;
+  border-radius: 1rem;
+  padding: 1.5rem;
 }
 .reading-dark-scope .share-bar > p {
   color: #f1f5f9 !important;
@@ -525,7 +532,7 @@ button {
   color: #bfdbfe !important;
 }
 .reading-dark-scope nav[aria-label="Previous and next articles"] > p {
-  color: #94a3b8 !important;
+  color: #475569 !important;
 }
 .reading-dark-scope nav[aria-label="Previous and next articles"] a {
   background: #111827 !important;
@@ -548,7 +555,7 @@ button {
   border-color: #334155 !important;
 }
 .reading-dark-scope nav[aria-label="Previous and next articles"] + section h2 {
-  color: #f1f5f9 !important;
+  color: #111827 !important;
 }
 .reading-dark-scope nav[aria-label="Previous and next articles"] + section article {
   background: #111827 !important;
@@ -558,8 +565,13 @@ button {
   color: #f1f5f9 !important;
 }
 .reading-dark-scope nav[aria-label="Previous and next articles"] + section article p,
-.reading-dark-scope nav[aria-label="Previous and next articles"] + section article time {
+.reading-dark-scope nav[aria-label="Previous and next articles"] + section article time,
+.reading-dark-scope nav[aria-label="Previous and next articles"] + section article .card-meta,
+.reading-dark-scope nav[aria-label="Previous and next articles"] + section article .card-meta a {
   color: #cbd5e1 !important;
+}
+.reading-dark-scope nav[aria-label="Previous and next articles"] + section article .card-meta {
+  border-color: #1e293b !important;
 }
 .reading-dark .article-body li::marker {
   color: #93c5fd;
