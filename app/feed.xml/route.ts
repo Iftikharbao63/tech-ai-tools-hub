@@ -22,8 +22,8 @@ export function GET() {
       const pubDate = new Date(`${a.date}T08:00:00Z`).toUTCString();
       return `    <item>
       <title>${escapeXml(a.title)}</title>
-      <link>${url}</link>
-      <guid isPermaLink="true">${url}</guid>
+      <link>${escapeXml(url)}</link>
+      <guid isPermaLink="true">${escapeXml(url)}</guid>
       <description>${escapeXml(a.description)}</description>
       <category>${escapeXml(a.category)}</category>
       <pubDate>${pubDate}</pubDate>
