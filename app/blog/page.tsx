@@ -301,8 +301,8 @@ function chipClass(active: boolean): string {
 
 function chipCountClass(active: boolean): string {
   return active
-    ? "rounded-full bg-white/15 px-1.5 transition-colors duration-300 py-0.5 font-mono text-xs leading-none text-blue-100"
-    : "rounded-full bg-slate-100 px-1.5 transition-colors duration-300 py-0.5 font-mono text-xs leading-none text-slate-600";
+    ? "rounded-full bg-white/15 px-1.5 transition-colors duration-300 py-0.5 font-mono text-[13px] leading-none text-blue-100"
+    : "rounded-full bg-slate-100 px-1.5 transition-colors duration-300 py-0.5 font-mono text-[13px] leading-none text-slate-600";
 }
 
 const selectClass =
@@ -403,7 +403,7 @@ export default async function BlogPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
       <header className="animate-fade-up max-w-3xl">
-        <p className="flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.22em] text-blue-700">
+        <p className="flex items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
           <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
           The blog
           <span aria-hidden="true" className="h-px w-10 bg-gradient-to-r from-blue-600 to-violet-400" />
@@ -517,7 +517,7 @@ export default async function BlogPage({
 
       {/* Reading-time filter chips (counts reflect search + category) */}
       <div style={{ animationDelay: "190ms" }} className="animate-fade-up mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by reading time">
-        <span aria-hidden="true" className="mr-1 font-mono text-xs font-bold uppercase tracking-[0.18em] text-slate-600">
+        <span aria-hidden="true" className="mr-1 font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">
           Reading time
         </span>
         {LENGTH_OPTIONS.map((o) => (
@@ -674,7 +674,7 @@ export default async function BlogPage({
           )}
           {suggestions.length > 0 && (
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+              <span className="text-[13px] font-bold uppercase tracking-wider text-slate-600">
                 Popular topics:
               </span>
               {suggestions.map((term) => (
