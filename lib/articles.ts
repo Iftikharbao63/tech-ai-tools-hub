@@ -107,8 +107,14 @@ function formatEscaped(text: string): string {
     (_m, label: string, href: string) => {
       if (!isSafeHref(href)) return label;
       const inner = formatEscaped(label);
-      const external =
-        /^https?:\/\//.test(href) && !href.startsWith(SITE_URL);
+      let external = false;
+      if (/^https?:\/\//.test(href)) {
+        try {
+          external = new URL(href).origin !== new URL(SITE_URL).origin;
+        } catch {
+          external = true;
+        }
+      }
       return external
         ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${inner}</a>`
         : `<a href="${href}">${inner}</a>`;
@@ -232,15 +238,15 @@ export function markdownToHtml(md: string): string {
         const headerCells = splitTableRow(line);
         const align = (j: number) => sep[j] ?? "left";
         out.push(
-          '<div class="table-wrap overflow-x-auto rounded-xl border border-slate-200">',
+          '<div class="table-wrap overflow-x-auto rounded-xl border border-slate-200" tabindex="0" role="region" aria-label="Table">',
         );
-        out.push('<table class="w-full border-collapse text-sm">');
+        out.push('<table class="w-full min-w-[36rem] border-collapse text-sm">');
         out.push(
           "<thead><tr>" +
             headerCells
               .map(
                 (c, j) =>
-                  `<th class="border-b border-slate-200 bg-slate-50 px-3 py-2.5 text-left font-bold text-slate-900" style="text-align:${align(j)}">${inlineMd(c)}</th>`,
+                  `<th scope="col" class="border-b border-slate-200 bg-slate-50 px-3 py-2.5 text-left font-bold text-slate-900" style="text-align:${align(j)}">${inlineMd(c)}</th>`,
               )
               .join("") +
             "</tr></thead>",
@@ -468,7 +474,10 @@ export function extractFaq(md: string): { question: string; answer: string }[] {
   return faq.filter((f) => f.question && f.answer);
 }
 
+let articlesCache: Article[] | null = null;
+
 export function getAllArticles(): Article[] {
+  if (articlesCache) return [...articlesCache];
   if (!fs.existsSync(CONTENT_DIR)) return [];
   const files = fs
     .readdirSync(CONTENT_DIR)
@@ -503,8 +512,12 @@ export function getAllArticles(): Article[] {
       html: markdownToHtml(body),
     } as Article;
   });
-  // Newest first.
-  return articles.sort((a, b) => (a.date < b.date ? 1 : -1));
+  // Newest first; slug tie-break keeps same-date order deterministic.
+  articles.sort((a, b) =>
+    a.date === b.date ? a.slug.localeCompare(b.slug) : a.date < b.date ? 1 : -1,
+  );
+  articlesCache = articles;
+  return [...articles];
 }
 
 export function getArticleBySlug(slug: string): Article | undefined {
