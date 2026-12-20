@@ -105,7 +105,7 @@ If you entered bank details or sent money, contact your bank on a trusted number
 
 You do not need certainty about every email — only a safe next step. If a message is unexpected, applies pressure and asks you to sign in, pay, download or share a code, stop and verify through a channel you chose yourself. Report it, delete it, and act quickly if you already responded. That removes the scammer's main advantage: making you act before you think.
 
-The same caution applies offline: [what a QR code is and how to use one safely](/blog/what-is-a-qr-code-how-to-use-safely) covers fake-code scams.
+The same caution applies offline: [what a QR code is and how to use one safely](/blog/what-is-a-qr-code-how-to-use-safely) covers fake-code scams, and [how to spot fake reviews online](/blog/how-to-spot-fake-reviews-online) applies the same pattern-checking to shopping sites. If a message claims your details were exposed, follow our [data breach checklist](/blog/what-to-do-after-a-data-breach) — verifying through official channels first, exactly as with phishing.
 
 ## Frequently Asked Questions
 

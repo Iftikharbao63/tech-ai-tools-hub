@@ -105,7 +105,7 @@ If you run a small shop, club or household budget, you will probably use all thr
 
 CSV for moving plain values, Excel for the workbook with sheets and formulas, Sheets for working together in one living document. Keep a master, import CSVs deliberately, and check sharing permissions.
 
-One last check before you send any of the three: open the file the way the recipient will. If they will open it on a phone, a wide spreadsheet with frozen panes and filters can be painful to read, while a simple CSV or a shared sheet link opens cleanly. If the file contains anything sensitive, remember that a shared link keeps working after you send it, whereas an attached file is a fixed copy — choose the one that matches how much control you need to keep.
+One last check before you send any of the three: open the file the way the recipient will. If they will open it on a phone, a wide spreadsheet with frozen panes and filters can be painful to read, while a simple CSV or a shared sheet link opens cleanly. If the file contains anything sensitive, remember that a shared link keeps working after you send it, whereas an attached file is a fixed copy — choose the one that matches how much control you need to keep. Whichever format you choose, a spreadsheet you update weekly — like the [expense tracker in our step-by-step guide](/blog/track-expenses-in-a-spreadsheet) — belongs in Excel or Sheets, not CSV, because CSV cannot keep the formulas.
 
 ## Frequently Asked Questions
 

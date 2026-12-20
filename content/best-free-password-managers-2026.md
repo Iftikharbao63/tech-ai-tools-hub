@@ -118,7 +118,7 @@ Switching is easier than most people expect. Install your chosen manager, add it
 
 Your master password protects everything else, so make it long, not clever: a passphrase of four or five random words is strong and memorable. Do not reuse it anywhere else. Turn on two-factor authentication for your vault, and share the password with no one — no genuine support team will ever ask for it. If you want a second opinion on a passphrase before you commit to it, our free [password strength checker](/tools/password-strength) rates it in your browser, so nothing you type leaves your device.
 
-A password manager works best alongside a second login step — see [how to set up two-factor authentication](/blog/how-to-set-up-two-factor-authentication-2026), [two-factor authentication vs passkeys: do you need both?](/blog/two-factor-authentication-vs-passkeys-do-you-need-both), and [our 10 cybersecurity tips for staying safe online](/blog/stay-safe-online-cybersecurity-tips-2026).
+If a service you use ever reports a breach, a password manager makes the response far easier — our guide to [what to do first after a data breach](/blog/what-to-do-after-a-data-breach) shows the order to change things in. A password manager also works best alongside a second login step — see [how to set up two-factor authentication](/blog/how-to-set-up-two-factor-authentication-2026), [two-factor authentication vs passkeys: do you need both?](/blog/two-factor-authentication-vs-passkeys-do-you-need-both), and [our 10 cybersecurity tips for staying safe online](/blog/stay-safe-online-cybersecurity-tips-2026).
 
 ## Sources & Further Reading
 

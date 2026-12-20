@@ -53,13 +53,13 @@ Good security software adds another layer of defence. Keep your device's built-i
 
 ## 10. Make a Plan for When Something Goes Wrong
 
-Even careful people can be caught out, so having a plan helps you act quickly and limit the damage. If an account is compromised, change its password immediately from a device you trust, turn on 2FA, and check for unfamiliar activity. If you shared payment details, contact your bank straight away. If you clicked a suspicious link, run a security scan. Keep your bank's fraud line somewhere safe, and report scams to your local cybercrime reporting service — in the US, that is the FTC at ReportFraud.ftc.gov; other countries have their own reporting services, usually listed on your government's consumer protection website.
+Even careful people can be caught out, so having a plan helps you act quickly and limit the damage. If an account is compromised, change its password immediately from a device you trust, turn on 2FA, and check for unfamiliar activity. If you shared payment details, contact your bank straight away. Our checklist for [what to do first after a data breach](/blog/what-to-do-after-a-data-breach) walks through the first hour and first week in order. If you clicked a suspicious link, run a security scan. Keep your bank's fraud line somewhere safe, and report scams to your local cybercrime reporting service — in the US, that is the FTC at ReportFraud.ftc.gov; other countries have their own reporting services, usually listed on your government's consumer protection website.
 
 ## Build Habits That Protect You Every Day
 
 Cybersecurity is not a one-time task. It is a set of small habits that add up over time. Start with the highest-impact steps: unique passwords, a password manager, two-factor authentication, and learning to spot phishing. Protect your accounts, pause before you click, keep your software updated, and think carefully about what you share. A few minutes of care today can save you hours of stress, lost money, and lost data tomorrow.
 
-Two habits give the biggest protection boost: [using a free password manager](/blog/best-free-password-managers-2026) and [turning on two-factor authentication](/blog/how-to-set-up-two-factor-authentication-2026).
+The same pause-and-check habit helps when shopping: [how to spot fake reviews online](/blog/how-to-spot-fake-reviews-online) shows the patterns to look for before you buy. Two habits give the biggest protection boost: [using a free password manager](/blog/best-free-password-managers-2026) and [turning on two-factor authentication](/blog/how-to-set-up-two-factor-authentication-2026).
 
 ## Sources & Further Reading
 
