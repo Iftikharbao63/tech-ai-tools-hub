@@ -70,7 +70,7 @@ export default function ImageCompressorPage() {
           __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <p className="flex flex-wrap items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.22em] text-blue-700">
+      <p className="flex flex-wrap items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
         <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
         <Link href="/tools" className="rounded transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">The Lab</Link>
         <span aria-hidden="true" className="text-slate-300">/</span>
@@ -84,7 +84,7 @@ export default function ImageCompressorPage() {
         Pick the quality, maximum width, and format — and see the before-and-after sizes
         before you download.
       </p>
-      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80">
+      <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80">
         <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
         Last updated: 12 December 2026
       </p>
