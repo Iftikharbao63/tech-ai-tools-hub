@@ -5,7 +5,7 @@ image: "/images/use-ai-to-plan-your-week.jpg"
 description: "Use AI to turn a messy brain dump into a realistic weekly plan with copy-ready prompts, time-blocking, privacy cautions, and a simple weekly review."
 category: "AI Tools"
 date: "2026-12-17"
-updated: "2026-12-17"
+updated: "2026-12-21"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
 excerpt: "AI will not create more hours in your week, but it can help you sort tasks, spot overload, and build a calmer plan. Here is a practical workflow with prompts you can copy."
@@ -101,6 +101,8 @@ Spend fifteen minutes reviewing before planning the next week:
 > "Here is last week's plan: [paste]. I completed [tasks], partly did [tasks], and did not start [tasks]. Summarise what got done, what slipped, and one pattern you notice. Suggest three small adjustments for next week. Be honest but not judgemental."
 
 Add your own reflection, because the AI only knows what you reported. Were estimates too optimistic? Did messages eat focus time? Small adjustments, such as two short message slots a day, usually beat a complete overhaul.
+
+If your tasks and notes already live in Notion, you can run this review where the plan itself sits instead of pasting it into a separate chatbot — our guide to [how to use Notion AI for productivity](/blog/how-to-use-notion-ai-productivity-2026) walks through summarising pages and turning notes into next actions.
 
 ## Who This Is For, and Who Should Skip It
 

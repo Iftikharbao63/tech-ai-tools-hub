@@ -1,21 +1,21 @@
 ---
-title: "What Is a Browser Extension? Beginner's Guide (2026)"
+title: "What Is a Browser Extension? Safety Guide for Beginners"
 slug: "what-is-a-browser-extension-beginners-guide-2026"
 image: "/images/what-is-a-browser-extension-beginners-guide-2026.jpg"
-description: "Learn what browser extensions are, how permissions work, and how to install, limit, disable, or remove extensions safely in Chrome, Firefox, and Edge."
+description: "A browser extension adds features to Chrome, Firefox or Edge — but can read pages you visit. Learn permissions, safety checks, and how to remove one."
 category: "Tech Guides"
-updated: "2026-12-15"
+updated: "2026-12-21"
 date: "2026-12-14"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 7
+readingTime: 11
 excerpt: "Extensions can make your browser far more useful, but they can also read pages and change settings. This beginner's guide explains how they work and how to install them safely."
 tags: "browser extensions, Chrome Web Store, Firefox Add-ons, Microsoft Edge, browser safety, permissions"
 featured: false
 ---
 
-A browser extension is a small add-on program that gives your web browser an extra feature. One might translate a page, save articles for later, check spelling, or fill in forms. Extensions are convenient because they work inside the browser you already use, often from a button beside the address bar.
+**A browser extension is a small add-on program that adds a feature to your web browser** — for example translating a page, saving articles for later, checking spelling, or filling in forms. You install it from your browser's official store (the Chrome Web Store, Firefox Add-ons, or Microsoft Edge Add-ons), and it usually works from a button beside the address bar, inside the browser you already use.
 
-That convenience has a trade-off. Some extensions need to read pages you visit or change how they appear. A trustworthy one uses that access only for its stated purpose; a malicious one could collect data, change search settings, or slow the browser. Install from official stores, read permission requests, and remove what you no longer use. See also how to [stay safe online](/blog/stay-safe-online-cybersecurity-tips-2026).
+That convenience has a trade-off. Some extensions need to read pages you visit or change how they appear. A trustworthy one uses that access only for its stated purpose; a malicious one could collect data, change search settings, or slow the browser. The safe habit is simple: install from official stores only, check that each permission matches the job, limit site access where you can, and remove what you no longer use. This guide explains each step. See also how to [stay safe online](/blog/stay-safe-online-cybersecurity-tips-2026).
 
 ## What Is a Browser Extension and How Does It Work?
 
@@ -26,6 +26,24 @@ An extension may add a toolbar icon, a menu, a settings page, or changes inside 
 Permissions are the key idea. A permission is a specific kind of access, such as reading and changing data on websites, seeing open tabs, or managing downloads. A simple timer needs very little; a page translator reasonably needs to read page text. A [password manager](/blog/best-free-password-managers-2026) needs sensitive access to recognise login forms, so its publisher deserves extra scrutiny.
 
 Permissions are not automatically dangerous — the question is whether they match the job. A wallpaper extension asking to read every site deserves a pause. Extensions can also slow page loading or break websites, especially when several overlap; disabling them one at a time helps find the cause.
+
+### Extension Permissions Explained
+
+Wording varies between browsers, but these are the requests you will see most often. The risk level assumes the permission is granted broadly; the same permission limited to one site or to when you click the button is much lower risk.
+
+| Permission | What it allows | Risk level |
+|---|---|---|
+| Read and change data on all websites | See page content — including text you type into forms on covered pages — and modify how pages look or behave | High: only for tools that genuinely work on every page, such as a translator or password manager from a publisher you trust |
+| Read and change data on specific sites, or when you click | The same access, but only on sites you choose or only after you click the extension | Low to medium: the safer setting whenever the extension still works this way |
+| View your browsing history | See which sites you have visited | Medium to high: reasonable for a history or tab tool, hard to justify for most others |
+| See your open tabs | Read tab titles and addresses, and sometimes move or close tabs | Medium: normal for tab organisers; question it elsewhere |
+| Manage downloads | Start, pause, or cancel downloads and see download history | Medium: fits a download helper, not a theme or timer |
+| Read or change clipboard data | See or replace text you copy and paste | Medium to high: copied passwords and codes pass through the clipboard |
+| Show notifications | Display pop-up notifications from the extension | Low: mainly a nuisance risk, and easy to switch off |
+| Change search, homepage, or new tab settings | Replace your default search engine or start page | Medium to high: a common way unwanted extensions make money from your searches |
+| Store data on your device | Save the extension's own settings and data locally | Low: most extensions need this to remember your preferences |
+
+Two questions cut through most of this table: does this permission match the one job the extension claims to do, and can I narrow it to specific sites or on-click access? If the answer to the first is no, do not install it.
 
 ## Useful Types of Extensions
 
@@ -68,11 +86,28 @@ Chrome and Edge both show permissions before you select **Add extension**; Googl
 
 ### 4. Limit site access after installing
 
-Prefer the narrowest setting that works. In Chrome, use **Manage extensions** > **Details** to set site access to **On select** or **On specific sites** instead of **On all sites**. Edge has similar **Site access** options, including **On click**. In Firefox, review permissions in the Add-ons Manager; optional permissions may be requested later, so treat those prompts with the same care. Leave private-window access (Chrome's **Allow in Incognito**) off unless you need it.
+Prefer the narrowest setting that works. In Chrome, use **Manage extensions** > **Details** to set site access to **On select** or **On specific sites** instead of **On all sites**. Edge has similar **Site access** options, including **On click**. In Firefox, review permissions in the Add-ons Manager; optional permissions may be requested later, so treat those prompts with the same care. Leave private-window access (Chrome's **Allow in Incognito**) off unless you need it — an extension allowed there can see those pages, which partly undoes the point of the private window; our guide to [what Incognito mode really does](/blog/what-incognito-mode-really-does) explains what private browsing does and does not hide.
 
 ### 5. Disable first, remove when you are sure
 
 Disabling turns an extension off without uninstalling it — useful for troubleshooting via the toggle in Chrome or Edge's manage-extensions page, or Firefox's Add-ons Manager. Remove anything you no longer use: **Remove from Chrome** in Chrome, or **Remove from Microsoft Edge** in Edge, then confirm. Fewer extensions means less access to your browsing.
+
+## Browser Extension Safety Checklist
+
+Run through this before installing, and again every few months for the extensions you already have:
+
+- **Official store only.** Install from the Chrome Web Store, addons.mozilla.org, or Microsoft Edge Add-ons — never from a download button on a random website or a pop-up claiming your browser is out of date.
+- **Check the publisher, not just the name.** Lookalike listings copy the names and logos of popular tools. Confirm the publisher matches the real developer's website.
+- **One clear purpose.** The listing should explain in plain language what the extension does. Vague promises to "boost", "optimise", or "protect" your browser with no specifics are a warning sign.
+- **Permissions match the job.** Use the table above. Broad access to all sites, history, downloads, or clipboard needs a convincing reason tied to the feature.
+- **A real privacy policy.** It should say what data is collected and why. Missing, evasive, or copy-pasted policies count against the extension.
+- **Recent, believable reviews.** Read a few recent ones, not just the star rating, and be wary of a flood of identical short praise.
+- **Limit site access after installing.** Switch from "on all sites" to specific sites or on-click wherever the extension still works.
+- **Keep private windows private.** Leave Incognito/private-window access off unless you specifically need the extension there.
+- **Audit your toolbar regularly.** Open your browser's extensions page, and disable or remove anything you do not recognise or no longer use. Fewer extensions means less access to your browsing.
+- **Watch updates.** If an update suddenly asks for broader permissions, pause and ask why before approving.
+
+One related clean-up note: removing an extension does not clear the data websites have stored in your browser. If you are tidying up for privacy, our explainer on [browser cache and cookies](/blog/browser-cache-and-cookies-explained) covers what that stored data is and how to clear it.
 
 ## Warning Signs to Watch For
 
@@ -96,15 +131,19 @@ Install fewer extensions, from official stores only, and make each one earn its 
 
 ### Are browser extensions safe?
 
-Many are, but it depends on the publisher, permissions, and data practices. Store review reduces risk without removing it, so install only what you need.
+Many are, but "extension" is a category, not a safety guarantee — it depends on the publisher, permissions, and data practices of each one. Official store review reduces risk without removing it, and an extension that was fine at install time can change after an update. The practical answer: an extension from a known publisher, installed from the official store, with permissions that match its job and site access limited where possible, is a reasonable risk for most people. One asking for broad access it cannot explain is not, whatever its star rating.
 
 ### What does "read and change data on websites you visit" mean?
 
 It can see page content and modify covered sites. Translators may genuinely need this; limit it to specific sites or on-click access where possible.
 
-### Can extensions slow down my browser?
+### Do browser extensions slow down your browser?
 
-Yes. Poorly made or overlapping extensions can slow pages or break websites. Disable them one at a time to find the culprit.
+They can. Every extension that runs on a page adds work, and poorly made or overlapping ones can slow page loading, use extra memory, or break websites. That does not mean avoiding extensions altogether — it means keeping the set small and purposeful. If your browser feels slower than it used to, disable extensions one at a time (you do not need to uninstall them) and reload a page you use often after each change; when the speed comes back, you have found the culprit, and you can decide whether its feature is worth the cost.
+
+### How do I remove a browser extension?
+
+In Chrome, open **Manage extensions**, find the extension, and select **Remove**, then confirm. In Microsoft Edge, open the **Extensions** page, choose **Remove from Microsoft Edge** on the extension, and confirm. In Firefox, open the Add-ons Manager, select the extension, and choose **Remove**. Removing uninstalls the extension and its access; disabling only switches it off, which is the better first step when you are troubleshooting and might want it back. If an extension refuses to uninstall, see the last question below.
 
 ### Should I allow an extension in Incognito or private windows?
 

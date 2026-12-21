@@ -4,7 +4,7 @@ slug: "best-free-ai-meeting-assistants-2026"
 image: "/images/best-free-ai-meeting-assistants-2026.jpg"
 description: "Compare the best free AI meeting assistants in 2026 — Otter.ai, Fireflies.ai, Fathom and tl;dv — by free-plan minutes, storage, summaries and limits."
 category: "AI Tools"
-updated: "2026-12-15"
+updated: "2026-12-21"
 date: "2026-12-13"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -63,7 +63,7 @@ Start with your meeting load, not the feature list:
 - **Short calls and live transcripts:** Otter Basic, if conversations finish within 30 minutes and 300 minutes a month is enough.
 - **Video first, summaries second:** tl;dv Free, if 3-month retention and 10 fully AI-noted meetings are acceptable.
 
-Also check platform support, downloads, CRM sync, retention needs, and whether a visible bot is acceptable to participants. If you mainly need a transcript from a recording you already have, compare [the best free AI transcription tools](/blog/best-free-ai-transcription-tools-2026) instead.
+Also check platform support, downloads, CRM sync, retention needs, and whether a visible bot is acceptable to participants. If you mainly need a transcript from a recording you already have, compare [the best free AI transcription tools](/blog/best-free-ai-transcription-tools-2026) instead. And if what you actually need is a plain recording of your own screen — a demo or walkthrough to share after the call, with no AI notes attached — [the best free screen recording software](/blog/best-free-screen-recording-software-2026) covers watermark-free options for Windows and Mac.
 
 ## Privacy and recording consent
 

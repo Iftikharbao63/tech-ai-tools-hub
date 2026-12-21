@@ -1,19 +1,21 @@
 ---
-title: "What Is a Token in AI? A Beginner's Guide"
+title: "What Is a Token in AI? Words, Cost & Limits Explained"
 slug: "what-is-a-token-in-ai-explained"
 image: "/images/what-is-a-token-in-ai-explained.jpg"
-description: "Tokens in AI explained: how text is split into subwords, context windows, and why tokens drive cost and limits in chatbots and APIs."
+description: "Learn what a token in AI is, roughly how many tokens 1,000 words makes, why spaces and punctuation count, and how tokens affect context windows and API cost."
 category: "AI Tools"
 date: "2026-12-18"
-updated: "2026-12-18"
+updated: "2026-12-21"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 7
+readingTime: 10
 excerpt: "AI models do not read words; they read tokens — chunks of text smaller than words. Here is how counting works and why it affects price and memory."
 tags: "AI tokens, context window, LLM basics, tokeniser, beginners guide"
 featured: false
 ---
 
 Type into an AI chatbot and, before the model "reads" your text, it is chopped into pieces called **tokens**. How much you can paste in, how long a conversation can run and what an API call costs are all measured in them. Yet tokens are not words, not characters, and not the same between models.
+
+**In short:** a token is a chunk of text — often part of a word — that an AI model reads and writes one piece at a time. As an approximate rule of thumb for English, one token is roughly four characters, or about three-quarters of a word, so 1,000 words is roughly 1,300 tokens. That figure is only a planning estimate: the exact count depends on the model's tokeniser and on the text itself. To see the idea applied to your own words, paste any text into our free **[AI Token Counter](/tools/ai-token-counter)** and compare the estimate with the rules below.
 
 ## A token is a chunk of text, often part of a word
 
@@ -38,6 +40,19 @@ The splits below are **illustrative only**. They show the kind of pieces a subwo
 Notice: common words stay whole; long words split into meaningful fragments like "un-" and "-ably". Numbers often split into digits or small groups — one reason arithmetic is fiddly for models that may never see "2026" as one unit. Code, tables, other languages, emoji and long URLs use more tokens per word than the rule suggests, sometimes far more.
 
 For a count of your own text, paste it into our free [AI Token Counter](/tools/ai-token-counter). For an exact figure for a specific provider, use that provider's own tokeniser tool or counting endpoint — only their tokeniser knows their vocabulary.
+
+### Worked examples: from a sentence to a document
+
+The table below uses the approximate English rule of thumb above (about four characters, or roughly three-quarters of a word, per token) to show the scale. Every figure is **illustrative, not exact** — a real tokeniser will produce a somewhat different count, and code in particular varies a lot. The point is the comparison between rows, not the precise numbers.
+
+| Example | Approx. tokens (illustrative) | What it means for context and cost |
+| --- | --- | --- |
+| A short sentence: "Please summarise this email in three bullet points." (8 words) | ~10 tokens | A negligible slice of any context window. On its own it costs almost nothing in token terms; the reply will usually use far more. |
+| A paragraph of about 150 words, such as a short product description | ~200 tokens | Still small, but roughly 20 times the sentence above — and if you resend it with every message in a long chat, that input is counted again each time. |
+| A code snippet of about 20 lines, with indentation, brackets and variable names | Often a few hundred tokens; typically more tokens per "word" than plain English | Symbols, spacing and uncommon names split into extra pieces, so code fills a context window faster than its word count suggests. Paste only the relevant function, not the whole file. |
+| An article of about 1,000 words | ~1,300 tokens | Comfortable in most modern context windows, but ten such documents plus a long conversation and a detailed reply start to add up — that is when trimming begins to matter. |
+
+Two lessons fall out of the comparison. First, ordinary questions are tiny; it is pasted documents, code and long histories that consume a window. Second, where usage is billed per token, cost follows these counts: the paragraph uses roughly 20 times as many input tokens as the sentence, so at any given per-token price it costs roughly 20 times as much to send. Try it yourself: paste a sentence, then a full article, into the [AI Token Counter](/tools/ai-token-counter) and watch how the estimate — and the share of a context window it would take — changes.
 
 ## Why not just use words or characters?
 
@@ -92,6 +107,18 @@ A token is the chunk of text — often part of a word — that a model actually 
 ### How many words is 1,000 tokens?
 
 For ordinary English, roughly 750 words, from the rule that 100 tokens is about 75 words. Code, numbers, tables and many other languages fit fewer words into the same 1,000 tokens, so measure if the exact figure matters.
+
+### How many tokens is 1,000 words?
+
+Approximately 1,300 tokens for ordinary English, using the rough rule of about four characters — or three-quarters of a word — per token. Treat that as a planning estimate only: different tokenisers, and text full of numbers, code, tables or non-English words, can land noticeably higher or lower. Paste the actual text into our [AI Token Counter](/tools/ai-token-counter) for a closer estimate.
+
+### Do tokens include spaces and punctuation?
+
+Often, yes — just not always as separate tokens. In many tokenisers the space before a word is part of that word's token, so "cat" and " cat" can be different tokens, while punctuation such as a full stop or comma may be its own token or attached to a neighbouring piece. That is why character counts and token counts never match exactly, and why heavily formatted text uses more tokens than plain prose of the same length.
+
+### Why do models charge per token?
+
+Because tokens are the unit the model actually processes: every token you send must be read, and every token of the reply must be generated, so the computing work grows with the number of tokens rather than the number of words or messages. Charging per token ties the price to that work, which is also why input and output tokens are often priced separately. Exact prices vary by provider and model, so check the provider's own pricing page rather than relying on any general figure.
 
 ### Does every model count tokens the same way?
 

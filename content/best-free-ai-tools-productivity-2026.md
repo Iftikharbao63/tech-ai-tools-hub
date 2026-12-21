@@ -43,7 +43,7 @@ The natural choice if you live in Google Workspace. It works inside Gmail, Googl
 
 ## 4. Notion AI
 
-Notion combines notes, tasks, and documents in one workspace, and its AI helps you write, summarise, and organise inside it. The free plan covers personal use well, and the AI turns messy meeting notes into action items in seconds.
+Notion combines notes, tasks, and documents in one workspace, and its AI helps you write, summarise, and organise inside it. The free plan covers personal use well, and the AI turns messy meeting notes into action items in seconds. If Notion is already where your notes live, our step-by-step guide to [using Notion AI for productivity](/blog/how-to-use-notion-ai-productivity-2026) shows how to put it to work on real pages.
 
 **Best for:** Note-taking, knowledge management, and planning.
 

@@ -1,13 +1,13 @@
 ---
-title: "How to Use ChatGPT for Job Hunting: CV & Interview Prep"
+title: "How to Use ChatGPT for Job Hunting: Prompts & CV Tips"
 slug: "how-to-use-chatgpt-for-job-hunting-2026"
 image: "/images/how-to-use-chatgpt-for-job-hunting-2026.jpg"
-description: "Learn how to use ChatGPT for job hunting — write a stronger resume, tailor cover letters, and prepare for interviews without losing your own voice."
+description: "Use ChatGPT for job hunting with copy-paste prompts for CV bullets, cover letters, job matching and interview practice — without inventing experience."
 category: "How-To"
-updated: "2026-12-15"
+updated: "2026-12-21"
 date: "2026-12-12"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 7
+readingTime: 10
 excerpt: "ChatGPT can speed up every part of a job search — your resume, cover letters, and interview prep — if you use it as a drafting partner and check everything it writes."
 tags: "ChatGPT, job hunting, resume, cover letters, interview prep"
 featured: false
@@ -40,6 +40,8 @@ That last instruction matters: without it, ChatGPT will fill gaps with results t
 Then tighten the result: **"Make these bullet points shorter and more specific. Remove filler words."**
 
 **Tip:** keep your resume to one or two pages. Ask ChatGPT to cut it to one page for your most recent roles and summarise older jobs in one line each.
+
+Once the wording is ready, you still need somewhere to lay the document out. Our comparison of [AI resume builders and their free plans](/blog/best-ai-resume-builders-compared) covers which ones let you download a finished CV without paying.
 
 ## Step 2: Tailor Your Resume to Each Job
 
@@ -85,6 +87,32 @@ A short follow-up after an interview keeps you memorable — ChatGPT can draft i
 
 You can also use it to research before you apply — ask it to summarise what a company does, or explain an unfamiliar term from the job description. Verify anything important, such as salary ranges and company facts, against the employer's own website.
 
+## Copy-Paste Prompt Library for Job Hunting
+
+The prompts below pull the steps above into one reusable set. Replace everything in [square brackets] with your own details before sending. One rule applies to all four: **never let ChatGPT invent experience, qualifications, dates, or results for you.** An application that claims things you have not done can unravel at interview, in reference checks, or after you start the job — and if a prompt produces a claim you cannot back up, delete it rather than sending it.
+
+### 1. CV bullet rewrite
+
+> Rewrite the bullet points below for my CV. Role: [job title] at [employer type, e.g. a retail shop]. Start each bullet with a strong action verb, keep each under [20] words, and use only the facts and numbers I provide — do not add achievements, tools, or results I have not mentioned. If a bullet is too vague to improve, ask me a question instead of guessing. My bullets: [paste your bullets]
+
+### 2. Cover letter outline
+
+> Give me an outline — not a finished letter — for a cover letter for [job title] at [company]. Structure it as: why this role, two pieces of evidence from my experience that match the job description, and a closing line. Use only this experience: [paste relevant experience]. My honest reason for applying is: [your reason in your own words]. Flag anything in the job description my experience does not cover. Job description: [paste it]
+
+Writing from an outline, rather than accepting a finished letter, is what keeps the final text in your voice.
+
+### 3. Job-ad matching check
+
+> Compare my CV with this job description. List: 1) requirements my CV clearly meets, with the line that proves it; 2) requirements I may meet but have not stated clearly, and where I could add them honestly; 3) requirements I do not meet. Do not suggest claiming skills or experience I have not described. My CV: [paste it]. Job description: [paste it]
+
+Category 2 is where tailoring helps most. Category 3 is information, not a problem to hide: apply anyway if the role otherwise fits, and be ready to talk about how you would learn the missing parts.
+
+### 4. Interview practice
+
+> Act as the interviewer for a [job title] role. Ask me one question at a time, wait for my answer, then give brief feedback on clarity and length before asking the next. Include behavioural questions ("tell me about a time when...") based on this job description: [paste it]. Do not write my answers for me — if my answer is vague, ask a follow-up question instead.
+
+Answer out loud, as you would in the room. If you get stuck, it is fine to ask ChatGPT for a structure such as STAR (Situation, Task, Action, Result) — but the example inside that structure has to be a real one from your own experience.
+
 ## What ChatGPT Is Good (and Bad) At
 
 | Task | How well it works | What to watch for |
@@ -118,8 +146,6 @@ New to AI assistants? Read [our beginner's guide to artificial intelligence](/bl
 - The Muse — Job search advice
   - [themuse.com/advice](https://www.themuse.com/advice)
 
-Once the application wording is ready, choosing where to build the document itself matters too — our comparison of [AI resume builders and their free plans](/blog/best-ai-resume-builders-compared) covers which ones let you download without paying.
-
 ## Frequently Asked Questions
 
 **Can ChatGPT write my whole resume for me?**
@@ -141,3 +167,7 @@ There is no rule that says you must, and using AI to draft and edit is now commo
 **Is the free version of ChatGPT enough for job hunting?**
 
 For resume drafting, cover letters, and interview practice, yes. A paid plan adds higher limits and more advanced models, but it is not necessary.
+
+**What is the best ChatGPT prompt for job hunting?**
+
+There is no single best prompt, because each stage needs different input. The pattern that works is: give ChatGPT your real facts and the job description, name one specific task (rewrite these bullets, outline this letter, compare my CV with this advert, interview me one question at a time), and add the honesty constraint — use only what I have provided and do not invent experience. The copy-paste prompt library above gives you one prompt per stage, ready to adapt.

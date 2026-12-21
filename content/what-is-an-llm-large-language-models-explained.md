@@ -4,7 +4,7 @@ slug: "what-is-an-llm-large-language-models-explained"
 image: "/images/what-is-an-llm-large-language-models-explained.jpg"
 description: "What is an LLM? Tokens, training, context windows and hallucinations explained in plain English, with worked examples and practical tips for using AI well."
 category: "AI Tools"
-updated: "2026-12-16"
+updated: "2026-12-21"
 date: "2026-12-16"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -29,7 +29,7 @@ LLMs do not read whole words or single letters. They read **tokens**: small chun
 
 A worked example: paste a 750-word article into a chatbot and ask for a summary. At roughly 75 words per 100 tokens, the article is about 1,000 tokens. A 150-word reply is roughly another 200 tokens, so the exchange totals about 1,200 tokens plus hidden instructions the app adds.
 
-Tokens matter because they set limits (the context window, below), they often determine developer pricing, and they explain odd behaviour such as struggling to count letters in a word — the model sees chunks, not letters. Estimate any text yourself with our free [AI Token Counter](/tools/ai-token-counter) before pasting it in.
+Tokens matter because they set limits (the context window, below), they often determine developer pricing, and they explain odd behaviour such as struggling to count letters in a word — the model sees chunks, not letters. Our guide to [what a token in AI is](/blog/what-is-a-token-in-ai-explained) goes deeper, with worked examples from a single sentence to a full document. Estimate any text yourself with our free [AI Token Counter](/tools/ai-token-counter) before pasting it in.
 
 ## Training Versus Inference
 
