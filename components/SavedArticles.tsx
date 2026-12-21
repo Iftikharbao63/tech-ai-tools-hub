@@ -126,12 +126,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
           >
             <span aria-hidden="true" className="signal-stripe block h-[3px] shrink-0" />
             {article.image ? (
-              <Link
-                href={`/blog/${article.slug}`}
-                tabIndex={-1}
-                aria-hidden="true"
-                className="relative block overflow-hidden focus:outline-none"
-              >
+              <div aria-hidden="true" className="relative block overflow-hidden">
                 <Image
                   src={article.image}
                   alt=""
@@ -142,7 +137,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
                   unoptimized={article.image.endsWith(".svg")}
                   className="aspect-[16/9] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transform-none"
                 />
-              </Link>
+              </div>
             ) : null}
             <div className="flex flex-1 flex-col p-5 sm:p-6">
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
