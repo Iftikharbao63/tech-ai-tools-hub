@@ -392,7 +392,7 @@ export default async function ArticlePage({
           Enjoyed this guide?
         </h2>
         <p className="relative mt-2.5 max-w-xl text-sm leading-relaxed text-slate-300">
-          Get one practical AI and tech guide in your inbox every week.
+          A weekly roundup of practical AI and tech guides is on its way — until it launches, follow new guides by RSS instead.
         </p>
         <div className="relative mt-6">
           <NewsletterForm />
