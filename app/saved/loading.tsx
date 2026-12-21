@@ -2,6 +2,7 @@ export default function SavedLoading() {
   return (
     <div
       className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16"
+      role="status"
       aria-busy="true"
       aria-label="Loading saved articles"
     >
