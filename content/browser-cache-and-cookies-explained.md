@@ -4,7 +4,7 @@ slug: "browser-cache-and-cookies-explained"
 image: "/images/browser-cache-and-cookies-explained.jpg"
 description: "Cache, cookies and history do different jobs. Learn what each stores, when clearing helps, and how to clear them in Chrome, Edge, Firefox and Safari."
 category: "Software & Apps"
-updated: "2026-12-16"
+updated: "2026-12-21"
 date: "2026-12-16"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -92,7 +92,7 @@ On a Mac, use **History > Clear History** in Safari and choose how far back to c
 
 ## Private Browsing: Useful, but Not Invisibility
 
-Private or Incognito windows limit what is saved on your device: Chrome does not automatically sign you into accounts, and site data is removed when the session ends, though bookmarks and downloads remain. Apple similarly says Private Browsing details are not saved or shared across devices. But, in Google's wording, Incognito does not make you invisible — websites, your school or employer network and your internet provider may still observe activity, and signing in identifies you. Hiding traffic from the network itself is a different job; see [what a VPN is](/blog/what-is-a-vpn-beginners-guide-2026).
+Private or Incognito windows limit what is saved on your device: Chrome does not automatically sign you into accounts, and site data is removed when the session ends, though bookmarks and downloads remain. Apple similarly says Private Browsing details are not saved or shared across devices. But, in Google's wording, Incognito does not make you invisible — websites, your school or employer network and your internet provider may still observe activity, and signing in identifies you. Hiding traffic from the network itself is a different job; see [what a VPN is](/blog/what-is-a-vpn-beginners-guide-2026). For the full picture, read [what Incognito mode really does — and does not do](/blog/what-incognito-mode-really-does).
 
 ## Common Mistakes
 

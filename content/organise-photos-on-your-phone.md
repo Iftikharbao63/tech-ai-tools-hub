@@ -10,7 +10,7 @@ author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
 excerpt: "A messy camera roll does not need a ruthless purge. Use a simple keep, album, archive or delete framework, work in short batches, and protect the memories that matter."
 tags: "organise photos, phone photos, Google Photos, iCloud Photos, photo albums, storage"
-featured: false
+featured: true
 ---
 
 You open your camera roll to find one birthday photo and scroll past expired screenshots, five near-identical sunsets, a receipt, and a blurry shot of your pocket. The usual responses are a panicked delete when storage runs out, or ignoring the mess for another year.

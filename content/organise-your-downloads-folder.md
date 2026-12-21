@@ -5,7 +5,7 @@ image: "/images/organise-your-downloads-folder.jpg"
 description: "A 30-minute Downloads folder clean-up for Windows and Mac: sort by size and type, rename keepers, delete safely, archive the rest and automate upkeep."
 category: "Software & Apps"
 date: "2026-12-17"
-updated: "2026-12-17"
+updated: "2026-12-21"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
 excerpt: "Downloads is meant to be a landing pad, not long-term storage. This timed system sorts the pile by size and type, saves what matters, and sets up simple rules so it stays tidy."
@@ -15,7 +15,7 @@ featured: false
 
 The Downloads folder is where good intentions go to hide: installers you ran once, PDFs you meant to read, duplicate photos, and zip files whose contents you already extracted. Deleting feels risky and sorting feels endless, so the pile grows. The fix is not a perfect filing system. It is a short routine that treats Downloads as a landing pad — things arrive there, then move on, get archived, or get deleted.
 
-This 30-minute clean-up works on Windows and Mac, with naming rules for keepers and built-in automation so the pile does not quietly rebuild. If storage pressure is the real problem, pair it with our guide to [free up storage on Android and iPhone](/blog/how-to-free-up-storage-android-iphone-2026) and our [slow laptop fixes](/blog/how-to-speed-up-slow-laptop-12-easy-fixes).
+This 30-minute clean-up works on Windows and Mac, with naming rules for keepers and built-in automation so the pile does not quietly rebuild. If storage pressure is the real problem, pair it with our guide to [free up storage on Android and iPhone](/blog/how-to-free-up-storage-android-iphone-2026) and our [slow laptop fixes](/blog/how-to-speed-up-slow-laptop-12-easy-fixes). The same landing-pad routine works for email — see [how to clean up a full Gmail inbox safely](/blog/clean-up-a-full-gmail-inbox).
 
 ## Two Safety Rules First
 

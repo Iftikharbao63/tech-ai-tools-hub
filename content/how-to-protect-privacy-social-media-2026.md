@@ -4,7 +4,7 @@ slug: "how-to-protect-privacy-social-media-2026"
 image: "/images/how-to-protect-privacy-social-media-2026.jpg"
 description: "Practical steps to protect your privacy on social media in 2026 — profile settings, what not to post, location, third-party apps, and two-factor authentication."
 category: "Tech Guides"
-updated: "2026-12-15"
+updated: "2026-12-21"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -24,7 +24,7 @@ Start with the privacy settings on each account, because the defaults usually fa
 - **Limit who can tag you**, or require your approval before a tag appears.
 - **Hide your full date of birth and phone number** from public view.
 
-Work through one app at a time — the settings are usually under Privacy.
+Work through one app at a time — the settings are usually under Privacy. The same caution applies in the browser: [Incognito mode limits what is saved on your device](/blog/what-incognito-mode-really-does), but it does not hide you from websites or your network.
 
 ## Think Before You Post
 

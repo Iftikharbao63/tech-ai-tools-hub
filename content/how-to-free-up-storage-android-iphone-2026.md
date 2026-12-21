@@ -4,7 +4,7 @@ slug: "how-to-free-up-storage-android-iphone-2026"
 image: "/images/how-to-free-up-storage-android-iphone-2026.jpg"
 description: "Free up storage on Android and iPhone safely: check what is using space, remove downloads and duplicates, offload apps, and use cloud options wisely."
 category: "How-To"
-updated: "2026-12-15"
+updated: "2026-12-21"
 date: "2026-12-14"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -15,7 +15,7 @@ featured: false
 
 A "storage full" warning can block videos, updates, and new apps, but you usually do not need a new phone. Built-in Android and iPhone tools can reclaim space safely.
 
-This guide works from the least risky steps to the more permanent ones. Before deleting photos, videos, messages, or files, make sure anything important is backed up elsewhere. If you have not done that yet, start with our guide to [back up your phone](/blog/how-to-back-up-your-phone-android-iphone-2026), then come back here. A cleanup should free space, not erase memories. The same tidy-up habit helps computers too — see how to [speed up a slow laptop](/blog/how-to-speed-up-slow-laptop-12-easy-fixes).
+This guide works from the least risky steps to the more permanent ones. Before deleting photos, videos, messages, or files, make sure anything important is backed up elsewhere. If you have not done that yet, start with our guide to [back up your phone](/blog/how-to-back-up-your-phone-android-iphone-2026), then come back here. A cleanup should free space, not erase memories. If photos are the main pile, work through [organising photos on your phone without losing memories](/blog/organise-photos-on-your-phone) before deleting anything. The same tidy-up habit helps computers too — see how to [speed up a slow laptop](/blog/how-to-speed-up-slow-laptop-12-easy-fixes).
 
 ## First, Check What Is Using Your Space
 

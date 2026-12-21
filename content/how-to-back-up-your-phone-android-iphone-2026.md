@@ -4,7 +4,7 @@ slug: "how-to-back-up-your-phone-android-iphone-2026"
 image: "/images/how-to-back-up-your-phone-android-iphone-2026.jpg"
 description: "Back up your Android or iPhone safely in 2026: step-by-step Google and iCloud instructions, free storage limits, and how to check it worked."
 category: "How-To"
-updated: "2026-12-15"
+updated: "2026-12-21"
 date: "2026-12-13"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -23,7 +23,7 @@ A phone backup helps you set up a repaired, reset, or replacement phone, restori
 
 It is not a perfect copy of everything. Some apps block backup of their data, downloads may need separate storage, and photos may be handled by Google Photos or iCloud Photos instead. Banking and authentication apps may require a fresh sign-in.
 
-Syncing is also different: deleting a synced photo or note may delete it everywhere. A backup is a recovery copy from a point in time, so important files deserve a second copy elsewhere.
+Syncing is also different: deleting a synced photo or note may delete it everywhere. A backup is a recovery copy from a point in time, so important files deserve a second copy elsewhere. Once the backup is safe, [organising your phone photos](/blog/organise-photos-on-your-phone) makes duplicates and screenshots much easier to spot.
 
 ## Check Your Free Storage First
 

@@ -4,7 +4,7 @@ slug: "what-is-cloud-storage-google-drive-vs-dropbox-vs-onedrive"
 image: "/images/what-is-cloud-storage-google-drive-vs-dropbox-vs-onedrive.jpg"
 description: "What is cloud storage, and how do Google Drive, Dropbox, and OneDrive compare? Free storage, apps, sharing, and who each service suits best."
 category: "Tech Guides"
-updated: "2026-12-18"
+updated: "2026-12-21"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -41,7 +41,7 @@ It also works well with Google Docs, Sheets, and Slides, where several people ca
 
 **Best for:** Anyone who uses Gmail, Google Docs, or Android and wants a generous free plan with strong collaboration.
 
-**Watch out for:** The free allowance is shared with Gmail and Photos, so heavy email and photo users can run out of space sooner than expected.
+**Watch out for:** The free allowance is shared with Gmail and Photos, so heavy email and photo users can run out of space sooner than expected. Before paying for more, [clean up a full Gmail inbox](/blog/clean-up-a-full-gmail-inbox) — old mail with attachments is often the real culprit. And if the wider concept is fuzzy, start with [what cloud computing actually means](/blog/what-is-cloud-computing-beginners-guide).
 
 - **Pros:** Most free storage; strong live collaboration in Docs.
 - **Cons:** Free space is shared with Gmail and Photos.
