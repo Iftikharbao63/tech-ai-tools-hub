@@ -2,6 +2,7 @@ export default function BlogLoading() {
   return (
     <div
       className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
+      role="status"
       aria-busy="true"
       aria-label="Loading articles"
     >
