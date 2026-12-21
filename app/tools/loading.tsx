@@ -2,6 +2,7 @@ export default function ToolsLoading() {
   return (
     <div
       className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16"
+      role="status"
       aria-busy="true"
       aria-label="Loading The Lab"
     >
