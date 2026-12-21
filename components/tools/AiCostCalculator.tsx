@@ -20,21 +20,24 @@ type AiTool = {
   annual: number;
   blurb: string;
   source: string;
+  /** False when the vendor offers no annual billing (annual = 12 monthly payments). */
+  hasAnnual?: boolean;
 };
 
 const TOOLS: AiTool[] = [
   {
     id: "chatgpt-plus",
-    name: "ChatGPT Plus",
+    name: "ChatGPT",
     plan: "Plus",
     monthly: 20,
     annual: 240,
     blurb: "OpenAI's paid chat assistant. No annual billing is offered, so a year costs 12 × $20.",
     source: "OpenAI Help Center / chatgpt.com/pricing",
+    hasAnnual: false,
   },
   {
     id: "claude-pro",
-    name: "Claude Pro",
+    name: "Claude",
     plan: "Pro",
     monthly: 20,
     annual: 200,
@@ -43,7 +46,7 @@ const TOOLS: AiTool[] = [
   },
   {
     id: "google-ai-pro",
-    name: "Google AI Pro",
+    name: "Google AI",
     plan: "Pro",
     monthly: 19.99,
     annual: 199.99,
@@ -52,7 +55,7 @@ const TOOLS: AiTool[] = [
   },
   {
     id: "perplexity-pro",
-    name: "Perplexity Pro",
+    name: "Perplexity",
     plan: "Pro",
     monthly: 20,
     annual: 200,
@@ -61,7 +64,7 @@ const TOOLS: AiTool[] = [
   },
   {
     id: "midjourney-basic",
-    name: "Midjourney Basic",
+    name: "Midjourney",
     plan: "Basic",
     monthly: 10,
     annual: 96,
@@ -92,7 +95,12 @@ export default function AiCostCalculator() {
     const monthlyTotal = picked.reduce((s, t) => s + t.monthly, 0);
     const years = Math.ceil(months / 12);
     const monthlyScenario = monthlyTotal * months;
-    const annualScenario = picked.reduce((s, t) => s + t.annual, 0) * years;
+    // Tools without annual billing are paid monthly in both scenarios —
+    // never charge a fictional year up front for them.
+    const annualScenario = picked.reduce(
+      (s, t) => s + (t.hasAnnual === false ? t.monthly * months : t.annual * years),
+      0,
+    );
     const total = billing === "monthly" ? monthlyScenario : annualScenario;
     return {
       total,
@@ -179,7 +187,7 @@ export default function AiCostCalculator() {
                   <span className="text-sm font-bold text-[#111827]">
                     {money(tool.monthly)}/mo
                     <span className="block text-right text-[13px] font-medium text-slate-500">
-                      {money(tool.annual)}/yr
+                      {tool.hasAnnual === false ? "no annual plan" : `${money(tool.annual)}/yr`}
                     </span>
                   </span>
                 </span>

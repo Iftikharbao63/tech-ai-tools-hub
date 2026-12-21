@@ -253,11 +253,11 @@ export default function WordCounter() {
       <div
         className="mt-2 overflow-hidden rounded-2xl bg-gradient-to-br from-[#111827] via-[#16233f] to-[#1e1b4b] p-5 sm:p-6"
       >
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-3 gap-3 sm:gap-4">
           {headlineStats.map((stat) => (
-            <div key={stat.label}>
-              <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-blue-300">{stat.label}</p>
-              <p className="mt-1 text-3xl font-black tracking-tight text-white sm:text-4xl">
+            <div key={stat.label} className="min-w-0">
+              <p className="break-words font-mono text-[13px] font-bold uppercase tracking-wide text-blue-300 sm:tracking-widest">{stat.label}</p>
+              <p className="mt-1 break-words text-2xl font-black tabular-nums tracking-tight text-white sm:text-4xl">
                 {stat.value.toLocaleString()}
               </p>
             </div>

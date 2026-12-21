@@ -127,7 +127,7 @@ export default function AiTokenCounter() {
         <button
           type="button"
           onClick={() => setText("")}
-          className="rounded-full inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          className="rounded-full inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           Clear
         </button>
@@ -144,10 +144,10 @@ export default function AiTokenCounter() {
           onChange={(e) => setText(e.target.value)}
           rows={8}
           placeholder="Paste a prompt, an article, or a chunk of code here. The estimate updates as you type, and nothing leaves your browser."
-          className="mt-2 w-full rounded-xl border border-[#e5e7eb] bg-white p-4 text-base leading-relaxed text-slate-700 placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
+          className="mt-2 w-full rounded-xl border border-[#e5e7eb] bg-white p-4 text-base leading-relaxed text-slate-700 placeholder:text-slate-600 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
           aria-describedby="token-counter-help"
         />
-        <p id="token-counter-help" className="mt-2 text-[13px] leading-relaxed text-slate-500">
+        <p id="token-counter-help" className="mt-2 text-[13px] leading-relaxed text-slate-600">
           Estimate only: exact token counts need each model&apos;s own tokenizer. This tool assumes roughly
           4 characters per token and 0.75 words per token for English, and takes the larger estimate.
         </p>
@@ -161,7 +161,7 @@ export default function AiTokenCounter() {
           </p>
           <p className="mt-2 text-4xl font-black tracking-tight text-[#111827]">
             ≈ {num(stats.estimate)}
-            <span className="ml-3 align-middle text-base font-bold text-slate-500">
+            <span className="ml-3 align-middle text-base font-bold text-slate-600">
               likely {num(stats.low)}–{num(stats.high)}
             </span>
           </p>
@@ -178,19 +178,19 @@ export default function AiTokenCounter() {
               { label: "Characters", value: num(stats.chars) },
               { label: "Tokens / word", value: stats.perWord.toFixed(2) },
             ].map((item) => (
-              <div key={item.label} className="rounded-xl bg-white/80 px-2 py-3 ring-1 ring-blue-100">
-                <dt className="text-[13px] font-bold uppercase tracking-widest text-slate-500">{item.label}</dt>
-                <dd className="mt-1 text-lg font-black text-[#111827]">{item.value}</dd>
+              <div key={item.label} className="min-w-0 rounded-xl bg-white/80 px-2 py-3 ring-1 ring-blue-100">
+                <dt className="break-words text-[13px] font-bold uppercase tracking-wide text-slate-600 sm:tracking-widest">{item.label}</dt>
+                <dd className="mt-1 break-words text-base font-black tabular-nums text-[#111827] sm:text-lg">{item.value}</dd>
               </div>
             ))}
           </dl>
 
           {/* Context-window fit */}
           <div className="mt-5 rounded-2xl bg-white/80 p-4 ring-1 ring-blue-100">
-            <p className="text-[13px] font-bold uppercase tracking-widest text-slate-500">
+            <p className="text-[13px] font-bold uppercase tracking-widest text-slate-600">
               How much of a context window would this fill?
             </p>
-            <p className="mt-1 text-[13px] leading-relaxed text-slate-500">
+            <p className="mt-1 text-[13px] leading-relaxed text-slate-600">
               Common context sizes, shown generically — check your model&apos;s actual limit, and remember
               the reply and conversation history share the same window.
             </p>
@@ -224,7 +224,7 @@ export default function AiTokenCounter() {
 
           {/* Cost estimator */}
           <div className="mt-5 rounded-2xl bg-white/80 p-4 ring-1 ring-blue-100">
-            <p className="text-[13px] font-bold uppercase tracking-widest text-slate-500">
+            <p className="text-[13px] font-bold uppercase tracking-widest text-slate-600">
               Estimated input cost at your rate
             </p>
             <div className="mt-3 flex flex-wrap items-end gap-3">
@@ -252,7 +252,7 @@ export default function AiTokenCounter() {
                 Copy summary
               </button>
             </div>
-            <p id="token-counter-rate-help" className="mt-2 text-[13px] leading-relaxed text-slate-500">
+            <p id="token-counter-rate-help" className="mt-2 text-[13px] leading-relaxed text-slate-600">
               The pre-filled $3 is only an example so you can see the maths — type in your provider&apos;s
               current input price. Output tokens are usually priced separately.
             </p>
@@ -263,9 +263,9 @@ export default function AiTokenCounter() {
                   { label: "× 100 requests", value: money(cost * 100) },
                   { label: "× 1,000 requests", value: money(cost * 1000) },
                 ].map((item) => (
-                  <div key={item.label} className="rounded-xl bg-blue-50/70 px-2 py-3 ring-1 ring-blue-100">
-                    <dt className="text-[13px] font-bold uppercase tracking-widest text-slate-500">{item.label}</dt>
-                    <dd className="mt-1 text-lg font-black text-[#111827]">{item.value}</dd>
+                  <div key={item.label} className="min-w-0 rounded-xl bg-blue-50/70 px-2 py-3 ring-1 ring-blue-100">
+                    <dt className="break-words text-[13px] font-bold uppercase tracking-wide text-slate-600 sm:tracking-widest">{item.label}</dt>
+                    <dd className="mt-1 break-words text-base font-black tabular-nums text-[#111827] sm:text-lg">{item.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -274,13 +274,13 @@ export default function AiTokenCounter() {
                 Enter a valid price (0 or more) to see the cost estimate.
               </p>
             )}
-            <p className="mt-3 min-h-5 text-[13px] font-medium text-slate-500" aria-live="polite">
+            <p className="mt-3 min-h-5 text-[13px] font-medium text-slate-600" aria-live="polite">
               {copyStatus}
             </p>
           </div>
         </div>
       ) : (
-        <p className="mt-6 rounded-2xl border border-dashed border-[#e5e7eb] bg-white p-5 text-sm text-slate-500">
+        <p className="mt-6 rounded-2xl border border-dashed border-[#e5e7eb] bg-white p-5 text-sm text-slate-600">
           Paste some text above — or load a sample — to see its estimated token count, context-window fit,
           and input cost.
         </p>

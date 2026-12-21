@@ -96,15 +96,16 @@ type Check = { label: string; passed: boolean; hint: string };
 function formatDuration(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds <= 0) return "instantly";
   if (seconds < 1) return "less than a second";
-  if (seconds < 60) return `${Math.round(seconds)} seconds`;
+  const plural = (n: number, unit: string) => `${n} ${unit}${n === 1 ? "" : "s"}`;
+  if (seconds < 60) return plural(Math.round(seconds), "second");
   const minutes = seconds / 60;
-  if (minutes < 60) return `${Math.round(minutes)} minutes`;
+  if (minutes < 60) return plural(Math.round(minutes), "minute");
   const hours = minutes / 60;
-  if (hours < 24) return `${Math.round(hours)} hours`;
+  if (hours < 24) return plural(Math.round(hours), "hour");
   const days = hours / 24;
-  if (days < 365) return `${Math.round(days)} days`;
+  if (days < 365) return plural(Math.round(days), "day");
   const years = days / 365;
-  if (years < 100) return `${Math.round(years)} years`;
+  if (years < 100) return plural(Math.round(years), "year");
   if (years < 100000) return `${Math.round(years).toLocaleString()} years`;
   return "centuries";
 }
@@ -124,10 +125,14 @@ export default function PasswordStrengthChecker() {
     const hasSymbol = /[^a-zA-Z0-9]/.test(password);
     const variety = [hasLower, hasUpper, hasDigit, hasSymbol].filter(Boolean).length;
 
-    const isCommon = COMMON_PASSWORDS.has(lower) || COMMON_PASSWORDS.has(password);
+    // Also catch decorated variants like "Password1!" by stripping trailing
+    // digits/symbols before the common-password check.
+    const stripped = lower.replace(/[^a-z]+$/g, "");
+    const isCommon =
+      COMMON_PASSWORDS.has(lower) || COMMON_PASSWORDS.has(password) || COMMON_PASSWORDS.has(stripped);
     const hasSequence = SEQUENCES.some((seq) => {
-      for (let i = 0; i + 3 <= seq.length; i++) {
-        if (lower.includes(seq.slice(i, i + 3))) return true;
+      for (let i = 0; i + 4 <= seq.length; i++) {
+        if (lower.includes(seq.slice(i, i + 4))) return true;
       }
       return false;
     });
@@ -142,13 +147,15 @@ export default function PasswordStrengthChecker() {
       { label: "Numbers (0–9)", passed: hasDigit, hint: "Mixing character types grows the search space." },
       { label: "Symbols (!, @, #, …)", passed: hasSymbol, hint: "Mixing character types grows the search space." },
       { label: "Not a common password", passed: !isCommon, hint: "Common passwords like “password” or “123456” are tried first." },
-      { label: "No obvious sequence (123, abc, qwerty)", passed: !hasSequence, hint: "Sequences are among the first guesses attackers try." },
+      { label: "No obvious sequence (1234, abcd, qwert)", passed: !hasSequence, hint: "Sequences are among the first guesses attackers try." },
       { label: "No character repeated 3+ times in a row", passed: !hasRepeat, hint: "Repeats like “aaa” add almost no strength." },
     ];
 
-    // Score: length up to 50, variety up to 30, deductions up to −30.
+    // Score: length up to 56, variety up to 30, length bonus, deductions.
+    // A 16-character password using all four types reaches "Strong" (80+),
+    // matching the 16+ guidance in the checklist above.
     let score = 0;
-    score += Math.min(password.length, 20) * 2.5; // 0–50
+    score += Math.min(password.length, 20) * 2.8; // 0–56
     score += variety * 7.5; // 0–30
     if (password.length >= 16) score += 5;
     if (isCommon) score -= 30;

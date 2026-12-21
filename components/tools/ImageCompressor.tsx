@@ -35,6 +35,8 @@ export default function ImageCompressor() {
   const [error, setError] = useState("");
   const [dragging, setDragging] = useState(false);
   const imageRef = useRef<HTMLImageElement | null>(null);
+  const encodeSeq = useRef(0);
+  const [resultFormat, setResultFormat] = useState<OutputFormat>("image/jpeg");
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -48,6 +50,7 @@ export default function ImageCompressor() {
   function compress() {
     const img = imageRef.current;
     if (!img) return;
+    const seq = ++encodeSeq.current;
     const scale = Math.min(1, maxWidth / img.naturalWidth);
     const width = Math.max(1, Math.round(img.naturalWidth * scale));
     const height = Math.max(1, Math.round(img.naturalHeight * scale));
@@ -67,6 +70,7 @@ export default function ImageCompressor() {
     ctx.drawImage(img, 0, 0, width, height);
     canvas.toBlob(
       (blob) => {
+        if (seq !== encodeSeq.current) return; // a newer encode superseded this one
         if (!blob) {
           setError("Compression failed — try a different format.");
           return;
@@ -78,6 +82,10 @@ export default function ImageCompressor() {
         });
         setResultSize(blob.size);
         setResultDims(`${width} × ${height}px`);
+        // Some browsers silently fall back (e.g. WebP -> PNG); trust blob.type.
+        if (blob.type === "image/jpeg" || blob.type === "image/webp" || blob.type === "image/png") {
+          setResultFormat(blob.type);
+        }
       },
       format,
       format === "image/png" ? undefined : quality / 100,
@@ -100,6 +108,11 @@ export default function ImageCompressor() {
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => {
+      if (img.naturalWidth * img.naturalHeight > 60_000_000) {
+        URL.revokeObjectURL(url);
+        setError("That image is over 60 megapixels — too large to process safely in a browser tab. Resize it first, then try again.");
+        return;
+      }
       imageRef.current = img;
       setFileName(file.name);
       setOriginalSize(file.size);
@@ -123,7 +136,7 @@ export default function ImageCompressor() {
       : null;
   const downloadName = fileName
     ? `${fileName.replace(/\.[^.]+$/, "")}-compressed.${
-        format === "image/jpeg" ? "jpg" : format.split("/")[1]
+        resultFormat === "image/jpeg" ? "jpg" : resultFormat.split("/")[1]
       }`
     : "compressed.jpg";
 
@@ -193,7 +206,7 @@ export default function ImageCompressor() {
                 value={quality}
                 disabled={format === "image/png"}
                 onChange={(e) => setQuality(Number(e.target.value))}
-                className="mt-2 w-full accent-blue-600 disabled:opacity-40"
+                className="mt-2 w-full accent-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:opacity-40"
               />
               <span className="mt-1 block text-[13px] text-slate-500">
                 {format === "image/png"
