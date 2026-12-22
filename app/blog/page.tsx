@@ -595,6 +595,7 @@ export default async function BlogPage({
                 key={a.slug}
                 article={a}
                 index={i}
+                priority={i < 2}
                 highlight={rawQuery || undefined}
               />
             ))}
