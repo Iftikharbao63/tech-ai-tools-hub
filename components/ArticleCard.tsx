@@ -25,12 +25,15 @@ export function ArticleCard({
   article,
   highlight,
   index = 0,
+  priority = false,
 }: {
   article: Article;
   /** Search query to highlight in title/excerpt (blog search results). */
   highlight?: string;
   /** Position in its grid — drives the capped entrance stagger. */
   index?: number;
+  /** Eager-load the image (first row of a listing = likely LCP). */
+  priority?: boolean;
 }) {
   // Prefers the frontmatter `image` (.jpg); falls back to the .svg
   // for the slug when the .jpg file does not exist.
@@ -52,6 +55,7 @@ export function ArticleCard({
             height={675}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
             quality={80}
+            priority={priority}
             unoptimized={image.endsWith(".svg")}
             className="aspect-[16/9] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transform-none"
           />
@@ -122,7 +126,7 @@ export function ArticleCard({
           <span className="min-w-0 truncate">
             <Link
               href="/author"
-              className="relative z-10 -my-2 inline-block rounded py-2 font-semibold text-slate-700 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="relative z-10 -my-2.5 inline-flex min-h-10 items-center rounded py-2 font-semibold text-slate-700 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               {article.author}
             </Link>

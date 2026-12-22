@@ -360,7 +360,7 @@ export function SearchBox({
                     aria-hidden="true"
                     className={`mt-0.5 shrink-0 transition-transform duration-200 ${
                       i === active ? "scale-110 motion-reduce:scale-100" : ""
-                    } ${item.kind === "tool" ? "text-violet-600" : "text-slate-500"}`}
+                    } ${item.kind === "tool" ? "text-violet-600" : "text-slate-600"}`}
                   >
                     {item.kind === "tool" ? (
                       <svg width="15" height="15" viewBox="0 0 20 20" fill="none">

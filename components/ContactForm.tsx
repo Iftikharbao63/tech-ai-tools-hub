@@ -18,6 +18,7 @@ export function ContactForm() {
   const [draftReady, setDraftReady] = useState(false);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState("");
+  const [invalidField, setInvalidField] = useState<"name" | "email" | "message" | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState<string>(TOPICS[0]);
@@ -43,15 +44,18 @@ export function ContactForm() {
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim() || !message.trim()) {
-      setError("Please fill in your name and message.");
-      return;
-    }
+    const fail = (field: "name" | "email" | "message", msg: string) => {
+      setError(msg);
+      setInvalidField(field);
+      document.getElementById(`contact-${field}`)?.focus();
+    };
+    if (!name.trim()) return fail("name", "Please fill in your name.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError("Please enter a valid email address.");
-      return;
+      return fail("email", "Please enter a valid email address.");
     }
+    if (!message.trim()) return fail("message", "Please write a message.");
     setError("");
+    setInvalidField(null);
     const { subject, body } = buildDraft();
     setComposed(`Subject: ${subject}\n\n${body}`);
     const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
@@ -117,11 +121,11 @@ export function ContactForm() {
     <form onSubmit={submit} noValidate className="space-y-5">
       <div>
         <label htmlFor="contact-name" className="mb-1.5 block text-sm font-semibold text-[#111827]">Your name</label>
-        <input id="contact-name" autoComplete="name" maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className={inputCls} />
+        <input id="contact-name" autoComplete="name" maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className={inputCls} aria-invalid={invalidField === "name"} aria-describedby={invalidField === "name" ? "contact-error" : undefined} />
       </div>
       <div>
         <label htmlFor="contact-email" className="mb-1.5 block text-sm font-semibold text-[#111827]">Email address</label>
-        <input id="contact-email" type="email" autoComplete="email" maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={inputCls} />
+        <input id="contact-email" type="email" autoComplete="email" maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={inputCls} aria-invalid={invalidField === "email"} aria-describedby={invalidField === "email" ? "contact-error" : undefined} />
       </div>
       <div>
         <label htmlFor="contact-topic" className="mb-1.5 block text-sm font-semibold text-[#111827]">Topic</label>
@@ -133,9 +137,9 @@ export function ContactForm() {
       </div>
       <div>
         <label htmlFor="contact-message" className="mb-1.5 block text-sm font-semibold text-[#111827]">Message</label>
-        <textarea id="contact-message" rows={6} maxLength={5000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="How can we help?" className={inputCls} />
+        <textarea id="contact-message" rows={6} maxLength={5000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="How can we help?" className={inputCls} aria-invalid={invalidField === "message"} aria-describedby={invalidField === "message" ? "contact-error" : undefined} />
       </div>
-      {error && <p role="alert" className="text-sm font-medium text-red-600">{error}</p>}
+      {error && <p id="contact-error" role="alert" className="text-sm font-medium text-red-600">{error}</p>}
       <button type="submit" className="rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1d4ed8]">
         Open in my email app
       </button>

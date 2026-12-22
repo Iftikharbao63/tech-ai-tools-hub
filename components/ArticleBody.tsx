@@ -56,7 +56,7 @@ const TOOL_KEYWORDS: Record<string, string[]> = {
   "/tools/image-compressor": ["image", "photo", "jpg", "png", "webp", "storage", "screenshot"],
   "/tools/word-counter": ["word", "writing", "essay", "grammar", "character", "resume", "email"],
   "/tools/qr-code-generator": ["qr", "wifi", "wi-fi", "share", "link"],
-  "/tools/json-formatter": ["json", "api", "developer", "code"],
+  "/tools/json-formatter": ["json", "api", "developer"],
   "/tools/color-contrast-checker": ["color", "colour", "contrast", "accessibility", "design", "readable"],
   "/tools/percentage-calculator": ["percentage", "discount", "budget", "laptop", "price", "ssd", "hdd"],
   "/tools/ai-token-counter": ["token", "prompt", "llm", "ai-agent", "chatgpt", "claude"],
@@ -64,10 +64,19 @@ const TOOL_KEYWORDS: Record<string, string[]> = {
 const FALLBACK_TOOLS = ["/tools/word-counter", "/tools/password-strength", "/tools/qr-code-generator"];
 
 function relevantTools(slug: string, title: string) {
-  const hay = `${slug} ${title}`.toLowerCase();
+  // Whole-token matching: "word" must not match "password", nor
+  // "safe" match "safely". Hyphenated keywords ("two-factor") match
+  // when every part is present as a token; a trailing plural "s"
+  // on a token still counts ("passwords" matches "password").
+  const tokens = new Set(
+    `${slug} ${title}`.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean),
+  );
+  const hasToken = (t: string) => tokens.has(t) || tokens.has(`${t}s`);
   const scored = LAB_TOOLS.map((tool) => ({
     tool,
-    score: (TOOL_KEYWORDS[tool.href] ?? []).filter((k) => hay.includes(k)).length,
+    score: (TOOL_KEYWORDS[tool.href] ?? []).filter((k) =>
+      k.split("-").every(hasToken),
+    ).length,
   })).sort((a, b) => b.score - a.score);
   const picked = scored.filter((x) => x.score > 0).map((x) => x.tool);
   for (const href of FALLBACK_TOOLS) {
@@ -107,7 +116,7 @@ export function ArticleBody({
     const anchor = target.closest("a");
     if (!anchor) return null;
     const href = anchor.getAttribute("href");
-    if (!href || !href.startsWith("/") || href.startsWith("//")) return null;
+    if (!href || !href.startsWith("/") || href.startsWith("//") || href.includes("\\")) return null;
     if (anchor.target === "_blank" || anchor.hasAttribute("download")) {
       return null;
     }
@@ -550,7 +559,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
               <a
                 href={`#${item.id}`}
                 aria-current={activeId === item.id ? "location" : undefined}
-                className={`group/toc flex items-baseline gap-3 rounded-xl px-3 py-2 transition duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 motion-reduce:transition-none ${
+                className={`group/toc flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 transition duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 motion-reduce:transition-none ${
                   activeId === item.id
                     ? "translate-x-0.5 bg-blue-50 font-bold text-blue-800 ring-1 ring-inset ring-blue-100 motion-reduce:translate-x-0"
                     : "text-slate-600 hover:bg-blue-50 hover:text-blue-800"
