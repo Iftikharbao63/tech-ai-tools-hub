@@ -133,7 +133,7 @@ function Byline({ article }: { article: Article }) {
         By{" "}
         <Link
           href="/author"
-          className="-my-2 inline-block rounded py-2 font-semibold text-slate-700 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          className="-my-2.5 inline-flex min-h-10 items-center rounded py-2 font-semibold text-slate-700 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         >
           {article.author}
         </Link>
@@ -158,6 +158,15 @@ function Byline({ article }: { article: Article }) {
  * section has picked, so the disjoint-sections rule still holds. */
 function Spotlight({ article, related }: { article: Article; related: Article[] }) {
   const image = resolveFeaturedImage(article);
+  // "New today" only when the spotlight really is dated today (PKT,
+  // the site's publishing timezone) — never a stale claim.
+  const todayPkt = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Karachi",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+  const isNewToday = article.date === todayPkt;
   return (
     <article className="group relative grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
       {/* Soft ambient glow behind the feature — atmosphere, not decoration. */}
@@ -168,10 +177,12 @@ function Spotlight({ article, related }: { article: Article; related: Article[] 
       <div className="animate-fade-up">
         <p className="inline-flex items-center gap-2.5 rounded-full bg-[#111827] py-1.5 pl-3 pr-4 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-300 shadow-[0_10px_24px_-12px_rgba(17,24,39,0.6)]">
           <span aria-hidden="true" className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-60" />
+            {isNewToday && (
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-60" />
+            )}
             <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-400" />
           </span>
-          Spotlight · New today
+          {isNewToday ? "Spotlight · New today" : "Spotlight"}
         </p>
         <h2 className="font-display mt-6 text-[2.75rem] font-black leading-[1.02] tracking-tight text-[#111827] sm:text-6xl">
           <Link
@@ -306,7 +317,7 @@ function Shortlist({ articles }: { articles: Article[] }) {
                   <Link
                     href={`/blog?category=${encodeURIComponent(a.category)}`}
                     aria-label={`More in ${a.category}`}
-                    className="-my-1.5 inline-block rounded py-1.5 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                    className="-my-2 inline-flex min-h-10 items-center rounded py-1.5 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                   >
                     {a.category}
                   </Link>
@@ -403,7 +414,7 @@ function VersusCard({ article, index = 0 }: { article: Article; index?: number }
           <Link
             href={`/blog?category=${encodeURIComponent(article.category)}`}
             aria-label={`More in ${article.category}`}
-            className="-my-1.5 inline-block rounded py-1.5 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            className="-my-2 inline-flex min-h-10 items-center rounded py-1.5 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             {article.category}
           </Link>
@@ -419,7 +430,7 @@ function VersusCard({ article, index = 0 }: { article: Article; index?: number }
         <p className="mt-2.5 line-clamp-3 flex-1 text-[0.95rem] leading-relaxed text-slate-600">
           {article.excerpt}
         </p>
-        <div className="mt-5 flex items-center justify-between gap-4 border-t border-slate-100 pt-4">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-slate-100 pt-4">
           <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-slate-600">
             <time dateTime={article.date}>{formatDate(article.date)}</time> · {article.readingTime} min read
           </p>
@@ -513,7 +524,7 @@ const EVERGREEN_SLUGS = [
 const TASKS: { label: string; blurb: string; query: string; keywords: string[]; glyph: string }[] = [
   { label: "Write better", blurb: "Emails, essays and resumes.", query: "write", keywords: ["write", "writing", "email", "resume"], glyph: "✎" },
   { label: "Create images & video", blurb: "Photos, video and AI art.", query: "image", keywords: ["photo", "video", "image"], glyph: "◐" },
-  { label: "Learn something new", blurb: "Beginner guides, plainly told.", query: "learn", keywords: ["learn", "beginner", "guide"], glyph: "◎" },
+  { label: "Learn something new", blurb: "Beginner guides, plainly told.", query: "learn", keywords: ["learn", "beginner", "explained"], glyph: "◎" },
   { label: "Stay safe online", blurb: "Passwords, privacy and VPNs.", query: "safe", keywords: ["safe", "password", "vpn", "privacy"], glyph: "⬢" },
   { label: "Work faster", blurb: "Productivity and quick fixes.", query: "productivity", keywords: ["productivity", "faster", "speed"], glyph: "↗" },
   { label: "Save money", blurb: "Free tools and budget picks.", query: "free", keywords: ["free", "budget"], glyph: "◍" },
@@ -523,9 +534,15 @@ const TASKS: { label: string; blurb: string; query: string; keywords: string[]; 
  * getAllArticles returns). Used for honest match counts, the intent
  * picker's "start here" pick, and the Pick by task tiles. */
 function taskMatches(task: (typeof TASKS)[number], articles: Article[]): Article[] {
-  return articles.filter((a) =>
-    task.keywords.some((k) => `${a.title} ${a.excerpt}`.toLowerCase().includes(k)),
-  );
+  // Whole-token matching (plural "s" allowed; longer keywords may
+  // prefix-match, so "learn" finds "learning" but "safe" does not
+  // match "safely" and "free" does not match unrelated substrings).
+  return articles.filter((a) => {
+    const tokens = `${a.title} ${a.excerpt}`.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    return task.keywords.some((k) =>
+      tokens.some((t) => t === k || t === `${k}s` || (k.length >= 5 && t.startsWith(k))),
+    );
+  });
 }
 
 /** The single best "start here" guide for a task: a keyword in the title
@@ -549,7 +566,10 @@ function taskStartHere(task: (typeof TASKS)[number], articles: Article[]): Artic
   let best: Article | undefined;
   let bestScore = -1;
   for (const a of taskMatches(task, articles)) {
-    const titleHit = task.keywords.some((k) => a.title.toLowerCase().includes(k));
+    const titleTokens = a.title.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    const titleHit = task.keywords.some((k) =>
+      titleTokens.some((t) => t === k || t === `${k}s` || (k.length >= 5 && t.startsWith(k))),
+    );
     const score = (titleHit ? 2 : 1) + (a.featured ? 1 : 0);
     if (score > bestScore) {
       best = a;
@@ -880,7 +900,7 @@ export default function HomePage() {
 
       {/* Spotlight — the newest article, asymmetric feature */}
       {spotlight && (
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20" aria-label="Spotlight">
+        <section className="mx-auto max-w-6xl overflow-x-clip px-4 py-16 sm:py-20" aria-label="Spotlight">
           <Spotlight article={spotlight} related={spotlightRelated} />
         </section>
       )}
@@ -1111,7 +1131,7 @@ export default function HomePage() {
                   <Link
                     href={`/blog?category=${encodeURIComponent(a.category)}`}
                     aria-label={`More in ${a.category}`}
-                    className="-my-1.5 inline-block rounded py-1.5 font-bold text-blue-700 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                    className="-my-2 inline-flex min-h-10 items-center rounded py-1.5 font-bold text-blue-700 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                   >
                     {a.category}
                   </Link>{" "}
