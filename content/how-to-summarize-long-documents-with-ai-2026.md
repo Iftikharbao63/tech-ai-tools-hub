@@ -4,7 +4,7 @@ slug: "how-to-summarize-long-documents-with-ai-2026"
 image: "/images/how-to-summarize-long-documents-with-ai-2026.jpg"
 description: "Compare NotebookLM, ChatGPT and Claude for summarizing long documents, with verified free-plan limits, a step-by-step workflow and example prompts."
 category: "AI Tools"
-updated: "2026-12-15"
+updated: "2026-12-22"
 date: "2026-12-14"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 8
@@ -25,7 +25,7 @@ All three tools accept uploaded documents on their free plans, but they are buil
 | --- | --- | --- | --- |
 | NotebookLM (Gemini Notebook) | Free users can include up to 50 sources per notebook | Each source: up to 500,000 words, or 200MB for uploaded files. Types include PDF, DOCX, text, Markdown, CSV, PowerPoint, ePub, Google Docs/Slides/Sheets, web and public YouTube URLs, audio, images, pasted text | Questioning a defined set of documents, with answers grounded in those sources |
 | ChatGPT | Free users can upload files; 512MB Library storage | Formats include DOCX, PDF, TXT, Markdown, HTML, RTF, XLSX, CSV, presentations. OpenAI's Free Tier FAQ says uploads have separate usage limits but states no fixed daily number; ChatGPT shows when a limit resets | One-off summaries plus follow-on tasks, such as turning a summary into an email or action list |
-| Claude | Free plan, limited usage; pricing page lists up to 5 Projects | Chat uploads: 500MB per file, 20 files per chat, PDFs up to 1,000 pages. Project files: 30MB each, no fixed count, but total content must fit the context window. Types include PDF, DOCX, CSV, TXT, HTML, ODT, RTF, EPUB, JSON | Long single documents, and reference files kept in a project across chats |
+| Claude | Free plan, limited usage; pricing page lists up to 5 Projects | Chat uploads: 500MB per file, 20 files per chat, PDFs up to 1,000 pages. Project files: 30MB each, no fixed count, but total content must fit the [context window](/blog/what-is-a-context-window-in-ai). Types include PDF, DOCX, CSV, TXT, HTML, ODT, RTF, EPUB, JSON | Long single documents, and reference files kept in a project across chats |
 
 Limits change often, so confirm on the official page before planning around a specific cap. For ChatGPT, we could not verify a fixed free-plan daily upload count from OpenAI's own Free Tier FAQ, so this guide does not quote one. For Claude, note that a large PDF that attaches to a chat (500MB limit) may be too big for a project (30MB limit), and Anthropic says PDFs over 100 pages are processed as text only, so charts in a very long PDF may not be read as images.
 

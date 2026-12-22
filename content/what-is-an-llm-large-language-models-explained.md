@@ -4,7 +4,7 @@ slug: "what-is-an-llm-large-language-models-explained"
 image: "/images/what-is-an-llm-large-language-models-explained.jpg"
 description: "What is an LLM? Tokens, training, context windows and hallucinations explained in plain English, with worked examples and practical tips for using AI well."
 category: "AI Tools"
-updated: "2026-12-21"
+updated: "2026-12-22"
 date: "2026-12-16"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -41,7 +41,7 @@ Training also has a cut-off. Built-in knowledge comes from data gathered up to a
 
 ## The Context Window: Working Memory
 
-The **context window** is the maximum text a model can consider at once, in tokens. Anthropic describes it as all the text a language model can reference when generating a response, including the response itself: hidden instructions, your conversation so far, attached documents, and the reply being written.
+The **[context window](/blog/what-is-a-context-window-in-ai)** is the maximum text a model can consider at once, in tokens. Anthropic describes it as all the text a language model can reference when generating a response, including the response itself: hidden instructions, your conversation so far, attached documents, and the reply being written.
 
 Think of a desk: everything needed for this answer must fit on it. Worked example with round numbers — a model with a 100,000-token window, and you paste in a 60,000-token report (roughly 45,000 words). About 40,000 tokens remain for conversation and replies. As you keep chatting, the pile grows until the app must summarise, drop older parts or refuse, which is why long chats seem to "forget" early details.
 

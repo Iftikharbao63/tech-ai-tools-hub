@@ -5,7 +5,7 @@ image: "/images/what-is-a-token-in-ai-explained.jpg"
 description: "Learn what a token in AI is, roughly how many tokens 1,000 words makes, why spaces and punctuation count, and how tokens affect context windows and API cost."
 category: "AI Tools"
 date: "2026-12-18"
-updated: "2026-12-21"
+updated: "2026-12-22"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 10
 excerpt: "AI models do not read words; they read tokens — chunks of text smaller than words. Here is how counting works and why it affects price and memory."
@@ -60,7 +60,7 @@ Word-level processing fails on names, typos and new slang outside its dictionary
 
 ## Context windows: working memory, measured in tokens
 
-A model's **context window** is the maximum tokens it can consider at once: your instructions, the conversation so far, supplied documents, and the reply being generated, all counted together. Anthropic describes it as the model's working memory, distinct from its training data. Grow a chat beyond the window and something gives — older messages are summarised or dropped, or you are asked to start afresh.
+A model's **[context window](/blog/what-is-a-context-window-in-ai)** is the maximum tokens it can consider at once: your instructions, the conversation so far, supplied documents, and the reply being generated, all counted together. Anthropic describes it as the model's working memory, distinct from its training data. Grow a chat beyond the window and something gives — older messages are summarised or dropped, or you are asked to start afresh.
 
 Suppose a 200,000-token window — a size Anthropic lists for some Claude models on paid plans, roughly 500 pages or more. That is around 150,000 English words by rule of thumb, but your budget is smaller: the reply needs room, and instructions and attachments consume tokens first. Sizes vary by model and change often; check your provider's current documentation.
 

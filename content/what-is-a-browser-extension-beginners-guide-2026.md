@@ -4,7 +4,7 @@ slug: "what-is-a-browser-extension-beginners-guide-2026"
 image: "/images/what-is-a-browser-extension-beginners-guide-2026.jpg"
 description: "A browser extension adds features to Chrome, Firefox or Edge — but can read pages you visit. Learn permissions, safety checks, and how to remove one."
 category: "Tech Guides"
-updated: "2026-12-21"
+updated: "2026-12-22"
 date: "2026-12-14"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 11
@@ -106,6 +106,8 @@ Run through this before installing, and again every few months for the extension
 - **Keep private windows private.** Leave Incognito/private-window access off unless you specifically need the extension there.
 - **Audit your toolbar regularly.** Open your browser's extensions page, and disable or remove anything you do not recognise or no longer use. Fewer extensions means less access to your browsing.
 - **Watch updates.** If an update suddenly asks for broader permissions, pause and ask why before approving.
+
+Ready to install a few? Our shortlist of the [best free browser extensions for privacy and work](/blog/best-free-browser-extensions-privacy-productivity) applies exactly these checks to five genuinely free picks.
 
 One related clean-up note: removing an extension does not clear the data websites have stored in your browser. If you are tidying up for privacy, our explainer on [browser cache and cookies](/blog/browser-cache-and-cookies-explained) covers what that stored data is and how to clear it.
 

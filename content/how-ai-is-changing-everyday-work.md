@@ -4,7 +4,7 @@ slug: "how-ai-is-changing-everyday-work"
 image: "/images/how-ai-is-changing-everyday-work.jpg"
 description: "How AI is changing everyday work: writing, meetings, design, data and admin — what it does well, what it still cannot do, and how to start this week."
 category: "Tech News"
-updated: "2026-12-21"
+updated: "2026-12-22"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -39,6 +39,8 @@ Meeting assistants can record a call, transcribe it, and produce a summary with 
 
 Instead of one person spending an hour writing up notes, everyone gets a summary within minutes. People who missed the meeting can catch up quickly, and decisions are easier to find later.
 
+
+For the tools themselves, our guide to [free AI tools for office work](/blog/free-ai-tools-for-office-work) covers the email, document and meeting helpers worth trying first, with honest free-plan limits.
 
 **Practical tip:** Review AI meeting summaries before sharing them. Names, numbers, and deadlines are the details most likely to be misheard.
 
