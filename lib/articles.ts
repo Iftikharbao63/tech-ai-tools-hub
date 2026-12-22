@@ -71,7 +71,9 @@ function escapeHtml(s: string): string {
 
 /** Only http(s), site-relative, or anchor URLs are rendered as links/images. */
 function isSafeHref(href: string): boolean {
-  return /^(https?:\/\/|\/(?!\/)|#)/.test(href) && !/[\s<>"]/.test(href);
+  // Backslashes are rejected too: browsers resolve "/\evil.example"
+  // as a protocol-relative URL to evil.example.
+  return /^(https?:\/\/|\/(?!\/)|#)/.test(href) && !/[\s<>"\\]/.test(href);
 }
 
 /** Strip link/image Markdown down to its visible text (for headings/TOC). */

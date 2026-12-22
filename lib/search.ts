@@ -216,7 +216,12 @@ export function loadSearchIndex(): Promise<SearchItem[]> {
           ? data.items
           : LAB_TOOLS,
       )
-      .catch(() => LAB_TOOLS);
+      .catch(() => {
+        // Do not cache a failure for the whole page load: the next
+        // search attempt should retry the fetch.
+        indexPromise = null;
+        return LAB_TOOLS;
+      });
   }
   return indexPromise;
 }
