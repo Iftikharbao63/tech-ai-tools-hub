@@ -344,12 +344,23 @@ export default function ColorContrastChecker() {
           </p>
         </div>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">{summary}</p>
+        {[3, 4.5, 7].some((t) => ratio < t && Number(ratio.toFixed(2)) >= t) ? (
+          <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-amber-200">
+            Note: the ratio above is rounded for display — the exact value is {ratio.toFixed(3)} : 1,
+            just below a pass mark, so the verdicts below use the exact figure.
+          </p>
+        ) : null}
         <p className="mt-3 font-mono text-[13px] text-slate-300">
           {fgHex} on {bgHex} · luminance {relativeLuminance(fg).toFixed(3)} vs {relativeLuminance(bg).toFixed(3)}
         </p>
       </div>
 
-      <div className="mt-6 overflow-x-auto rounded-2xl border border-[#e5e7eb]">
+      <div
+        className="mt-6 overflow-x-auto rounded-2xl border border-[#e5e7eb]"
+        tabIndex={0}
+        role="region"
+        aria-label="WCAG verdict table, scrollable"
+      >
         <table className="w-full min-w-[26rem] border-collapse bg-white text-left">
           <caption className="px-4 pt-4 text-left text-sm font-bold text-[#111827] sm:px-5">
             WCAG verdicts for {fgHex} on {bgHex}

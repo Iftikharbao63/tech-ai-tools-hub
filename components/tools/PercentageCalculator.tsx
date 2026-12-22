@@ -30,9 +30,10 @@ function parse(value: string): number | null {
 
 /** Format with at most 4 decimal places, trailing zeros trimmed. */
 function fmt(n: number): string {
-  if (!Number.isFinite(n)) return "—";
+  if (!Number.isFinite(n)) return "too large to display";
   const rounded = Math.round(n * 10000) / 10000;
-  return rounded.toLocaleString("en-US", { maximumFractionDigits: 4 });
+  // Normalise -0 (tiny decreases) so headlines never read "-0%".
+  return (rounded === 0 ? 0 : rounded).toLocaleString("en-US", { maximumFractionDigits: 4 });
 }
 
 const inputClass =
@@ -75,7 +76,7 @@ function PresetChips({
 }
 
 function ProportionBar({ part, whole, caption }: { part: number; whole: number; caption: string }) {
-  if (!(whole > 0) || part < 0) return null;
+  if (!(whole > 0) || part < 0 || !Number.isFinite(part) || !Number.isFinite(whole)) return null;
   const pct = Math.min(100, (part / whole) * 100);
   return (
     <div className="mt-4">
@@ -207,7 +208,8 @@ export default function PercentageCalculator() {
       p,
       part,
       final: m4Kind === "discount" ? amount - part : amount + part,
-      people: people !== null && people >= 1 ? Math.floor(people) : null,
+      // Whole people only: 2.9 must not silently split 2 ways.
+      people: people !== null && Number.isInteger(people) && people >= 1 ? people : null,
     };
   }, [m4Amount, m4Percent, m4People, m4Kind]);
 
@@ -493,7 +495,14 @@ export default function PercentageCalculator() {
                 onChange={(e) => setM4People(e.target.value)}
                 placeholder="e.g. 4"
                 className={`${inputClass} mt-2`}
+                aria-describedby="pct-m4-people-hint"
               />
+              {m4People.trim() !== "" &&
+              (parse(m4People) === null || !Number.isInteger(parse(m4People)) || (parse(m4People) ?? 0) < 1) ? (
+                <p id="pct-m4-people-hint" className="mt-1.5 text-[13px] font-medium text-amber-700">
+                  Enter a whole number of people (1 or more) to see the per-person split.
+                </p>
+              ) : null}
             </div>
           )}
           {r4 ? (

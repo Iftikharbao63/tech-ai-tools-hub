@@ -44,12 +44,14 @@ const SAMPLES: { id: string; label: string; text: string }[] = [
 const num = (n: number) => Math.round(n).toLocaleString("en-US");
 
 const money = (n: number) =>
-  n.toLocaleString("en-US", {
+  n > 0 && n < 0.0001
+    ? "<$0.0001"
+    : n.toLocaleString("en-US", {
     style: "currency",
     currency: "USD",
-    minimumFractionDigits: n < 0.01 && n > 0 ? 4 : 2,
-    maximumFractionDigits: n < 0.01 && n > 0 ? 4 : 2,
-  });
+        minimumFractionDigits: n < 0.01 && n > 0 ? 4 : 2,
+        maximumFractionDigits: n < 0.01 && n > 0 ? 4 : 2,
+      });
 
 export default function AiTokenCounter() {
   const [text, setText] = useState("");
@@ -57,19 +59,29 @@ export default function AiTokenCounter() {
   const [copyStatus, setCopyStatus] = useState("");
 
   const stats = useMemo(() => {
-    const chars = text.length;
+    // Count code points, not UTF-16 units, so emoji count once.
+    const chars = [...text].length;
     const trimmed = text.trim();
     const words = trimmed === "" ? 0 : trimmed.split(/\s+/).length;
+    // Estimate from whitespace-collapsed text: padding a paste with
+    // blank lines must not inflate the count. (Real tokenizers do
+    // charge for some whitespace, but nowhere near 1 token per
+    // 4 spaces of padding.)
+    const collapsed = trimmed.replace(/\s+/g, " ");
+    const collapsedChars = [...collapsed].length;
     // Heuristic: ~4 chars/token and ~0.75 words/token (words x 1.33).
     // Take the larger estimate; code/numbers push the true count up.
     // Whitespace-only input is empty, not a token count.
     const hasText = trimmed.length > 0;
-    const estimate = !hasText ? 0 : Math.max(1, Math.round(Math.max(words * 1.33, chars / 4)));
+    const englishEstimate = Math.max(words * 1.33, collapsedChars / 4);
     // The heuristic is calibrated for English. For mostly non-ASCII
-    // text (many tokenizers use roughly a token per CJK character),
-    // widen the top of the range instead of implying false precision.
-    const nonAscii = (text.match(/[^\x00-\x7F]/g) || []).length;
-    const mostlyNonAscii = chars > 0 && nonAscii / chars > 0.2;
+    // text many tokenizers use roughly a token per CJK character, so
+    // the non-ASCII character count itself is the better headline.
+    const nonAscii = [...collapsed].filter((c) => (c.codePointAt(0) ?? 0) > 127).length;
+    const mostlyNonAscii = collapsedChars > 0 && nonAscii / collapsedChars > 0.5;
+    const estimate = !hasText
+      ? 0
+      : Math.max(1, Math.round(mostlyNonAscii ? Math.max(englishEstimate, nonAscii) : englishEstimate));
     return {
       chars,
       words,
