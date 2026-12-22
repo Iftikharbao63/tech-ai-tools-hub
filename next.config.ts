@@ -59,7 +59,7 @@ const nextConfig: NextConfig = {
       {
         // Root public assets (logo, icons, OG image): rarely change,
         // safe to cache for a day with a week of stale-while-revalidate.
-        source: "/:file(logo\\.svg|logo-mark\\.svg|favicon\\.svg|favicon\\.ico|apple-touch-icon\\.png|icon-192\\.png|icon-512\\.png|og-image\\.png)",
+        source: "/:file(logo\\.svg|logo-mark\\.svg|favicon\\.svg|favicon\\.ico|apple-touch-icon\\.png|icon-192\\.png|icon-512\\.png|og-image\\.png|og-image\\.svg)",
         headers: [
           {
             key: "Cache-Control",
