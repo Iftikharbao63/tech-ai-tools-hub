@@ -548,20 +548,6 @@ function taskMatches(task: (typeof TASKS)[number], articles: Article[]): Article
 /** The single best "start here" guide for a task: a keyword in the title
  * beats one buried in the excerpt, editor-featured breaks toward the
  * front, and newest wins remaining ties (matches arrive newest-first). */
-/** Count of results the linked /blog?q= search will actually return,
- * using the blog page's exact word-based matching (every query term in
- * title/excerpt/description/category/tags/body). */
-function searchResultCount(query: string, articles: Article[]): number {
-  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-  if (terms.length === 0) return articles.length;
-  return articles.filter((a) => {
-    const haystack = [a.title, a.excerpt, a.description, a.category, a.tags.join(" "), a.content]
-      .join("\n")
-      .toLowerCase();
-    return terms.every((term) => haystack.includes(term));
-  }).length;
-}
-
 function taskStartHere(task: (typeof TASKS)[number], articles: Article[]): Article | undefined {
   let best: Article | undefined;
   let bestScore = -1;
@@ -597,7 +583,9 @@ function TaskTile({
   const matches = allMatches
     .filter((a) => !excludeSlugs?.has(a.slug))
     .slice(0, 2);
-  const searchCount = searchResultCount(task.query, articles);
+  // Honest count: guides actually about this job (title/excerpt match),
+  // not every article whose body merely mentions the search word.
+  const searchCount = allMatches.length;
   return (
     <section
       style={stagger(index)}
@@ -649,7 +637,7 @@ function TaskTile({
         aria-label={`See all guides for “${task.label}”`}
         className="group/all mt-6 inline-flex min-h-10 items-center gap-1.5 rounded text-sm font-bold text-blue-600 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
       >
-        See all {searchCount} {searchCount === 1 ? "guide" : "guides"}
+        Search all guides for this job
         <span aria-hidden="true" className="transition-transform duration-300 group-hover/all:translate-x-1 motion-reduce:group-hover/all:translate-x-0">
           →
         </span>
@@ -929,7 +917,7 @@ export default function HomePage() {
                 t,
                 articles.filter((a) => !evergreenSlugs.has(a.slug)),
               );
-              const count = searchResultCount(t.query, articles);
+              const count = taskMatches(t, articles).length;
               return (
                 <div
                   key={t.label}
@@ -991,10 +979,10 @@ export default function HomePage() {
             <div>
               <Kicker>Start here · Evergreen essentials</Kicker>
               <h2 className="font-display mt-3 text-3xl font-black tracking-tight text-[#111827] sm:text-4xl">
-                Five essentials to start with
+                {evergreenPins.length} essentials to start with
               </h2>
               <p className="mt-2.5 max-w-xl text-base leading-relaxed text-slate-600">
-                The foundational guides new readers ask for most — AI basics,
+                The foundational guides to start with — AI basics,
                 work, passwords, chatbots and privacy.
               </p>
             </div>
@@ -1097,7 +1085,7 @@ export default function HomePage() {
             index="04"
             eyebrow="Worth your time"
             title="The longer reads"
-            subhead="The deeper guides readers keep coming back to."
+            subhead="The longer, deeper guides, for when you have time to go properly into a topic."
           />
           <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {worthYourTime.map((a, i) => (
