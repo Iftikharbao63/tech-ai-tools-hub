@@ -112,7 +112,12 @@ export default async function ArticlePage({
         score: tagOverlap * 10 + (sameCategory ? 3 : 0) + recency,
       };
     })
-    .filter(({ a }) => a.slug !== article.slug)
+    .filter(({ a, index }) => {
+      if (a.slug === article.slug) return false;
+      // Exclude chronological prev/next so related does not repeat them.
+      const selfIdx = all.findIndex((x) => x.slug === article.slug);
+      return index !== selfIdx - 1 && index !== selfIdx + 1;
+    })
     .sort((x, y) => y.score - x.score || x.index - y.index);
   const relatedList = scoredRelated.slice(0, 3).map(({ a }) => a);
   if (
@@ -229,21 +234,21 @@ export default async function ArticlePage({
       >
         <Link
           href="/"
-          className="transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          className="inline-flex min-h-10 items-center transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         >
           Home
         </Link>
         <span aria-hidden="true" className="text-slate-500">›</span>
         <Link
           href="/blog"
-          className="transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          className="inline-flex min-h-10 items-center transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         >
           Blog
         </Link>
         <span aria-hidden="true" className="text-slate-500">›</span>
         <Link
           href={`/blog?category=${encodeURIComponent(article.category)}`}
-          className="transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          className="inline-flex min-h-10 items-center transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         >
           {article.category}
         </Link>
@@ -259,7 +264,7 @@ export default async function ArticlePage({
           <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
           <Link
             href={`/blog?category=${encodeURIComponent(article.category)}`}
-            className="transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            className="inline-flex min-h-10 items-center transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             {article.category}
           </Link>
@@ -334,7 +339,7 @@ export default async function ArticlePage({
         <figure style={{ animationDelay: "220ms" }} className="animate-fade-in mt-12">
           <Image
             src={imagePath}
-            alt={article.title}
+            alt=""
             width={1200}
             height={675}
             sizes="(max-width: 896px) 100vw, 896px"
@@ -382,6 +387,7 @@ export default async function ArticlePage({
         slug={article.slug}
         title={article.title}
         readingTime={article.readingTime}
+        context={`${article.category} ${article.tags.join(" ")} ${article.excerpt}`}
       />
 
       <ShareBar url={url} title={article.title} />
