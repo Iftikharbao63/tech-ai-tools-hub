@@ -467,6 +467,32 @@ export default async function BlogPage({
       : [];
 
   const suggestions = popularSearches(all);
+
+  // Topic-cluster discovery (unfiltered first page only): one editor
+  // start-here pick per category — featured first, then the deeper
+  // read — plus the most-used real tags, so readers can enter by
+  // subject instead of scrolling the newest-first list.
+  const showClusters = !hasFilters && currentPage === 1;
+  const clusters = CATEGORIES.map((c) => {
+    const inCategory = all.filter((a) => a.category === c);
+    const startHere = [...inCategory].sort(
+      (a, b) =>
+        Number(b.featured) - Number(a.featured) ||
+        b.readingTime - a.readingTime ||
+        (a.date < b.date ? 1 : -1),
+    )[0];
+    return { category: c, count: inCategory.length, startHere };
+  }).filter((c) => c.count > 0 && c.startHere);
+  const tagCounts = new Map<string, number>();
+  for (const a of all) {
+    for (const tag of new Set(a.tags.map((t) => t.trim()).filter(Boolean))) {
+      tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+    }
+  }
+  const popularTags = [...tagCounts.entries()]
+    .filter(([, count]) => count >= 3)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 10);
   const lengthLabel = LENGTH_OPTIONS.find((o) => o.value === length)?.label;
 
   return (
@@ -502,6 +528,20 @@ export default async function BlogPage({
           </Link>
           .
         </p>
+        <nav aria-label="Follow, saved articles and free tools" className="mt-5 flex flex-wrap items-center gap-2">
+          <a href="/feed.xml" className="inline-flex min-h-[44px] items-center rounded-full bg-[#111827] px-4 py-2 text-sm font-bold text-white transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+            Follow new guides by RSS
+          </a>
+          <Link href="/saved" className="inline-flex min-h-[44px] items-center rounded-full bg-white px-4 py-2 text-sm font-bold text-blue-700 ring-1 ring-slate-200 transition hover:ring-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+            Your saved articles
+          </Link>
+          <Link href="/free-ai-tools-limits-tracker" className="inline-flex min-h-[44px] items-center rounded-full bg-white px-4 py-2 text-sm font-bold text-blue-700 ring-1 ring-slate-200 transition hover:ring-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+            Free AI tools limits tracker
+          </Link>
+          <span className="text-sm text-slate-600">
+            No newsletter yet and no email collected — RSS is the honest way to follow along.
+          </span>
+        </nav>
       </header>
 
       <form
@@ -621,6 +661,51 @@ export default async function BlogPage({
         ))}
       </div>
 
+      {showClusters && (
+        <section aria-labelledby="clusters-heading" className="animate-fade-up mt-12">
+          <p className="flex items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
+            <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
+            Browse by topic
+          </p>
+          <h2 id="clusters-heading" className="font-display mt-2.5 text-3xl font-black tracking-tight text-[#111827]">
+            Start with a topic cluster
+          </h2>
+          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">
+            Not sure where to begin? Pick a subject, then its start-here
+            guide — or open the whole cluster and filter by reading time.
+          </p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {clusters.map(({ category: c, count, startHere }) => (
+              <li key={c} className="flex flex-col rounded-[1.5rem] bg-white p-5 shadow-sm ring-1 ring-slate-200/80 transition hover:ring-blue-300">
+                <p className="flex items-baseline justify-between gap-2">
+                  <Link href={blogHref({ ...filters, category: c })} className="inline-flex min-h-[44px] items-center font-display text-lg font-black tracking-tight text-[#111827] transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                    {c}
+                  </Link>
+                  <span className="font-mono text-[13px] font-bold text-slate-600">{count} guides</span>
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                  Start here ({startHere.readingTime} min read):
+                </p>
+                <Link href={`/blog/${startHere.slug}`} className="mt-1 inline-flex min-h-[44px] flex-1 items-start font-bold leading-snug text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                  {startHere.title} →
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {popularTags.length > 0 && (
+            <nav aria-label="Popular topics" className="mt-6 flex flex-wrap items-center gap-2">
+              <span className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">Popular topics:</span>
+              {popularTags.map(([tag, count]) => (
+                <Link key={tag} href={blogHref({ q: tag, category: "", sort: "newest", length: "" })} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[13px] font-bold text-slate-700 ring-1 ring-slate-200 transition hover:text-blue-700 hover:ring-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+                  {tag}
+                  <span className="rounded-full bg-slate-100 px-1.5 py-0.5 font-mono text-[13px] leading-none text-slate-600">{count}</span>
+                </Link>
+              ))}
+            </nav>
+          )}
+        </section>
+      )}
+
       <p
         style={{ animationDelay: "240ms" }} className="animate-fade-in mt-10 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80"
         role="status"
@@ -704,6 +789,17 @@ export default async function BlogPage({
               </li>
             ))}
           </ul>
+          <nav aria-label="Keep exploring" className="mt-6 flex flex-wrap items-center gap-2">
+            <span className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">Keep exploring:</span>
+            {CATEGORIES.filter((c) => c !== category).map((c) => (
+              <Link key={c} href={blogHref({ ...filters, category: c })} className="inline-flex min-h-[44px] items-center rounded-full bg-white px-4 py-2 text-[13px] font-bold text-slate-700 ring-1 ring-slate-200 transition hover:text-blue-700 hover:ring-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+                {c}
+              </Link>
+            ))}
+            <Link href="/tools" className="inline-flex min-h-[44px] items-center rounded-full bg-[#111827] px-4 py-2 text-[13px] font-bold text-white transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+              Try a free Lab tool →
+            </Link>
+          </nav>
         </section>
       )}
 
@@ -816,6 +912,17 @@ export default async function BlogPage({
           >
             Clear all filters
           </Link>
+          <p className="mt-5 flex flex-wrap items-center justify-center gap-x-5 text-sm">
+            <Link href="/tools" className="inline-flex min-h-[44px] items-center font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+              Browse free Lab tools
+            </Link>
+            <Link href="/free-ai-tools-limits-tracker" className="inline-flex min-h-[44px] items-center font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+              Free AI tools limits tracker
+            </Link>
+            <a href="/feed.xml" className="inline-flex min-h-[44px] items-center font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+              Follow by RSS
+            </a>
+          </p>
         </div>
       )}
       {/* Escape clears the search (server-rendered page, tiny enhancement) */}
