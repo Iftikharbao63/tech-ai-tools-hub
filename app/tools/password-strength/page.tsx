@@ -4,12 +4,12 @@ import { SITE_NAME, SITE_URL } from "@/lib/articles";
 import PasswordStrengthChecker from "@/components/tools/PasswordStrengthChecker";
 
 export const metadata: Metadata = {
-  title: "Password Strength Checker",
+  title: "Password Strength Checker — Private, In-Browser Test",
   description:
     "Check how strong a password is, estimate its entropy, and generate a random passphrase. Everything runs in your browser — nothing is sent, stored, or logged.",
   alternates: { canonical: `${SITE_URL}/tools/password-strength` },
   openGraph: {
-    title: `Password Strength Checker | ${SITE_NAME}`,
+    title: `Password Strength Checker — Private, In-Browser Test | ${SITE_NAME}`,
     description:
       "Check a password's strength with an honest checklist. It never leaves your browser — nothing is sent, stored, or logged.",
     url: `${SITE_URL}/tools/password-strength`,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Password Strength Checker | ${SITE_NAME}`,
+    title: `Password Strength Checker — Private, In-Browser Test | ${SITE_NAME}`,
     description: "Check a password's strength with an honest checklist. It never leaves your browser — nothing is sent, stored, or logged.",
     images: [
       {
@@ -46,6 +46,11 @@ const FAQ = [
     question: "What makes a password strong?",
     answer:
       "Length first, then variety, then unpredictability. A passphrase made of several randomly chosen words is easier to remember than a short password with a symbol swapped in. Avoid names, dates, and anything on a common-password list.",
+  },
+  {
+    question: "Can I reuse a strong password on several accounts?",
+    answer:
+      "No. Strength does not protect a reused password: if one site leaks it, attackers try it everywhere else. Use a different password for every important account, turn on two-factor authentication where it is offered, and let a password manager remember them for you.",
   },
   {
     question: "Why does my long password still score badly?",
@@ -91,7 +96,7 @@ export default function PasswordStrengthPage() {
       />
       <p className="flex flex-wrap items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
         <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
-        <Link href="/tools" className="rounded transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">The Lab</Link>
+        <Link href="/tools" className="inline-flex min-h-[44px] items-center rounded transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">The Lab</Link>
         <span aria-hidden="true" className="text-slate-500">/</span>
         <span className="text-slate-500">Experiment 02</span>
       </p>
@@ -129,13 +134,21 @@ export default function PasswordStrengthPage() {
           cryptographic random generator and also stores nothing.
         </p>
         <p>
-          No checker can prove a password is safe. A strong password is one layer; turn on two-factor
-          authentication wherever it is offered, use a different password for every important account, and consider
+          No checker can prove a password is safe. A strong password is one layer; turn on{" "}
+          <Link href="/blog/how-to-set-up-two-factor-authentication-2026">two-factor authentication</Link>{" "}
+          wherever it is offered, use a different password for every important account, and consider
           a password manager — our guide to the{" "}
           <Link href="/blog/best-free-password-managers-2026">best free password managers</Link> explains how
           they work.
         </p>
         <h2>Frequently asked questions</h2>
+        <p>
+          <strong>Can I reuse a strong password on several accounts?</strong> No.
+          Strength does not protect a reused password: if one site leaks it,
+          attackers try it everywhere else. Use a different password for every
+          important account, turn on two-factor authentication where it is
+          offered, and let a password manager remember them for you.
+        </p>
         <p>
           <strong>Is it safe to type my real password here?</strong> Yes — the check happens only in your
           browser, and this page makes no network requests with your input. Still, the safest habit is to test a
