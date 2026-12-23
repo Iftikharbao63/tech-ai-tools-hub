@@ -4,7 +4,7 @@ slug: "best-free-ai-writing-tools-students-2026"
 image: "/images/best-free-ai-writing-tools-students-2026.jpg"
 description: "The best free AI writing tools for students in 2026 — grammar, essays, research, citations, and summarising, with academic-integrity tips."
 category: "AI Tools"
-updated: "2026-12-18"
+updated: "2026-12-23"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -85,7 +85,7 @@ A free online editor that highlights hard-to-read sentences, passive voice, and 
 
 Notion combines notes, tasks, and documents in one place, and its AI helps you write, summarise, and organise inside it. Turn messy lecture notes into a structured summary or a revision checklist in seconds.
 
-**Best for:** Organising notes, planning assignments, and tracking deadlines.
+**Best for:** Organising notes, planning assignments, and tracking deadlines — start from these [Notion templates for students](/blog/notion-templates-for-students) rather than a blank workspace.
 
 **Tip:** Keep one page per module and summarise it each week — by exam season you will have a full revision guide.
 

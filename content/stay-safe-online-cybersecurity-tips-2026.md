@@ -4,7 +4,7 @@ slug: "stay-safe-online-cybersecurity-tips-2026"
 image: "/images/stay-safe-online-cybersecurity-tips-2026.jpg"
 description: "Protect yourself from scams, phishing, and hackers in 2026 with 10 practical cybersecurity tips — from strong passwords to safe Wi-Fi and smart privacy habits."
 category: "Tech Guides"
-updated: "2026-12-15"
+updated: "2026-12-23"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -49,7 +49,7 @@ Ransomware and device failures can lock you out of your photos, documents, and w
 
 ## 9. Use Security Software and Built-In Protections
 
-Good security software adds another layer of defence. Keep your device's built-in firewall and security features turned on. Install apps only from official app stores or trusted sources, and check reviews and permissions before installing. Be wary of free software from unknown websites, which sometimes hides malware. Use your browser's safe browsing features, and consider a trusted ad blocker. No single tool catches everything, but together these protections make a real difference.
+Good security software adds another layer of defence. Keep your device's built-in firewall and security features turned on. Install apps only from official app stores or trusted sources, and check reviews and permissions before installing. Be wary of free software from unknown websites, which sometimes hides malware. Use your browser's safe browsing features, and consider a trusted ad blocker. Review what your installed extensions can access, too — [checking extension permissions safely](/blog/check-browser-extension-permissions-safely) takes a few minutes. And if you use a VPN on public networks, know the [honest limits of free VPN plans](/blog/best-free-vpns-2026) before trusting one. No single tool catches everything, but together these protections make a real difference.
 
 ## 10. Make a Plan for When Something Goes Wrong
 

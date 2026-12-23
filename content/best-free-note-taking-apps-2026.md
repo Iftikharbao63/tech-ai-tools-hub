@@ -4,7 +4,7 @@ slug: "best-free-note-taking-apps-2026"
 image: "/images/best-free-note-taking-apps-2026.jpg"
 description: "Compare Obsidian, Joplin, Microsoft OneNote and Google Keep free tiers in 2026: sync limits, storage, platforms, offline use and who each app suits."
 category: "Software & Apps"
-updated: "2026-12-15"
+updated: "2026-12-23"
 date: "2026-12-13"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -15,7 +15,7 @@ featured: false
 
 The best free note-taking app in 2026 depends less on the editor and more on what "free" covers. Obsidian gives you a full local app and charges for its own sync. Joplin is free and open source, with sync through storage you choose. Microsoft OneNote is free to download and use, but cloud notebooks draw on a small free storage quota. Google Keep is free with a Google Account and built for quick capture rather than long documents.
 
-Choose for sync, storage and exit options first, then for layout. For a database-led alternative, see [using Notion AI for productivity](/blog/how-to-use-notion-ai-productivity-2026); our [free AI tools for productivity](/blog/best-free-ai-tools-productivity-2026) can sit alongside any app below. For editing the PDFs you save with those notes, see [the best free PDF editors](/blog/best-free-pdf-editors-2026).
+Choose for sync, storage and exit options first, then for layout. For a database-led alternative, see [using Notion AI for productivity](/blog/how-to-use-notion-ai-productivity-2026) — students can start from these [Notion student templates](/blog/notion-templates-for-students); our [free AI tools for productivity](/blog/best-free-ai-tools-productivity-2026) can sit alongside any app below. For editing the PDFs you save with those notes, see [the best free PDF editors](/blog/best-free-pdf-editors-2026).
 
 ## Quick Comparison
 

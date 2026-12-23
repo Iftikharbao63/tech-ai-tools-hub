@@ -4,7 +4,7 @@ slug: "what-is-a-browser-extension-beginners-guide-2026"
 image: "/images/what-is-a-browser-extension-beginners-guide-2026.jpg"
 description: "A browser extension adds features to Chrome, Firefox or Edge — but can read pages you visit. Learn permissions, safety checks, and how to remove one."
 category: "Tech Guides"
-updated: "2026-12-22"
+updated: "2026-12-23"
 date: "2026-12-14"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 11
@@ -86,7 +86,7 @@ Chrome and Edge both show permissions before you select **Add extension**; Googl
 
 ### 4. Limit site access after installing
 
-Prefer the narrowest setting that works. In Chrome, use **Manage extensions** > **Details** to set site access to **On select** or **On specific sites** instead of **On all sites**. Edge has similar **Site access** options, including **On click**. In Firefox, review permissions in the Add-ons Manager; optional permissions may be requested later, so treat those prompts with the same care. Leave private-window access (Chrome's **Allow in Incognito**) off unless you need it — an extension allowed there can see those pages, which partly undoes the point of the private window; our guide to [what Incognito mode really does](/blog/what-incognito-mode-really-does) explains what private browsing does and does not hide.
+Prefer the narrowest setting that works. In Chrome, use **Manage extensions** > **Details** to set site access to **On select** or **On specific sites** instead of **On all sites**. Edge has similar **Site access** options, including **On click**. In Firefox, review permissions in the Add-ons Manager; optional permissions may be requested later, so treat those prompts with the same care. Leave private-window access (Chrome's **Allow in Incognito**) off unless you need it — an extension allowed there can see those pages, which partly undoes the point of the private window; our guide to [what Incognito mode really does](/blog/what-incognito-mode-really-does) explains what private browsing does and does not hide. For the full audit, our step-by-step guide to [checking extension permissions safely](/blog/check-browser-extension-permissions-safely) walks through Chrome, Firefox and Edge.
 
 ### 5. Disable first, remove when you are sure
 

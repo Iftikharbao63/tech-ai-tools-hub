@@ -4,7 +4,7 @@ slug: "what-is-an-llm-large-language-models-explained"
 image: "/images/what-is-an-llm-large-language-models-explained.jpg"
 description: "What is an LLM? Tokens, training, context windows and hallucinations explained in plain English, with worked examples and practical tips for using AI well."
 category: "AI Tools"
-updated: "2026-12-22"
+updated: "2026-12-23"
 date: "2026-12-16"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -51,7 +51,7 @@ Window sizes vary between models and change often, so check the provider's curre
 
 A **hallucination** is plausible-sounding but false output: an invented quote, a made-up reference, a wrong date stated confidently. Anthropic's help centre is frank that Claude can occasionally produce incorrect or misleading responses, including authoritative-looking quotes not grounded in fact, and should not be relied on as a single source of truth.
 
-This follows from the design. The model is optimised to produce likely-sounding text, not to check each claim against reality. Where training data was thin, contradictory or outdated, the most likely continuation may simply be wrong. Fluency is not evidence of truth.
+This follows from the design. The model is optimised to produce likely-sounding text, not to check each claim against reality. Where training data was thin, contradictory or outdated, the most likely continuation may simply be wrong. Fluency is not evidence of truth. This failure mode is explained in depth in [why chatbots make things up](/blog/ai-hallucinations-explained).
 
 Practical defences:
 

@@ -4,7 +4,7 @@ slug: "how-to-use-notion-ai-productivity-2026"
 image: "/images/how-to-use-notion-ai-productivity-2026.jpg"
 description: "How to use Notion AI step by step: summarise notes, draft pages, search your workspace, autofill databases and turn meetings into actions."
 category: "How-To"
-updated: "2026-12-21"
+updated: "2026-12-23"
 date: "2026-12-13"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -25,7 +25,7 @@ Notion AI puts an assistant inside the workspace where your notes, projects and 
 | Maintain a tracker | Database Autofill | Summarise, extract or tag each row automatically |
 | Meeting actions | Meeting notes | Convert notes into owners and next steps |
 
-Pair it with our [free note-taking apps guide](/blog/best-free-note-taking-apps-2026) if you are still choosing a workspace, and the [AI token counter](/tools/ai-token-counter) if you paste long documents into prompts.
+Students should set the workspace up first with [free Notion templates for students](/blog/notion-templates-for-students). Pair it with our [free note-taking apps guide](/blog/best-free-note-taking-apps-2026) if you are still choosing a workspace, and the [AI token counter](/tools/ai-token-counter) if you paste long documents into prompts.
 
 ## First, Understand the Plan Limits
 

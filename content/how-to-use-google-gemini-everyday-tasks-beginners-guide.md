@@ -4,7 +4,7 @@ slug: "how-to-use-google-gemini-everyday-tasks-beginners-guide"
 image: "/images/how-to-use-google-gemini-everyday-tasks-beginners-guide.jpg"
 description: "A beginner's guide to Google Gemini — what it is, where to find it, and how to use it for emails, planning, learning, and everyday tasks."
 category: "How-To"
-updated: "2026-12-15"
+updated: "2026-12-23"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -23,7 +23,7 @@ Gemini is a conversational AI assistant built by Google. You type or speak a req
 
 **What makes Gemini different:** it connects to Google's own services. With your permission, it can look at your Gmail, Calendar, and Drive — for example, finding a flight confirmation in your inbox.
 
-It is not a search engine, and it is not always right — it can make confident mistakes, especially with facts and numbers. Treat its answers as a helpful first draft.
+It is not a search engine, and it is not always right — it can make [confident mistakes](/blog/ai-hallucinations-explained), especially with facts and numbers. Treat its answers as a helpful first draft.
 
 ## Where to Find Gemini
 

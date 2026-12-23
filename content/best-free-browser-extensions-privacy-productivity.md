@@ -5,7 +5,7 @@ image: "/images/best-free-browser-extensions-privacy-productivity.jpg"
 description: "Five genuinely free browser extensions for privacy and everyday work, what each one does, which browsers they support, and the permissions to check first."
 category: "Software & Apps"
 date: "2026-12-22"
-updated: "2026-12-22"
+updated: "2026-12-23"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 8
 excerpt: "The best extension set is a short one: a content blocker, a tracker blocker, a password manager, account separation and a writing helper — each checked before you install it."
@@ -47,7 +47,7 @@ Two cautions: Microsoft's move away from Manifest V2 in Edge was due to run thro
 4. **Match permission to job.** Does it need every site, your history, clipboard or downloads to do the one thing it promises? If that is not obvious, do not install it yet.
 5. **Skim recent reviews sceptically**, looking for patterns rather than star counts — see our guide to [spotting fake reviews online](/blog/how-to-spot-fake-reviews-online).
 6. **Narrow site access afterwards** where the browser allows. In Chrome: Extensions, Manage extensions, Details, then set site access to "On select" or "On specific sites" for extensions that need not run everywhere, as Google's help page describes.
-7. **Re-check every few months.** Extensions update automatically and can change hands; remove anything you no longer recognise or use.
+7. **Re-check every few months.** Extensions update automatically and can change hands; remove anything you no longer recognise or use. For extensions already installed, see [how to audit and narrow their permissions](/blog/check-browser-extension-permissions-safely).
 
 ## A Worked Example: A Lean Setup
 
