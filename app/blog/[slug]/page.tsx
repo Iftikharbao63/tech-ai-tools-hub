@@ -234,21 +234,21 @@ export default async function ArticlePage({
       >
         <Link
           href="/"
-          className="inline-flex min-h-10 items-center transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          className="inline-flex min-h-[44px] items-center transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         >
           Home
         </Link>
         <span aria-hidden="true" className="text-slate-500">›</span>
         <Link
           href="/blog"
-          className="inline-flex min-h-10 items-center transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          className="inline-flex min-h-[44px] items-center transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         >
           Blog
         </Link>
         <span aria-hidden="true" className="text-slate-500">›</span>
         <Link
           href={`/blog?category=${encodeURIComponent(article.category)}`}
-          className="inline-flex min-h-10 items-center transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          className="inline-flex min-h-[44px] items-center transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         >
           {article.category}
         </Link>
@@ -264,7 +264,7 @@ export default async function ArticlePage({
           <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
           <Link
             href={`/blog?category=${encodeURIComponent(article.category)}`}
-            className="inline-flex min-h-10 items-center transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            className="inline-flex min-h-[44px] items-center transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             {article.category}
           </Link>
@@ -333,6 +333,23 @@ export default async function ArticlePage({
             </p>
           </div>
         </div>
+        <p className="mt-4 text-sm leading-relaxed text-slate-600">
+          Researched against official sources and reviewed by a human editor
+          before publication.{" "}
+          <Link
+            href="/editorial-policy"
+            className="inline-flex min-h-[44px] items-center rounded font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          >
+            How we check our work
+          </Link>{" "}
+          · Spotted an error?{" "}
+          <Link
+            href="/contact"
+            className="inline-flex min-h-[44px] items-center rounded font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          >
+            Report a correction
+          </Link>
+        </p>
       </header>
 
       {imagePath && (
@@ -343,8 +360,9 @@ export default async function ArticlePage({
             width={1200}
             height={675}
             sizes="(max-width: 896px) 100vw, 896px"
-            quality={80}
+            quality={75}
             priority
+            fetchPriority="high"
             unoptimized={imagePath.endsWith(".svg")}
             className="aspect-[16/9] w-full rounded-[2rem] object-cover shadow-[0_28px_60px_-28px_rgba(17,24,39,0.5)] ring-1 ring-slate-900/10"
           />
