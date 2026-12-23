@@ -4,12 +4,12 @@ import { SITE_NAME, SITE_URL } from "@/lib/articles";
 import AiCostCalculator from "@/components/tools/AiCostCalculator";
 
 export const metadata: Metadata = {
-  title: "AI Subscription Cost Calculator",
+  title: "AI Subscription Cost Calculator — Monthly & Yearly Totals",
   description:
     "Work out what your AI subscriptions really cost: pick ChatGPT Plus, Claude Pro, Google AI Pro, Perplexity Pro or Midjourney and see monthly and yearly totals.",
   alternates: { canonical: `${SITE_URL}/tools/ai-cost-calculator` },
   openGraph: {
-    title: `AI Subscription Cost Calculator | ${SITE_NAME}`,
+    title: `AI Subscription Cost Calculator — Monthly & Yearly Totals | ${SITE_NAME}`,
     description:
       "Pick your AI subscriptions and see your monthly and yearly total, with the maths shown. Prices are the vendors' own published prices, checked 11 December 2026.",
     url: `${SITE_URL}/tools/ai-cost-calculator`,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `AI Subscription Cost Calculator | ${SITE_NAME}`,
+    title: `AI Subscription Cost Calculator — Monthly & Yearly Totals | ${SITE_NAME}`,
     description: "Pick your AI subscriptions and see your monthly and yearly total, with the maths shown. Prices are the vendors' own published prices, checked 11 December 2026.",
     images: [
       {
@@ -46,6 +46,11 @@ const FAQ = [
     question: "Why is the total higher than I expected?",
     answer:
       "That is the point of the tool. Five subscriptions at around $20 a month each is $100 a month — $1,200 a year. Many people pay for two or three tools that do the same job.",
+  },
+  {
+    question: "Are taxes and discounts included?",
+    answer:
+      "No. The calculator uses each vendor's published US list price before tax, so introductory offers, student discounts and local taxes can change what you actually pay. Always check the vendor's own pricing page before you subscribe.",
   },
   {
     question: "Do you include free plans?",
@@ -91,7 +96,7 @@ export default function AiCostCalculatorPage() {
       />
       <p className="flex flex-wrap items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
         <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
-        <Link href="/tools" className="rounded transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">The Lab</Link>
+        <Link href="/tools" className="inline-flex min-h-[44px] items-center rounded transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">The Lab</Link>
         <span aria-hidden="true" className="text-slate-500">/</span>
         <span className="text-slate-500">Experiment 01</span>
       </p>
@@ -132,7 +137,20 @@ export default function AiCostCalculatorPage() {
           always check the vendor&apos;s pricing page before you subscribe. This calculator does not send anything
           anywhere: the maths runs entirely in your browser.
         </p>
+        <p>
+          Paying per token instead of per month? Our{" "}
+          <Link href="/tools/ai-token-counter">AI Token Counter</Link> estimates
+          how many tokens a piece of text uses and what that input would cost
+          at a rate you set.
+        </p>
         <h2>Frequently asked questions</h2>
+        <p>
+          <strong>Are taxes and discounts included?</strong> No. The calculator
+          uses each vendor&apos;s published US list price before tax, so
+          introductory offers, student discounts and local taxes can change
+          what you actually pay. Always check the vendor&apos;s own pricing
+          page before you subscribe.
+        </p>
         <p>
           <strong>Does annual billing always save money?</strong> Not always. ChatGPT Plus has no annual option,
           so a year costs the same either way. Claude Pro, Google AI Pro, Perplexity Pro, and Midjourney Basic all
