@@ -81,9 +81,9 @@ A free online editor that highlights hard-to-read sentences, passive voice, and 
 
 **Tip:** Do not chase a perfect score — some ideas genuinely need long sentences.
 
-## 9. Notion AI
+## 9. Notion (AI on a limited trial)
 
-Notion combines notes, tasks, and documents in one place, and its AI helps you write, summarise, and organise inside it. Turn messy lecture notes into a structured summary or a revision checklist in seconds.
+Notion combines notes, tasks, and documents in one place, which makes it a strong free home for lecture notes and assignment planning. One honest caveat: Notion AI itself is only a limited trial on the free plan — full AI access needs a paid Business plan — so treat the AI as a taster, not a study tool you can rely on all semester.
 
 **Best for:** Organising notes, planning assignments, and tracking deadlines — start from these [Notion templates for students](/blog/notion-templates-for-students) rather than a blank workspace.
 
@@ -109,7 +109,7 @@ Scribbr offers free citation generators, a plagiarism checker with limited use, 
 | References and bibliography | Zotero | Saves sources and formats citations |
 | Work inside Google Docs | Google Gemini | Summarises without switching apps |
 | Readability | Hemingway Editor | Highlights hard-to-read sentences |
-| Notes and deadlines | Notion AI | Organises modules and revision checklists |
+| Notes and deadlines | Notion | Organises modules and revision checklists (AI is trial-only free) |
 | Citation formatting | Scribbr's free tools | Correctly formatted references in seconds |
 
 ## A Practical Workflow for One Essay
@@ -124,6 +124,14 @@ Knowing the tools is one thing; using them in order is another. Here is a simple
 
 One more note: free plans change. A tool that is free today may add limits tomorrow, so check the pricing page before you build a whole semester's workflow around a single free tier.
 
+### Prompts that help you learn (not just finish)
+
+The wording matters. These three patterns keep you doing the thinking:
+
+- **Argue both sides:** "Give me the strongest argument for and against [thesis], with one source I can check for each." You still choose your position.
+- **Feedback, not rewriting:** "Here is my paragraph. Point out where the argument is unclear, but do not rewrite it for me." You make the edits, so the words stay yours.
+- **Quiz me:** "Ask me five questions about [topic], one at a time, and tell me what I got wrong." Turning notes into questions is revision, not avoidance. For long readings, [summarising long documents with AI](/blog/how-to-summarize-long-documents-with-ai-2026) shows how to condense a paper without losing its argument.
+
 ## Using AI Honestly: Academic Integrity
 
 AI tools are powerful, and that is exactly why your school or university has rules about them. Before using any AI tool on assessed work, check your institution's policy — and your course handbook. Some allow AI for brainstorming and editing but not for drafting; others require you to declare any AI help.
@@ -135,6 +143,13 @@ AI tools are powerful, and that is exactly why your school or university has rul
 - Use AI to explain concepts, find sources, and plan your structure.
 - Write the actual essay yourself, in your own words.
 - Use grammar and editing tools to improve what you wrote, not to write it for you.
+
+**Mistakes that get students in trouble:**
+
+- **Paraphrasing to hide copying.** Running someone else's paragraph through QuillBot does not make it your work; the ideas still need a citation.
+- **Submitting invented references.** Chatbots can produce citations that look real but do not exist — [AI hallucinations](/blog/ai-hallucinations-explained) explains why, and why you must open every source yourself.
+- **Skipping the declaration.** If your institution asks you to declare AI help, an honest declaration protects you; hiding permitted help looks like misconduct.
+- **Letting the tool flatten your voice.** Accepting every Grammarly and Hemingway suggestion can make assessed writing sound generic. Keep sentences that sound like you.
 
 ## Tips for Getting the Most from Free Writing Tools
 
@@ -161,6 +176,12 @@ Not sure which assistant fits your coursework? Compare [ChatGPT, Claude and Gemi
   - [www.scribbr.com](https://www.scribbr.com)
 - Perplexity
   - [www.perplexity.ai](https://www.perplexity.ai)
+- Notion — pricing and AI trial limits
+  - [notion.com/pricing](https://www.notion.com/pricing)
+- Hemingway Editor
+  - [hemingwayapp.com](https://hemingwayapp.com)
+- Google Gemini
+  - [gemini.google.com](https://gemini.google.com)
 
 For the final polish pass, see our comparison of [free grammar checkers and their honest limits](/blog/free-grammar-checkers-compared-honest-limits).
 
@@ -178,6 +199,14 @@ No single tool does everything. Claude and ChatGPT are best for planning, Gramma
 
 Yes. Perplexity finds sources with citations you can verify, and Zotero organises references and builds bibliographies. But always check the sources yourself — AI tools sometimes invent references that do not exist, and a fake citation is worse than no citation.
 
+**Do I need to declare AI help in my coursework?**
+
+It depends on your institution and the assignment. Many universities now require a short declaration of any AI use, even permitted uses like brainstorming or grammar checks. Check your course handbook before you start, and if in doubt, ask your tutor — declaring honest help is far safer than hiding it.
+
+**Can paraphrasing tools get my work flagged?**
+
+Yes, if you use them to disguise copied text. Paraphrasing someone else's ideas without citing them is still plagiarism, whatever tool rewrote the sentences. Use paraphrasers to clarify your own drafts, and cite every source you borrowed an idea from.
+
 **Are these tools really free, or will I need to pay later?**
 
-All ten tools here have a real free plan with no credit card required. Paid plans add higher limits and advanced features, but for typical student work the free tiers are enough — if you hit a limit, try a second tool.
+Nine of the ten tools here have a real free plan with no credit card required; Notion's workspace is free, but its AI is a limited trial on free plans. Paid plans add higher limits and advanced features, but for typical student work the free tiers are enough — if you hit a limit, try a second tool.
