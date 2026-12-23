@@ -65,22 +65,23 @@ export default function EditorialPolicyPage() {
       <h1 className="font-display mt-5 text-balance text-4xl font-black leading-[1.05] tracking-tight text-[#111827] sm:text-5xl">Editorial Policy</h1>
       <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 ring-1 ring-slate-200/80 shadow-sm">
         <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
-        Last updated: 18 December 2026
+        Last updated: 23 December 2026
       </p>
       <nav aria-label="On this page" className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-4 shadow-sm sm:px-6">
         <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">On this page</p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-          <li><a href="#what-we-publish" className="text-sm font-medium text-[#2563EB] hover:underline">What we publish</a></li>
-          <li><a href="#how-articles-are-researched" className="text-sm font-medium text-[#2563EB] hover:underline">How articles are researched</a></li>
-          <li><a href="#ai-assistance-and-human-review" className="text-sm font-medium text-[#2563EB] hover:underline">AI assistance and human review</a></li>
-          <li><a href="#what-we-never-do" className="text-sm font-medium text-[#2563EB] hover:underline">What we never do</a></li>
-          <li><a href="#reviews-and-comparisons" className="text-sm font-medium text-[#2563EB] hover:underline">Reviews and comparisons</a></li>
-          <li><a href="#review-methodology" className="text-sm font-medium text-[#2563EB] hover:underline">Review methodology</a></li>
-          <li><a href="#affiliate-relationships" className="text-sm font-medium text-[#2563EB] hover:underline">Affiliate relationships</a></li>
-          <li><a href="#advertising" className="text-sm font-medium text-[#2563EB] hover:underline">Advertising</a></li>
-          <li><a href="#corrections-and-updates" className="text-sm font-medium text-[#2563EB] hover:underline">Corrections and updates</a></li>
-          <li><a href="#corrections-policy" className="text-sm font-medium text-[#2563EB] hover:underline">Corrections policy</a></li>
-          <li><a href="#independence" className="text-sm font-medium text-[#2563EB] hover:underline">Independence</a></li>
+          <li><a href="#what-we-publish" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">What we publish</a></li>
+          <li><a href="#how-articles-are-researched" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">How articles are researched</a></li>
+          <li><a href="#ai-assistance-and-human-review" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">AI assistance and human review</a></li>
+          <li><a href="#what-we-never-do" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">What we never do</a></li>
+          <li><a href="#reviews-and-comparisons" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Reviews and comparisons</a></li>
+          <li><a href="#review-methodology" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Review methodology</a></li>
+          <li><a href="#affiliate-relationships" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Affiliate relationships</a></li>
+          <li><a href="#advertising" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Advertising</a></li>
+          <li><a href="#corrections-and-updates" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Corrections and updates</a></li>
+          <li><a href="#corrections-policy" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Corrections policy</a></li>
+          <li><a href="#lab-tools" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">The Lab tools</a></li>
+          <li><a href="#independence" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Independence</a></li>
         </ul>
       </nav>
       <div className="article-body mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-6 shadow-sm sm:px-8 sm:py-8">
@@ -208,6 +209,16 @@ export default function EditorialPolicyPage() {
           We do not silently rewrite an article to change what it concluded.
           If a conclusion no longer holds because a tool has changed, we
           update the article and say what changed.
+        </p>
+        <h2 id="lab-tools" className="scroll-mt-24">The Lab tools</h2>
+        <p>
+          The same honesty rules apply to the free tools in{" "}
+          <Link href="/tools">The Lab</Link>. Each tool runs entirely in your
+          browser and sends nothing to us. Where a tool shows a number, it
+          shows how the number was worked out — the formula, the checklist,
+          or the vendor&apos;s own published price and the date it was
+          checked. Estimates are labelled as estimates, and no tool invents
+          a price, statistic or claim to look cleverer than it is.
         </p>
         <h2 id="independence" className="scroll-mt-24">Independence</h2>
         <p>
