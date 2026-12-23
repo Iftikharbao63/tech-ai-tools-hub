@@ -135,6 +135,13 @@ export default async function ArticlePage({
 
   // Previous / next in the newest-first list: previous = older, next = newer.
   const idx = all.findIndex((a) => a.slug === article.slug);
+  const isUpdated = article.updated > article.date;
+  const topRelated = relatedList[0];
+  const topicTags = [...new Map(article.tags.map((t) => [t.toLowerCase(), t])).values()].slice(0, 6);
+  const showLimitsTracker =
+    article.category === "AI Tools" ||
+    article.category === "Reviews" ||
+    article.tags.some((t) => /free|ai tools|chatgpt|claude|gemini/i.test(t));
   const previous = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : undefined;
   const next = idx > 0 ? all[idx - 1] : undefined;
 
@@ -350,6 +357,30 @@ export default async function ArticlePage({
             Report a correction
           </Link>
         </p>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          {isUpdated
+            ? `First published ${formatDate(article.date)} and updated ${formatDate(article.updated)} — the updated date above is the last recorded revision, not a repost.`
+            : `First published ${formatDate(article.date)}; no later update is recorded for this guide yet.`}{" "}
+          By {article.author}, our editorial team — not a named individual
+          expert.{" "}
+          <Link href="/author" className="inline-flex min-h-[44px] items-center rounded font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+            Who writes these guides
+          </Link>
+        </p>
+        <nav aria-label="Save, share and follow" className="mt-4 flex flex-wrap items-center gap-2 print:hidden">
+          <a href="#share-this-article" className="inline-flex min-h-[44px] items-center rounded-full bg-[#111827] px-4 py-2 text-sm font-bold text-white transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+            Share this guide ↓
+          </a>
+          <Link href="/saved" className="inline-flex min-h-[44px] items-center rounded-full bg-white px-4 py-2 text-sm font-bold text-blue-700 ring-1 ring-slate-200 transition hover:ring-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+            Your saved articles
+          </Link>
+          <a href="/feed.xml" className="inline-flex min-h-[44px] items-center rounded-full bg-white px-4 py-2 text-sm font-bold text-blue-700 ring-1 ring-slate-200 transition hover:ring-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+            Follow new guides by RSS
+          </a>
+          <span className="text-sm text-slate-600">
+            Short on time? Use <strong className="text-[#111827]">Save for later</strong> in the reading toolbar above the article — saved guides stay in this browser only.
+          </span>
+        </nav>
       </header>
 
       {imagePath && (
@@ -408,15 +439,91 @@ export default async function ArticlePage({
         context={`${article.category} ${article.tags.join(" ")} ${article.excerpt}`}
       />
 
-      <ShareBar url={url} title={article.title} />
+      <div id="share-this-article" className="scroll-mt-24">
+        <ShareBar url={url} title={article.title} />
+      </div>
+
+      <section aria-labelledby="next-step-heading" className="mt-12 print:hidden">
+        <p className="flex items-center gap-3 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
+          Your next step
+          <span aria-hidden="true" className="h-px flex-1 bg-slate-200" />
+        </p>
+        <h2 id="next-step-heading" className="font-display mt-2.5 text-3xl font-black tracking-tight text-[#111827]">
+          Where to go from here
+        </h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          <div className="flex flex-col rounded-[1.5rem] bg-white p-5 shadow-sm ring-1 ring-slate-200/80">
+            <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-blue-700">1 · Read deeper</p>
+            {topRelated ? (
+              <>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                  The closest match to this guide in {topRelated.category} ({topRelated.readingTime} min read):
+                </p>
+                <Link href={`/blog/${topRelated.slug}`} className="mt-3 inline-flex min-h-[44px] items-center font-bold leading-snug text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                  {topRelated.title} →
+                </Link>
+              </>
+            ) : (
+              <Link href={`/blog?category=${encodeURIComponent(article.category)}`} className="mt-3 inline-flex min-h-[44px] items-center font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                More {article.category} guides →
+              </Link>
+            )}
+          </div>
+          <div className="flex flex-col rounded-[1.5rem] bg-white p-5 shadow-sm ring-1 ring-slate-200/80">
+            <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-blue-700">2 · Try it yourself</p>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+              {showLimitsTracker
+                ? "Before paying for a plan, check what the free tier includes and where its limits bite."
+                : "Put the idea into practice with a free, browser-only experiment — no sign-up, nothing uploaded."}
+            </p>
+            <Link href={showLimitsTracker ? "/free-ai-tools-limits-tracker" : "/tools"} className="mt-3 inline-flex min-h-[44px] items-center font-bold leading-snug text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+              {showLimitsTracker ? "Free AI tools limits tracker →" : "Open The Lab →"}
+            </Link>
+            {showLimitsTracker && (
+              <Link href="/tools" className="inline-flex min-h-[44px] items-center text-sm font-bold text-slate-700 underline decoration-slate-300 decoration-2 underline-offset-4 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                Or browse all Lab tools
+              </Link>
+            )}
+          </div>
+          <div className="flex flex-col rounded-[1.5rem] bg-white p-5 shadow-sm ring-1 ring-slate-200/80">
+            <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-blue-700">3 · Keep this guide</p>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+              Save it for later from the reading toolbar, share it above, or follow new guides by RSS — no account and no email address needed.
+            </p>
+            <div className="mt-2 flex flex-wrap gap-x-4">
+              <Link href="/saved" className="inline-flex min-h-[44px] items-center font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                Saved articles
+              </Link>
+              <a href="/feed.xml" className="inline-flex min-h-[44px] items-center font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+                RSS feed
+              </a>
+            </div>
+          </div>
+        </div>
+        {topicTags.length > 0 && (
+          <nav aria-label="Explore this topic" className="mt-6 flex flex-wrap items-center gap-2">
+            <span className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">Explore this topic:</span>
+            <Link href={`/blog?category=${encodeURIComponent(article.category)}`} className="inline-flex min-h-[44px] items-center rounded-full bg-[#111827] px-4 py-2 text-[13px] font-bold text-white transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+              {article.category}
+            </Link>
+            {topicTags.map((tag) => (
+              <Link key={tag} href={`/blog?q=${encodeURIComponent(tag)}`} className="inline-flex min-h-[44px] items-center rounded-full bg-white px-4 py-2 text-[13px] font-bold text-slate-700 ring-1 ring-slate-200 transition hover:text-blue-700 hover:ring-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+                {tag}
+              </Link>
+            ))}
+          </nav>
+        )}
+      </section>
 
       <section className="relative mt-14 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#111827] via-[#13233f] to-[#2a1e4f] p-6 shadow-[0_24px_50px_-24px_rgba(17,24,39,0.55)] ring-1 ring-white/10 sm:p-9 print:hidden">
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-blue-500 via-violet-400 to-transparent" />
         <h2 className="font-display relative text-2xl font-black tracking-tight text-white">
-          Enjoyed this guide?
+          Get the next guide by RSS
         </h2>
         <p className="relative mt-2.5 max-w-xl text-sm leading-relaxed text-slate-300">
-          A weekly roundup of practical AI and tech guides is on its way — until it launches, follow new guides by RSS instead.
+          Our newsletter has not launched yet, so we are not asking for your
+          email address. RSS is the working way to follow new guides today —
+          free, no account, and you can stop any time in your reader.
         </p>
         <div className="relative mt-6">
           <NewsletterForm />
@@ -479,12 +586,22 @@ export default async function ArticlePage({
               <h2 className="font-display mt-2.5 text-3xl font-black tracking-tight text-[#111827]">
                 Related articles
               </h2>
+              <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-slate-600">
+                Chosen for shared topics with this guide first, then category
+                and recency — including an older evergreen guide where one fits.
+              </p>
             </div>
             <Link
               href="/blog"
               className="inline-flex min-h-[44px] items-center rounded-full bg-white px-5 py-2.5 text-sm font-bold text-blue-700 shadow-sm ring-1 ring-slate-200/80 transition duration-200 hover:-translate-y-px active:scale-95 motion-reduce:transform-none hover:shadow hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               View all articles →
+            </Link>
+            <Link
+              href={`/blog?category=${encodeURIComponent(article.category)}`}
+              className="inline-flex min-h-[44px] items-center rounded-full bg-white px-5 py-2.5 text-sm font-bold text-blue-700 shadow-sm ring-1 ring-slate-200/80 transition hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            >
+              More {article.category} →
             </Link>
           </div>
           <div className="mt-8 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
