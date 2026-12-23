@@ -65,18 +65,19 @@ export default function AboutPage() {
       <h1 className="font-display mt-5 text-balance text-4xl font-black leading-[1.05] tracking-tight text-[#111827] sm:text-5xl">About Tech &amp; AI Tools Hub</h1>
       <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 ring-1 ring-slate-200/80 shadow-sm">
         <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
-        Last updated: 18 December 2026
+        Last updated: 23 December 2026
       </p>
       <nav aria-label="On this page" className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-4 shadow-sm sm:px-6">
         <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">On this page</p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-          <li><a href="#what-we-write-about" className="text-sm font-medium text-[#2563EB] hover:underline">What we write about</a></li>
-          <li><a href="#how-we-work" className="text-sm font-medium text-[#2563EB] hover:underline">How we work</a></li>
-          <li><a href="#editorial-standards" className="text-sm font-medium text-[#2563EB] hover:underline">Editorial standards</a></li>
-          <li><a href="#what-we-do-not-do" className="text-sm font-medium text-[#2563EB] hover:underline">What we do not do</a></li>
-          <li><a href="#the-lab" className="text-sm font-medium text-[#2563EB] hover:underline">The Lab: free tools</a></li>
-          <li><a href="#start-here" className="text-sm font-medium text-[#2563EB] hover:underline">Start here: reader essentials</a></li>
-          <li><a href="#contact-us" className="text-sm font-medium text-[#2563EB] hover:underline">Contact us</a></li>
+          <li><a href="#what-we-write-about" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">What we write about</a></li>
+          <li><a href="#how-we-work" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">How we work</a></li>
+          <li><a href="#editorial-standards" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Editorial standards</a></li>
+          <li><a href="#what-we-do-not-do" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">What we do not do</a></li>
+          <li><a href="#the-lab" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">The Lab: free tools</a></li>
+          <li><a href="#check-our-work" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">How to check our work</a></li>
+          <li><a href="#start-here" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Start here: reader essentials</a></li>
+          <li><a href="#contact-us" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Contact us</a></li>
         </ul>
       </nav>
       <div className="article-body mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-6 shadow-sm sm:px-8 sm:py-8">
@@ -141,8 +142,21 @@ export default function AboutPage() {
           They run entirely in your browser: nothing you type or upload is
           sent to us or stored.
         </p>
+        <h2 id="check-our-work" className="scroll-mt-24">How to check our work</h2>
+        <p>
+          You do not have to take our word for anything on this site. Every
+          article ends with a Sources &amp; Further Reading section linking to
+          the official documentation, pricing or help pages behind its
+          claims; prices and free-plan limits are stated as the provider
+          publishes them, and where a feature may have changed we say so
+          rather than guessing. If you find an error, report it through the{" "}
+          <Link href="/contact">contact page</Link> and we will check it
+          against the official source and correct confirmed mistakes — the
+          full process is in our{" "}
+          <Link href="/editorial-policy#corrections-policy">corrections policy</Link>.
+        </p>
         <h2 id="start-here" className="scroll-mt-24">Start here: reader essentials</h2>
-        <p>New to the site? These guides are the ones readers return to most:</p>
+        <p>New to the site? These are the foundational guides we recommend first:</p>
         <ul>
           <li><Link href="/blog/what-is-artificial-intelligence-beginners-guide">What Is Artificial Intelligence? A Beginner&apos;s Guide</Link></li>
           <li><Link href="/blog/best-free-password-managers-2026">Best Free Password Managers</Link></li>
