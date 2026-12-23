@@ -24,6 +24,7 @@ export const LAB_TOOLS: SearchItem[] = [
   { kind: "tool", title: "JSON Formatter & Validator", href: "/tools/json-formatter", group: "The Lab", excerpt: "Is this JSON valid, and can I read it?", tags: ["json", "format", "validate", "minify", "developer"] },
   { kind: "tool", title: "Color Contrast Checker", href: "/tools/color-contrast-checker", group: "The Lab", excerpt: "Can everyone actually read this text?", tags: ["color", "colour", "contrast", "wcag", "accessibility", "hex"] },
   { kind: "tool", title: "Percentage Calculator", href: "/tools/percentage-calculator", group: "The Lab", excerpt: "Percentages without the headache.", tags: ["percentage", "percent", "discount", "tip", "calculator", "maths"] },
+  { kind: "tool", title: "Free AI Tools Limits Tracker", href: "/free-ai-tools-limits-tracker", group: "The Lab", excerpt: "Verified free-plan limits for popular AI tools, checked against official pages.", tags: ["free", "limits", "chatgpt", "claude", "gemini", "notion", "pricing", "tracker"] },
   { kind: "tool", title: "AI Token Counter", href: "/tools/ai-token-counter", group: "The Lab", excerpt: "How many tokens is this prompt?", tags: ["token", "ai", "prompt", "api", "cost", "context"] },
 ];
 
