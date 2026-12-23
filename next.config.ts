@@ -12,7 +12,13 @@ const nextConfig: NextConfig = {
     // /images/*.jpg only, so no remotePatterns needed. Optimised
     // variants are immutable per source file — cache them for a day.
     formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 86400,
+    // Every source image is 1600x900, so cap candidates at 1600w: the
+    // default 1920/2048/3840 entries only bloat every srcset/preload
+    // and can trigger upscaled downloads on very wide screens.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600],
+    // Optimised variants are immutable per (source, width, quality) and
+    // featured images use per-article filenames, so cache for a week.
+    minimumCacheTTL: 604800,
   },
   experimental: {
     // Client router cache: reuse a dynamic page (the /blog search/filter
@@ -45,6 +51,7 @@ const nextConfig: NextConfig = {
             value: "same-origin-allow-popups",
           },
           { key: "X-DNS-Prefetch-Control", value: "on" },
+          { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
         ],
       },
       {
@@ -52,18 +59,18 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=604800",
+            value: "public, max-age=604800, stale-while-revalidate=2592000",
           },
         ],
       },
       {
         // Root public assets (logo, icons, OG image): rarely change,
-        // safe to cache for a day with a week of stale-while-revalidate.
+        // safe to cache for a week with a month of stale-while-revalidate.
         source: "/:file(logo\\.svg|logo-mark\\.svg|favicon\\.svg|favicon\\.ico|apple-touch-icon\\.png|icon-192\\.png|icon-512\\.png|og-image\\.png|og-image\\.svg)",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=604800",
+            value: "public, max-age=604800, stale-while-revalidate=2592000",
           },
         ],
       },
