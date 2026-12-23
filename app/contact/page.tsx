@@ -70,7 +70,7 @@ export default function ContactPage() {
         email account. This site has no mail server of its own, so nothing
         is sent or stored until you send the email yourself. You can also
         email us directly at{" "}
-        <a href="mailto:iftikharbao63@gmail.com" className="font-semibold text-[#2563EB] hover:underline">iftikharbao63@gmail.com</a>.
+        <a href="mailto:iftikharbao63@gmail.com" className="inline-flex min-h-10 items-center font-semibold text-[#2563EB] hover:underline">iftikharbao63@gmail.com</a>.
         We read every message.
       </p>
       <div className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-5 shadow-sm sm:px-6">
@@ -80,7 +80,7 @@ export default function ContactPage() {
           the correct information can be checked (ideally the tool&apos;s
           official documentation). We verify every report against official
           sources and correct confirmed errors — see our{" "}
-          <Link href="/editorial-policy#corrections-policy" className="font-semibold text-[#2563EB] hover:underline">corrections policy</Link>.
+          <Link href="/editorial-policy#corrections-policy" className="inline-flex min-h-10 items-center font-semibold text-[#2563EB] hover:underline">corrections policy</Link>.
         </p>
       </div>
       <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm sm:p-8">
@@ -94,9 +94,9 @@ export default function ContactPage() {
       <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-[#F1F5F9] px-5 py-5 sm:px-6">
         <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">More from Tech &amp; AI Tools Hub</p>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-          <Link href="/about" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the site</Link>
-          <Link href="/editorial-policy" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Editorial Policy</Link>
-          <Link href="/privacy-policy" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Privacy Policy</Link>
+          <Link href="/about" className="inline-flex min-h-10 items-center text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the site</Link>
+          <Link href="/editorial-policy" className="inline-flex min-h-10 items-center text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Editorial Policy</Link>
+          <Link href="/privacy-policy" className="inline-flex min-h-10 items-center text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Privacy Policy</Link>
         </div>
       </div>
     </div>
