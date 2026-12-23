@@ -38,7 +38,11 @@ function estimateSyllables(rawWord: string): number {
   const word = rawWord.toLowerCase().replace(/[^a-z]/g, "");
   if (!word) return 0;
   if (word.length <= 3) return 1;
-  const withoutSilentE = word.replace(/(?:[^laeiouy]e|ed|es)$/, "");
+  // Pronounced -ed/-es after t/d or sibilants keep their syllable
+  // (wanted, watches, horses); other -ed/-es endings are silent.
+  const withoutSilentE = /(?:[td]ed|[sxz]es|[cg]hes|shes)$/.test(word)
+    ? word
+    : word.replace(/(?:[^laeiouy]e|ed|es)$/, "");
   const groups = withoutSilentE.match(/[aeiouy]+/g);
   return Math.max(1, groups ? groups.length : 1);
 }
@@ -58,23 +62,73 @@ function formatMinutes(totalMinutes: number): string {
   if (totalSeconds < 60) {
     return `${totalSeconds} ${totalSeconds === 1 ? "second" : "seconds"}`;
   }
-  const whole = Math.floor(totalSeconds / 60);
+  const hours = Math.floor(totalSeconds / 3600);
+  const whole = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
+  if (hours > 0) return whole > 0 ? `${hours} hr ${whole} min` : `${hours} hr`;
   if (seconds === 0) return `${whole} ${whole === 1 ? "minute" : "minutes"}`;
   return `${whole} min ${seconds} sec`;
 }
+
+/** Sentence count that does not split on decimals ("3.50"),
+ *  abbreviations ("Dr.", "e.g.") or initials, and recognises
+ *  non-Latin sentence punctuation. Shared logic with the sibling
+ *  counter tool so both report the same number for the same text. */
+function countSentences(text: string): number {
+  const trimmed = text.trim();
+  if (!trimmed) return 0;
+  const protectedText = trimmed
+    .replace(/(\d)\.(\d)/g, "$1\u0001$2")
+    .replace(/\b(?:Dr|Mr|Mrs|Ms|Prof|Sr|Jr|St|vs|etc|approx|fig|no)\./gi, (m) =>
+      m.replace(".", "\u0001"),
+    )
+    .replace(/\b(?:e\.g|i\.e|U\.S|U\.K|a\.m|p\.m)\./gi, (m) =>
+      m.replace(/\./g, "\u0001"),
+    )
+    .replace(/\b[A-Z]\./g, (m) => m.replace(".", "\u0001"));
+  const parts = protectedText
+    .split(/[.!?…。؟۔]+/)
+    .filter((part) => /[\p{L}\p{N}]/u.test(part));
+  return Math.max(1, parts.length);
+}
+
+/** Character count in user-perceived characters (graphemes), so an
+ *  emoji counts as one — matching how social/meta limits feel. */
+function graphemeCount(text: string): number {
+  const Segmenter = (
+    Intl as unknown as {
+      Segmenter?: new (
+        locale: string,
+        opts: { granularity: string },
+      ) => { segment: (s: string) => Iterable<unknown> };
+    }
+  ).Segmenter;
+  if (Segmenter) {
+    return [...new Segmenter("en", { granularity: "grapheme" }).segment(text)]
+      .length;
+  }
+  return [...text].length;
+}
+
 
 export default function ReadingTimeCalculator() {
   const [text, setText] = useState("");
 
   const stats = useMemo(() => {
     const trimmed = text.trim();
-    const wordTokens = trimmed ? trimmed.split(/\s+/).filter(Boolean) : [];
+    const wordTokens = trimmed
+      ? trimmed.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w))
+      : [];
     const words = wordTokens.length;
-    const characters = text.length;
-    const charactersNoSpaces = text.replace(/\s/g, "").length;
-    const detectedSentences = trimmed ? (trimmed.match(/[.!?]+["')\]]?\s+/g) || []).length + (/[.!?]["')\]]?$/.test(trimmed) ? 1 : 0) : 0;
-    const sentences = words > 0 ? Math.max(1, detectedSentences) : 0;
+    const characters = graphemeCount(text);
+    const charactersNoSpaces = graphemeCount(text.replace(/\s/g, ""));
+    const sentences = words > 0 ? countSentences(trimmed) : 0;
+    // Flesch is calibrated for English; for mostly non-Latin text the
+    // syllable estimate collapses and the score would be meaningless.
+    const letters = trimmed.match(/\p{L}/gu) ?? [];
+    const latinLetters = trimmed.match(/[a-zA-Z]/g) ?? [];
+    const fleschApplicable =
+      letters.length > 0 && latinLetters.length / letters.length > 0.5;
     const paragraphs = trimmed ? trimmed.split(/\n\s*\n/).filter((p) => p.trim().length > 0).length : 0;
 
     const syllables = wordTokens.reduce((sum, word) => sum + estimateSyllables(word), 0);
@@ -85,7 +139,10 @@ export default function ReadingTimeCalculator() {
 
     const frequencies = new Map<string, number>();
     for (const token of wordTokens) {
-      const normalized = token.toLowerCase().replace(/^[^a-z']+|[^a-z']+$/g, "").replace(/'s$/, "");
+      const normalized = token
+        .toLowerCase()
+        .replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu, "")
+        .replace(/'s$/, "");
       if (normalized.length < 3 || STOP_WORDS.has(normalized)) continue;
       frequencies.set(normalized, (frequencies.get(normalized) ?? 0) + 1);
     }
@@ -105,6 +162,7 @@ export default function ReadingTimeCalculator() {
       wordsPerSentence,
       syllablesPerWord,
       flesch,
+      fleschApplicable,
       fleschLabel: readabilityLabel(flesch),
       repeatedWords,
       at130: words / 130,
@@ -191,9 +249,22 @@ export default function ReadingTimeCalculator() {
           <section aria-labelledby="readability-heading" className="rounded-2xl border border-violet-200 bg-violet-50/60 p-5">
             <p className="text-[13px] font-bold uppercase tracking-widest text-violet-700">Readability estimate</p>
             <h2 id="readability-heading" className="mt-1 text-3xl font-black tracking-tight text-[#111827]">
-              {Math.round(stats.flesch)} / 100
-              <span className="ml-2 align-middle text-sm font-bold text-slate-500">{stats.fleschLabel}</span>
+              {stats.fleschApplicable ? (
+                <>
+                  {Math.round(stats.flesch)} / 100
+                  <span className="ml-2 align-middle text-sm font-bold text-slate-500">{stats.fleschLabel}</span>
+                </>
+              ) : (
+                "Not applicable"
+              )}
             </h2>
+            {!stats.fleschApplicable && (
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                The Flesch score is calibrated for English prose, so it is
+                not shown for this text. The reading-time figures above
+                still apply.
+              </p>
+            )}
             <div
               className="mt-3 h-3 overflow-hidden rounded-full bg-white"
               role="progressbar"

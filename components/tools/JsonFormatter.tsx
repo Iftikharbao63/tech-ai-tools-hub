@@ -13,23 +13,52 @@ import { useMemo, useState, type ReactNode } from "react";
 
 const SAMPLE = `{"name":"Tech & AI Tools Hub","type":"blog","topics":["AI tools","tech guides","how-to"],"free":true,"tools":3,"rating":4.8,"newsletter":null}`;
 
-const HIGHLIGHT_LIMIT = 200_000; // bytes — above this, show plain text
+const HIGHLIGHT_LIMIT = 50_000; // characters — above this, show plain text (highlighting creates a node per token)
 
 type ParseResult =
   | { ok: true; value: unknown }
   | { ok: false; message: string; line: number | null; column: number | null };
 
 function parseJson(input: string): ParseResult {
+  const clean = input.replace(/^\uFEFF/, "");
+  // Depth guard: JSON.parse throws RangeError on very deep nesting and
+  // pretty-printing expands it quadratically. Report it honestly.
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  for (const ch of clean) {
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (ch === "\\") escaped = true;
+      else if (ch === '"') inString = false;
+    } else if (ch === '"') inString = true;
+    else if (ch === "{" || ch === "[") {
+      depth += 1;
+      if (depth > 500) {
+        return {
+          ok: false,
+          message:
+            "This JSON is nested more than 500 levels deep, which is too deep to format safely in the browser.",
+          line: null,
+          column: null,
+        };
+      }
+    } else if (ch === "}" || ch === "]") depth = Math.max(0, depth - 1);
+  }
   try {
-    return { ok: true, value: JSON.parse(input) };
+    return { ok: true, value: JSON.parse(clean) };
   } catch (err) {
     const message = err instanceof Error ? err.message : "Invalid JSON";
-    const match = /position (\d+)/i.exec(message);
     let line: number | null = null;
     let column: number | null = null;
-    if (match) {
-      const pos = Math.min(Number(match[1]), input.length);
-      const before = input.slice(0, pos);
+    const posMatch = /position (\d+)/i.exec(message);
+    const lineColMatch = /line (\d+) column (\d+)/i.exec(message);
+    if (lineColMatch) {
+      line = Number(lineColMatch[1]);
+      column = Number(lineColMatch[2]);
+    } else if (posMatch) {
+      const pos = Math.min(Number(posMatch[1]), clean.length);
+      const before = clean.slice(0, pos);
       line = before.split("\n").length;
       column = pos - before.lastIndexOf("\n");
     }
@@ -37,10 +66,65 @@ function parseJson(input: string): ParseResult {
   }
 }
 
+/** Warnings for values JSON.parse silently alters: duplicate keys
+ *  (last one wins), integers beyond the safe range, and numbers that
+ *  overflow to Infinity (which stringify back as null). */
+function fidelityWarnings(input: string): string[] {
+  const warnings: string[] = [];
+  const clean = input.replace(/^\uFEFF/, "");
+  // Duplicate keys within the same object (best-effort scan).
+  const stack: Set<string>[] = [];
+  const tokenRe = /"(?:\\.|[^"\\])*"|[{}[\]]/g;
+  let m: RegExpExecArray | null;
+  let duplicate = false;
+  while ((m = tokenRe.exec(clean)) !== null) {
+    const tok = m[0];
+    if (tok === "{") stack.push(new Set());
+    else if (tok === "}") stack.pop();
+    else if (tok.startsWith('"') && stack.length > 0) {
+      const rest = clean.slice(tokenRe.lastIndex).match(/^\s*:/);
+      if (rest) {
+        let key = tok;
+        try { key = JSON.parse(tok) as string; } catch { /* keep raw */ }
+        const top = stack[stack.length - 1];
+        if (top.has(key)) duplicate = true;
+        top.add(key);
+      }
+    }
+  }
+  if (duplicate) {
+    warnings.push(
+      "Duplicate keys found — JSON keeps only the last value for a repeated key, so earlier values are not in the output.",
+    );
+  }
+  const withoutStrings = clean.replace(/"(?:\\.|[^"\\])*"/g, '""');
+  const numbers = withoutStrings.match(/-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g) ?? [];
+  let unsafe = false;
+  let overflow = false;
+  for (const n of numbers) {
+    const v = Number(n);
+    if (!Number.isFinite(v)) overflow = true;
+    else if (Number.isInteger(v) && !Number.isSafeInteger(v)) unsafe = true;
+  }
+  if (unsafe) {
+    warnings.push(
+      "A whole number here is larger than JavaScript can store exactly (over 9,007,199,254,740,991), so its last digits may have changed. Quote long IDs as strings to keep them exact.",
+    );
+  }
+  if (overflow) {
+    warnings.push(
+      "A number here is too large to represent and becomes null in the output.",
+    );
+  }
+  return warnings;
+}
+
 function sortKeysDeep(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(sortKeysDeep);
   if (value !== null && typeof value === "object") {
-    const out: Record<string, unknown> = {};
+    // Null-prototype object so a "__proto__" key is kept as data
+    // instead of silently setting the prototype and vanishing.
+    const out: Record<string, unknown> = Object.create(null);
     for (const key of Object.keys(value as Record<string, unknown>).sort()) {
       out[key] = sortKeysDeep((value as Record<string, unknown>)[key]);
     }
@@ -165,6 +249,10 @@ export default function JsonFormatter() {
     [input],
   );
   const tooBigToHighlight = output.length > HIGHLIGHT_LIMIT;
+  const warnings = useMemo(
+    () => (parsed?.ok ? fidelityWarnings(input) : []),
+    [parsed, input],
+  );
 
   async function copyOutput() {
     if (!output) return;
@@ -184,7 +272,9 @@ export default function JsonFormatter() {
     a.href = url;
     a.download = "formatted.json";
     a.click();
-    URL.revokeObjectURL(url);
+    // Defer revocation — Safari can cancel the download if the URL is
+    // revoked synchronously after the click.
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     setStatus("Downloaded formatted.json.");
   }
 
@@ -275,6 +365,14 @@ export default function JsonFormatter() {
             </span>
           </p>
         )}
+        {warnings.map((w) => (
+          <p
+            key={w}
+            className="mt-2 rounded-2xl bg-amber-50 px-4 py-3 text-[13px] font-medium text-amber-900 ring-1 ring-amber-200"
+          >
+            <span className="font-bold">Heads up:</span> {w}
+          </p>
+        ))}
         {parsed && !parsed.ok && (
           <p className="rounded-2xl bg-red-50 px-4 py-3 text-[13px] font-medium text-red-800 ring-1 ring-red-200">
             <span className="font-bold">✗ Invalid JSON</span>
@@ -364,7 +462,7 @@ export default function JsonFormatter() {
       </div>
       {tooBigToHighlight && (
         <p className="mt-2 text-[13px] font-medium text-slate-600">
-          Output is over 200 KB, so syntax highlighting is paused to keep the
+          Output is large, so syntax highlighting is paused to keep the
           page fast. Copy and download still work.
         </p>
       )}

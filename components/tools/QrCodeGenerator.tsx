@@ -85,24 +85,34 @@ export default function QrCodeGenerator() {
       case "text":
         return text.trim();
       case "wifi": {
-        if (!ssid.trim()) return "";
+        if (!ssid) return "";
         if (wifiSecurity !== "nopass" && !wifiPassword) return "";
-        const parts = [`T:${wifiSecurity}`, `S:${escapeWifi(ssid.trim())}`];
+        // SSID is not trimmed: leading/trailing spaces can be part of
+        // the real network name.
+        const parts = [`T:${wifiSecurity}`, `S:${escapeWifi(ssid)}`];
         if (wifiSecurity !== "nopass" && wifiPassword) parts.push(`P:${escapeWifi(wifiPassword)}`);
         if (wifiHidden) parts.push("H:true");
         return `WIFI:${parts.join(";")};;`;
       }
       case "email": {
-        if (!emailAddress.trim()) return "";
-        const params = new URLSearchParams();
-        if (emailSubject.trim()) params.set("subject", emailSubject.trim());
-        if (emailBody.trim()) params.set("body", emailBody.trim());
-        const query = params.toString();
-        return `mailto:${emailAddress.trim()}${query ? `?${query}` : ""}`;
+        const address = emailAddress.trim();
+        // Validate before interpolating: an unencoded "?" or spaces in
+        // the address would corrupt the mailto URI. Query values use
+        // encodeURIComponent so spaces stay spaces (URLSearchParams
+        // would encode them as "+", which mail clients show literally).
+        if (!/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(address)) return "";
+        const params: string[] = [];
+        if (emailSubject.trim())
+          params.push(`subject=${encodeURIComponent(emailSubject.trim())}`);
+        if (emailBody.trim())
+          params.push(`body=${encodeURIComponent(emailBody.trim())}`);
+        return `mailto:${address}${params.length ? `?${params.join("&")}` : ""}`;
       }
       case "phone": {
-        const number = phoneNumber.trim().replace(/[\s()-]/g, "");
-        if (!number) return "";
+        // Keep only dialable characters: letters or "#" would truncate
+        // or invalidate the tel:/sms: URI.
+        const number = phoneNumber.replace(/[^+0-9]/g, "").replace(/(?!^)\+/g, "");
+        if (!number || number === "+") return "";
         if (phoneMode === "tel") return `tel:${number}`;
         return smsMessage.trim()
           ? `sms:${number}?&body=${encodeURIComponent(smsMessage.trim())}`

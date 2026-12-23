@@ -46,15 +46,63 @@ function formatDuration(totalMinutes: number): string {
   if (totalSeconds < 60) {
     return `${totalSeconds} ${totalSeconds === 1 ? "second" : "seconds"}`;
   }
-  const minutes = Math.floor(totalSeconds / 60);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
+  if (hours > 0) {
+    return minutes > 0 ? `${hours} hr ${minutes} min` : `${hours} hr`;
+  }
   if (seconds === 0) return `${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
   return `${minutes} min ${seconds} sec`;
 }
 
+/** Sentence count that does not split on decimals ("3.50"),
+ *  abbreviations ("Dr.", "e.g.") or initials, and recognises
+ *  non-Latin sentence punctuation. Shared logic with the sibling
+ *  counter tool so both report the same number for the same text. */
+function countSentences(text: string): number {
+  const trimmed = text.trim();
+  if (!trimmed) return 0;
+  const protectedText = trimmed
+    .replace(/(\d)\.(\d)/g, "$1\u0001$2")
+    .replace(/\b(?:Dr|Mr|Mrs|Ms|Prof|Sr|Jr|St|vs|etc|approx|fig|no)\./gi, (m) =>
+      m.replace(".", "\u0001"),
+    )
+    .replace(/\b(?:e\.g|i\.e|U\.S|U\.K|a\.m|p\.m)\./gi, (m) =>
+      m.replace(/\./g, "\u0001"),
+    )
+    .replace(/\b[A-Z]\./g, (m) => m.replace(".", "\u0001"));
+  const parts = protectedText
+    .split(/[.!?…。؟۔]+/)
+    .filter((part) => /[\p{L}\p{N}]/u.test(part));
+  return Math.max(1, parts.length);
+}
+
+/** Character count in user-perceived characters (graphemes), so an
+ *  emoji counts as one — matching how social/meta limits feel. */
+function graphemeCount(text: string): number {
+  const Segmenter = (
+    Intl as unknown as {
+      Segmenter?: new (
+        locale: string,
+        opts: { granularity: string },
+      ) => { segment: (s: string) => Iterable<unknown> };
+    }
+  ).Segmenter;
+  if (Segmenter) {
+    return [...new Segmenter("en", { granularity: "grapheme" }).segment(text)]
+      .length;
+  }
+  return [...text].length;
+}
+
+
 /** Lowercase a word and strip punctuation from its edges for density counts. */
 function normalizeWord(raw: string): string {
-  return raw.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, "");
+  // Unicode-aware so accented and non-Latin words keep their letters.
+  return raw
+    .toLowerCase()
+    .replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu, "");
 }
 
 export default function WordCounter() {
@@ -65,16 +113,14 @@ export default function WordCounter() {
 
   const stats = useMemo(() => {
     const trimmed = text.trim();
-    const words = trimmed ? trimmed.split(/\s+/).filter(Boolean) : [];
+    // Punctuation-only tokens ("—", "!!!") are not words.
+    const words = trimmed
+      ? trimmed.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w))
+      : [];
     const wordCount = words.length;
-    const characters = text.length;
-    const charactersNoSpaces = text.replace(/\s/g, "").length;
-
-    const sentenceParts = trimmed
-      .split(/[.!?…]+/)
-      .map((part) => part.trim())
-      .filter((part) => /[a-z0-9]/i.test(part));
-    const sentences = wordCount === 0 ? 0 : Math.max(1, sentenceParts.length);
+    const characters = graphemeCount(text);
+    const charactersNoSpaces = graphemeCount(text.replace(/\s/g, ""));
+    const sentences = wordCount === 0 ? 0 : countSentences(trimmed);
 
     const paragraphs = trimmed
       ? trimmed.split(/\n\s*\n/).filter((part) => part.trim().length > 0).length
@@ -105,8 +151,10 @@ export default function WordCounter() {
       .slice(0, 10);
 
     // Repeated two-word phrases where neither word is a stopword.
+    // A pair split by sentence-ending punctuation is not a phrase.
     const phraseCounts = new Map<string, number>();
     for (let i = 0; i + 1 < normalized.length; i++) {
+      if (/[.!?…]["')\]]?$/.test(words[i])) continue;
       const first = normalized[i];
       const second = normalized[i + 1];
       if (first.length < 3 || second.length < 3) continue;
@@ -136,7 +184,7 @@ export default function WordCounter() {
     };
   }, [text]);
 
-  const target = Number.parseInt(targetInput, 10);
+  const target = Math.floor(Number(targetInput));
   const hasTarget = Number.isFinite(target) && target > 0;
   const limitCurrent = limitMode === "words" ? stats.wordCount : stats.characters;
   const limitPercent = hasTarget ? Math.min(100, (limitCurrent / target) * 100) : 0;
