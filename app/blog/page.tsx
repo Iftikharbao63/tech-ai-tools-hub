@@ -14,7 +14,44 @@ import { LAB_TOOLS, searchItems } from "@/lib/search";
 const PAGE_SIZE = 9;
 
 const BLOG_DESCRIPTION =
-  "Browse every article on Tech & AI Tools Hub: AI tools, tech guides, software reviews, how-to tutorials and tech news.";
+  "Browse every Tech & AI Tools Hub guide: practical AI tools, plain-English tech explainers, software comparisons and step-by-step how-tos, researched against official sources.";
+
+/** Category hub introductions — what each topic covers and who it is
+ * for, shown when a category filter is active so the filtered view
+ * reads as a hub, not just a list. Copy describes only coverage the
+ * site already publishes (see /about). */
+const CATEGORY_INTROS: Record<string, { intro: string; startWith: string }> = {
+  "AI Tools": {
+    intro:
+      "What the most useful AI assistants and apps can actually do, what their free plans include, and where the limits bite — so you can choose one tool well instead of paying for three that overlap.",
+    startWith: "Start with a comparison if you are choosing, or an explainer if the jargon is the obstacle.",
+  },
+  "Tech Guides": {
+    intro:
+      "Plain-English explanations of the technology behind everyday tools — artificial intelligence, browsers, Wi-Fi, passwords and privacy — written for beginners, not engineers.",
+    startWith: "Start with the beginner guide for the term you keep seeing, then follow its links deeper.",
+  },
+  "Software & Apps": {
+    intro:
+      "Free and affordable software for editing photos and videos, taking notes, writing and getting organised, with honest notes on what each free plan leaves out.",
+    startWith: "Start with the free-options round-up for your job, then check the limits before you commit.",
+  },
+  "How-To": {
+    intro:
+      "Step-by-step tutorials you can follow in a few minutes: set up two-factor authentication, spot a phishing email, free up phone storage, and similar everyday jobs.",
+    startWith: "Start with the tutorial for the job in front of you — each one lists what you need first.",
+  },
+  Reviews: {
+    intro:
+      "Honest comparisons based on publicly available information: features, free plans, limits and pricing as stated by each provider, with the shortcomings said out loud. No invented tests, no sponsored verdicts.",
+    startWith: "Start with the head-to-head for the tools you are torn between, and check the official pricing before you pay.",
+  },
+  "Tech News": {
+    intro:
+      "What is changing in technology and what it means for everyday work, checked against the provider's own announcement before we report it.",
+    startWith: "Start with the newest change that touches a tool you already use.",
+  },
+};
 
 /**
  * Canonical: plain pagination is self-referencing (/blog?page=N for
@@ -54,15 +91,26 @@ export async function generateMetadata({
       );
   const canonical =
     page > 1 ? `${SITE_URL}/blog?page=${page}` : `${SITE_URL}/blog`;
-  const title =
-    page > 1 ? `Blog — All Articles, Page ${page}` : "Blog — All Articles";
+  const category = (CATEGORIES as readonly string[]).includes(
+    params.category || "",
+  )
+    ? (params.category as string)
+    : "";
+  const title = category
+    ? `${category} Guides`
+    : page > 1
+      ? `Blog — All Articles, Page ${page}`
+      : "Blog — All Articles";
+  const description = category
+    ? (CATEGORY_INTROS[category]?.intro ?? BLOG_DESCRIPTION)
+    : BLOG_DESCRIPTION;
   return {
     title,
-    description: BLOG_DESCRIPTION,
+    description,
     alternates: { canonical },
     openGraph: {
       title: `${title} | ${SITE_NAME}`,
-      description: BLOG_DESCRIPTION,
+      description,
       url: canonical,
       type: "website",
       images: [
@@ -77,7 +125,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: `${title} | ${SITE_NAME}`,
-      description: BLOG_DESCRIPTION,
+      description,
       images: [
         {
           url: `${SITE_URL}/og-image.png`,
@@ -295,8 +343,8 @@ function popularSearches(articles: Article[]): string[] {
 
 function chipClass(active: boolean): string {
   return active
-    ? "inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#111827] px-4 py-2 text-[13px] font-bold text-white shadow-md shadow-slate-900/20 ring-1 ring-blue-600/30 transition duration-300 hover:-translate-y-px hover:bg-blue-700 active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-    : "inline-flex min-h-[40px] items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-bold text-slate-600 shadow-sm ring-1 ring-slate-200/80 transition duration-300 hover:-translate-y-0.5 hover:text-blue-700 hover:shadow-md hover:ring-blue-300 active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2";
+    ? "inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#111827] px-4 py-2 text-[13px] font-bold text-white shadow-md shadow-slate-900/20 ring-1 ring-blue-600/30 transition duration-300 hover:-translate-y-px hover:bg-blue-700 active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+    : "inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-bold text-slate-600 shadow-sm ring-1 ring-slate-200/80 transition duration-300 hover:-translate-y-0.5 hover:text-blue-700 hover:shadow-md hover:ring-blue-300 active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2";
 }
 
 function chipCountClass(active: boolean): string {
@@ -397,6 +445,27 @@ export default async function BlogPage({
     currentPage * PAGE_SIZE,
   );
 
+  // Category hub featured picks: editor-featured guides in the active
+  // category first, then the longest reads, excluding anything already
+  // on this page of results so no guide is linked twice in one view.
+  const categoryIntro = category ? CATEGORY_INTROS[category] : undefined;
+  const categoryPicks =
+    category && !rawQuery
+      ? all
+          .filter(
+            (a) =>
+              a.category === category &&
+              !pageArticles.some((p) => p.slug === a.slug),
+          )
+          .sort(
+            (a, b) =>
+              Number(b.featured) - Number(a.featured) ||
+              b.readingTime - a.readingTime ||
+              (a.date < b.date ? 1 : -1),
+          )
+          .slice(0, 3)
+      : [];
+
   const suggestions = popularSearches(all);
   const lengthLabel = LENGTH_OPTIONS.find((o) => o.value === length)?.label;
 
@@ -410,11 +479,28 @@ export default async function BlogPage({
           <span className="text-[13px] text-slate-600">{all.length} articles · {CATEGORIES.length} topics</span>
         </p>
         <h1 className="font-display mt-5 text-5xl font-black leading-[1.02] tracking-tight text-[#111827] sm:text-6xl">
-          All articles
+          {category ? `${category} guides` : "All articles"}
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg sm:leading-relaxed">
-          Practical guides, honest reviews and simple explanations — every article
-          on {SITE_NAME}, in one place.
+          {categoryIntro
+            ? categoryIntro.intro
+            : `Practical guides, honest reviews and simple explanations — every article on ${SITE_NAME}, in one place.`}
+        </p>
+        {categoryIntro && (
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
+            {categoryIntro.startWith}
+          </p>
+        )}
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">
+          Researched against official sources and reviewed by a human editor
+          before publication —{" "}
+          <Link
+            href="/editorial-policy"
+            className="inline-flex min-h-[44px] items-center rounded font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          >
+            our editorial policy
+          </Link>
+          .
         </p>
       </header>
 
@@ -445,7 +531,7 @@ export default async function BlogPage({
               href={blogHref({ ...filters, q: "" })}
               aria-label="Clear search"
               title="Clear search"
-              className="absolute right-1.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full text-lg leading-none text-slate-600 transition duration-300 hover:rotate-90 hover:bg-blue-50 hover:text-blue-700 active:scale-90 motion-reduce:hover:rotate-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              className="absolute right-1.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-lg leading-none text-slate-600 transition duration-300 hover:rotate-90 hover:bg-blue-50 hover:text-blue-700 active:scale-90 motion-reduce:hover:rotate-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
               <span aria-hidden="true">×</span>
             </Link>
@@ -586,6 +672,41 @@ export default async function BlogPage({
         </section>
       )}
 
+      {categoryPicks.length > 0 && (
+        <section aria-label={`Featured ${category} guides`} className="mt-10">
+          <h2 className="font-display text-2xl font-black tracking-tight text-[#111827]">
+            Featured {category} guides
+          </h2>
+          <p className="mt-1.5 max-w-2xl text-[0.95rem] leading-relaxed text-slate-600">
+            The {category} guides we would read first — editor picks and the
+            deeper reads, before the full list below.
+          </p>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-3">
+            {categoryPicks.map((a) => (
+              <li
+                key={a.slug}
+                className="flex flex-col rounded-[1.25rem] bg-white p-5 shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-600 motion-reduce:hover:translate-y-0"
+              >
+                <h3 className="font-display text-lg font-black leading-snug tracking-tight text-[#111827]">
+                  <Link
+                    href={`/blog/${a.slug}`}
+                    className="rounded transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  >
+                    {a.title}
+                  </Link>
+                </h3>
+                <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
+                  {a.excerpt}
+                </p>
+                <p className="mt-3 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-slate-600">
+                  {a.readingTime} min read
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {filtered.length > 0 ? (
         <>
           <h2 className="sr-only">Articles</h2>
@@ -682,7 +803,7 @@ export default async function BlogPage({
                 <Link
                   key={term}
                   href={blogHref({ q: term, category: "", sort: "newest", length: "" })}
-                  className="inline-flex min-h-[40px] items-center rounded-full bg-[#f1f5f9] px-4 py-2 text-[13px] font-bold capitalize text-slate-700 transition duration-300 hover:-translate-y-0.5 hover:bg-blue-50 hover:text-blue-700 hover:shadow active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  className="inline-flex min-h-[44px] items-center rounded-full bg-[#f1f5f9] px-4 py-2 text-[13px] font-bold capitalize text-slate-700 transition duration-300 hover:-translate-y-0.5 hover:bg-blue-50 hover:text-blue-700 hover:shadow active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 >
                   {term}
                 </Link>
