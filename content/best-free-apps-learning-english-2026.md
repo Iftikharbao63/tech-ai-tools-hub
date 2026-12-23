@@ -4,19 +4,37 @@ slug: "best-free-apps-learning-english-2026"
 image: "/images/best-free-apps-learning-english-2026.jpg"
 description: "The best free apps for learning English in 2026 — vocabulary, grammar, speaking, and listening — with a simple daily routine that actually sticks."
 category: "Software & Apps"
-updated: "2026-12-15"
+updated: "2026-12-23"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 6
+readingTime: 8
 excerpt: "You can build real English skills without paying a cent. These eight free apps cover vocabulary, grammar, speaking, and listening — pick two or three and use them daily."
 tags: "learning English, language apps, Duolingo, BBC Learning English, vocabulary, free apps"
 featured: false
 ---
 
+**Direct answer:** start with Duolingo, add BBC Learning English for listening and grammar, then HelloTalk or ELSA Speak for speaking. Choose Anki if vocabulary is your weakness; treat LingQ as a trial, as its free caps are too small for sustained reading.
+
 Learning English no longer requires expensive classes or textbooks. The free apps available in 2026 are genuinely good: they teach vocabulary with spaced repetition, correct your grammar in real sentences, let you practise speaking with AI or real people, and fill your ears with natural English every day.
 
 Pick two or three that cover different skills — one for vocabulary, one for speaking, one for listening — and use them for a short time every day.
 
+
+
+## Free limits at a glance
+
+Checked on official pages on 23 December 2026; unpublished numbers are flagged. Allowances vary by country and platform.
+
+| App | Best free use | Free limit or catch |
+|---|---|---|
+| Duolingo | Beginner course, daily habit | Core lessons free with ads; mobile Energy limits free use, exact allowance not published for every account |
+| BBC Learning English | Listening, grammar, pronunciation | Free lessons; no numeric cap stated on official site checked |
+| HelloTalk | Conversation with real people | Chat and voice free; help page lists 10 translations a day for free members |
+| Cake | Phrases from video clips | Free with ads, limited hearts; exact free-heart allowance not verified officially |
+| Grammarly | Checking writing | Basic spelling, grammar, punctuation and tone checks, plus 100 generative AI prompts a month on Free |
+| ELSA Speak | Pronunciation | 2 free lessons a day; 3 free AI lessons in total |
+| LingQ | Reading real content | 20 saved words and 5 imported lessons in total — a trial, not daily |
+| Anki | Flashcards | Free on desktop/Android with free sync; official iOS app is paid |
 
 
 ## 1. Duolingo
@@ -41,7 +59,7 @@ HelloTalk connects you with native English speakers who want to learn your langu
 
 **Best for:** Speaking and writing with real people.
 
-**Free plan:** Messaging, voice calls, and language exchange are free. 
+**Free plan:** Messaging, voice calls, and language exchange are free, although translation is capped — HelloTalk's help page lists 10 translations a day for free members.
 
 ## 4. Cake
 
@@ -49,7 +67,7 @@ A free app built around short video clips from TV shows, films, and YouTube, wit
 
 **Best for:** Learning natural phrases and improving listening.
 
-**Free plan:** The daily lessons and video clips are free. 
+**Free plan:** Free with ads and limited hearts. Treat any exact heart count you see elsewhere cautiously unless Cake confirms it in your app, because allowances can change.
 
 ## 5. Grammarly
 
@@ -57,7 +75,7 @@ Grammarly checks your English writing in real time — emails, messages, essays,
 
 **Best for:** Grammar and writing accuracy.
 
-**Free plan:** Spelling, basic grammar, punctuation, and tone suggestions are free. 
+**Free plan:** Spelling, basic grammar, punctuation, and tone detection are free, with 100 generative AI prompts a month. Full-sentence rewrites are a paid feature.
 
 ## 6. Elsa Speak
 
@@ -65,7 +83,7 @@ Elsa is an AI pronunciation coach. It listens to you speak, highlights exactly w
 
 **Best for:** Pronunciation and speaking clearly.
 
-**Free plan:** A daily set of lessons and pronunciation assessments are free. 
+**Free plan:** ELSA's help centre states 2 free lessons a day, refreshing every 24 hours, plus 3 free AI lessons in total.
 
 ## 7. LingQ
 
@@ -73,7 +91,7 @@ LingQ turns real content — articles, podcasts, and videos — into lessons. Yo
 
 **Best for:** Reading, listening, and building vocabulary from real content.
 
-**Free plan:** A limited number of new words can be saved each day, and a selection of beginner lessons is free. 
+**Free plan:** Very limited: 20 saved words or phrases and 5 imported lessons in total, not per day. That is enough to test the method, not to build a large vocabulary for free.
 
 ## 8. Anki
 
@@ -81,7 +99,7 @@ Anki is a free flashcard app based on spaced repetition — it shows you each wo
 
 **Best for:** Serious vocabulary building and long-term memory.
 
-**Free plan:** Free on desktop and Android, with shared decks available at no cost. 
+**Free plan:** Free on desktop and Android (AnkiDroid), with free AnkiWeb sync and shared decks. The official iPhone and iPad app, AnkiMobile, is paid, so iOS learners should budget for that or use the web and desktop versions.
 
 ## Match the App to Your Level
 
@@ -100,6 +118,17 @@ You do not need hours a day. Twenty to thirty minutes, done consistently, beats 
 
 
 
+## Worked example: one free week
+
+Suppose you can hold a simple conversation but freeze at natural speed. Three days a week, listen to one BBC episode, write five sentences using its phrases, and check them in Grammarly. Twice a week, send HelloTalk voice messages and save corrected sentences into Anki. At the weekend, review due cards and re-listen without a transcript first. See [free grammar checkers](/blog/free-grammar-checkers-compared-honest-limits) and [AI tools for learning a skill](/blog/best-ai-tools-learning-skill-20-minutes); use our [Word Counter](/tools/word-counter) and [Reading Time Calculator](/tools/reading-time).
+
+## Common mistakes
+
+- **Installing everything.** Choose two or three apps with different jobs, not eight notifications.
+- **Treating a trial as a free plan.** LingQ's 20 saved words and ELSA's small allowance will stall a routine built only on them.
+- **Only tapping answers.** Say answers aloud, write your own sentences, and speak to a person weekly.
+- **Ignoring exchange-app safety.** Keep chats in-app; never share financial details.
+
 ## Tips for Staying Consistent
 
 - **Set a small, non-negotiable minimum.** Ten minutes a day, every day, is better than an hour on Sunday. A short streak you keep is worth more than an ambitious plan you abandon.
@@ -112,11 +141,14 @@ Pair language practice with better notes using [the best free note-taking apps](
 
 ## Sources & Further Reading
 
-- Duolingo — [https://www.duolingo.com/](https://www.duolingo.com/)
-- BBC Learning English — [https://www.bbc.co.uk/learningenglish](https://www.bbc.co.uk/learningenglish)
-- HelloTalk — [https://www.hellotalk.com/](https://www.hellotalk.com/)
-- Grammarly — [https://www.grammarly.com/](https://www.grammarly.com/)
-- Anki — [https://www.ankiweb.net/](https://www.ankiweb.net/)
+- Duolingo Blog — [Is Duolingo free?](https://blog.duolingo.com/can-duolingo-make-me-fluent/)
+- BBC Learning English — [official lessons site](https://www.bbc.co.uk/learningenglish)
+- HelloTalk Help — [Why can I only use translation 10 times a day?](https://www.hellotalk.com/en/faq/hellotalk-basics/265) and [VIP benefits](https://www.hellotalk.com/en/faq/vip-and-subscriptions/231).
+- Cake — [official App Store listing](https://apps.apple.com/pk/app/cake-learn-english-korean/id1350420987)
+- Grammarly — [official plans page](https://www.grammarly.com/plans)
+- ELSA Speak Help — [What is included in the ELSA Free Plan?](https://help.elsaspeak.com/en/articles/877257-what-is-included-in-the-elsa-free-plan)
+- LingQ — [Free vs Premium](https://www.lingq.com/blog/lingq-free-vs-premium/)
+- Anki — [official site](https://apps.ankiweb.net/)
 
 ## Frequently Asked Questions
 
@@ -135,3 +167,11 @@ It depends on your starting level and how much you practise. Twenty to thirty mi
 **Should I use one app or several at once?**
 
 Use two or three, each for a different skill. One app for vocabulary and grammar, one for speaking, and one for listening covers everything you need. 
+
+**Which free apps are enough if I never want to pay?**
+
+Duolingo, BBC Learning English, HelloTalk and Anki, with Grammarly Free for writing. ELSA, Cake and LingQ are supplements because of their caps.
+
+**Is Anki free on iPhone?**
+
+No. Desktop, Android and AnkiWeb sync are free, but AnkiMobile for iOS is paid; price varies by country.
