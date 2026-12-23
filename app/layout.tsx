@@ -6,12 +6,16 @@ import { getAllArticles, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/article
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
-    template: `%s | ${SITE_NAME}`,
+    default: `${SITE_NAME} — AI Tools, Tech Guides & Reviews`,
+    // Short brand suffix: article titles run 45 chars median / 60 max, so
+    // " | Tech & AI Tools Hub" (+22) pushed most SERP titles past the
+    // ~60-char truncation point. "+14" keeps the median title (59) whole;
+    // full brand still appears in schema, og:site_name and the homepage.
+    template: `%s | TechAITools`,
   },
   description: SITE_TAGLINE,
   alternates: {
-    canonical: SITE_URL,
+    canonical: `${SITE_URL}/`,
     types: { "application/rss+xml": `${SITE_URL}/feed.xml` },
   },
   icons: {

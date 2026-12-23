@@ -102,7 +102,7 @@ function SectionHeader({
           <Link
             href={href}
             aria-label={`${linkLabel} — ${eyebrow}`}
-            className={`group/link inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-bold ring-1 transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
+            className={`group/link inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-bold ring-1 transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
               dark
                 ? "bg-white/5 text-blue-200 ring-white/20 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:bg-white/10 hover:text-white active:scale-95 focus-visible:ring-blue-400 focus-visible:ring-offset-[#111827]"
                 : "bg-white text-blue-700 ring-slate-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:text-blue-800 hover:shadow-[0_10px_24px_-12px_rgba(37,99,235,0.45)] hover:ring-blue-300 active:scale-95"
@@ -125,7 +125,7 @@ function Byline({ article }: { article: Article }) {
     <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-medium text-slate-600">
       <Link
         href={`/blog?category=${encodeURIComponent(article.category)}`}
-        className="inline-flex min-h-10 items-center rounded-full bg-blue-50 px-3.5 py-1.5 text-[13px] font-bold text-blue-700 ring-1 ring-blue-100 transition duration-300 hover:bg-blue-100 hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+        className="inline-flex min-h-[44px] items-center rounded-full bg-blue-50 px-3.5 py-1.5 text-[13px] font-bold text-blue-700 ring-1 ring-blue-100 transition duration-300 hover:bg-blue-100 hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
       >
         {article.category}
       </Link>
@@ -133,7 +133,7 @@ function Byline({ article }: { article: Article }) {
         By{" "}
         <Link
           href="/author"
-          className="-my-2.5 inline-flex min-h-10 items-center rounded py-2 font-semibold text-slate-700 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          className="-my-2.5 inline-flex min-h-[44px] items-center rounded py-2 font-semibold text-slate-700 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         >
           {article.author}
         </Link>
@@ -259,8 +259,9 @@ function Spotlight({ article, related }: { article: Article; related: Article[] 
               width={1200}
               height={675}
               sizes="(max-width: 1024px) 100vw, 640px"
-              quality={80}
+              quality={75}
               priority
+              fetchPriority="high"
               unoptimized={image.endsWith(".svg")}
               className="aspect-[16/9] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.035] motion-reduce:group-hover:scale-100"
             />
@@ -317,7 +318,7 @@ function Shortlist({ articles }: { articles: Article[] }) {
                   <Link
                     href={`/blog?category=${encodeURIComponent(a.category)}`}
                     aria-label={`More in ${a.category}`}
-                    className="-my-2 inline-flex min-h-10 items-center rounded py-1.5 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                    className="-my-2 inline-flex min-h-[44px] items-center rounded py-1.5 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                   >
                     {a.category}
                   </Link>
@@ -414,7 +415,7 @@ function VersusCard({ article, index = 0 }: { article: Article; index?: number }
           <Link
             href={`/blog?category=${encodeURIComponent(article.category)}`}
             aria-label={`More in ${article.category}`}
-            className="-my-2 inline-flex min-h-10 items-center rounded py-1.5 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            className="-my-2 inline-flex min-h-[44px] items-center rounded py-1.5 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             {article.category}
           </Link>
@@ -437,7 +438,7 @@ function VersusCard({ article, index = 0 }: { article: Article; index?: number }
           <Link
             href={`/blog/${article.slug}`}
             aria-label={`Read the comparison: ${article.title}`}
-            className="group/read inline-flex min-h-10 items-center gap-1.5 rounded text-sm font-bold text-blue-600 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            className="group/read inline-flex min-h-[44px] items-center gap-1.5 rounded text-sm font-bold text-blue-600 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             Read the comparison
             <span aria-hidden="true" className="transition-transform duration-300 group-hover/read:translate-x-1 motion-reduce:group-hover/read:translate-x-0">
@@ -487,7 +488,7 @@ function FreshList({ articles }: { articles: Article[] }) {
             <Link
               href={`/blog?category=${encodeURIComponent(a.category)}`}
               aria-label={`More in ${a.category}`}
-              className="hidden min-h-10 shrink-0 items-center rounded-full bg-blue-50 px-3.5 py-1.5 text-[13px] font-bold text-blue-700 ring-1 ring-blue-100 transition duration-300 hover:bg-blue-100 hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 md:inline-flex"
+              className="hidden min-h-[44px] shrink-0 items-center rounded-full bg-blue-50 px-3.5 py-1.5 text-[13px] font-bold text-blue-700 ring-1 ring-blue-100 transition duration-300 hover:bg-blue-100 hover:ring-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 md:inline-flex"
             >
               {a.category}
             </Link>
@@ -518,6 +519,60 @@ const EVERGREEN_SLUGS = [
   "chatgpt-vs-claude-vs-gemini-2026",
   "what-is-a-vpn-beginners-guide-2026",
 ];
+
+/** Topic clusters — the four subjects readers most often arrive with,
+ * each anchored by its strongest guides so the cluster (not just the
+ * newest post) receives homepage internal links. Cluster guides are
+ * reserved like the evergreen pins: excluded from every other homepage
+ * section, so each is linked exactly once. */
+const CLUSTERS: {
+  label: string;
+  blurb: string;
+  query: string;
+  slugs: string[];
+}[] = [
+  {
+    label: "Notion & notes",
+    blurb: "Set up Notion, use its AI sensibly, and pick a notes app that fits how you work.",
+    query: "Notion",
+    slugs: [
+      "how-to-use-notion-ai-productivity-2026",
+      "notion-templates-for-students",
+      "best-free-note-taking-apps-2026",
+    ],
+  },
+  {
+    label: "Browser extensions",
+    blurb: "What extensions are, which free ones earn their place, and how to check their permissions.",
+    query: "browser extensions",
+    slugs: [
+      "best-free-browser-extensions-privacy-productivity",
+      "what-is-a-browser-extension-beginners-guide-2026",
+      "check-browser-extension-permissions-safely",
+    ],
+  },
+  {
+    label: "AI, explained",
+    blurb: "Plain-English explainers on how AI works, where it goes wrong, and how to prompt it well.",
+    query: "AI explained",
+    slugs: [
+      "machine-learning-vs-ai-vs-deep-learning-explained",
+      "ai-hallucinations-explained",
+      "what-is-a-prompt-ai-beginners-guide-2026",
+    ],
+  },
+  {
+    label: "Staying secure",
+    blurb: "Two-factor authentication, phishing warning signs, and everyday online-safety habits.",
+    query: "online safety",
+    slugs: [
+      "how-to-set-up-two-factor-authentication-2026",
+      "how-to-spot-a-phishing-email-warning-signs",
+      "stay-safe-online-cybersecurity-tips-2026",
+    ],
+  },
+];
+const CLUSTER_SLUGS = CLUSTERS.flatMap((c) => c.slugs);
 
 /** Pick by task — start from the job, not the tool. Each tile matches
  * articles by keyword and links to the matching search. */
@@ -635,7 +690,7 @@ function TaskTile({
       <Link
         href={`/blog?q=${encodeURIComponent(task.query)}`}
         aria-label={`See all guides for “${task.label}”`}
-        className="group/all mt-6 inline-flex min-h-10 items-center gap-1.5 rounded text-sm font-bold text-blue-600 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+        className="group/all mt-6 inline-flex min-h-[44px] items-center gap-1.5 rounded text-sm font-bold text-blue-600 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
       >
         Search all guides for this job
         <span aria-hidden="true" className="transition-transform duration-300 group-hover/all:translate-x-1 motion-reduce:group-hover/all:translate-x-0">
@@ -695,7 +750,7 @@ function LabExperiment({
       </p>
       <Link
         href={href}
-        className="group/run relative mt-6 inline-flex min-h-10 items-center gap-1.5 rounded text-sm font-bold text-blue-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+        className="group/run relative mt-6 inline-flex min-h-[44px] items-center gap-1.5 rounded text-sm font-bold text-blue-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
       >
         Run the experiment
         <span aria-hidden="true" className="transition-transform duration-300 group-hover/run:translate-x-1 motion-reduce:group-hover/run:translate-x-0">
@@ -771,7 +826,11 @@ export default function HomePage() {
   ).filter((a): a is Article => Boolean(a));
   const evergreenSlugs = new Set(evergreen.map((a) => a.slug));
   const evergreenPins = evergreen.filter((a) => a.slug !== spotlight?.slug);
-  const pool = rest.filter((a) => !evergreenSlugs.has(a.slug));
+  const clusterSlugs = new Set(CLUSTER_SLUGS);
+  // Guides already given a prominent homepage link (evergreen pins and
+  // topic clusters); every other section draws from outside this set.
+  const reservedSlugs = new Set([...evergreenSlugs, ...clusterSlugs]);
+  const pool = rest.filter((a) => !reservedSlugs.has(a.slug));
 
   // The Shortlist = editor-selected featured articles (excluding spotlight).
   const shortlist = pool.filter((a) => a.featured).slice(0, 3);
@@ -822,7 +881,7 @@ export default function HomePage() {
   // This week's reading for the newsletter card = the three newest
   // guides (evergreen pins excluded — already linked above).
   const newestThree = articles
-    .filter((a) => !evergreenSlugs.has(a.slug))
+    .filter((a) => !reservedSlugs.has(a.slug))
     .slice(0, 3);
 
   return (
@@ -856,6 +915,32 @@ export default function HomePage() {
             <p style={stagger(1)} className="animate-fade-up mt-6 max-w-2xl text-xl leading-relaxed text-slate-600">
               {SITE_TAGLINE}
             </p>
+            <div style={stagger(2)} className="animate-fade-up mt-7 flex flex-wrap items-center gap-3 print:hidden">
+              <Link
+                href="#evergreen-essentials"
+                className="inline-flex min-h-[48px] items-center rounded-full bg-[#111827] px-6 py-3 text-sm font-bold text-white shadow-md shadow-slate-900/15 transition duration-300 hover:-translate-y-0.5 hover:bg-blue-700 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+              >
+                Start with the essential guides
+              </Link>
+              <Link
+                href="/tools"
+                className="inline-flex min-h-[48px] items-center rounded-full bg-white px-6 py-3 text-sm font-bold text-blue-700 ring-1 ring-blue-200 transition duration-300 hover:-translate-y-0.5 hover:ring-blue-400 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+              >
+                Try the 10 free Lab tools
+              </Link>
+            </div>
+            <p style={stagger(2)} className="animate-fade-up mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">
+              Every guide is researched against official sources and reviewed
+              by a human editor before publication —{" "}
+              <Link
+                href="/editorial-policy"
+                className="inline-flex min-h-[44px] items-center rounded font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              >
+                how we check our work
+              </Link>
+              . The Lab tools run entirely in your browser: no sign-up, and
+              nothing you type is sent anywhere.
+            </p>
             <div style={stagger(2)} className="animate-fade-up">
               <SearchBox variant="home" inputId="home-search" />
             </div>
@@ -865,19 +950,19 @@ export default function HomePage() {
               </span>
               <Link
                 href="/blog?q=AI+productivity+tools"
-                className="inline-flex min-h-10 items-center rounded-full bg-white px-3.5 py-1.5 font-semibold text-slate-600 ring-1 ring-slate-300 transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:text-blue-700 hover:ring-blue-300 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="inline-flex min-h-[44px] items-center rounded-full bg-white px-3.5 py-1.5 font-semibold text-slate-600 ring-1 ring-slate-300 transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:text-blue-700 hover:ring-blue-300 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 AI productivity tools
               </Link>
               <Link
                 href="/blog?q=ChatGPT+vs+Claude+vs+Gemini"
-                className="inline-flex min-h-10 items-center rounded-full bg-white px-3.5 py-1.5 font-semibold text-slate-600 ring-1 ring-slate-300 transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:text-blue-700 hover:ring-blue-300 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="inline-flex min-h-[44px] items-center rounded-full bg-white px-3.5 py-1.5 font-semibold text-slate-600 ring-1 ring-slate-300 transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:text-blue-700 hover:ring-blue-300 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 ChatGPT vs Claude vs Gemini
               </Link>
               <Link
                 href="/blog?q=online+safety"
-                className="inline-flex min-h-10 items-center rounded-full bg-white px-3.5 py-1.5 font-semibold text-slate-600 ring-1 ring-slate-300 transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:text-blue-700 hover:ring-blue-300 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="inline-flex min-h-[44px] items-center rounded-full bg-white px-3.5 py-1.5 font-semibold text-slate-600 ring-1 ring-slate-300 transition duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:text-blue-700 hover:ring-blue-300 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 online safety
               </Link>
@@ -915,7 +1000,7 @@ export default function HomePage() {
             {TASKS.map((t, i) => {
               const start = taskStartHere(
                 t,
-                articles.filter((a) => !evergreenSlugs.has(a.slug)),
+                articles.filter((a) => !reservedSlugs.has(a.slug)),
               );
               const count = taskMatches(t, articles).length;
               return (
@@ -972,7 +1057,8 @@ export default function HomePage() {
           linked from the homepage however new the rest of the page is */}
       {evergreenPins.length > 0 && (
         <section
-          className="mx-auto max-w-6xl px-4 pb-16 pt-14 sm:pb-20"
+          id="evergreen-essentials"
+          className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-16 pt-14 sm:pb-20"
           aria-label="Evergreen essentials"
         >
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
@@ -1021,6 +1107,73 @@ export default function HomePage() {
           </ol>
         </section>
       )}
+
+      {/* Topic clusters — anchor guides for the four subjects readers
+          arrive with, each cluster linked as a set */}
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:pb-20" aria-label="Explore by topic cluster">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+          <div>
+            <Kicker>Explore by topic</Kicker>
+            <h2 className="font-display mt-3 text-3xl font-black tracking-tight text-[#111827] sm:text-4xl">
+              Four topics, properly covered
+            </h2>
+            <p className="mt-2.5 max-w-xl text-base leading-relaxed text-slate-600">
+              Notion, browser extensions, AI explainers and online security —
+              start with the anchor guide, then follow the cluster.
+            </p>
+          </div>
+        </div>
+        <div className="mt-7 grid gap-4 sm:grid-cols-2">
+          {CLUSTERS.map((cluster, i) => {
+            const guides = cluster.slugs
+              .map((slug) => articles.find((a) => a.slug === slug))
+              .filter((a): a is Article => a !== undefined && a.slug !== spotlight?.slug);
+            if (guides.length === 0) return null;
+            return (
+              <section
+                key={cluster.label}
+                style={stagger(i)}
+                aria-labelledby={`cluster-${i}`}
+                className="animate-fade-up group relative flex flex-col overflow-hidden rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 focus-within:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_16px_32px_-16px_rgba(37,99,235,0.5)] hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-600 sm:p-7"
+              >
+                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400" />
+                <h3 id={`cluster-${i}`} className="font-display text-xl font-black tracking-tight text-[#111827]">
+                  {cluster.label}
+                </h3>
+                <p className="mt-1.5 text-[0.95rem] leading-relaxed text-slate-600">{cluster.blurb}</p>
+                <ul className="mt-4 flex-1 space-y-3 border-t border-slate-100 pt-4">
+                  {guides.map((a) => (
+                    <li key={a.slug} className="flex items-baseline gap-2.5">
+                      <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full bg-gradient-to-br from-blue-600 to-violet-500" />
+                      <span className="text-sm leading-snug">
+                        <Link
+                          href={`/blog/${a.slug}`}
+                          className="rounded font-semibold text-slate-800 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                        >
+                          {a.title}
+                        </Link>{" "}
+                        <span className="font-mono text-[13px] font-semibold uppercase tracking-[0.12em] text-slate-600">
+                          {a.readingTime} min
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={`/blog?q=${encodeURIComponent(cluster.query)}`}
+                  aria-label={`Search all ${cluster.label} guides`}
+                  className="group/cluster mt-5 inline-flex min-h-[44px] items-center gap-1.5 rounded text-sm font-bold text-blue-600 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                >
+                  Search all {cluster.label} guides
+                  <span aria-hidden="true" className="transition-transform duration-300 group-hover/cluster:translate-x-1 motion-reduce:group-hover/cluster:translate-x-0">
+                    →
+                  </span>
+                </Link>
+              </section>
+            );
+          })}
+        </div>
+      </section>
 
       {/* The Shortlist — ranked picks with verdicts, on a soft-grey band */}
       {shortlist.length > 0 && (
@@ -1119,7 +1272,7 @@ export default function HomePage() {
                   <Link
                     href={`/blog?category=${encodeURIComponent(a.category)}`}
                     aria-label={`More in ${a.category}`}
-                    className="-my-2 inline-flex min-h-10 items-center rounded py-1.5 font-bold text-blue-700 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                    className="-my-2 inline-flex min-h-[44px] items-center rounded py-1.5 font-bold text-blue-700 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                   >
                     {a.category}
                   </Link>{" "}
@@ -1149,7 +1302,7 @@ export default function HomePage() {
                 task={t}
                 index={i}
                 articles={articles}
-                excludeSlugs={evergreenSlugs}
+                excludeSlugs={reservedSlugs}
               />
             ))}
           </div>
@@ -1325,7 +1478,7 @@ export default function HomePage() {
               </ul>
               <Link
                 href="/blog"
-                className="group/allnew mt-6 inline-flex min-h-10 items-center gap-1.5 rounded text-sm font-bold text-blue-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                className="group/allnew mt-6 inline-flex min-h-[44px] items-center gap-1.5 rounded text-sm font-bold text-blue-300 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
               >
                 Browse all {articles.length} guides
                 <span aria-hidden="true" className="transition-transform duration-300 group-hover/allnew:translate-x-1 motion-reduce:group-hover/allnew:translate-x-0">

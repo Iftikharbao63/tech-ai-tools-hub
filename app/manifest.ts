@@ -6,7 +6,10 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "TechAITools",
     description:
       "Practical AI tools, tech guides, honest reviews and simple explanations of the technology shaping everyday work.",
+    id: "/",
     start_url: "/",
+    scope: "/",
+    lang: "en-GB",
     display: "standalone",
     theme_color: "#111827",
     background_color: "#FAFBFD",
