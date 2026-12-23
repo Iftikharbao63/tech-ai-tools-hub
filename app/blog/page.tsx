@@ -105,7 +105,7 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
 const LENGTH_OPTIONS: { value: LengthKey; label: string }[] = [
   { value: "", label: "All lengths" },
   { value: "short", label: "Under 5 min" },
-  { value: "medium", label: "5–7 min" },
+  { value: "medium", label: "5–6 min" },
   { value: "long", label: "7+ min" },
 ];
 
