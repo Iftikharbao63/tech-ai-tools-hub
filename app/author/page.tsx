@@ -80,7 +80,7 @@ export default function AuthorPage() {
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <p className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 ring-1 ring-slate-200/80 shadow-sm">
           <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
-          Last updated: 18 December 2026
+          Last updated: 23 December 2026
         </p>
         <p className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 ring-1 ring-slate-200/80 shadow-sm">
           {articles.length} articles · {CATEGORIES.length} categories
@@ -89,10 +89,10 @@ export default function AuthorPage() {
       <nav aria-label="On this page" className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-4 shadow-sm sm:px-6">
         <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">On this page</p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-          <li><a href="#what-we-cover" className="text-sm font-medium text-[#2563EB] hover:underline">What we cover</a></li>
-          <li><a href="#how-we-work" className="text-sm font-medium text-[#2563EB] hover:underline">How we work</a></li>
-          <li><a href="#editorial-standards" className="text-sm font-medium text-[#2563EB] hover:underline">Editorial standards</a></li>
-          <li><a href="#contact-the-team" className="text-sm font-medium text-[#2563EB] hover:underline">Contact the team</a></li>
+          <li><a href="#what-we-cover" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">What we cover</a></li>
+          <li><a href="#how-we-work" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">How we work</a></li>
+          <li><a href="#editorial-standards" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Editorial standards</a></li>
+          <li><a href="#contact-the-team" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Contact the team</a></li>
         </ul>
       </nav>
       <div className="article-body mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-6 shadow-sm sm:px-8 sm:py-8">
@@ -135,6 +135,16 @@ export default function AuthorPage() {
           do not hold, and we do not present ourselves as experts in fields
           outside technology. Our articles are general information, not
           professional advice.
+        </p>
+        <p>
+          If you are new here, the fastest way to judge the team&apos;s work
+          is to read one guide from each topic we return to most:{" "}
+          <Link href="/blog/how-to-use-notion-ai-productivity-2026">Notion</Link>,{" "}
+          <Link href="/blog/best-free-browser-extensions-privacy-productivity">browser extensions</Link>,{" "}
+          <Link href="/blog/machine-learning-vs-ai-vs-deep-learning-explained">AI explainers</Link> and{" "}
+          <Link href="/blog/how-to-set-up-two-factor-authentication-2026">online security</Link>.
+          Each one links to the official sources behind its claims, so you
+          can check them yourself.
         </p>
         <h2 id="editorial-standards" className="scroll-mt-24">Editorial standards</h2>
         <p>
