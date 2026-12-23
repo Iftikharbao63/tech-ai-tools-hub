@@ -4,16 +4,36 @@ import { SITE_NAME, SITE_URL } from "@/lib/articles";
 import ImageCompressor from "@/components/tools/ImageCompressor";
 
 export const metadata: Metadata = {
-  title: "Image Compressor",
+  title: "Image Compressor — Resize JPG, PNG & WebP, No Upload",
   description:
     "Compress and resize JPG, PNG, and WebP images free in your browser — no upload, no sign-up. Choose quality, max width, and format, then download.",
   alternates: { canonical: `${SITE_URL}/tools/image-compressor` },
   openGraph: {
-    title: `Image Compressor | ${SITE_NAME}`,
+    title: `Image Compressor — Resize JPG, PNG & WebP, No Upload | ${SITE_NAME}`,
     description:
       "Shrink image file sizes privately in your browser — quality, width, and format controls, with before/after sizes. No upload, no sign-up.",
     url: `${SITE_URL}/tools/image-compressor`,
     type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Image Compressor — Resize JPG, PNG & WebP, No Upload | ${SITE_NAME}`,
+    description:
+      "Shrink image file sizes privately in your browser — quality, width, and format controls, with before/after sizes. No upload, no sign-up.",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        alt: `${SITE_NAME} — Practical AI Tools, Tech Guides & Reviews`,
+      },
+    ],
   },
 };
 
@@ -27,6 +47,16 @@ const FAQ = [
     question: "Will compressing ruin my image?",
     answer:
       "At 80% quality most people cannot see a difference. Very low quality settings can add visible blur and blockiness, so check the preview before downloading, and keep your original file.",
+  },
+  {
+    question: "Should I resize, compress, or both?",
+    answer:
+      "Both, in that order. First reduce the maximum width to what the destination actually needs — a web page or email rarely needs a 4000px photo — then compress at around 80% quality. Resizing removes pixels you were never going to display, which usually saves more than quality settings alone.",
+  },
+  {
+    question: "What happens to transparency if I choose JPEG?",
+    answer:
+      "JPEG does not support transparency, so transparent areas are flattened. If your image needs a transparent background — a logo, for example — choose PNG or WebP instead.",
   },
   {
     question: "Is my image uploaded to a server?",
@@ -72,7 +102,7 @@ export default function ImageCompressorPage() {
       />
       <p className="flex flex-wrap items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
         <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
-        <Link href="/tools" className="rounded transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">The Lab</Link>
+        <Link href="/tools" className="inline-flex min-h-[44px] items-center rounded transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">The Lab</Link>
         <span aria-hidden="true" className="text-slate-300">/</span>
         <span className="text-slate-500">Experiment 04</span>
       </p>
@@ -109,7 +139,29 @@ export default function ImageCompressorPage() {
           photo rarely needs to stay 4000px wide for email or a web page. Nothing is uploaded —
           the whole process happens on your device, and closing the tab discards everything.
         </p>
+        <p>
+          Not sure which format to pick? Our guide to{" "}
+          <Link href="/blog/jpg-vs-png-vs-webp-which-image-format">JPG vs PNG vs WebP</Link>{" "}
+          explains the trade-offs, and if the real problem is a full phone,{" "}
+          <Link href="/blog/how-to-free-up-storage-android-iphone-2026">how to free up storage on Android and iPhone</Link>{" "}
+          covers the bigger wins. Editing rather than shrinking? See the{" "}
+          <Link href="/blog/best-free-photo-editing-apps-beginners-2026">best free photo editing apps for beginners</Link>.
+        </p>
         <h2>Frequently asked questions</h2>
+        <p>
+          <strong>Should I resize, compress, or both?</strong> Both, in that
+          order. First reduce the maximum width to what the destination
+          actually needs — a web page or email rarely needs a 4000px photo —
+          then compress at around 80% quality. Resizing removes pixels you
+          were never going to display, which usually saves more than quality
+          settings alone.
+        </p>
+        <p>
+          <strong>What happens to transparency if I choose JPEG?</strong> JPEG
+          does not support transparency, so transparent areas are flattened.
+          If your image needs a transparent background — a logo, for example —
+          choose PNG or WebP instead.
+        </p>
         <p>
           <strong>Which format should I choose?</strong> JPEG for photographs, WebP for the
           smallest files on modern websites, and PNG when you need transparency or crisp
