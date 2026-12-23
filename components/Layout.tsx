@@ -1,17 +1,46 @@
 "use client";
 
 import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { DateLine } from "@/components/DateLine";
-import { SearchBox } from "@/components/SearchBox";
+
+/* The header search panel only renders after the reader opens it, so its
+ * code (SearchBox + lib/search) is split into a chunk that loads on first
+ * open instead of shipping in every page's initial JS. ssr:false is safe:
+ * the panel is never part of the server-rendered HTML. The chunk is
+ * warmed on hover/focus of the search buttons (warmSearchBox below), and
+ * SearchBox's own autoFocus effect focuses the input once it mounts, so
+ * the "/" shortcut still lands focus correctly on a cold chunk. */
+const SearchBox = dynamic(
+  () => import("@/components/SearchBox").then((m) => m.SearchBox),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        aria-hidden="true"
+        className="overflow-hidden rounded-2xl bg-white shadow-[0_28px_56px_-20px_rgba(17,24,39,0.4)] ring-1 ring-slate-300"
+      >
+        <div className="h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-[#7c3aed]" />
+        <div className="flex items-center gap-2 px-4 py-1.5">
+          <span className="min-h-11 flex-1 animate-pulse rounded-md bg-slate-100 motion-reduce:animate-none" />
+        </div>
+      </div>
+    ),
+  },
+);
+
+let searchBoxWarmed = false;
+function warmSearchBox() {
+  if (searchBoxWarmed) return;
+  searchBoxWarmed = true;
+  void import("@/components/SearchBox");
+}
 
 /* NOTE: this is a client component (mobile menu state), so it must not
  * import "@/lib/articles" — that module uses Node's `fs` and is
  * server-only. These values mirror the ones in lib/articles.ts. */
-const SITE_NAME = "Tech & AI Tools Hub";
-const SITE_TAGLINE =
-  "Practical guides, honest reviews and simple explanations of the AI tools and technology shaping everyday work.";
 const CATEGORIES = [
   "AI Tools",
   "Tech Guides",
@@ -51,62 +80,8 @@ const NAV_TOPICS: NavItem[] = CATEGORIES.map((cat) => ({
   category: cat,
 }));
 
-const FOOTER_EXPLORE = [
-  { href: "/", label: "Home" },
-  { href: "/blog", label: "All articles" },
-  { href: "/saved", label: "Saved articles" },
-  { href: "/tools", label: "The Lab" },
-  { href: "/author", label: "Author" },
-];
-
-const FOOTER_LAB = [
-  { href: "/tools/ai-cost-calculator", label: "AI Cost Calculator" },
-  { href: "/tools/password-strength", label: "Password Strength" },
-  { href: "/tools/image-compressor", label: "Image Compressor" },
-  { href: "/tools/word-counter", label: "Word Counter" },
-  { href: "/tools/qr-code-generator", label: "QR Code Generator" },
-  { href: "/tools/ai-token-counter", label: "AI Token Counter" },
-  { href: "/tools", label: "All 10 experiments" },
-];
-
-const FOOTER_ABOUT = [
-  { href: "/about", label: "About" },
-  { href: "/editorial-policy", label: "Editorial Policy" },
-  { href: "/author", label: "Author" },
-];
-
-const FOOTER_LEGAL = [
-  { href: "/privacy-policy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms of Service" },
-  { href: "/disclaimer", label: "Disclaimer" },
-  { href: "/contact", label: "Contact" },
-  { href: "/sitemap.xml", label: "Sitemap" },
-];
-
-/** "Start here" entry points for first-time readers (all real pages). */
-const FOOTER_START_HERE = [
-  {
-    href: "/blog",
-    label: "Latest articles",
-    note: "New practical guides, published every day.",
-  },
-  {
-    href: "/tools",
-    label: "The Lab",
-    note: "Ten free experiments that run in your browser.",
-  },
-  {
-    href: "/editorial-policy",
-    label: "Editorial Policy",
-    note: "How we research, write and correct our guides.",
-  },
-];
-
 const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#fafbfd]";
-const FOCUS_RING_DARK =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111827]";
-
 function isNavActive(item: NavItem, pathname: string, category: string | null): boolean {
   if (item.category) return pathname === "/blog" && category === item.category;
   if (item.href === "/") return pathname === "/";
@@ -278,18 +253,48 @@ function NavLinks({
   );
 }
 
-/** Plain links shown while the active-state nav is loading (no JS yet). */
-function NavLinksFallback({ items }: { items: NavItem[] }) {
+/**
+ * Links shown while the active-state nav is loading (no JS yet, and in
+ * the server-rendered HTML of every static page, since useSearchParams
+ * suspends during prerender). Rendered with the exact same components
+ * and inactive styling as the hydrated nav, so hydration swaps in the
+ * active highlight without shifting layout (CLS) or flashing plain text.
+ */
+function NavLinksFallback({
+  items,
+  variant = "desktop",
+}: {
+  items: NavItem[];
+  variant?: "desktop" | "mobile" | "chips";
+}) {
+  if (variant === "mobile") {
+    return (
+      <>
+        {items.map((item, i) => (
+          <MobileNavLink key={item.href + item.label} item={item} index={i} active={false} />
+        ))}
+      </>
+    );
+  }
+  if (variant === "chips") {
+    return (
+      <>
+        {items.map((item) => (
+          <Link
+            key={item.href + item.label}
+            href={item.href}
+            className={`inline-flex min-h-10 items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-300 transition-all duration-300 hover:-translate-y-px hover:text-blue-700 hover:shadow-[0_8px_18px_-10px_rgba(37,99,235,0.6)] hover:ring-blue-300 active:translate-y-0 active:scale-[0.98] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 ${FOCUS_RING}`}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </>
+    );
+  }
   return (
     <>
       {items.map((item) => (
-        <Link
-          key={item.href + item.label}
-          href={item.href}
-          className="px-2.5 py-3 font-mono text-sm font-bold uppercase tracking-[0.12em] text-slate-600 xl:px-3"
-        >
-          {item.label}
-        </Link>
+        <NavLink key={item.href + item.label} item={item} active={false} />
       ))}
     </>
   );
@@ -439,20 +444,30 @@ function ShortcutHelp() {
  * the reader has scrolled a good way down, stays out of the tab order
  * while hidden, and honours prefers-reduced-motion.
  */
-function FloatingBackToTop() {
+export function FloatingBackToTop() {
   const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
       const y = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setVisible(y > 600);
       setProgress(max > 0 ? Math.min(1, Math.max(0, y / max)) : 0);
     };
-    onScroll();
+    /* rAF-throttled: at most one state update (re-render) per frame,
+       however many scroll events the browser fires. */
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   const R = 20;
@@ -528,15 +543,6 @@ export function Header({ articleCount }: { articleCount: number }) {
     return () => window.removeEventListener("resize", measureHeader);
   }, [measureHeader]);
 
-  /* Give the page's <main> a stable id so the skip link has a target. */
-  useEffect(() => {
-    const main = document.querySelector("main");
-    if (main && !main.id) {
-      main.id = "main-content";
-      main.tabIndex = -1;
-    }
-  }, []);
-
   /* Close transient panels whenever the route changes. */
   useEffect(() => {
     setOpen(false);
@@ -602,10 +608,26 @@ export function Header({ articleCount }: { articleCount: number }) {
   }, [searchOpen]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let raf = 0;
+    let last = window.scrollY > 24;
+    setScrolled(last);
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const next = window.scrollY > 24;
+        /* Only re-render the header tree when the state actually flips. */
+        if (next !== last) {
+          last = next;
+          setScrolled(next);
+        }
+      });
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   /* "/" opens the header search and focuses its input, like a
@@ -697,6 +719,8 @@ export function Header({ articleCount }: { articleCount: number }) {
             alt=""
             width="400"
             height="96"
+            fetchPriority="high"
+            decoding="async"
             className={`w-auto origin-left transition-all duration-500 ease-in-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100 ${
               scrolled ? "h-9 sm:h-10" : "h-12 sm:h-14"
             }`}
@@ -726,9 +750,10 @@ export function Header({ articleCount }: { articleCount: number }) {
               setSearchOpen((v) => !v);
             }}
             aria-expanded={searchOpen}
-            aria-haspopup="true"
             aria-controls="header-search-panel"
             aria-label="Search guides and tools (or press / )"
+            onMouseEnter={warmSearchBox}
+            onFocus={warmSearchBox}
             className={`hidden min-h-10 items-center gap-2.5 rounded-full border border-slate-300 bg-white py-2 pl-4 pr-2 text-sm font-semibold text-slate-600 shadow-[0_1px_3px_rgba(17,24,39,0.06)] transition-all duration-300 hover:-translate-y-px hover:border-blue-300 hover:text-blue-700 hover:shadow-[0_10px_24px_-12px_rgba(37,99,235,0.55)] active:translate-y-0 active:scale-[0.98] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 md:flex ${FOCUS_RING}`}
           >
             <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -764,9 +789,10 @@ export function Header({ articleCount }: { articleCount: number }) {
               setSearchOpen((v) => !v);
             }}
             aria-expanded={searchOpen}
-            aria-haspopup="true"
             aria-controls="header-search-panel"
             aria-label="Search guides and tools"
+            onTouchStart={warmSearchBox}
+            onFocus={warmSearchBox}
             className={`flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-sm transition-all duration-300 hover:border-blue-300 hover:text-blue-700 active:scale-95 motion-reduce:active:scale-100 md:hidden ${FOCUS_RING}`}
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -809,7 +835,7 @@ export function Header({ articleCount }: { articleCount: number }) {
             </Suspense>
           </div>
           <div className="hidden items-center gap-1 xl:flex" role="group" aria-label="Popular topics">
-            <Suspense fallback={null}>
+            <Suspense fallback={<NavLinksFallback items={NAV_TOPICS.slice(0, 3)} variant="chips" />}>
               <NavLinks items={NAV_TOPICS.slice(0, 3)} variant="chips" />
             </Suspense>
           </div>
@@ -868,7 +894,7 @@ export function Header({ articleCount }: { articleCount: number }) {
               Sections
             </p>
             <div className="mt-2 divide-y divide-[#f1f5f9]">
-              <Suspense fallback={null}>
+              <Suspense fallback={<NavLinksFallback items={NAV_MAIN} variant="mobile" />}>
                 <NavLinks items={NAV_MAIN} onNavigate={() => setOpen(false)} variant="mobile" animate={open} />
               </Suspense>
             </div>
@@ -877,7 +903,7 @@ export function Header({ articleCount }: { articleCount: number }) {
               Topics
             </p>
             <div className="mt-3 flex flex-wrap gap-2 px-1 pb-2">
-              <Suspense fallback={null}>
+              <Suspense fallback={<NavLinksFallback items={NAV_TOPICS} variant="chips" />}>
                 <NavLinks items={NAV_TOPICS} onNavigate={() => setOpen(false)} variant="chips" animate={open} />
               </Suspense>
             </div>
@@ -890,229 +916,26 @@ export function Header({ articleCount }: { articleCount: number }) {
   );
 }
 
-function FooterHeading({ children }: { children: React.ReactNode }) {
+/**
+ * Footer "Shortcuts" button — the footer's only interactive element
+ * besides FloatingBackToTop. Kept as a tiny client island so the footer
+ * itself can be a server component (app/layout.tsx) and ship no JS.
+ */
+export function ShortcutHelpButton() {
   return (
-    <div>
-      <h2 className="flex items-center gap-2 font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-white">
-        <span aria-hidden="true" className="h-1.5 w-1.5 bg-blue-500" />
-        {children}
-      </h2>
-      <span
-        aria-hidden="true"
-        className="mt-3 block h-px w-full bg-gradient-to-r from-blue-600/70 via-white/15 to-transparent"
-      />
-    </div>
-  );
-}
-
-function FooterLinkList({ items }: { items: { href: string; label: string }[] }) {
-  const cls = `group inline-flex min-h-10 items-center gap-1.5 rounded-md py-2 text-slate-300 transition-all duration-300 hover:translate-x-0.5 focus-visible:translate-x-0.5 motion-reduce:hover:translate-x-0 motion-reduce:focus-visible:translate-x-0 hover:text-white ${FOCUS_RING_DARK}`;
-  const arrow = (
-    <span
-      aria-hidden="true"
-      className="text-blue-400 opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:group-focus-visible:translate-x-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+    <button
+      type="button"
+      onClick={() => window.dispatchEvent(new Event("open-shortcut-help"))}
+      aria-haspopup="dialog"
+      className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/5 px-4 py-2 font-semibold text-slate-300 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111827]"
     >
-      →
-    </span>
-  );
-  return (
-    <ul className="mt-4 space-y-0.5 text-sm">
-      {items.map((item) => (
-        <li key={item.href + item.label}>
-          {item.href.endsWith(".xml") ? (
-            /* Plain anchor: the sitemap is a file, not an app route. */
-            <a href={item.href} className={cls}>
-              {item.label}
-              {arrow}
-            </a>
-          ) : (
-            <Link href={item.href} className={cls}>
-              {item.label}
-              {arrow}
-            </Link>
-          )}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-export function Footer({ articleCount }: { articleCount: number }) {
-  const STATS = statsFor(articleCount);
-  return (
-    <>
-    <footer
-      className="relative mt-20 overflow-hidden bg-[#111827] text-slate-300 print:hidden"
-      style={{
-        backgroundImage:
-          "radial-gradient(720px 320px at 12% -10%, rgba(37,99,235,0.22), transparent 60%), radial-gradient(640px 300px at 88% -10%, rgba(124,58,237,0.18), transparent 60%)",
-      }}
-    >
-      {/* Signal stripe signing the top edge */}
-      <div
+      Shortcuts
+      <kbd
         aria-hidden="true"
-        className="h-1 bg-gradient-to-r from-[#111827] via-[#2563eb] to-[#7c3aed]"
-      />
-      <div className="relative mx-auto max-w-6xl px-4 py-14 sm:py-16">
-        {/* Masthead band */}
-        <div className="flex flex-wrap items-end justify-between gap-7 border-b border-white/10 pb-10">
-          <div className="flex items-start gap-4">
-            <img
-              src="/logo-mark.svg"
-              alt=""
-              width="120"
-              height="120"
-              loading="lazy"
-              decoding="async"
-              className="mt-1 hidden h-14 w-14 shrink-0 transition-transform duration-500 ease-out hover:rotate-3 hover:scale-105 motion-reduce:hover:rotate-0 motion-reduce:hover:scale-100 sm:block"
-            />
-            <div>
-              <p className="font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-blue-300">
-                Independent · No hype · Real sources
-              </p>
-              <p className="mt-2 font-display text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl">
-                Tech &amp; AI
-                <br className="hidden sm:block" /> Tools Hub
-              </p>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-300">
-                {SITE_TAGLINE}
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-col items-start gap-4 sm:items-end">
-            <div className="flex flex-wrap gap-2">
-              {STATS.map((stat) => (
-                <span
-                  key={stat}
-                  className="rounded-full bg-white/5 px-3.5 py-2 font-mono text-[13px] font-bold uppercase tracking-[0.1em] text-slate-200 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-px hover:bg-white/10 hover:ring-blue-500/40 motion-reduce:hover:translate-y-0"
-                >
-                  {stat}
-                </span>
-              ))}
-            </div>
-            <Link
-              href="/blog"
-              className={`rounded-full bg-gradient-to-r from-blue-600 to-[#7c3aed] px-6 py-3 text-sm font-bold text-white shadow-[0_14px_30px_-12px_rgba(37,99,235,0.8)] transition-all duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:shadow-[0_18px_36px_-12px_rgba(124,58,237,0.8)] ${FOCUS_RING_DARK}`}
-            >
-              Browse all articles →
-            </Link>
-          </div>
-        </div>
-
-        {/* Start here — the three best entry points for new readers */}
-        <nav aria-label="Start here" className="mt-12">
-          <FooterHeading>Start here</FooterHeading>
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            {FOOTER_START_HERE.map((item, i) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`group rounded-2xl bg-white/[0.04] p-5 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:bg-white/[0.07] hover:ring-blue-500/40 active:translate-y-0 active:scale-[0.99] motion-reduce:active:scale-100 ${FOCUS_RING_DARK}`}
-              >
-                <span className="font-mono text-[13px] font-bold tracking-widest text-blue-300">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="mt-2 flex items-center justify-between gap-2 font-display text-xl font-bold text-white">
-                  {item.label}
-                  <span
-                    aria-hidden="true"
-                    className="text-blue-400 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:hover:translate-x-0"
-                  >
-                    →
-                  </span>
-                </span>
-                <span className="mt-1.5 block text-sm leading-relaxed text-slate-300">
-                  {item.note}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </nav>
-
-        <div className="mt-12 grid gap-11 sm:grid-cols-2 lg:grid-cols-12">
-          {/* About this site + honest newsletter note */}
-          <div className="lg:col-span-4">
-            <FooterHeading>About this site</FooterHeading>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
-              Tech &amp; AI Tools Hub is an independent publication covering
-              practical AI tools, tech guides and honest software reviews —
-              written in plain language, with real sources and no hype.
-            </p>
-            <div className="mt-6 max-w-sm rounded-2xl bg-white/[0.04] p-5 ring-1 ring-inset ring-white/10">
-              <p className="font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-blue-300">
-                The Weekly Signal — coming soon
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                We are working on a short weekly roundup of our newest
-                guides. It is not available yet, so we are not collecting
-                email addresses for it.
-              </p>
-            </div>
-          </div>
-
-          <nav aria-label="Footer explore" className="lg:col-span-2">
-            <FooterHeading>Explore</FooterHeading>
-            <FooterLinkList items={FOOTER_EXPLORE} />
-          </nav>
-
-          <nav aria-label="Footer topics" className="lg:col-span-2">
-            <FooterHeading>Topics</FooterHeading>
-            <FooterLinkList
-              items={NAV_TOPICS.map((t) => ({ href: t.href, label: t.label }))}
-            />
-          </nav>
-
-          <nav aria-label="Footer the lab" className="lg:col-span-2">
-            <FooterHeading>The Lab</FooterHeading>
-            <FooterLinkList items={FOOTER_LAB} />
-          </nav>
-
-          <div className="lg:col-span-2">
-            <nav aria-label="Footer about">
-              <FooterHeading>About</FooterHeading>
-              <FooterLinkList items={FOOTER_ABOUT} />
-            </nav>
-            <nav aria-label="Footer legal" className="mt-8">
-              <FooterHeading>Legal</FooterHeading>
-              <FooterLinkList items={FOOTER_LEGAL} />
-            </nav>
-          </div>
-        </div>
-
-        {/* Bottom bar */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-sm text-slate-300 sm:flex-row">
-          <p>
-            © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
-          </p>
-          <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.12em] text-slate-300">
-            Practical AI &amp; tech guides · Updated daily
-          </p>
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new Event("open-shortcut-help"))}
-              aria-haspopup="dialog"
-              className={`inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/5 px-4 py-2 font-semibold text-slate-300 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:bg-white/10 hover:text-white ${FOCUS_RING_DARK}`}
-            >
-              Shortcuts
-              <kbd
-                aria-hidden="true"
-                className="rounded border border-white/20 bg-white/10 px-1.5 font-mono text-[13px] font-bold text-slate-200"
-              >
-                ?
-              </kbd>
-            </button>
-            <a
-              href="#top"
-              className={`inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white/5 px-4 py-2 font-semibold text-slate-300 ring-1 ring-inset ring-white/10 transition-all duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:bg-white/10 hover:text-white ${FOCUS_RING_DARK}`}
-            >
-              Back to top <span aria-hidden="true">↑</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </footer>
-    <FloatingBackToTop />
-    </>
+        className="rounded border border-white/20 bg-white/10 px-1.5 font-mono text-[13px] font-bold text-slate-200"
+      >
+        ?
+      </kbd>
+    </button>
   );
 }

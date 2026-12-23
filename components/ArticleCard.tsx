@@ -41,16 +41,16 @@ export function ArticleCard({
   return (
     <article
       style={{ animationDelay: `${Math.min(index, 8) * 60}ms` }}
-      className="animate-fade-up group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-card ring-1 ring-slate-200/80 transition duration-300 ease-out hover:-translate-y-1.5 motion-reduce:hover:translate-y-0 hover:shadow-card-hover hover:ring-blue-200 focus-within:-translate-y-1.5 focus-within:ring-2 focus-within:ring-blue-600 motion-reduce:transform-none"
+      className="animate-fade-up group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-card ring-1 ring-slate-200/80 transition duration-300 ease-out hover:-translate-y-1.5 motion-reduce:hover:translate-y-0 hover:shadow-card-hover hover:ring-blue-200 focus-within:-translate-y-1.5 focus-within:ring-2 focus-within:ring-blue-600 motion-reduce:translate-y-0 motion-reduce:hover:translate-y-0 motion-reduce:focus-within:translate-y-0"
     >
       {/* Signal stripe — the publication's brand mark on every card.
           It drifts navy → blue → violet as the card is hovered. */}
       <span aria-hidden="true" className="signal-stripe block h-[3px] shrink-0" />
       {image ? (
-        <div aria-hidden="true" className="relative block overflow-hidden">
+        <div className="relative block overflow-hidden bg-slate-100">
           <Image
             src={image}
-            alt=""
+            alt={`Featured image for “${article.title}”`}
             width={1200}
             height={675}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
@@ -58,7 +58,7 @@ export function ArticleCard({
             priority={priority}
             fetchPriority={priority ? "high" : undefined}
             unoptimized={image.endsWith(".svg")}
-            className="aspect-[16/9] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transform-none"
+            className="aspect-[16/9] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06] motion-reduce:scale-100 motion-reduce:group-hover:scale-100"
           />
           {/* Soft navy fall-off at the foot of the image, deepening on hover */}
           <span
@@ -103,7 +103,7 @@ export function ArticleCard({
             {article.readingTime} min read
           </span>
         </div>
-        <h3 className="font-display mt-3.5 text-[1.35rem] font-black leading-[1.22] text-[#111827]">
+        <h3 className="font-display mt-3.5 break-words text-[1.3rem] font-black leading-[1.22] text-[#111827] [text-wrap:balance] sm:text-[1.4rem]">
           <Link
             href={`/blog/${article.slug}`}
             className="rounded decoration-blue-300 decoration-2 underline-offset-4 transition-colors duration-300 after:absolute after:inset-0 after:content-[''] group-hover:text-blue-800 group-hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
@@ -111,10 +111,10 @@ export function ArticleCard({
             <Highlighted text={article.title} query={highlight} />
           </Link>
         </h3>
-        <p className="mt-2.5 line-clamp-2 flex-1 text-[0.95rem] leading-[1.65] text-slate-600">
+        <p className="mt-2.5 line-clamp-2 flex-1 text-[0.95rem] leading-[1.65] text-slate-600 [text-wrap:pretty] sm:line-clamp-3">
           <Highlighted text={article.excerpt} query={highlight} />
         </p>
-        <div className="card-meta mt-5 flex items-center gap-2.5 border-t border-slate-100 pt-4 text-[13px] font-medium text-slate-600">
+        <div className="card-meta mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-slate-100 pt-4 text-[13px] font-medium text-slate-600">
           <img
             src="/logo-mark.svg"
             alt=""
@@ -124,7 +124,7 @@ export function ArticleCard({
             decoding="async"
             className="h-6 w-6 shrink-0 rounded-full bg-white ring-1 ring-slate-200"
           />
-          <span className="min-w-0 truncate">
+          <span className="min-w-0">
             <Link
               href="/author"
               className="relative z-10 -my-2.5 inline-flex min-h-10 items-center rounded py-2 font-semibold text-slate-700 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
@@ -138,7 +138,7 @@ export function ArticleCard({
           </span>
           <span
             aria-hidden="true"
-            className="ml-auto flex h-7 w-7 shrink-0 translate-x-1 items-center justify-center rounded-full bg-blue-50 text-sm font-bold text-blue-700 opacity-0 ring-1 ring-inset ring-blue-100 transition duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100 motion-reduce:transform-none"
+            className="ml-auto flex h-7 w-7 shrink-0 translate-x-1 items-center justify-center rounded-full bg-blue-50 text-sm font-bold text-blue-700 opacity-0 ring-1 ring-inset ring-blue-100 transition duration-300 ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100 pointer-coarse:translate-x-0 pointer-coarse:opacity-70 motion-reduce:translate-x-0"
           >
             →
           </span>

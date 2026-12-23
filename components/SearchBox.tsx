@@ -77,6 +77,7 @@ export function SearchBox({
   const pathname = usePathname();
   const reactId = useId().replace(/[^a-zA-Z0-9]/g, "");
   const listboxId = `search-results-${reactId}`;
+  const inputDomId = inputId ?? `search-input-${reactId}`;
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -234,7 +235,7 @@ export function SearchBox({
     </div>
   );
 
-  const dropdownBody = (
+  const dropdownBody = !open ? null : (
     <>
       <p aria-live="polite" className="sr-only">
         {liveMessage}
@@ -419,7 +420,7 @@ export function SearchBox({
   const input = (
     <input
       ref={inputRef}
-      id={inputId}
+      id={inputDomId}
       name="q"
       type="search"
       role="combobox"
@@ -431,6 +432,10 @@ export function SearchBox({
       }
       aria-autocomplete="list"
       autoComplete="off"
+      autoCapitalize="none"
+      autoCorrect="off"
+      spellCheck={false}
+      enterKeyHint="search"
       value={query}
       onChange={(e) => {
         setQuery(e.target.value);
@@ -479,7 +484,7 @@ export function SearchBox({
           onSubmit={onSubmit}
           className="group relative flex flex-col gap-2 rounded-[1.4rem] bg-white p-2 shadow-[0_1px_3px_rgba(17,24,39,0.05),0_24px_48px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-300 transition duration-300 focus-within:ring-2 focus-within:ring-blue-600 sm:flex-row sm:items-center sm:rounded-full"
         >
-          <label htmlFor={inputId} className="sr-only">
+          <label htmlFor={inputDomId} className="sr-only">
             Search guides and tools
           </label>
           <span aria-hidden="true" className="hidden pl-3 text-slate-500 transition-all duration-300 group-focus-within:scale-110 group-focus-within:text-blue-700 motion-reduce:group-focus-within:scale-100 sm:block">
@@ -526,7 +531,7 @@ export function SearchBox({
         onSubmit={onSubmit}
         className="flex items-center gap-2 border-b border-[#f1f5f9] px-4 py-1.5"
       >
-        <label htmlFor={inputId} className="sr-only">
+        <label htmlFor={inputDomId} className="sr-only">
           Search guides and tools
         </label>
         <span aria-hidden="true" className="shrink-0 text-slate-500 transition-all duration-300 group-focus-within:scale-110 group-focus-within:text-blue-700 motion-reduce:group-focus-within:scale-100">
