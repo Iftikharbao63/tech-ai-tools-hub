@@ -4,12 +4,12 @@ import { SITE_NAME, SITE_URL } from "@/lib/articles";
 import ReadingTimeCalculator from "@/components/tools/ReadingTimeCalculator";
 
 export const metadata: Metadata = {
-  title: "Reading Time Calculator",
+  title: "Reading Time Calculator — Reading, Speaking & Skimming",
   description:
     "Paste any text and see reading, speaking, and skimming times, a Flesch readability estimate, and most-repeated words. Free, private, and instant.",
   alternates: { canonical: `${SITE_URL}/tools/reading-time` },
   openGraph: {
-    title: `Reading Time Calculator | ${SITE_NAME}`,
+    title: `Reading Time Calculator — Reading, Speaking & Skimming | ${SITE_NAME}`,
     description:
       "Paste text and get reading, speaking, and skimming times plus readability. Free, private, and instant.",
     url: `${SITE_URL}/tools/reading-time`,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Reading Time Calculator | ${SITE_NAME}`,
+    title: `Reading Time Calculator — Reading, Speaking & Skimming | ${SITE_NAME}`,
     description: "Paste text and get reading, speaking, and skimming times plus readability. Free, private, and instant.",
     images: [
       {
@@ -46,6 +46,16 @@ const FAQ = [
     question: "How accurate is the result?",
     answer:
       "It is a guide. Real reading time depends on the person, the subject, and how carefully you read. Skimming a familiar topic is faster; studying a manual is slower. Use the slow and fast speeds on the page to get a realistic range.",
+  },
+  {
+    question: "How long does a text take to speak aloud?",
+    answer:
+      "Speaking is slower than silent reading. This calculator uses 130 words per minute for speaking, so a 650-word script takes about 5 minutes to say. Pause for emphasis or questions and it will take longer — treat the figure as a floor, not a promise.",
+  },
+  {
+    question: "What does the readability score mean?",
+    answer:
+      "It is a Flesch Reading Ease estimate worked out from sentence length and syllables per word, with the formula shown on the page. Higher means plainer, easier text. It measures surface features only — it cannot tell whether the writing is clear, accurate or interesting.",
   },
   {
     question: "What counts as a word?",
@@ -91,7 +101,7 @@ export default function ReadingTimePage() {
       />
       <p className="flex flex-wrap items-center gap-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-700">
         <span aria-hidden="true" className="inline-block h-2.5 w-2.5 bg-blue-600" />
-        <Link href="/tools" className="rounded transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">The Lab</Link>
+        <Link href="/tools" className="inline-flex min-h-[44px] items-center rounded transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">The Lab</Link>
         <span aria-hidden="true" className="text-slate-500">/</span>
         <span className="text-slate-500">Experiment 03</span>
       </p>
@@ -126,7 +136,31 @@ export default function ReadingTimePage() {
           showing the formula and inputs, and lists repeated meaningful words after excluding common filler words.
           Everything runs in your browser — your text is never sent, stored, or logged.
         </p>
+        <p>
+          Need the raw counts first? The{" "}
+          <Link href="/tools/word-counter">Word Counter</Link> adds keyword
+          density and a word-limit helper. Writing the text itself? Our guides
+          to{" "}
+          <Link href="/blog/ai-tools-write-better-emails">using AI tools to write better emails</Link>{" "}
+          and{" "}
+          <Link href="/blog/how-to-summarize-long-documents-with-ai-2026">summarising long documents with AI</Link>{" "}
+          cover the drafting side.
+        </p>
         <h2>Frequently asked questions</h2>
+        <p>
+          <strong>How long does a text take to speak aloud?</strong> Speaking is
+          slower than silent reading. This calculator uses 130 words per
+          minute for speaking, so a 650-word script takes about 5 minutes to
+          say. Pause for emphasis or questions and it will take longer — treat
+          the figure as a floor, not a promise.
+        </p>
+        <p>
+          <strong>What does the readability score mean?</strong> It is a Flesch
+          Reading Ease estimate worked out from sentence length and syllables
+          per word, with the formula shown on the page. Higher means plainer,
+          easier text. It measures surface features only — it cannot tell
+          whether the writing is clear, accurate or interesting.
+        </p>
         <p>
           <strong>Why 200 words per minute?</strong> It is the commonly used average adult reading speed for
           ordinary prose, and it is the same rate this site uses for the reading time shown on every article. It
