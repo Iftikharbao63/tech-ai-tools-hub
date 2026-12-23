@@ -74,7 +74,7 @@ export default function ToolsIndexPage() {
       </p>
       <p style={{ animationDelay: "180ms" }} className="animate-fade-up mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 shadow-sm ring-1 ring-slate-200/80">
         <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
-        Last updated: 15 December 2026
+        Last updated: 23 December 2026
       </p>
 
       <LabIndex />
@@ -94,6 +94,18 @@ export default function ToolsIndexPage() {
           the vendors&apos; own published prices and says when they were checked. The password checker explains
           its score with a visible checklist instead of a mysterious number. And the reading time calculator shows
           its formula — words divided by words per minute — so you can check it yourself.
+        </p>
+        <h2>Pair a tool with a guide</h2>
+        <p>
+          The tools answer one question each; the guides explain the thinking
+          behind it. Test a password here, then read{" "}
+          <Link href="/blog/best-free-password-managers-2026">how password managers work</Link>.
+          Total your AI subscriptions, then compare the assistants in{" "}
+          <Link href="/blog/chatgpt-vs-claude-vs-gemini-2026">ChatGPT vs Claude vs Gemini</Link>.
+          Compress an image, then settle{" "}
+          <Link href="/blog/jpg-vs-png-vs-webp-which-image-format">JPG vs PNG vs WebP</Link>{" "}
+          for next time. Or count the words, then{" "}
+          <Link href="/blog/how-to-summarize-long-documents-with-ai-2026">summarise the long document with AI</Link>.
         </p>
         <p>
           Want a tool we do not have yet? Tell us through the <Link href="/contact">contact page</Link> — we
