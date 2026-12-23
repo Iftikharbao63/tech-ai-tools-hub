@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Recipient for the mailto draft this form composes. Submitting opens a
 // ready-written draft in the visitor's own email app addressed here;
@@ -24,6 +24,13 @@ export function ContactForm() {
   const [topic, setTopic] = useState<string>(TOPICS[0]);
   const [message, setMessage] = useState("");
   const [composed, setComposed] = useState("");
+  const statusRef = useRef<HTMLParagraphElement>(null);
+
+  // The form is replaced on submit; move focus to the status message
+  // so keyboard/screen-reader users land on the outcome.
+  useEffect(() => {
+    if (draftReady) statusRef.current?.focus();
+  }, [draftReady]);
 
   function buildDraft() {
     // Single-line fields: strip CR/LF so a crafted name/email cannot
@@ -77,7 +84,7 @@ export function ContactForm() {
   if (draftReady) {
     return (
       <div>
-        <p role="status" className="rounded-2xl border border-blue-100 bg-blue-50 px-5 py-4 text-sm font-semibold text-blue-900">
+        <p ref={statusRef} tabIndex={-1} role="status" className="rounded-2xl border border-blue-100 bg-blue-50 px-5 py-4 text-sm font-semibold text-blue-900 outline-none">
           Your message is ready as a draft in your email app. Please send it
           from there — nothing has been sent yet, and this site has not
           received or stored your message.
@@ -109,7 +116,7 @@ export function ContactForm() {
             Write another message
           </button>
         </div>
-        {error && <p className="mt-2 text-sm font-medium text-red-600">{error}</p>}
+        {error && <p role="alert" className="mt-2 text-sm font-medium text-red-600">{error}</p>}
       </div>
     );
   }

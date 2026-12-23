@@ -50,26 +50,26 @@ function readSaved(): SavedArticle[] {
 /** Pick 3 Lab tools relevant to this article by slug/title keywords,
  *  falling back to popular tools. Honest, free, browser-only tools. */
 const TOOL_KEYWORDS: Record<string, string[]> = {
-  "/tools/password-strength": ["password", "security", "two-factor", "2fa", "passkey", "phishing", "privacy", "vpn", "encryption", "safe"],
-  "/tools/ai-cost-calculator": ["chatgpt", "claude", "gemini", "subscription", "cost", "price", "ai-tools", "business"],
-  "/tools/reading-time": ["reading", "summarize", "document", "writing", "student", "essay"],
-  "/tools/image-compressor": ["image", "photo", "jpg", "png", "webp", "storage", "screenshot"],
-  "/tools/word-counter": ["word", "writing", "essay", "grammar", "character", "resume", "email"],
-  "/tools/qr-code-generator": ["qr", "wifi", "wi-fi", "share", "link"],
-  "/tools/json-formatter": ["json", "api", "developer"],
+  "/tools/password-strength": ["password", "security", "two-factor", "2fa", "passkey", "phishing", "privacy", "vpn", "encryption", "extension", "permissions", "breach", "mfa"],
+  "/tools/ai-cost-calculator": ["chatgpt", "claude", "gemini", "subscription", "cost", "pricing", "plans"],
+  "/tools/reading-time": ["reading", "summarize", "document", "writing", "student", "essay", "notion", "template"],
+  "/tools/image-compressor": ["image", "photo", "jpg", "png", "webp", "screenshot", "compress"],
+  "/tools/word-counter": ["word", "writing", "essay", "grammar", "character", "resume", "email", "notion", "template"],
+  "/tools/qr-code-generator": ["qr", "wifi", "wi-fi"],
+  "/tools/json-formatter": ["json", "api", "developer", "csv", "spreadsheet"],
   "/tools/color-contrast-checker": ["color", "colour", "contrast", "accessibility", "design", "readable"],
-  "/tools/percentage-calculator": ["percentage", "discount", "budget", "laptop", "price", "ssd", "hdd"],
-  "/tools/ai-token-counter": ["token", "prompt", "llm", "ai-agent", "chatgpt", "claude"],
+  "/tools/percentage-calculator": ["percentage", "discount", "budget", "expenses", "spreadsheet"],
+  "/tools/ai-token-counter": ["token", "prompt", "llm", "ai-agent", "chatgpt", "claude", "hallucination", "context-window"],
 };
 const FALLBACK_TOOLS = ["/tools/word-counter", "/tools/password-strength", "/tools/qr-code-generator"];
 
-function relevantTools(slug: string, title: string) {
+function relevantTools(slug: string, title: string, context = "") {
   // Whole-token matching: "word" must not match "password", nor
   // "safe" match "safely". Hyphenated keywords ("two-factor") match
   // when every part is present as a token; a trailing plural "s"
   // on a token still counts ("passwords" matches "password").
   const tokens = new Set(
-    `${slug} ${title}`.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean),
+    `${slug} ${title} ${context}`.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean),
   );
   const hasToken = (t: string) => tokens.has(t) || tokens.has(`${t}s`);
   const scored = LAB_TOOLS.map((tool) => ({
@@ -79,10 +79,14 @@ function relevantTools(slug: string, title: string) {
     ).length,
   })).sort((a, b) => b.score - a.score);
   const picked = scored.filter((x) => x.score > 0).map((x) => x.tool);
-  for (const href of FALLBACK_TOOLS) {
-    if (picked.length >= 3) break;
-    const t = LAB_TOOLS.find((x) => x.href === href);
-    if (t && !picked.includes(t)) picked.push(t);
+  // Only pad with generic tools when nothing matched at all; with 1-2
+  // real matches, showing just those (plus "See all 10" below) is
+  // more honest than filling the row with irrelevant cards.
+  if (picked.length === 0) {
+    for (const href of FALLBACK_TOOLS) {
+      const t = LAB_TOOLS.find((x) => x.href === href);
+      if (t) picked.push(t);
+    }
   }
   return picked.slice(0, 3);
 }
@@ -92,16 +96,20 @@ export function ArticleBody({
   slug,
   title,
   readingTime,
+  context = "",
 }: {
   html: string;
   slug: string;
   title: string;
   readingTime: number;
+  /** Category + tags + excerpt, for relevant-tool matching. */
+  context?: string;
 }) {
   const [progress, setProgress] = useState(0);
   const [dark, setDark] = useState(false);
   const [textSize, setTextSize] = useState<TextSize>("default");
   const [saved, setSaved] = useState(false);
+  const [saveStatus, setSaveStatus] = useState("");
   const toolbarRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const prefetchedRef = useRef<Set<string>>(new Set());
@@ -194,8 +202,14 @@ export function ArticleBody({
     try {
       localStorage.setItem(SAVED_KEY, JSON.stringify(next));
     } catch {
-      // Storage unavailable — still reflect the choice for this view.
+      // Do not claim "Saved" if the write failed — the article would
+      // not be on /saved.
+      setSaveStatus(
+        "Saving is unavailable in this browser session, so this article was not saved.",
+      );
+      return;
     }
+    setSaveStatus("");
     setSaved(!isSaved);
   };
 
@@ -203,9 +217,26 @@ export function ArticleBody({
     let ticking = false;
     const update = () => {
       ticking = false;
+      // Measure against the article body itself, not the whole page,
+      // so 100% means the end of the article — not the footer.
+      const article = document.querySelector(".article-body");
       const el = document.documentElement;
-      const total = el.scrollHeight - el.clientHeight;
-      setProgress(total > 0 ? Math.min(100, (el.scrollTop / total) * 100) : 0);
+      if (!article) {
+        const total = el.scrollHeight - el.clientHeight;
+        setProgress(total > 0 ? Math.min(100, (el.scrollTop / total) * 100) : 0);
+        return;
+      }
+      const rect = article.getBoundingClientRect();
+      const start = rect.top + el.scrollTop;
+      const total = rect.height - el.clientHeight;
+      const done = el.scrollTop - start;
+      setProgress(
+        total > 0
+          ? Math.min(100, Math.max(0, (done / total) * 100))
+          : done > 0
+            ? 100
+            : 0,
+      );
     };
     const onScroll = () => {
       if (!ticking) {
@@ -339,6 +370,11 @@ export function ArticleBody({
         }
       `}</style>
 
+      {saveStatus && (
+        <p role="alert" className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-[13px] font-medium text-amber-900 ring-1 ring-amber-200 print:hidden">
+          {saveStatus}
+        </p>
+      )}
       {/* Reading toolbar: text size, bookmark, dark mode. */}
       <div ref={toolbarRef} className="reading-toolbar mt-8 flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div
@@ -465,7 +501,7 @@ export function ArticleBody({
           No sign-up, nothing uploaded — these run entirely in your browser.
         </p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-          {relevantTools(slug, title).map((tool, i) => (
+          {relevantTools(slug, title, context).map((tool, i) => (
             <li key={tool.href} className="animate-fade-up" style={{ animationDelay: `${i * 70}ms` }}>
               <Link
                 href={tool.href}
@@ -592,6 +628,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
  *  copy-link button. */
 export function ShareBar({ url, title }: { url: string; title: string }) {
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title);
@@ -627,8 +664,11 @@ export function ShareBar({ url, title }: { url: string; title: string }) {
     }
     if (ok) {
       setCopied(true);
+      setCopyFailed(false);
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), 2000);
+    } else {
+      setCopyFailed(true);
     }
   };
 
@@ -678,6 +718,12 @@ export function ShareBar({ url, title }: { url: string; title: string }) {
           <span key={String(copied)} aria-live="polite" className="animate-scale-in inline-block">{copied ? "Copied ✓" : "Copy link"}</span>
         </button>
       </div>
+      {copyFailed && (
+        <p role="alert" className="mt-3 text-[13px] font-medium text-red-700">
+          Copying did not work in this browser — copy the address from your
+          browser&apos;s address bar instead.
+        </p>
+      )}
     </div>
   );
 }

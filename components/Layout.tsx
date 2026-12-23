@@ -694,7 +694,7 @@ export function Header({ articleCount }: { articleCount: number }) {
         >
           <img
             src="/logo.svg"
-            alt="Tech & AI Tools Hub"
+            alt=""
             width="400"
             height="96"
             className={`w-auto origin-left transition-all duration-500 ease-in-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100 ${

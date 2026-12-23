@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -50,6 +50,8 @@ function writeSaved(entries: SavedEntry[]) {
 
 export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
   const [saved, setSaved] = useState<SavedEntry[] | null>(null);
+  const [undo, setUndo] = useState<SavedEntry[] | null>(null);
+  const statusRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     setSaved(readSaved());
@@ -74,15 +76,37 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
     const next = saved.filter((a) => a.slug !== slug);
     writeSaved(next);
     setSaved(next);
+    setUndo(saved);
+    // The clicked button unmounts; move focus to the status line so
+    // keyboard users are not dropped back to the top of the page.
+    requestAnimationFrame(() => statusRef.current?.focus());
   };
 
   const clearAll = () => {
     writeSaved([]);
     setSaved([]);
+    setUndo(saved);
+    requestAnimationFrame(() => statusRef.current?.focus());
+  };
+
+  const restore = () => {
+    if (!undo) return;
+    writeSaved(undo);
+    setSaved(undo);
+    setUndo(null);
   };
 
   if (items.length === 0) {
     return (
+      <>
+        {undo && undo.length > 0 && (
+          <p className="mt-4 flex flex-wrap items-center gap-3 rounded-xl bg-blue-50 px-4 py-3 text-sm font-medium text-blue-900 ring-1 ring-blue-100" role="status">
+            Removed from your saved list.
+            <button type="button" onClick={restore} className="inline-flex min-h-10 items-center rounded-full bg-blue-600 px-4 py-1.5 font-bold text-white transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+              Undo
+            </button>
+          </p>
+        )}
       <div className="animate-scale-in mt-10 rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm sm:p-8">
         <h2 className="text-lg font-bold text-[#111827]">Nothing saved yet</h2>
         <p className="mt-2 leading-relaxed text-slate-600">
@@ -97,6 +121,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
           Browse all articles
         </Link>
       </div>
+      </>
     );
   }
 
@@ -105,7 +130,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
   return (
     <>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm font-medium text-slate-600" aria-live="polite">
+        <p ref={statusRef} tabIndex={-1} className="text-sm font-medium text-slate-600 outline-none" aria-live="polite">
           {items.length} saved {items.length === 1 ? "article" : "articles"} ·{" "}
           {totalMinutes} min of reading
         </p>
@@ -117,6 +142,14 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
           Clear all
         </button>
       </div>
+        {undo && undo.length > 0 && (
+          <p className="mt-4 flex flex-wrap items-center gap-3 rounded-xl bg-blue-50 px-4 py-3 text-sm font-medium text-blue-900 ring-1 ring-blue-100" role="status">
+            Removed from your saved list.
+            <button type="button" onClick={restore} className="inline-flex min-h-10 items-center rounded-full bg-blue-600 px-4 py-1.5 font-bold text-white transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+              Undo
+            </button>
+          </p>
+        )}
       <ul className="mt-6 grid gap-5 sm:grid-cols-2">
         {items.map(({ entry, article }, i) => (
           <li
