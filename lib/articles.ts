@@ -91,8 +91,8 @@ function stripInlineMd(s: string): string {
  * **bold**, *italic*. External links open in a new tab with noopener;
  * internal links (site-relative or anchor) stay in the same tab.
  */
-function formatEscaped(text: string): string {
-  const codeSpans: string[] = [];
+function formatEscaped(text: string, inheritedCodeSpans?: string[]): string {
+  const codeSpans: string[] = inheritedCodeSpans ?? [];
   let out = text.replace(/`([^`]+)`/g, (_m, code: string) => {
     codeSpans.push(`<code>${code}</code>`);
     return `\u0000${codeSpans.length - 1}\u0000`;
@@ -108,7 +108,7 @@ function formatEscaped(text: string): string {
     /\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g,
     (_m, label: string, href: string) => {
       if (!isSafeHref(href)) return label;
-      const inner = formatEscaped(label);
+      const inner = formatEscaped(label, codeSpans);
       let external = false;
       if (/^https?:\/\//.test(href)) {
         try {
