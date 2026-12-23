@@ -166,7 +166,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
                   width={1200}
                   height={675}
                   sizes="(max-width: 640px) 100vw, 480px"
-                  quality={80}
+                  quality={75}
                   unoptimized={article.image.endsWith(".svg")}
                   className="aspect-[16/9] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transform-none"
                 />

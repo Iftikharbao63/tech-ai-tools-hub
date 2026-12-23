@@ -54,8 +54,9 @@ export function ArticleCard({
             width={1200}
             height={675}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-            quality={80}
+            quality={75}
             priority={priority}
+            fetchPriority={priority ? "high" : undefined}
             unoptimized={image.endsWith(".svg")}
             className="aspect-[16/9] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transform-none"
           />
