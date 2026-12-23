@@ -878,6 +878,15 @@ export default function HomePage() {
   // Honest library totals for the masthead dateline.
   const totalReadingMinutes = articles.reduce((sum, a) => sum + a.readingTime, 0);
 
+  // Update transparency, from real frontmatter dates only: how many
+  // guides carry a later "updated" date than their publication date,
+  // and the most recent such update.
+  const updatedGuides = articles.filter((a) => a.updated > a.date);
+  const latestUpdate = updatedGuides.reduce<string | undefined>(
+    (latest, a) => (!latest || a.updated > latest ? a.updated : latest),
+    undefined,
+  );
+
   // This week's reading for the newsletter card = the three newest
   // guides (evergreen pins excluded — already linked above).
   const newestThree = articles
@@ -927,6 +936,12 @@ export default function HomePage() {
                 className="inline-flex min-h-[48px] items-center rounded-full bg-white px-6 py-3 text-sm font-bold text-blue-700 ring-1 ring-blue-200 transition duration-300 hover:-translate-y-0.5 hover:ring-blue-400 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
               >
                 Try the 10 free Lab tools
+              </Link>
+              <Link
+                href="/free-ai-tools-limits-tracker"
+                className="inline-flex min-h-[48px] items-center rounded-full bg-white px-6 py-3 text-sm font-bold text-blue-700 ring-1 ring-blue-200 transition duration-300 hover:-translate-y-0.5 hover:ring-blue-400 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+              >
+                Check free-plan limits
               </Link>
             </div>
             <p style={stagger(2)} className="animate-fade-up mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">
@@ -979,7 +994,7 @@ export default function HomePage() {
       )}
 
       {/* What should AI do for you today? — intent picker */}
-      <section className="mx-auto max-w-6xl px-4 pb-4" aria-label="What should AI do for you today?">
+      <section id="find-by-task" className="mx-auto max-w-6xl scroll-mt-24 px-4 pb-4" aria-label="What should AI do for you today?">
         <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-blue-50 via-white to-violet-50 px-6 py-9 shadow-[0_1px_3px_rgba(17,24,39,0.04),0_24px_48px_-28px_rgba(37,99,235,0.45)] ring-1 ring-blue-100 sm:px-10 sm:py-11">
           <div
             aria-hidden="true"
@@ -1141,10 +1156,15 @@ export default function HomePage() {
                   {cluster.label}
                 </h3>
                 <p className="mt-1.5 text-[0.95rem] leading-relaxed text-slate-600">{cluster.blurb}</p>
-                <ul className="mt-4 flex-1 space-y-3 border-t border-slate-100 pt-4">
-                  {guides.map((a) => (
+                <p className="mt-4 border-t border-slate-100 pt-4 font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-blue-700">
+                  Read in this order
+                </p>
+                <ol className="mt-3 flex-1 space-y-3">
+                  {guides.map((a, step) => (
                     <li key={a.slug} className="flex items-baseline gap-2.5">
-                      <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full bg-gradient-to-br from-blue-600 to-violet-500" />
+                      <span aria-hidden="true" className="flex h-5 w-5 shrink-0 translate-y-[3px] items-center justify-center rounded-full bg-blue-50 font-mono text-[11px] font-bold text-blue-700 ring-1 ring-blue-100">
+                        {step + 1}
+                      </span>
                       <span className="text-sm leading-snug">
                         <Link
                           href={`/blog/${a.slug}`}
@@ -1158,7 +1178,7 @@ export default function HomePage() {
                       </span>
                     </li>
                   ))}
-                </ul>
+                </ol>
                 <Link
                   href={`/blog?q=${encodeURIComponent(cluster.query)}`}
                   aria-label={`Search all ${cluster.label} guides`}
@@ -1211,6 +1231,18 @@ export default function HomePage() {
               <VersusCard key={a.slug} article={a} index={i} />
             ))}
           </div>
+          <p className="mt-8 rounded-2xl bg-blue-50/70 px-5 py-4 text-[0.95rem] leading-relaxed text-slate-700 ring-1 ring-blue-100">
+            Choosing on price alone? Free plans change often, and the limit
+            that matters is rarely the headline one. Check the{" "}
+            <Link
+              href="/free-ai-tools-limits-tracker"
+              className="rounded font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            >
+              Free AI Tools Limits Tracker
+            </Link>{" "}
+            for the current free-plan limits, then read the comparison for
+            the trade-offs behind them.
+          </p>
         </section>
       )}
 
@@ -1411,6 +1443,96 @@ export default function HomePage() {
       {/* Browse by topic — real per-category counts */}
       <TopicStrip articles={articles} />
 
+      {/* Next steps — one clear path per reader intent, plus how we
+          work and when guides were last updated */}
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:pb-20" aria-label="Choose your next step">
+        <SectionHeader
+          index="08"
+          eyebrow="Next steps"
+          title="Where to go from here"
+          subhead="Four honest routes through the site — pick the one that matches what you came to do."
+        />
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              step: "Compare",
+              title: "Settle a head-to-head",
+              blurb: "Side-by-side comparisons with the trade-offs stated plainly, not just a winner.",
+              href: "/blog?category=Reviews",
+              cta: "Read the comparisons",
+            },
+            {
+              step: "Check the limits",
+              title: "See what “free” really allows",
+              blurb: "Current free-plan limits in one maintained tracker, so a trial limit does not surprise you later.",
+              href: "/free-ai-tools-limits-tracker",
+              cta: "Open the limits tracker",
+            },
+            {
+              step: "Find by task",
+              title: "Start with the job",
+              blurb: "Writing, learning, staying safe or working faster — begin with the task, not the tool name.",
+              href: "#find-by-task",
+              cta: "Pick a task",
+            },
+            {
+              step: "Do it now",
+              title: "Run a Lab tool",
+              blurb: "Ten free tools that run in your browser — no sign-up, and nothing you type is sent anywhere.",
+              href: "/tools",
+              cta: "Enter the Lab",
+            },
+          ].map((path, i) => (
+            <li
+              key={path.step}
+              style={stagger(i)}
+              className="animate-fade-up group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-within:ring-2 focus-within:ring-blue-600"
+            >
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400" />
+              <p className="font-mono text-[13px] font-bold uppercase tracking-[0.2em] text-blue-700">
+                {path.step}
+              </p>
+              <h3 className="font-display mt-3 text-lg font-black leading-snug tracking-tight text-[#111827]">
+                {path.title}
+              </h3>
+              <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-slate-600">
+                {path.blurb}
+              </p>
+              <Link
+                href={path.href}
+                className="group/next mt-5 inline-flex min-h-[44px] items-center gap-1.5 rounded text-sm font-bold text-blue-600 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              >
+                {path.cta}
+                <span aria-hidden="true" className="transition-transform duration-300 group-hover/next:translate-x-1 motion-reduce:group-hover/next:translate-x-0">
+                  →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm leading-relaxed text-slate-600">
+          How we work: guides are researched against official sources and
+          reviewed by a human editor before publication —{" "}
+          <Link
+            href="/editorial-policy"
+            className="rounded font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          >
+            read our editorial policy
+          </Link>
+          .
+          {latestUpdate && updatedGuides.length > 0 && (
+            <>
+              {" "}
+              {updatedGuides.length}{" "}
+              {updatedGuides.length === 1 ? "guide has" : "guides have"} been
+              updated since first publication, most recently on{" "}
+              <time dateTime={latestUpdate}>{formatDate(latestUpdate)}</time> —
+              each updated guide shows its own date.
+            </>
+          )}
+        </p>
+      </section>
+
       {/* Newsletter — refined gradient card, honest coming-soon state,
           plus this week's reading so the card is useful today */}
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:pb-20">
@@ -1445,6 +1567,18 @@ export default function HomePage() {
               <div className="mt-7 max-w-xl">
                 <NewsletterForm variant="dark" />
               </div>
+              <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-300">
+                Prefer not to wait? Follow the newest guides by{" "}
+                <a
+                  href="/feed.xml"
+                  className="rounded font-bold text-blue-300 underline decoration-blue-400/60 decoration-2 underline-offset-4 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                >
+                  RSS
+                </a>{" "}
+                today — no email address needed, and nothing to unsubscribe
+                from. The feed lists our newest guides; the newsletter above
+                is still being built.
+              </p>
             </div>
             <div style={stagger(1)} className="animate-fade-up rounded-3xl bg-white/[0.045] p-6 ring-1 ring-white/10 backdrop-blur-sm transition duration-300 hover:bg-white/[0.07] hover:ring-blue-400/30 sm:p-7">
               <p className="font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-300">

@@ -45,6 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${SITE_URL}/free-ai-tools-limits-tracker`,
+      lastModified: "2026-12-23",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}/tools`,
       changeFrequency: "monthly",
       priority: 0.7,

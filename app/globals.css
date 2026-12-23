@@ -26,6 +26,19 @@
     0 12px 24px -16px rgb(17 24 39 / 0.18);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Anchor clearance below the condensed fixed masthead
+     (~3.5rem tall once scrolled; a little breathing room on top). */
+  --anchor-offset: 4.75rem;
+
+  /* The site is a light editorial theme (dark is a reading-mode
+     panel, not a page theme) — keep UA controls/scrollbars light. */
+  color-scheme: light;
+}
+@media (min-width: 1024px) {
+  :root {
+    --anchor-offset: 5.5rem;
+  }
 }
 
 html {
@@ -35,7 +48,7 @@ html {
   -webkit-tap-highlight-color: rgb(37 99 235 / 0.15);
   /* Keep anchored headings clear of the fixed (condensed) masthead:
      condensed header is ~6.75rem tall on desktop, less on mobile. */
-  scroll-padding-top: 7.25rem;
+  scroll-padding-top: var(--anchor-offset);
 }
 
 body {
@@ -57,6 +70,9 @@ body {
     radial-gradient(48rem 24rem at 88% -10rem, rgb(139 92 246 / 0.045), transparent 65%),
     linear-gradient(180deg, #fdfdff 0%, var(--background) 22rem);
   background-repeat: no-repeat;
+  /* Decorative washes/gradients must never cause sideways scroll on
+     mobile. `clip` (unlike `hidden`) does not break sticky elements. */
+  overflow-x: clip;
 }
 
 ::selection {
@@ -160,7 +176,36 @@ summary:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
-  border-radius: 4px;
+  /* No border-radius here: the outline follows each element's own
+     radius, so pill buttons keep a pill-shaped ring. */
+}
+@media (forced-colors: active) {
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  summary:focus-visible,
+  [role="button"]:focus-visible,
+  [tabindex]:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* Touch tap targets: every real control is at least 40×40px on
+   coarse pointers (inline text links are excluded on purpose —
+   forcing height on them would break paragraph rhythm). */
+@media (pointer: coarse) {
+  button,
+  summary,
+  select,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]) {
+    min-height: 2.5rem;
+  }
+  button,
+  summary {
+    min-width: 2.5rem;
+  }
 }
 
 /* Subtle transitions for interactive elements */
@@ -241,8 +286,13 @@ button {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .signal-stripe {
+    transition: none;
   }
 }
 
@@ -259,7 +309,7 @@ button {
 }
 /* Any anchored section/heading lands below the fixed masthead. */
 :where(section[id], div[id], h1[id], h2[id], h3[id], h4[id]) {
-  scroll-margin-top: 7.25rem;
+  scroll-margin-top: var(--anchor-offset);
 }
 .article-body h2 {
   position: relative;
@@ -270,7 +320,7 @@ button {
   padding-top: 2rem;
   letter-spacing: -0.02em;
   color: var(--navy);
-  scroll-margin-top: 7.25rem;
+  scroll-margin-top: var(--anchor-offset);
 }
 /* Signal tick: a short blue→violet rule crowning each section */
 .article-body h2::before {
@@ -299,7 +349,7 @@ button {
   padding-left: 0.9rem;
   border-left: 3px solid var(--blue-pale);
   color: var(--navy);
-  scroll-margin-top: 7.25rem;
+  scroll-margin-top: var(--anchor-offset);
 }
 .article-body p {
   margin: 0 0 1.35rem;
@@ -442,6 +492,9 @@ button {
   border-radius: 1rem;
   box-shadow: var(--shadow-card);
   scrollbar-width: thin;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
 }
 .article-body table {
   font-size: 1rem;
@@ -463,6 +516,39 @@ button {
   border-bottom: 0;
 }
 
+
+/* Small screens: slightly tighter display sizes and padding so
+   headings wrap gracefully and code/tables keep ≥13px text. */
+@media (max-width: 640px) {
+  .article-body {
+    font-size: 1.0625rem;
+  }
+  .article-body h2 {
+    font-size: 1.5rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+  }
+  .article-body h3 {
+    font-size: 1.2rem;
+    margin-top: 2rem;
+  }
+  .article-body p,
+  .article-body ul,
+  .article-body ol {
+    line-height: 1.78;
+  }
+  .article-body blockquote {
+    padding: 1rem 1.125rem;
+  }
+  .article-body pre {
+    padding: 1rem;
+    font-size: 0.875rem;
+    border-radius: 0.75rem;
+  }
+  .article-body table {
+    font-size: 0.9375rem;
+  }
+}
 
 /* ------------------------------------------------------------------ */
 /* Dark reading mode, extended beyond the article body. ArticleBody    */
@@ -532,7 +618,7 @@ button {
   color: #bfdbfe !important;
 }
 .reading-dark-scope nav[aria-label="Previous and next articles"] > p {
-  color: #475569 !important;
+  color: #334155 !important;
 }
 .reading-dark-scope nav[aria-label="Previous and next articles"] a {
   background: #111827 !important;
@@ -572,6 +658,28 @@ button {
 }
 .reading-dark-scope nav[aria-label="Previous and next articles"] + section article .card-meta {
   border-color: #1e293b !important;
+}
+/* Related cards in dark scope: the light-mode hover/pill colours
+   (blue-800 title, blue-50 pills) would be near-invisible or glaring
+   on the navy card — restyle them to the dark palette. */
+.reading-dark-scope nav[aria-label="Previous and next articles"] + section article h3 a:hover,
+.reading-dark-scope nav[aria-label="Previous and next articles"] + section article .card-meta a:hover {
+  color: #bfdbfe !important;
+}
+.reading-dark-scope nav[aria-label="Previous and next articles"] + section article a[href^="/blog?category="],
+.reading-dark-scope nav[aria-label="Previous and next articles"] + section article span[aria-hidden="true"][class*="h-7"] {
+  background: #1e293b !important;
+  color: #93c5fd !important;
+  --tw-ring-color: #334155 !important;
+}
+.reading-dark-scope nav[aria-label="Previous and next articles"] + section article mark {
+  background: #1e3a8a !important;
+  color: #dbeafe !important;
+}
+.reading-dark-scope nav[aria-label="Table of contents"] a:focus-visible,
+.reading-dark-scope .share-bar a:focus-visible,
+.reading-dark-scope .share-bar button:focus-visible {
+  outline-color: #93c5fd;
 }
 .reading-dark .article-body li::marker {
   color: #93c5fd;
@@ -668,6 +776,17 @@ input, textarea, select {
     transform: none;
     transition: none;
   }
+  .card-hover:hover,
+  .card-hover:active {
+    transform: none;
+  }
+  .group:hover .signal-stripe {
+    background-position: 0% 0%;
+  }
+}
+
+/* Touch devices: no sticky hover-lift after a tap. */
+@media (hover: none) {
   .card-hover:hover {
     transform: none;
   }
