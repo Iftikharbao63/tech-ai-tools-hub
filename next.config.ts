@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
     // Every source image is 1600x900, so cap candidates at 1600w: the
     // default 1920/2048/3840 entries only bloat every srcset/preload
     // and can trigger upscaled downloads on very wide screens.
-    deviceSizes: [640, 750, 828, 1080, 1200, 1600],
+    deviceSizes: [480, 640, 750, 828, 1080, 1200, 1600],
     // Optimised variants are immutable per (source, width, quality) and
     // featured images use per-article filenames, so cache for a week.
     minimumCacheTTL: 604800,
@@ -60,6 +60,15 @@ const nextConfig: NextConfig = {
           {
             key: "Cache-Control",
             value: "public, max-age=604800, stale-while-revalidate=2592000",
+          },
+        ],
+      },
+      {
+        source: "/:file(ads\\.txt|robots\\.txt)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, stale-while-revalidate=86400",
           },
         ],
       },
