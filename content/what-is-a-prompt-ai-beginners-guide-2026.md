@@ -76,7 +76,7 @@ Treat the first reply as a draft and refine it with follow-ups such as:
 
 Breaking big jobs into smaller steps also helps. Ask for an outline first, check it, then request one section at a time. Smaller steps are easier to correct.
 
-AI tools can produce confident-sounding mistakes, so verify important facts, dates, prices, and advice from reliable sources before relying on them.
+AI tools can produce confident-sounding mistakes, so verify important facts, dates, prices, and advice from reliable sources before relying on them. Those follow-up habits are exactly what make a short daily practice session work, as shown in [learning a skill 20 minutes a day with AI](/blog/best-ai-tools-learning-skill-20-minutes).
 
 ## Common Prompting Mistakes
 

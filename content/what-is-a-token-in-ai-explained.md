@@ -88,7 +88,7 @@ Shorter is not always better — context genuinely improves answers. Spend token
 
 ## Who should care, and who can ignore this
 
-Tokens matter most if you pay for API usage, build on AI models, work with long documents in a chatbot, or keep hitting limits you do not understand. They matter moderately if you write long prompts regularly. If you ask occasional short questions, ignore them entirely; nothing here changes how you should type.
+Tokens matter most if you pay for API usage, build on AI models, work with long documents in a chatbot, or keep hitting limits you do not understand. They matter moderately if you write long prompts regularly. If you ask occasional short questions, ignore them entirely; nothing here changes how you should type. If the wider vocabulary is still fuzzy, [machine learning versus AI versus deep learning](/blog/machine-learning-vs-ai-vs-deep-learning-explained) explains how the terms nest inside each other.
 
 ## Common mistakes
 

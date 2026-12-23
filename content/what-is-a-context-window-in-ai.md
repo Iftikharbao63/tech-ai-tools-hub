@@ -73,6 +73,7 @@ Which you experience depends on the product, model and sometimes plan. The safe 
 - **Restate key facts.** If an important constraint was set many messages ago, repeat it rather than assuming it is still in view.
 - **Estimate before you paste.** A rough estimate plus headroom prevents most surprises. Our [reading-time calculator](/tools/reading-time) sense-checks length in minutes too.
 
+For shorter, everyday jobs rather than long documents, see [how to use Google Gemini for everyday tasks](/blog/how-to-use-google-gemini-everyday-tasks-beginners-guide).
 ## Common Mistakes
 
 - **Assuming the model remembers everything.** A transcript on your screen is not proof that all of it is still inside the window.

@@ -63,7 +63,7 @@ Give it something personal — tell it why you want this job, in your own words:
 
 **Prompt:** "Write a cover letter for this job: [paste the job description]. I am applying because [write 2–3 honest sentences about why this role and company interest you]. Use my resume below for my experience: [paste it]. Keep it under 300 words, professional but conversational, and avoid clichés like 'passionate' and 'dynamic team player.'"
 
-Then edit until it sounds like you. Read it out loud; if a sentence is something you would never say, rewrite it or cut it. A short, specific letter beats a long, generic one.
+Then edit until it sounds like you. Read it out loud; if a sentence is something you would never say, rewrite it or cut it. A short, specific letter beats a long, generic one. Before sending, run the final draft through one of the [free grammar checkers we compared](/blog/free-grammar-checkers-compared-honest-limits), then re-read it yourself for tone.
 
 ## Step 4: Prepare for Interviews
 

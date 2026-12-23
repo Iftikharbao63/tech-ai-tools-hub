@@ -48,7 +48,7 @@ USB Power Delivery lets charger and device negotiate voltage and current. Earlie
 
 ## Video: Alternate Mode and tunnelling
 
-With DisplayPort Alternate Mode, part of the connector carries video alongside or instead of USB data; USB4 and Thunderbolt tunnel display traffic through the link. Every part must cooperate: port, cable and monitor. A charge-only USB 2.0 cable will never drive a display. Apple notes some Mac ports support displays and fast data while a neighbouring port is limited to USB 2, though both charge. Resolution and refresh rate share bandwidth, so check the computer maker's display limits.
+With DisplayPort Alternate Mode, part of the connector carries video alongside or instead of USB data; USB4 and Thunderbolt tunnel display traffic through the link. Every part must cooperate: port, cable and monitor. A charge-only USB 2.0 cable will never drive a display. Apple notes some Mac ports support displays and fast data while a neighbouring port is limited to USB 2, though both charge. Resolution and refresh rate share bandwidth, so check the computer maker's display limits. Cables are not the only connection choice, of course: [Bluetooth versus Wi-Fi](/blog/bluetooth-vs-wifi) covers when each wireless option wins.
 
 ## Worked examples: reading three cables
 

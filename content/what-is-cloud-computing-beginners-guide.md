@@ -43,7 +43,7 @@ Cloud services are usually grouped into three models, based on how much the prov
 | PaaS | A platform to build apps | Servers, operating systems, tools | Your app and data | Deploying a website |
 | IaaS | Virtual servers and storage | Physical hardware | Operating system and software | Renting a virtual server |
 
-Real products blur these lines, and serverless options run code without you managing servers. Use the models as a map for asking "who manages what?", not as rigid boxes.
+Real products blur these lines, and serverless options run code without you managing servers. Use the models as a map for asking "who manages what?", not as rigid boxes. Those services talk to each other through interfaces, covered in [what an API is, for beginners](/blog/what-is-an-api-beginners-guide).
 
 ## Public, Private, and Hybrid Cloud
 

@@ -57,7 +57,7 @@ Sizes vary with content and settings, so treat these as illustrations of typical
 | WebP, lossy, similar quality | About 195 KB | Looks the same, smaller file |
 | PNG | About 2.4 MB | Pixel-perfect, no visible gain for sharing |
 
-Now a 1200 × 800 screenshot: PNG might be about 180 KB with sharp letters, lossless WebP perhaps 130 KB and equally sharp, JPG perhaps 140 KB with fuzzy text. Photographs reward lossy formats; text rewards lossless ones. Test one image each way before converting a folder, and use our free [image compressor](/tools/image-compressor) for a quick smaller version.
+Now a 1200 × 800 screenshot: PNG might be about 180 KB with sharp letters, lossless WebP perhaps 130 KB and equally sharp, JPG perhaps 140 KB with fuzzy text. Photographs reward lossy formats; text rewards lossless ones. Test one image each way before converting a folder, and use our free [image compressor](/tools/image-compressor) for a quick smaller version. Smaller files help, but so does a tidy library: [organising photos on your phone](/blog/organise-photos-on-your-phone) keeps the collection manageable without deleting memories.
 
 ## The Decision Table
 

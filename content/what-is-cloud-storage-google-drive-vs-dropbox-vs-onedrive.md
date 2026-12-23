@@ -23,7 +23,7 @@ Cloud storage means your files are stored on secure servers run by a company, in
 
 Think of it like a locker you can reach from anywhere. You put files in, the service keeps them safe and organised, and you take them out whenever you need them, from your phone, tablet, laptop, or a borrowed computer.
 
-You can reach it through a website, a phone app, or a folder on your computer that syncs automatically. Unlike a USB stick, your files follow you, and a lost device does not have to mean lost files.
+You can reach it through a website, a phone app, or a folder on your computer that syncs automatically. Unlike a USB stick, your files follow you, and a lost device does not have to mean lost files. Storing files online is a different job from putting a website online, a distinction covered in [domain name versus web hosting: what is the difference?](/blog/domain-name-vs-web-hosting).
 
 ## How Cloud Storage Actually Works
 

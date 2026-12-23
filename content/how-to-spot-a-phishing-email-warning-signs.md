@@ -76,7 +76,7 @@ Poor spelling, strange logos and awkward phrasing remain useful clues, but they 
 | Verify elsewhere | Use the official app, a saved bookmark or a known number | Avoids details controlled by the sender |
 | Report | Use the provider's phishing report, then delete | Helps filters and may protect others |
 
-For broader habits, see [how to stay safe online](/blog/stay-safe-online-cybersecurity-tips-2026).
+For broader habits, see [how to stay safe online](/blog/stay-safe-online-cybersecurity-tips-2026). A tidier inbox makes suspicious messages easier to spot, and [cleaning up a full Gmail inbox](/blog/clean-up-a-full-gmail-inbox) is a practical place to start.
 
 ## How to Report a Suspicious Email
 

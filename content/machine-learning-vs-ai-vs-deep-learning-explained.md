@@ -75,7 +75,7 @@ First, a small neural network is ML but not necessarily deep; most definitions r
 
 Second, generative AI — systems producing text, images or audio — is an application built largely on deep learning, not a separate circle beside it. A chatbot based on a large language model is deep learning, therefore machine learning, therefore AI.
 
-Third, marketing stretches all three terms. A thermostat merely following a schedule may be marketed as "AI" even though it learns nothing and does little beyond simple rules. Asking "What data was it trained on, and what does it predict?" separates substance from branding. For everyday effects, see [how AI is changing everyday work](/blog/how-ai-is-changing-everyday-work).
+Third, marketing stretches all three terms. A thermostat merely following a schedule may be marketed as "AI" even though it learns nothing and does little beyond simple rules. Asking "What data was it trained on, and what does it predict?" separates substance from branding. For everyday effects, see [how AI is changing everyday work](/blog/how-ai-is-changing-everyday-work). Agents are where those boundaries blur most in practice, so see [what an AI agent is](/blog/what-is-an-ai-agent-beginners-guide) for how chatbots differ from systems that take actions.
 
 ## Common Mistakes
 
@@ -91,7 +91,7 @@ Everyday users need only the nested-circles picture. Business buyers should weig
 
 ## The Bottom Line
 
-AI is the goal and the field. Machine learning learns patterns from data instead of hand-writing every rule. Deep learning is its many-layered neural-network branch, excelling on images, speech and language at the cost of more data and computing power. Keep the circles in mind and the vocabulary becomes a map, not a contest.
+AI is the goal and the field. Machine learning learns patterns from data instead of hand-writing every rule. Deep learning is its many-layered neural-network branch, excelling on images, speech and language at the cost of more data and computing power. Keep the circles in mind and the vocabulary becomes a map, not a contest. For where these layers are heading next, see [the future of AI in 2027](/blog/future-of-ai-2027-what-to-expect).
 
 ## Frequently Asked Questions
 

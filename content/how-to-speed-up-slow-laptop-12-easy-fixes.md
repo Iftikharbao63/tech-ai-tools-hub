@@ -17,7 +17,7 @@ A laptop that takes minutes to boot or freezes when you open a browser is frustr
 
 ## First, Find the Bottleneck
 
-Before trying fixes at random, spend two minutes finding out what is actually slow. On Windows, open Task Manager with Ctrl + Shift + Esc and look at the Performance tab: if memory is above 90 percent, you need more RAM or fewer open apps; if the disk is at 100 percent, storage is the problem; if the CPU is pinned at 100 percent, a single program is hogging the processor. On a Mac, open Activity Monitor from Applications, then Utilities, and check the same three columns. Knowing the bottleneck tells you which fixes below matter most — a laptop short on RAM will not be fixed by freeing storage, and vice versa.
+Before trying fixes at random, spend two minutes finding out what is actually slow. On Windows, open Task Manager with Ctrl + Shift + Esc and look at the Performance tab: if memory is above 90 percent, you need more RAM or fewer open apps; if the disk is at 100 percent, storage is the problem; if the CPU is pinned at 100 percent, a single program is hogging the processor. On a Mac, open Activity Monitor from Applications, then Utilities, and check the same three columns. Knowing the bottleneck tells you which fixes below matter most — a laptop short on RAM will not be fixed by freeing storage, and vice versa. Knowing which chip is saturated helps too, and [what each of the CPU and GPU actually does](/blog/cpu-vs-gpu-explained) makes the readings easier to interpret.
 
 ## 1. Restart Your Laptop
 
@@ -59,7 +59,7 @@ To see what is actually taking up space, check before you delete. On Windows, go
 
 ## 10. Add More RAM
 
-**Why it helps:** RAM is your laptop's short-term memory, and with too little of it the system constantly swaps data to the slow drive and everything stutters. For everyday browsing, email, and office work, 8 GB is the practical minimum in 2026, and 16 GB is comfortable if you multitask or edit photos and video.
+**Why it helps:** RAM is your laptop's short-term memory, and with too little of it the system constantly swaps data to the slow drive and everything stutters. For everyday browsing, email, and office work, 8 GB is the practical minimum in 2026, and 16 GB is comfortable if you multitask or edit photos and video. Before buying, check [what RAM is and how much memory you really need](/blog/what-is-ram-how-much-memory-you-need) so the upgrade matches your workload.
 
 ## 11. Reduce Visual Effects and Animations
 

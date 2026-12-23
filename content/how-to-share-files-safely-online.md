@@ -53,7 +53,7 @@ Suppose you need a client to review and sign off a contract, and a colleague to 
 4. Before sending, reopen the sharing panel and read it back: who is listed, what role each person has, and what the general access setting says.
 5. After sign-off, remove the client's access or let it expire, and store the final signed copy separately from working drafts.
 
-No open link, no client edit access, no password in the same email as the link.
+No open link, no client edit access, no password in the same email as the link. If the contract starts life on paper, [scanning documents with your phone](/blog/how-to-scan-documents-with-phone) gets it into a shareable file first.
 
 ## Worked example two: sharing holiday photos
 

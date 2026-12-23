@@ -19,7 +19,7 @@ This guide shows a simple workflow: brain-dump, prioritise, time-block, and revi
 
 ## What AI Can and Cannot Do
 
-AI is good at organising text: grouping tasks, rewriting vague items as clear next actions, and turning lists into tables. It does not know your energy, commitments, or how long work really takes unless you tell it, and it may invent deadlines. Treat its plan as a draft, not instructions.
+AI is good at organising text: grouping tasks, rewriting vague items as clear next actions, and turning lists into tables. It does not know your energy, commitments, or how long work really takes unless you tell it, and it may invent deadlines. Treat its plan as a draft, not instructions. Students can hold the plan in a ready-made workspace instead, starting with [Notion templates for students](/blog/notion-templates-for-students).
 
 | Planning job | AI can help with | You must still decide |
 |---|---|---|
@@ -56,7 +56,7 @@ Time-blocking means giving important tasks a home in your calendar instead of le
 
 Edit the draft yourself. Protect sleep, meals, exercise, and family time as firmly as work. If a task involves reading a long document, our free [Reading Time Calculator](/tools/reading-time) can help estimate that block.
 
-Buffers absorb delays and unwell days; without them, one surprise can knock the week sideways.
+Buffers absorb delays and unwell days; without them, one surprise can knock the week sideways. A daily learning slot fits the same pattern, and our routine for [learning a skill in 20 minutes a day with AI tools](/blog/best-ai-tools-learning-skill-20-minutes) shows how to structure it.
 
 ## A Worked Example Week
 

@@ -43,7 +43,7 @@ Even signed out, a website still receives your connection and can gather informa
 
 A private window answers "will the next person who opens this browser see my history?" It does not answer "can the network owner see which sites this device connected to?" That answer is unchanged.
 
-Protection for the content of pages, such as passwords, comes from HTTPS in normal and private windows alike, as explained in [what HTTPS and the padlock really mean](/blog/what-is-https-padlock-explained). A private window adds no extra encryption. Tools that change how traffic is routed are a different category: see [what a VPN is, in plain language](/blog/what-is-a-vpn-beginners-guide-2026) for what that can and cannot do.
+Protection for the content of pages, such as passwords, comes from HTTPS in normal and private windows alike, as explained in [what HTTPS and the padlock really mean](/blog/what-is-https-padlock-explained). A private window adds no extra encryption. Tools that change how traffic is routed are a different category: see [what a VPN is, in plain language](/blog/what-is-a-vpn-beginners-guide-2026) for what that can and cannot do — and check the [honest limits of the best free VPNs](/blog/best-free-vpns-2026) before relying on a free plan.
 
 ## Myth 4: "It Gets Me Fairer Prices and Honest Reviews"
 
@@ -53,7 +53,7 @@ Judge any offer on total price, delivery, returns, and the seller's trustworthin
 
 ## Myth 5: "It Protects Me from Scams and Malware"
 
-**False.** A private window adds no extra protection against malicious websites or malware already on the device. A phishing page in a private window is still a phishing page. Keep the usual defences in every window.
+**False.** A private window adds no extra protection against malicious websites or malware already on the device. A phishing page in a private window is still a phishing page. Keep the usual defences in every window. Extensions are a common weak point here, so learn how to [check browser extension permissions safely](/blog/check-browser-extension-permissions-safely).
 
 ## Who Can Still See What
 

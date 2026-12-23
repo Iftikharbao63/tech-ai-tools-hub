@@ -73,7 +73,7 @@ If the organisation offers support such as credit monitoring, read the terms and
 
 Keep watching statements, and be careful with messages mentioning the breach by name — a scammer who knows where you shop can sound convincing. Verify requests through official channels.
 
-Update devices and apps, and review which apps can access your email or cloud storage. These habits limit damage if another service is breached later. Encryption helps too: our explainer on [how end-to-end encryption works](/blog/what-is-encryption-end-to-end-explained) shows why properly encrypted messages stay unreadable to a breached provider, even though it cannot protect details a service stored in plain form.
+Update devices and apps, and review which apps can access your email or cloud storage. These habits limit damage if another service is breached later. Encryption helps too: our explainer on [how end-to-end encryption works](/blog/what-is-encryption-end-to-end-explained) shows why properly encrypted messages stay unreadable to a breached provider, even though it cannot protect details a service stored in plain form. Where a service offers them, [passkeys and passwordless sign-in](/blog/what-is-a-passkey-passwordless-sign-in-explained) remove the password that could be stolen next time.
 
 ## Common mistakes that make a breach worse
 

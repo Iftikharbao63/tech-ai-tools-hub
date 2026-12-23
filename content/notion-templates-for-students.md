@@ -60,7 +60,7 @@ This example is illustrative, not a real routine. Maya, a second-year student wi
 
 **Friday.** Filtering the board to "In progress", she sets a next action for each item: "find two sources", "draft introduction", "email tutor". Vague tasks become sittings she can start. For writing checks she uses our guide to [free AI writing tools for students](/blog/best-free-ai-writing-tools-students-2026), following her university's AI rules.
 
-**Sunday.** In fifteen minutes she ticks off finished work, adds new deadlines and moves three "Questions" into a revision list. Nothing here needs a paid template, automation or Notion AI — just ten honest minutes and dates she trusts.
+**Sunday.** In fifteen minutes she ticks off finished work, adds new deadlines and moves three "Questions" into a revision list. Nothing here needs a paid template, automation or Notion AI — just ten honest minutes and dates she trusts. Blocking time for set reading is easier when you can estimate it first, which [how long a text takes to read](/blog/reading-speed-and-reading-time-explained) walks through.
 
 ## Strip a Template Down in 20 Minutes
 

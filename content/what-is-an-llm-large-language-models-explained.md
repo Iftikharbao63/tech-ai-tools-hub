@@ -81,6 +81,26 @@ Our guide to [what a prompt is](/blog/what-is-a-prompt-ai-beginners-guide-2026) 
 4. **Ask it to show its working** for calculations or decisions, so mistakes become visible.
 5. **Iterate** — treat the first reply as a draft and ask for a shorter, clearer version.
 
+## Three Ways an App Can Add Knowledge
+
+People often assume a chatbot either “knows” something from training or it does not. In practice there are three distinct routes, and mixing them up causes most disappointment:
+
+| Route | How it works | Strength | Weakness |
+| --- | --- | --- | --- |
+| Training | Knowledge is baked into the model's learned settings | Fast, fluent general answers | Goes stale; no source to inspect |
+| Retrieval | The app searches documents or the web and pastes relevant extracts into the context window | Current, checkable, can use your files | Only as good as the extracts it found |
+| Tools | The model calls a calculator, code runner or database | Exact results for suitable tasks | Only helps where a tool exists |
+
+For example, “What did our refund policy say last March?” needs retrieval from your document, while “What is 17.5% of 4,280?” needs a calculator tool — or check it with our [percentage calculator](/tools/percentage-calculator). Ask “Quote the passage you used” to expose which route produced an answer.
+
+## A Worked Example: Repairing a Vague Prompt
+
+Weak prompt: “Write about saving money.” The model must guess the audience, length and purpose, so it produces generic text. Repaired prompt: “Write 180 words for a first-time saver in the UK. Give three steps, one worked example with round numbers, no product recommendations, and end with one question for the reader.” Nothing about the model changed; you supplied the constraints it was previously inventing. Count the result with our [word counter](/tools/word-counter) if the length matters, and estimate reading time with the [reading-time calculator](/tools/reading-time) before sharing it. The same repair works for summaries, emails and study notes: audience, length, format, evidence, and what to leave out. See [how to use ChatGPT for job hunting](/blog/how-to-use-chatgpt-for-job-hunting-2026) for that pattern applied to applications, and [turn voice notes into clean text with AI](/blog/turn-voice-notes-into-clean-text-with-ai) for a capture-then-clean workflow.
+
+## Why the Same Prompt Gives Different Answers
+
+LLMs usually sample from likely continuations, so two runs can differ. That helps brainstorming and hurts repeatability: use a fixed template and structured output where consistency matters, and treat changing factual answers as a warning to verify.
+
 ## Common Mistakes
 
 - **Treating it as a search engine.** Without web access, it answers from training patterns, which may be outdated.
@@ -128,3 +148,11 @@ The model itself cannot. Some products give it a web-search tool, feeding result
 - [Anthropic Help Centre: why Claude can give incorrect responses](https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on)
 - [Anthropic documentation: techniques to reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
 - [Google AI documentation: counting tokens in Gemini models](https://aistudio.google.com/docs/tokens)
+
+### What is the difference between training data and the context window?
+
+Training data shaped the model's settings before you ever used it, and it has a cut-off. The context window is the text in front of the model right now — your prompt, attachments, retrieved extracts and the reply so far. New information belongs in the context window, not in a hope that the model was trained on it.
+
+### Why do LLMs struggle to count letters or do exact arithmetic?
+
+Because they process tokens, not individual letters, and they predict likely text rather than executing a calculation. Spelling tasks and exact sums are therefore unreliable unless the product uses a tool. Ask for the working, then check it independently.

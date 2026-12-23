@@ -86,7 +86,7 @@ Notion Notetaker can transcribe a meeting, summarise the discussion and capture 
 
 For Zoom or Google Meet, Notion can detect when a call is starting if meeting detection is enabled in **Settings → Notifications**. Afterwards, ask Notion Agent: “Turn these notes into a decision log and task list with owners and dates. Mark anything without an owner as unassigned.”
 
-Check the transcript and summary before sharing them. Names can be misheard, and a tentative suggestion can sound like a final decision. Tell participants when a meeting is being transcribed.
+Check the transcript and summary before sharing them. Names can be misheard, and a tentative suggestion can sound like a final decision. Tell participants when a meeting is being transcribed. For quick spoken thoughts outside meetings, the workflow for [turning voice notes into clean text](/blog/turn-voice-notes-into-clean-text-with-ai) follows the same record, transcribe and tidy pattern.
 
 ## Know the Limits
 
@@ -102,7 +102,7 @@ Pick one project page, turn its notes into next actions, and edit one real updat
 
 That test will tell you whether Business is worth paying for. The limited trial helps you learn the interface, but it is not a long-term substitute for a plan that includes Notion AI.
 
-For more ways AI can help at work, read [how AI is changing everyday work](/blog/how-ai-is-changing-everyday-work) and [the best free AI tools for productivity](/blog/best-free-ai-tools-productivity-2026).
+For more ways AI can help at work, read [how AI is changing everyday work](/blog/how-ai-is-changing-everyday-work) and [the best free AI tools for productivity](/blog/best-free-ai-tools-productivity-2026). The same weekly rhythm works outside Notion too, as shown in [how to use AI to plan your week](/blog/use-ai-to-plan-your-week).
 
 ## Sources & Further Reading
 

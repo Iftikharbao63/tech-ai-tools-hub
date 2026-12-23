@@ -48,7 +48,7 @@ Free certificates from the non-profit Let's Encrypt helped make HTTPS the defaul
 
 The last row matters most. A phishing email can send you to a lookalike address — your bank's name with a letter swapped — holding a valid certificate for its own domain. Your browser shows a padlock while you type your password into a criminal's page: securely connected to the wrong people. Checking the address matters more than the padlock, as our guide to [spotting phishing emails](/blog/how-to-spot-a-phishing-email-warning-signs) explains. Treat the padlock as a floor, not a verdict.
 
-Note: newer Chrome replaced the padlock with a settings-style icon, and Firefox shows a shield. Clicking either confirms whether the connection is secure. The symbol changed; the meaning did not.
+Note: newer Chrome replaced the padlock with a settings-style icon, and Firefox shows a shield. Clicking either confirms whether the connection is secure. The symbol changed; the meaning did not. The same caution applies when a link arrives as a code rather than text: our guide to [using QR codes safely](/blog/what-is-a-qr-code-how-to-use-safely) explains how to check the destination first.
 
 ## When Your Browser Warns You: Step by Step
 

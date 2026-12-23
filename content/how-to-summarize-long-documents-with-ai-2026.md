@@ -35,7 +35,7 @@ For a broader look at how these assistants differ beyond documents, see our comp
 
 ### 1. Prepare the document
 
-Start with a clean, readable file: a text-based PDF or DOCX works better than scanned page images, because the tool needs to extract the words. If the document is enormous, split it by chapter, summarise each part, then combine the summaries. Pasting the text into our free [reading time calculator](/tools/reading-time) first gives you a rough sense of how long the original would take to read, which helps you decide how much summarising it really needs. Remove anything the AI does not need to see, and never upload confidential material without checking the provider's privacy policy and your organisation's rules.
+Start with a clean, readable file: a text-based PDF or DOCX works better than scanned page images, because the tool needs to extract the words. If the document is enormous, split it by chapter, summarise each part, then combine the summaries. Pasting the text into our free [reading time calculator](/tools/reading-time) first gives you a rough sense of how long the original would take to read, which helps you decide how much summarising it really needs. Remove anything the AI does not need to see, and never upload confidential material without checking the provider's privacy policy and your organisation's rules. Checking the length first helps you judge what you are asking the tool to handle, and [word count versus character count](/blog/word-count-vs-character-count-explained) explains which figure to trust.
 
 ### 2. Ask for a structured summary, not just a summary
 
@@ -77,6 +77,7 @@ Students may also find our [free AI writing tools for students](/blog/best-free-
 - **Ignoring unreadable parts.** Scanned pages, handwriting, dense tables, and charts may be skipped or misread. Ask the tool which parts it could not process, and check those sections yourself.
 - **Assuming free limits are fixed.** Upload caps and usage allowances change. If an upload fails, check the official help page rather than relying on an old blog post — including this one.
 
+It is also worth asking whether the document needs summarising at all: [reading speed and reading time explained](/blog/reading-speed-and-reading-time-explained) helps you estimate the real cost of reading it in full.
 ## Frequently Asked Questions
 
 ### Which tool is best for summarising a very long PDF?

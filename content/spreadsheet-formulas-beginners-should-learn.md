@@ -83,7 +83,7 @@ These practice figures are invented; substitute your own. Headings in row 1, ite
 5. E2, share of actual spending: `=C2/$C$7`, copied to E6 and formatted as a percentage. The locks keep the total fixed; groceries are about 46.5%. To check percentage arithmetic outside a sheet, try our [percentage calculator](/tools/percentage-calculator).
 6. Put categories in F2:G6 (Groceries → Essentials, Eating out → Optional, and so on). Then `=VLOOKUP(A2,$F$2:$G$6,2,FALSE)` returns each row’s category, or in current software `=XLOOKUP(A2,$F$2:$F$6,$G$2:$G$6,"Not listed")` shows friendly text instead of an error.
 
-The same pattern scales to stock lists and invoices. See our [free AI tools for small businesses](/blog/best-free-ai-tools-small-business-2026) for the wider toolkit, [how AI is changing everyday work](/blog/how-ai-is-changing-everyday-work) for context, and [free note-taking apps](/blog/best-free-note-taking-apps-2026) for organising notes around your numbers.
+The same pattern scales to stock lists and invoices. See our [free AI tools for small businesses](/blog/best-free-ai-tools-small-business-2026) for the wider toolkit, [how AI is changing everyday work](/blog/how-ai-is-changing-everyday-work) for context, and [free note-taking apps](/blog/best-free-note-taking-apps-2026) for organising notes around your numbers. Budgets also invite comparisons with last month, and [percentage change explained with examples](/blog/percentage-change-explained-with-examples) shows how to express that difference correctly.
 
 ## Common errors
 

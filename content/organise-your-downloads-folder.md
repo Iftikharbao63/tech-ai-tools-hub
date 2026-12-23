@@ -53,7 +53,7 @@ A file called `scan001.pdf` will be lost within a month. For keepers, use:
 
 `YYYY-MM-DD-topic-detail.ext` — for example, `2026-12-17-electricity-bill-december.pdf`.
 
-Year-month-day dates sort chronologically on their own. Put the important word early and avoid "final"; use a date or version number instead. You need not rename everything you own — renaming keepers as they leave Downloads is enough, and the habit compounds.
+Year-month-day dates sort chronologically on their own. Put the important word early and avoid "final"; use a date or version number instead. You need not rename everything you own — renaming keepers as they leave Downloads is enough, and the habit compounds. Some downloads will be data files rather than documents; if a .json file turns up, [what JSON is](/blog/what-is-json-beginners-guide) explains what you are looking at.
 
 ## Delete, Archive, or Keep?
 
@@ -66,7 +66,7 @@ Year-month-day dates sort chronologically on their own. Put the important word e
 | Videos | Watched, uploaded, or re-downloadable | Personal recordings with no other copy |
 | Attachments | Already saved or recorded elsewhere | The attachment is the only copy |
 
-An archive should be organised by year or topic and included in your backup. If you would not bother retrieving a file, delete it instead.
+An archive should be organised by year or topic and included in your backup. If you would not bother retrieving a file, delete it instead. Spreadsheets deserve a decision of their own, since [CSV versus Excel versus Google Sheets](/blog/csv-vs-excel-vs-google-sheets) explains which format to keep or send.
 
 ## Automation: Let the Computer Do the Boring Part
 

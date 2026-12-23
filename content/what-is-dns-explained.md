@@ -57,13 +57,13 @@ A **CNAME record** says "this name is another name for that one", so the lookup 
 
 **TXT records** hold text other systems read, such as verification strings and email authentication policies. They are public by design, so never put anything private in one.
 
-Each record carries a time to live (TTL): how long resolvers may reuse the answer. Longer TTLs mean fewer lookups but slower visible changes; much of "DNS propagation" is simply caches expiring at different times.
+Each record carries a time to live (TTL): how long resolvers may reuse the answer. Longer TTLs mean fewer lookups but slower visible changes; much of "DNS propagation" is simply caches expiring at different times. Those records sit on the domain side of a common mix-up, explained in [domain name versus web hosting](/blog/domain-name-vs-web-hosting).
 
 ## DNS and IP addresses are not the same thing
 
 An IP address identifies where to connect; DNS finds that address from a name. The name is stable while the address behind it can change when a site moves hosts or providers. Typing an IP address directly is a poor substitute: many sites share addresses, the server may need the name to know which site you want, and certificates are issued for names.
 
-The same pattern appears whenever software talks to software. An app asking a service for data still begins by resolving a name, which is part of the background to [what an API is](/blog/what-is-an-api-beginners-guide).
+The same pattern appears whenever software talks to software. An app asking a service for data still begins by resolving a name, which is part of the background to [what an API is](/blog/what-is-an-api-beginners-guide). If the address side is still fuzzy, [IP addresses explained, including IPv4 versus IPv6](/blog/ip-address-explained-ipv4-vs-ipv6), fills in that half of the picture.
 
 ## A note on privacy
 
