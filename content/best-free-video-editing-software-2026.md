@@ -82,7 +82,7 @@ The interface is less polished than its rivals, and some tasks take more clicks 
 
 ## How to Choose the Right One
 
-The best editor is the one that matches your projects, not the one with the longest feature list.
+The best editor is the one that matches your projects, not the one with the longest feature list. If you have no footage to edit in the first place, start instead with [AI video generators for beginners](/blog/ai-video-generators-for-beginners), which create clips from a written prompt.
 
 1. **Short videos for social media:** Start with CapCut for speed and templates.
 2. **YouTube and long-form content:** Choose DaVinci Resolve for depth and quality.

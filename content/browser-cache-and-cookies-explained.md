@@ -26,7 +26,7 @@ Think of a café you visit often. The **cache** is your usual cup kept ready: co
 | Clearing it | Pages may load more slowly once, then rebuild | You are usually signed out; preferences reset | Address-bar suggestions from past visits disappear |
 | Does clearing fix a broken page? | Often, if you see an old or garbled version | Sometimes, if sign-in or settings are stuck | Rarely; it is mainly a privacy tidy-up |
 
-Google warns that deleting cookies may sign you out of sites that remember you and delete saved preferences.
+Google warns that deleting cookies may sign you out of sites that remember you and delete saved preferences. Before any of that, your browser has to find the site at all, which is the job of [DNS, the internet's phone book](/blog/what-is-dns-explained).
 
 ## A Worked Example: The Basket That Would Not Update
 
@@ -92,7 +92,7 @@ On a Mac, use **History > Clear History** in Safari and choose how far back to c
 
 ## Private Browsing: Useful, but Not Invisibility
 
-Private or Incognito windows limit what is saved on your device: Chrome does not automatically sign you into accounts, and site data is removed when the session ends, though bookmarks and downloads remain. Apple similarly says Private Browsing details are not saved or shared across devices. But, in Google's wording, Incognito does not make you invisible — websites, your school or employer network and your internet provider may still observe activity, and signing in identifies you. Hiding traffic from the network itself is a different job; see [what a VPN is](/blog/what-is-a-vpn-beginners-guide-2026). For the full picture, read [what Incognito mode really does — and does not do](/blog/what-incognito-mode-really-does).
+Private or Incognito windows limit what is saved on your device: Chrome does not automatically sign you into accounts, and site data is removed when the session ends, though bookmarks and downloads remain. Apple similarly says Private Browsing details are not saved or shared across devices. But, in Google's wording, Incognito does not make you invisible — websites, your school or employer network and your internet provider may still observe activity, and signing in identifies you. Hiding traffic from the network itself is a different job; see [what a VPN is](/blog/what-is-a-vpn-beginners-guide-2026). For the full picture, read [what Incognito mode really does — and does not do](/blog/what-incognito-mode-really-does). For protection that stays on outside private windows, see the [best free browser extensions for privacy and productivity](/blog/best-free-browser-extensions-privacy-productivity).
 
 ## Common Mistakes
 

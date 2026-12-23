@@ -75,7 +75,7 @@ The final email should sound like you on your best day, not like a template.
 
 ## Step 5: Check Tone, Grammar, and Clarity
 
-Before sending, run a final quality check. Most assistants highlight grammar errors automatically, but a quick manual review catches what tools miss.
+Before sending, run a final quality check. Most assistants highlight grammar errors automatically, but a quick manual review catches what tools miss. A dedicated checker can help at this stage, provided you know the limits — see [free grammar checkers compared, with their honest limits](/blog/free-grammar-checkers-compared-honest-limits).
 
 - **Subject line.** Short and specific: "Meeting notes from Tuesday" beats "Following up."
 - **Opening line.** Get to the point quickly; busy people decide in seconds.
@@ -99,7 +99,7 @@ If you are sending similar emails to several people, resist the urge to copy and
 
 If you are still choosing an assistant for writing tasks, compare [ChatGPT, Claude and Gemini side by side](/blog/chatgpt-vs-claude-vs-gemini-2026) and [the best free AI writing tools for students](/blog/best-free-ai-writing-tools-students-2026).
 
-Before you send, check the length: shorter emails get read. Paste your draft into our free [Word Counter](/tools/word-counter) to count words and characters and spot words you have repeated too often.
+Before you send, check the length: shorter emails get read. Paste your draft into our free [Word Counter](/tools/word-counter) to count words and characters and spot words you have repeated too often. The same applies to job applications, where the document itself matters as much as the covering email — see [AI resume builders compared, with free plans checked](/blog/best-ai-resume-builders-compared).
 
 ## Sources & Further Reading
 

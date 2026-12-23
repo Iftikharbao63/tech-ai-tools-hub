@@ -74,7 +74,7 @@ Two-factor authentication (2FA) is the single best defence against someone takin
 - **Save your backup codes** in a password manager, in case you lose your phone.
 - **Use a strong, unique password for each account.** A password manager makes this easy.
 
-If a platform offers login alerts, turn those on too — you will be notified whenever someone signs in from a new device.
+If a platform offers login alerts, turn those on too — you will be notified whenever someone signs in from a new device. Some platforms now offer a stronger option still: [what a passkey is and how passwordless sign-in works](/blog/what-is-a-passkey-passwordless-sign-in-explained).
 
 ## Review Your Followers and Old Posts
 

@@ -93,7 +93,7 @@ If your main goal is better phone photos, Lightroom Mobile deserves a place on y
 
 ## How to Choose the Right App for You
 
-For quick phone fixes, pick Snapseed or Lightroom Mobile. For social graphics, pick Canva or Adobe Express. For serious free desktop editing, pick Photopea or GIMP. For fast browser edits with no install, pick Pixlr.
+For quick phone fixes, pick Snapseed or Lightroom Mobile. For social graphics, pick Canva or Adobe Express. For serious free desktop editing, pick Photopea or GIMP. For fast browser edits with no install, pick Pixlr. If you would rather generate or restyle an image than edit one by hand, our guide to [Nano Banana 3 in Gemini](/blog/nano-banana-3-gemini-explained-2026) explains what it can and cannot do.
 
 ## A Simple First Edit in Five Minutes
 

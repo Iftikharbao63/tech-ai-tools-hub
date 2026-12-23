@@ -37,6 +37,7 @@ Do not guess. A few large videos, offline downloads, or one heavy app often matt
 | Empty trash, bin, and Recently Deleted | Both | Varies until emptied |
 | Review large message attachments and downloads | Both | Moderate to large |
 
+Photo formats decide how much space each picture takes, so [JPG versus PNG versus WebP](/blog/jpg-vs-png-vs-webp-which-image-format) is worth understanding before a big clear-out.
 ## How to Free Up Storage on iPhone
 
 **1. Follow Apple's recommendations.** On the **iPhone Storage** screen, review the recommendations first.

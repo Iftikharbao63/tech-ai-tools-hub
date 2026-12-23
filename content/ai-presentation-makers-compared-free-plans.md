@@ -69,7 +69,7 @@ You need a 10-slide community talk next week with no paid subscriptions. Gamma i
 
 You present client updates weekly and already use Microsoft 365 at work. Check whether Copilot appears in PowerPoint before buying anything; an included tool may beat a separate subscription.
 
-You are considering Beautiful.ai for one important pitch. Start the trial only when content is ready, build the real deck, export a backup, set a cancellation reminder, and decide before day 14. The trial is a purchasing test, not a free plan.
+You are considering Beautiful.ai for one important pitch. Start the trial only when content is ready, build the real deck, export a backup, set a cancellation reminder, and decide before day 14. The trial is a purchasing test, not a free plan. Tight slide text also means watching length closely, so it helps to know the difference between [word count and character count](/blog/word-count-vs-character-count-explained) when a limit is quoted.
 
 ## Common Mistakes When Comparing Free Plans
 
@@ -80,6 +80,7 @@ You are considering Beautiful.ai for one important pitch. Start the trial only w
 - **Trusting generated facts.** Verify figures, dates and citations against sources you can open.
 - **Prompting with confidential material.** Check privacy and admin settings first.
 
+Whatever maker you choose, check that text stays readable on every background — our explainer on [colour contrast and readable text](/blog/what-is-colour-contrast-readable-text-guide) shows what to look for.
 ## The Bottom Line
 
 For a genuinely free start, choose Gamma for a quick structured draft and Canva for a lasting editor with a limited monthly AI allowance. Choose Beautiful.ai only as a deliberate card-required trial or through its student route. Choose Copilot or Gemini when an eligible paid plan already gives access. That distinction — free plan, starter credits, trial or bundled subscription — is the comparison that protects your time and money.

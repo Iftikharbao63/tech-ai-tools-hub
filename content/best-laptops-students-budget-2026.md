@@ -19,7 +19,7 @@ The trick is knowing where your money helps: a laptop with enough memory and a g
 
 ## What Specs Actually Matter
 
-Before you look at any model, get these four things right.
+Before you look at any model, get these four things right. Ports deserve a line in that checklist too, because not every USB-C socket does the same job — [USB-C explained](/blog/usb-c-explained) separates the plug from the speeds behind it.
 
 - **RAM: 16GB is the sweet spot.** 8GB works for light study, but 16GB keeps dozens of browser tabs, documents, and video calls running smoothly at once. If you can only upgrade one thing, upgrade the RAM.
 - **Storage: 512GB of SSD storage.** A fast SSD makes the whole laptop feel responsive, and 512GB leaves room for lecture recordings, projects, and apps. Avoid older hard drives entirely — [SSD vs HDD explained](/blog/ssd-vs-hdd-explained-2026) shows why the difference matters.
@@ -36,7 +36,7 @@ Before you look at any model, get these four things right.
 | Long battery life | 16GB | 512GB SSD | Brightness you can turn down; efficient processor matters more |
 | Tightest budget | 8GB acceptable if upgradeable | 256GB SSD, never a hard drive | Decent Full HD panel over a cheap dim one |
 
-Not sure how much memory you actually need? [What is RAM, and how much do you need?](/blog/what-is-ram-how-much-memory-you-need) explains the trade-offs in plain terms.
+Not sure how much memory you actually need? [What is RAM, and how much do you need?](/blog/what-is-ram-how-much-memory-you-need) explains the trade-offs in plain terms. If the processor and graphics lines on a spec sheet blur together, [CPU versus GPU explained](/blog/cpu-vs-gpu-explained) shows which chip does what.
 
 ## Check Your Course Requirements First
 

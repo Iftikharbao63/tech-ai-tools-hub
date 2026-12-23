@@ -4,7 +4,7 @@ slug: "how-to-improve-home-wifi-speed-2026"
 image: "/images/how-to-improve-home-wifi-speed-2026.jpg"
 description: "Slow Wi-Fi at home? Fix router placement, bands, channels and firmware first, then decide on mesh, an extender, or a Wi-Fi 6, 6E or 7 upgrade."
 category: "How-To"
-updated: "2026-12-21"
+updated: "2026-12-23"
 date: "2026-12-13"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -17,7 +17,9 @@ Slow Wi-Fi rarely has one cause: walls, neighbouring networks, the wrong band, o
 
 Real-world speeds vary with distance, walls, interference, devices, and household load. Box headline speeds are maximums, not promises for every room.
 
-**Fastest wins first:** 1) test wired vs Wi-Fi, 2) move the router central and raised, 3) use 5 GHz nearby and 2.4 GHz far away, 4) reduce channel congestion, 5) update firmware, 6) plug in fixed devices, 7) add mesh only for remaining dead zones, 8) upgrade to Wi-Fi 6/6E/7 last. Related: [Bluetooth vs Wi-Fi](/blog/bluetooth-vs-wifi) and [speed up a slow laptop](/blog/how-to-speed-up-slow-laptop-12-easy-fixes) if the device, not the network, is the bottleneck.
+**Short answer:** test beside the router first, then move it central, raised and in the open. Use 5 GHz nearby and 2.4 GHz through walls, leave channels on Auto, update firmware and cable fixed devices. Only then consider mesh or a Wi-Fi 6, 6E or 7 upgrade for rooms still struggling.
+
+Related: [Bluetooth vs Wi-Fi](/blog/bluetooth-vs-wifi), and [how to speed up a slow laptop](/blog/how-to-speed-up-slow-laptop-12-easy-fixes) if the device, not the network, is the bottleneck.
 
 ## Step 1: Check Whether Wi-Fi Is the Problem
 
@@ -127,6 +129,10 @@ No. Mesh improves coverage and consistency, but cannot raise the speed your prov
 ### Does restarting the router help?
 
 Sometimes. The FCC notes powering a router off and back on can resolve some problems. Frequent restarts suggest checking firmware and whether hardware is failing or unsupported.
+
+### Why is my Wi-Fi suddenly slow when it was fine before?
+
+Work through the usual suspects in order: a large download, backup or stream sharing the connection, a neighbour's new network crowding your channel, or a router that needs a restart or firmware update. Test beside the router — if it is fast there but slow in one room, it is coverage or interference, not your plan.
 
 ### Is Wi-Fi 7 worth buying in 2026?
 

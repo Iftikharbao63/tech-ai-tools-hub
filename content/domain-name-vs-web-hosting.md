@@ -33,7 +33,7 @@ The **registrar** is the company you register the name through. It records your 
 
 The **host** runs the servers where your website lives. A host may also sell domains, acting as a registrar or reseller, which is convenient but does not merge the two services. They remain separate items with separate renewal dates, even inside one account.
 
-Between them sits **DNS**, the directory connecting name to hosting. Your domain's nameservers hold records saying where the website is and where email should go. DNS can be managed by the registrar, the host, or a separate provider. Browsers remember answers for a while, one of several local stores our guide to [browser cache and cookies](/blog/browser-cache-and-cookies-explained) explains.
+Between them sits **DNS**, the directory connecting name to hosting. Your domain's nameservers hold records saying where the website is and where email should go. DNS can be managed by the registrar, the host, or a separate provider. Browsers remember answers for a while, one of several local stores our guide to [browser cache and cookies](/blog/browser-cache-and-cookies-explained) explains. The third role, the directory that connects names to servers, is explained in [what DNS is](/blog/what-is-dns-explained).
 
 ## A worked example: buying each piece
 

@@ -50,7 +50,7 @@ The following is an illustrative example, not a claim about anyone's real routin
 
 **Afternoon meetings.** A 25-minute check-in fits Otter's per-conversation limit. An hour-long planning session goes to Fathom instead, saving a richer summary template for it because the decisions matter. Afterwards Priya copies agreed actions into the team tracker, checking names and dates against the transcript; spending actions follow our guide to [tracking expenses in a spreadsheet](/blog/track-expenses-in-a-spreadsheet).
 
-Notice what Priya never does: paste confidential client details into a free chatbot, send an AI draft unedited, or trust a summary's numbers without checking the source. The tools handle first drafts and capture; she keeps judgement.
+Notice what Priya never does: paste confidential client details into a free chatbot, send an AI draft unedited, or trust a summary's numbers without checking the source. The tools handle first drafts and capture; she keeps judgement. Tools that carry out multi-step tasks rather than answering one prompt are covered separately in [AI agents explained for beginners](/blog/what-is-an-ai-agent-beginners-guide).
 
 ## Who This Suits, and Who Should Skip It
 
@@ -67,6 +67,7 @@ Notice what Priya never does: paste confidential client details into a free chat
 - **Recording meetings without telling people.** Always get agreement before recording or transcribing a call, and check your organisation's policy; consent rules vary.
 - **Hoarding accounts.** Six free tools you never open help nobody. Pick one chatbot, one writing checker and one meeting tool, and learn those properly. If you want to check a draft's length before sending, our [word counter](/tools/word-counter) does it without an account.
 
+The same care applies to documents you share: [understanding colour contrast](/blog/what-is-colour-contrast-readable-text-guide) helps you avoid pale text that colleagues struggle to read.
 ## The Bottom Line
 
 For email, pair a free chatbot for drafting with Grammarly Free for proofreading. For documents, ChatGPT, Gemini or Copilot will summarise and restructure well within their free allowances, provided you verify anything that matters. For meetings, choose Otter for short conversations and Fathom when calls run long, mindful of each plan's published limits. That combination costs nothing, respects the ceilings vendors actually publish, and leaves the judgement — the part clients and colleagues actually value — with you.

@@ -74,6 +74,29 @@ Pick **Obsidian** for a long-term personal knowledge base you control as local M
 
 You can also combine two: Keep for capture, then move anything worth keeping into your archive app weekly. Whatever you choose, keep a backup you control and test opening it.
 
+## A Worked Example: Testing the Exit Before You Move In
+
+The cheapest time to discover a lock-in problem is before you have hundreds of notes. Spend twenty minutes on an exit test with whichever app you favour:
+
+1. Create three sample notes: a plain text note with headings and a checklist, a note with a photo or scanned page attached, and a note that links to or references the first.
+2. Export or back up using the app's own route, then open the result somewhere else — a text editor for Markdown, a browser for HTML, or another notes app.
+3. Check what survived: headings, checklist state, attachments, links, creation dates and search. Write down anything that was lost or flattened.
+4. Repeat the test on your phone, because capture usually happens there even if writing happens on a desktop.
+
+Markdown apps travel best; OneNote ink and Keep's loose structure travel worst. If you scan paper into notes, [scanning documents with your phone](/blog/how-to-scan-documents-with-phone) and the [image compressor](/tools/image-compressor) keep attachments small; see also [cloud storage compared](/blog/what-is-cloud-storage-google-drive-vs-dropbox-vs-onedrive) and the [word counter](/tools/word-counter) for long drafts.
+
+## Who Should Skip Each App?
+
+Skip Obsidian or Joplin if you want hosted sync handled for you. Skip free OneNote if Microsoft storage is already near 5 GB. Skip Keep as your only archive if you need folders, long-form structure or reliable export.
+
+## Common Mistakes
+
+- **Judging by the editor alone.** Sync, storage and export decide whether the app still works for you in two years.
+- **Assuming “free” includes hosted sync.** Obsidian's app is free; Obsidian Sync Standard is $4 per user per month billed annually. Joplin's apps are free; Joplin Cloud Basic is €2.99 per month, while sync through your own Dropbox, OneDrive or Nextcloud can cost nothing extra.
+- **Filling a small quota with scans.** A few large PDFs can consume a meaningful share of 5 GB. Compress images, and check quota use before a big import.
+- **Never testing a restore.** A backup you have not opened is a hope, not a backup. Open the exported files once, as in the exit test above.
+- **Using one app for everything.** Capture and archive are different jobs; pairing Keep for capture with a structured app for keeping is often simpler than forcing one tool to do both.
+
 ## Frequently Asked Questions
 
 ### Is Obsidian really free?
@@ -95,6 +118,14 @@ Not really. Keep is built for short notes and lists, organised with colours, pin
 ### Which app is best offline?
 
 Obsidian and Joplin are local-first by design, and OneNote caches notebooks for offline viewing and editing. Keep depends more on your Google Account connection, so it is best treated as a capture tool rather than your only archive.
+
+### Does Joplin Cloud Basic include sharing a notebook with others?
+
+Not in the same way as Pro. Joplin's plan comparison lists publishing, syncing as many devices as you want and the web app on Basic, but sharing a notebook with others and Email to Note start on Pro. Check the current comparison before relying on either feature.
+
+### What happens if I exceed the free Microsoft storage quota?
+
+Microsoft says you cannot upload, edit or sync new OneDrive files, and existing files become read-only, until you free space or upgrade. That affects OneNote notebooks stored in OneDrive, so check your storage use before importing media-rich notebooks.
 
 ## Sources & Further Reading
 

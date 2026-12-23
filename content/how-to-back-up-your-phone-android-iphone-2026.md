@@ -88,7 +88,7 @@ Also check WhatsApp's own chat backup, documents in Downloads, and recovery code
 
 Remove large videos, duplicates, old backups, and files already copied elsewhere. Check which service — Gmail, Drive, Photos, Messages, or an old backup — uses most space.
 
-If cleanup is not enough, Google One and iCloud+ are paid upgrades; check the current price in your account first. Or copy files to a computer or external drive and remove them from the cloud. Either way, run a fresh backup and confirm its completion time.
+If cleanup is not enough, Google One and iCloud+ are paid upgrades; check the current price in your account first. Or copy files to a computer or external drive and remove them from the cloud. Either way, run a fresh backup and confirm its completion time. A wired copy to a computer or drive is another option, and the cable matters: [our USB-C guide](/blog/usb-c-explained) explains why speeds vary so much between cables that look identical.
 
 ## Frequently Asked Questions
 

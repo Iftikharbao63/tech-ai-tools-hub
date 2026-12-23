@@ -35,7 +35,7 @@ Everyday correction is the free core; the prompt allowance only rations generati
 
 LanguageTool's strength is languages: its pages describe checking in more than 30 languages and dialects. The free version, in the company's own words, corrects spelling, simple punctuation and some style mistakes, while only Premium shows all errors.
 
-The key limit is access: LanguageTool's help centre says the browser extension is now Premium-only, and free users get the checker and paraphraser, with usage limits, only through its website. So free use means copy, paste, check, copy back. The help pages we checked state usage limits without one exact character figure, so check the site itself. **Suits:** multilingual writers checking short passages. **Skip if:** you want free as-you-type checking in other websites.
+The key limit is access: LanguageTool's help centre says the browser extension is now Premium-only, and free users get the checker and paraphraser, with usage limits, only through its website. So free use means copy, paste, check, copy back. The help pages we checked state usage limits without one exact character figure, so check the site itself. **Suits:** multilingual writers checking short passages. **Skip if:** you want free as-you-type checking in other websites. If you are still building the basics rather than polishing finished writing, the [free English-learning apps we compared](/blog/best-free-apps-learning-english-2026) are a better starting point.
 
 ## Microsoft Editor: Free Basics Inside Microsoft's World
 
@@ -57,7 +57,7 @@ Free Hemingway flags hard sentences; it will not correct your commas. Used after
 
 ## A Worked Example: One Email, Three Passes
 
-For a job-application email: draft in Google Docs or Word for the web for as-you-write basics; paste the near-final version into LanguageTool for a second opinion in your language, or Grammarly for tone detection; then use Hemingway to find the bloated sentence burying your point. Our [AI tools for writing better emails](/blog/ai-tools-write-better-emails) covers drafting. This avoids paying for rewrites and pasting sensitive text into extra services.
+For a job-application email: draft in Google Docs or Word for the web for as-you-write basics; paste the near-final version into LanguageTool for a second opinion in your language, or Grammarly for tone detection; then use Hemingway to find the bloated sentence burying your point. Our [AI tools for writing better emails](/blog/ai-tools-write-better-emails) covers drafting. This avoids paying for rewrites and pasting sensitive text into extra services. Job applications are the highest-stakes version of that pass, and [using ChatGPT for job hunting](/blog/how-to-use-chatgpt-for-job-hunting-2026) covers the drafting side.
 
 ## Privacy Considerations
 

@@ -69,7 +69,7 @@ You need not fact-check every sentence — only the claims that matter. Suppose,
 4. **Check date and scope.** A policy for another year, branch or membership type may not apply to you.
 5. **Decide and note uncertainty.** If you cannot confirm, say so rather than passing the claim on as settled.
 
-The same routine works for a statistic, product specification or family-history date, and turns "the chatbot said so" into something defensible. For pictures rather than text, see our guide on [how to check if an image was made by AI](/blog/how-to-check-if-an-image-was-made-by-ai).
+The same routine works for a statistic, product specification or family-history date, and turns "the chatbot said so" into something defensible. For pictures rather than text, see our guide on [how to check if an image was made by AI](/blog/how-to-check-if-an-image-was-made-by-ai). If Gemini is the assistant you use day to day, our beginner guide to [using Google Gemini for everyday tasks](/blog/how-to-use-google-gemini-everyday-tasks-beginners-guide) covers where it helps most.
 
 ## Prompting Habits That Reduce the Risk
 
@@ -92,7 +92,7 @@ Common mistakes include trusting confident tone; checking only surprising claims
 
 ## The Bottom Line
 
-Hallucinations happen because chatbots predict plausible text rather than checking facts, and because guessing has historically been rewarded over admitting uncertainty. That makes them a limitation to manage, not a reason to abandon the tools. Use chatbots freely for ideas and drafts, verify names, dates, numbers, quotations and citations before relying on them, and keep high-stakes decisions with primary sources and qualified professionals.
+Hallucinations happen because chatbots predict plausible text rather than checking facts, and because guessing has historically been rewarded over admitting uncertainty. That makes them a limitation to manage, not a reason to abandon the tools. Use chatbots freely for ideas and drafts, verify names, dates, numbers, quotations and citations before relying on them, and keep high-stakes decisions with primary sources and qualified professionals. How quickly those limits shift is part of [what to expect from AI in 2027](/blog/future-of-ai-2027-what-to-expect), which separates likely changes from hype.
 
 ## Frequently Asked Questions
 

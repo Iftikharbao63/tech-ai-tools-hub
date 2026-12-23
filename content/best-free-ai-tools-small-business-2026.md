@@ -67,7 +67,7 @@ Grammarly's free plan checks grammar, spelling, and punctuation, shows your tone
 
 **Best for:** A final check on emails, quotes, and website text before sending.
 
-**Example:** Paste a quote email into Grammarly, fix the flagged mistakes, then read it once aloud yourself — the tool checks correctness, not whether the price is right.
+**Example:** Paste a quote email into Grammarly, fix the flagged mistakes, then read it once aloud yourself — the tool checks correctness, not whether the price is right. Hiring brings the mirror-image task: candidates increasingly draft CVs with tools like the [AI resume builders we compared](/blog/best-ai-resume-builders-compared), so expect polished applications and probe beyond them.
 
 ## 7. Mailchimp — Email Marketing for a Small List
 
@@ -93,7 +93,7 @@ Mailchimp's free plan covers up to 250 contacts, with email support for the firs
 
 Start with ChatGPT for drafting and Grammarly for checking, because almost every task ends in writing. Add Canva and Buffer to post consistently, HubSpot when enquiries slip through the cracks, Zapier when you copy the same data daily, and Mailchimp once customers actually want to hear from you.
 
-Free plans change, so check each pricing page before building an important process around one tier, and keep your customer list exportable outside any single tool. When a free tier starts feeling tight, our free [AI subscription cost calculator](/tools/ai-cost-calculator) helps you total up what paying for one or two of these tools would actually cost each month and year.
+Free plans change, so check each pricing page before building an important process around one tier, and keep your customer list exportable outside any single tool. When a free tier starts feeling tight, our free [AI subscription cost calculator](/tools/ai-cost-calculator) helps you total up what paying for one or two of these tools would actually cost each month and year. The same free-first approach applies to everyday admin, covered in [free AI tools for office work](/blog/free-ai-tools-for-office-work).
 
 ## Using AI Safely in Your Business
 

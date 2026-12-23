@@ -95,7 +95,7 @@ On a Mac, the equivalent shortcut is **Shift + Command + 5**, which opens the ma
 - **ShareX:** for Windows users who already live in keyboard shortcuts and want screenshots and recording in one customisable tool. Skip it on Mac (it is Windows-only) and if you want a guided, beginner-friendly interface.
 - **Clipchamp:** for people who want to record, trim, and add titles in one place without learning OBS Studio. Skip it if you need multi-source scenes or streaming, and check which features sit behind a Microsoft 365 subscription on the current plan.
 
-One rule covers every category: if a "free" recorder you are considering is not listed here, check its watermark and time-limit rules before recording anything important. Several well-known paid recorders offer free versions that stamp a watermark or cap recordings at a few minutes, which is exactly the surprise this guide's picks avoid.
+One rule covers every category: if a "free" recorder you are considering is not listed here, check its watermark and time-limit rules before recording anything important. Several well-known paid recorders offer free versions that stamp a watermark or cap recordings at a few minutes, which is exactly the surprise this guide's picks avoid. If the other person needs to see your screen live rather than watch a recording, compare the [free screen-sharing apps for remote help](/blog/best-free-screen-sharing-apps-remote-help) instead.
 
 ## How We Compare
 
@@ -121,7 +121,7 @@ Start with what you record most often:
 - **Record and edit in one app:** Clipchamp, built into Windows 11.
 - **Game clips or a single app window:** Xbox Game Bar, already built into Windows.
 
-If you are unsure, try OBS Studio first. It is the only free tool here that grows with you, from a simple capture to a full multi-source production.
+If you are unsure, try OBS Studio first. It is the only free tool here that grows with you, from a simple capture to a full multi-source production. Recording your screen is only one way to make a video; [generating video with AI](/blog/ai-video-generators-for-beginners) suits clips you cannot film or capture.
 
 ## Tips for Better Screen Recordings
 

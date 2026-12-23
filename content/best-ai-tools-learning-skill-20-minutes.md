@@ -58,7 +58,7 @@ Assume you are a complete beginner preparing for a trip. Each day follows the 5�
 
 **Days 4–5 — directions and transport.** Review. Learn left, right and station, ticket, platform and departure phrases. Practise buying a ticket and asking when the next train leaves. Capture question forms, because questions unlock more than nouns.
 
-**Days 6–7 — help phrases and consolidation.** No new unit on the final day. Review all due cards, then hold a five-minute mixed conversation covering greetings, prices, food and directions. Note the three weakest topics; they become next week's review focus before new material.
+**Days 6–7 — help phrases and consolidation.** No new unit on the final day. Review all due cards, then hold a five-minute mixed conversation covering greetings, prices, food and directions. Note the three weakest topics; they become next week's review focus before new material. English learners can pair the routine with the [best free apps for learning English](/blog/best-free-apps-learning-english-2026) for vocabulary and listening practice between sessions.
 
 ## The same routine for spreadsheets
 

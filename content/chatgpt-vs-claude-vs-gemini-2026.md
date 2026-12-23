@@ -26,8 +26,8 @@ ChatGPT, Claude, and Gemini are the three AI assistants most people use in 2026.
 | Best for | All-round use | Long writing and documents | Google Workspace users |
 | Free plan | Yes | Yes | Yes |
 | Long documents | Good | Best | Good |
-| Current information | Good | Limited | Best |
-| Voice and images | Yes | Limited | Yes |
+| Current information | Good | Good — web search is included on Free | Best |
+| Voice and images | Yes | Voice mode listed on Free; image generation is not its focus | Yes |
 
 ## Writing and Editing
 
@@ -55,7 +55,7 @@ When you need up-to-date facts, the assistant's connection to the live web matte
 
 ChatGPT also searches the web well, combining several sources into one clear summary — strong for research that mixes web facts with analysis.
 
-Claude is the weakest of the three for live web research. It is better at analysing documents you give it than at fetching fresh information — a design choice, not a flaw — but it is not the best tool for breaking news.
+Claude does include web search on its free plan — Anthropic's pricing page lists “Search the web, create files, and run code” under Free — so older claims that it cannot browse are out of date. It is still better known for analysing documents you give it than for breaking-news coverage, and its free usage is limited every five hours and every week, which heavy research can exhaust quickly.
 
 Whichever you use, verify important facts yourself, especially dates, prices, and statistics, and ask the assistant to show its sources.
 
@@ -94,6 +94,28 @@ All three publish privacy policies and offer paid plans with stronger data contr
 
 Try all three for a week each on the free plans. Pay attention to which one you keep opening — that is your answer. And if you end up paying for more than one, our free [AI subscription cost calculator](/tools/ai-cost-calculator) adds up what the monthly and annual plans really cost side by side.
 
+## Free Plans and Paid Prices, Checked on Official Pages
+
+None of the three publishes a simple fixed message count. Checked on official pages in December 2026:
+
+| Assistant | Free plan | First paid step worth knowing | Limit to watch |
+| --- | --- | --- | --- |
+| ChatGPT | $0; tighter limits on uploads and image creation | Go $8/month (US), Plus $20/month | No exact caps published for every tool; API billed separately |
+| Claude | $0; web search, files, code, memory, up to 5 Projects | Pro $20/month, or $17/month billed annually, before tax | Limited usage every five hours and weekly; no fixed message count |
+| Gemini | $0 with a Google Account; 15 GB storage | AI Plus $4.99/month (US); AI Pro $19.99/month, 4x Free usage | Usage given as multiples of Free, not a prompt count |
+
+Prices are US list prices and can differ by country and tax. Compare the limit you will actually hit, not the headline price; [what a token in AI is](/blog/what-is-a-token-in-ai-explained) explains why long inputs use allowances faster.
+
+## A Worked Example: One Task, Three Ways
+
+Give each assistant the same meeting transcript and instruction: “List decisions, owners and deadlines in a table; quote the supporting line; say ‘not stated’ rather than guessing.” Then check every row against the transcript. Judge only whether details were invented, whether the table is usable, and how many corrections you needed. See [how to summarise long documents with AI](/blog/how-to-summarize-long-documents-with-ai-2026) for a repeatable method.
+
+## Who Should Skip Paying — and Common Mistakes
+
+Skip paying for a few questions a day or short drafts; all three free plans cover that. Pay when you repeatedly hit a limit mid-task or need a paid feature such as Claude Code or Gemini in more Google apps.
+
+Common mistakes: assuming “unlimited” means no caps, pasting confidential documents into a free account unchecked, trusting citations without opening them, and paying for all three before testing which you actually open.
+
 ## Practical Tips for Getting the Best Results
 
 - **Give context:** the audience, the length, and the tone you want.
@@ -123,7 +145,7 @@ This comparison is based on publicly available feature and pricing information f
 
 **Claude — Cons:**
 
-- Weakest of the three for live web research and breaking news
+- Free usage is limited every five hours and every week, so long research sessions can hit the cap
 - Fewer built-in extras than ChatGPT
 
 **Gemini — Pros:**
@@ -144,6 +166,9 @@ Still deciding what these assistants actually are? Start with [our beginner's gu
 - Anthropic — Claude: [https://claude.com](https://claude.com)
 - Google — Gemini: [https://gemini.google.com](https://gemini.google.com)
 - Google — Gemini help: [https://support.google.com/gemini](https://support.google.com/gemini)
+- Anthropic — Claude plans and pricing (Free limits, Pro price): [https://claude.com/pricing](https://claude.com/pricing)
+- OpenAI Help — what ChatGPT Plus is ($20/month, API separate): [https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus)
+- Google — Gemini subscriptions (Free, AI Plus and AI Pro prices): [https://gemini.google/subscriptions/](https://gemini.google/subscriptions/)
 
 ## Frequently Asked Questions
 
@@ -153,7 +178,7 @@ Yes, but the difference is in strengths, not overall quality. Claude is better w
 
 **Can I use all three for free?**
 
-Yes. Each offers a free plan with no credit card required, good enough for everyday use. Limits usually apply to the number of messages or advanced features per day. Paid plans remove those limits, but most people do not need them to start.
+Yes. Each offers a free plan with no credit card required, good enough for everyday use. Limits usually apply to the number of messages or advanced features per day. Paid plans raise those limits rather than removing them: Anthropic, for example, says Pro gives at least five times more usage per five-hour session than Free, and every plan has usage limits. Most people do not need to pay to start.
 
 **Which AI assistant is best for students?**
 
@@ -162,3 +187,11 @@ It depends on the subject. Claude excels at essays and long readings, ChatGPT at
 **Will one of these assistants replace the others?**
 
 Probably not. They are built by different companies with different strengths, and they keep improving in different directions. The most likely future is that people use more than one assistant, picking the best tool for each task.
+
+**Does paying remove usage limits completely?**
+
+No. Paid plans raise allowances and unlock features, but limits remain. Anthropic states that every Claude plan has usage limits, with Pro giving at least five times more usage per five-hour session than Free; Google describes AI Pro as four times the usage access of Free rather than unlimited.
+
+**Can Claude search the web on the free plan?**
+
+Yes. Anthropic's pricing page lists web search under the free plan, alongside file creation and code execution. What Free restricts is how much you can use it: limited usage every five hours and every week.
