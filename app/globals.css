@@ -199,7 +199,7 @@ summary:focus-visible,
   button,
   summary,
   select,
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
     min-height: 2.5rem;
   }
   button,

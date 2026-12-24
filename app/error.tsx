@@ -26,13 +26,13 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
         <button
           type="button"
           onClick={() => reset()}
-          className="rounded-full bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          className="inline-flex min-h-10 items-center rounded-full bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           Try again
         </button>
         <Link
           href="/"
-          className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#111827] shadow-sm ring-1 ring-slate-200 transition hover:ring-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          className="inline-flex min-h-10 items-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#111827] shadow-sm ring-1 ring-slate-200 transition hover:ring-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           Go to homepage
         </Link>

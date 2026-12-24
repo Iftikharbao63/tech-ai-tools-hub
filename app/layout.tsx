@@ -149,7 +149,7 @@ const FOOTER_TOPICS = FOOTER_CATEGORIES.map((cat) => ({
 
 /* Mirrors statsFor() in components/Layout.tsx. */
 function footerStatsFor(articleCount: number): readonly string[] {
-  return [`${articleCount} in-depth articles`, "6 topics", "10 free Lab tools"];
+  return [`${articleCount} articles`, "6 topics", "10 free Lab tools"];
 }
 
 const FOOTER_EXPLORE = [
@@ -190,7 +190,7 @@ const FOOTER_START_HERE = [
   {
     href: "/blog",
     label: "Latest articles",
-    note: "New practical guides, published every day.",
+    note: "New practical guides, most days.",
   },
   {
     href: "/tools",
@@ -402,7 +402,7 @@ function Footer({ articleCount }: { articleCount: number }) {
             © {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
           </p>
           <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.12em] text-slate-300">
-            Practical AI &amp; tech guides · Updated daily
+            Practical AI &amp; tech guides · Updated most days
           </p>
           <div className="flex items-center gap-2.5">
             <ShortcutHelpButton />

@@ -12,7 +12,7 @@ import { SearchBox } from "@/components/SearchBox";
  * read the newest guides. Sections: Spotlight (newest story, asymmetric
  * feature), The Shortlist (ranked picks with verdicts), Versus
  * (head-to-head comparisons), Fresh off the press (chronological list),
- * Worth your time (longer reads), Pick by task (job-to-be-done tiles),
+ * Worth your time (longer reads),
  * The Lab (hands-on experiments), newsletter.
  *
  * Premium polish: a consistent "signal" visual language — mono kickers
@@ -520,7 +520,7 @@ const EVERGREEN_SLUGS = [
   "what-is-a-vpn-beginners-guide-2026",
 ];
 
-/** Topic clusters — the four subjects readers most often arrive with,
+/** Topic clusters — four subjects we cover in depth,
  * each anchored by its strongest guides so the cluster (not just the
  * newest post) receives homepage internal links. Cluster guides are
  * reserved like the evergreen pins: excluded from every other homepage
@@ -620,88 +620,6 @@ function taskStartHere(task: (typeof TASKS)[number], articles: Article[]): Artic
   return best;
 }
 
-function TaskTile({
-  task,
-  index,
-  articles,
-  excludeSlugs,
-}: {
-  task: (typeof TASKS)[number];
-  index: number;
-  articles: Article[];
-  /** Slugs already linked elsewhere on the homepage (evergreen pins);
-      excluded from tile links so no guide is linked twice. Counts
-      still use the full library, matching the linked search. */
-  excludeSlugs?: Set<string>;
-}) {
-  const allMatches = taskMatches(task, articles);
-  const matches = allMatches
-    .filter((a) => !excludeSlugs?.has(a.slug))
-    .slice(0, 2);
-  // Honest count: guides actually about this job (title/excerpt match),
-  // not every article whose body merely mentions the search word.
-  const searchCount = allMatches.length;
-  return (
-    <section
-      style={stagger(index)}
-      className="animate-fade-up group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-within:ring-2 focus-within:ring-blue-600 sm:p-7"
-      aria-labelledby={`task-tile-${index}`}
-    >
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-blue-600 to-violet-500 transition-transform duration-300 group-hover:scale-x-100"
-      />
-      <div className="flex items-start justify-between gap-4">
-        <span
-          aria-hidden="true"
-          className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#111827] to-blue-700 text-lg text-white shadow-[0_12px_24px_-12px_rgba(37,99,235,0.8)] transition duration-300 group-hover:-rotate-3 group-hover:scale-110 motion-reduce:group-hover:rotate-0 motion-reduce:group-hover:scale-100"
-        >
-          {task.glyph}
-        </span>
-        <span aria-hidden="true" className="font-mono text-[13px] font-bold tracking-[0.22em] text-slate-500 transition duration-300 group-hover:text-blue-600">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-      </div>
-      <h3 id={`task-tile-${index}`} className="font-display mt-5 text-[1.4rem] font-black tracking-tight text-[#111827]">
-        {task.label}
-      </h3>
-      <p className="mt-1.5 text-[0.95rem] leading-relaxed text-slate-600">{task.blurb}</p>
-      <p className="mt-3 font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-blue-700">
-        {searchCount} {searchCount === 1 ? "guide" : "guides"} for this job
-      </p>
-      <ul className="mt-4 flex-1 space-y-3.5 border-t border-slate-100 pt-5">
-        {matches.map((a) => (
-          <li key={a.slug} className="flex items-baseline gap-2.5">
-            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] rounded-full bg-gradient-to-br from-blue-600 to-violet-500" />
-            <span className="text-sm leading-snug">
-              <Link
-                href={`/blog/${a.slug}`}
-                className="rounded font-semibold text-slate-800 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-              >
-                {a.title}
-              </Link>{" "}
-              <span className="font-mono text-[13px] font-semibold uppercase tracking-[0.12em] text-slate-600">
-                {a.readingTime} min
-              </span>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <Link
-        href={`/blog?q=${encodeURIComponent(task.query)}`}
-        aria-label={`See all guides for “${task.label}”`}
-        className="group/all mt-6 inline-flex min-h-[44px] items-center gap-1.5 rounded text-sm font-bold text-blue-600 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-      >
-        Search all guides for this job
-        <span aria-hidden="true" className="transition-transform duration-300 group-hover/all:translate-x-1 motion-reduce:group-hover/all:translate-x-0">
-          →
-        </span>
-      </Link>
-    </section>
-  );
-}
-
-/** One Lab experiment card, presented on the deep-navy band. */
 function LabExperiment({
   index = 0,
   numeral,
@@ -767,7 +685,7 @@ function TopicStrip({ articles }: { articles: Article[] }) {
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20" aria-label="Browse by topic">
       <SectionHeader
-        index="07"
+        index="06"
         eyebrow="Browse by topic"
         title={`Explore all ${articles.length} guides by topic`}
         subhead="Every guide on the site, organised by the six topics we cover."
@@ -833,7 +751,10 @@ export default function HomePage() {
   const pool = rest.filter((a) => !reservedSlugs.has(a.slug));
 
   // The Shortlist = editor-selected featured articles (excluding spotlight).
-  const shortlist = pool.filter((a) => a.featured).slice(0, 3);
+  const shortlist = pool
+    .filter((a) => a.featured)
+    .sort((a, b) => (a.updated === b.updated ? (a.date < b.date ? 1 : -1) : a.updated < b.updated ? 1 : -1))
+    .slice(0, 3);
   const shortlistSlugs = new Set(shortlist.map((a) => a.slug));
 
   // Versus = comparison articles ("X vs Y"), excluding spotlight/shortlist.
@@ -906,7 +827,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 py-3.5 font-mono text-[13px] font-semibold uppercase tracking-[0.2em] text-slate-600">
             <DateLine />
             <span>
-              {articles.length} in-depth articles{" "}
+              {articles.length} articles{" "}
               <span aria-hidden="true" className="mx-1 text-blue-500">◆</span>{" "}
               {CATEGORIES.length} topics{" "}
               <span aria-hidden="true" className="mx-1 text-blue-500">◆</span>{" "}
@@ -1162,7 +1083,7 @@ export default function HomePage() {
                 <ol className="mt-3 flex-1 space-y-3">
                   {guides.map((a, step) => (
                     <li key={a.slug} className="flex items-baseline gap-2.5">
-                      <span aria-hidden="true" className="flex h-5 w-5 shrink-0 translate-y-[3px] items-center justify-center rounded-full bg-blue-50 font-mono text-[11px] font-bold text-blue-700 ring-1 ring-blue-100">
+                      <span aria-hidden="true" className="flex h-5 w-5 shrink-0 translate-y-[3px] items-center justify-center rounded-full bg-blue-50 font-mono text-[13px] font-bold text-blue-700 ring-1 ring-blue-100">
                         {step + 1}
                       </span>
                       <span className="text-sm leading-snug">
@@ -1195,152 +1116,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* The Shortlist — ranked picks with verdicts, on a soft-grey band */}
-      {shortlist.length > 0 && (
-        <section
-          className={`bg-[#f1f5f9]/70 ${evergreenPins.length > 0 ? "" : "mt-14"}`}
-          aria-label="The Shortlist"
-        >
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
-            <SectionHeader
-              index="01"
-              eyebrow="The Shortlist"
-              title="Three picks worth your time"
-              subhead="The guides we would send a friend this week — ranked, with the verdict up front."
-              href="/blog"
-              linkLabel="View all articles"
-            />
-            <Shortlist articles={shortlist} />
-          </div>
-        </section>
-      )}
-
-      {/* Versus — head-to-head comparisons */}
-      {versus.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20" aria-label="Versus">
-          <SectionHeader
-            index="02"
-            eyebrow="Versus"
-            title="Head to head"
-            subhead="Comparisons, settled plainly — no hype, just the differences that matter."
-            href="/blog?category=Reviews"
-            linkLabel="All comparisons"
-          />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:gap-8">
-            {versus.map((a, i) => (
-              <VersusCard key={a.slug} article={a} index={i} />
-            ))}
-          </div>
-          <p className="mt-8 rounded-2xl bg-blue-50/70 px-5 py-4 text-[0.95rem] leading-relaxed text-slate-700 ring-1 ring-blue-100">
-            Choosing on price alone? Free plans change often, and the limit
-            that matters is rarely the headline one. Check the{" "}
-            <Link
-              href="/free-ai-tools-limits-tracker"
-              className="rounded font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-            >
-              Free AI Tools Limits Tracker
-            </Link>{" "}
-            for the current free-plan limits, then read the comparison for
-            the trade-offs behind them.
-          </p>
-        </section>
-      )}
-
-      {/* Fresh off the press — chronological list, soft band */}
-      {fresh.length > 0 && (
-      <section className="bg-[#f1f5f9]/70" aria-label="Fresh off the press">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
-          <SectionHeader
-            index="03"
-            eyebrow="Fresh off the press"
-            title="The newest guides"
-            subhead="The newest guides, in order — newest first."
-            href="/blog"
-            linkLabel="View all articles"
-          />
-          <FreshList articles={fresh} />
-        </div>
-      </section>
-      )}
-
-      {/* Worth your time — the longer reads */}
-      {worthYourTime.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20" aria-label="Worth your time">
-          <SectionHeader
-            index="04"
-            eyebrow="Worth your time"
-            title="The longer reads"
-            subhead="The longer, deeper guides, for when you have time to go properly into a topic."
-          />
-          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {worthYourTime.map((a, i) => (
-              <li
-                key={a.slug}
-                style={stagger(i)}
-                className="animate-fade-up group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-within:-translate-y-1 focus-within:ring-2 focus-within:ring-blue-600"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400"
-                />
-                <span
-                  aria-hidden="true"
-                  className="font-display origin-left bg-gradient-to-b from-blue-700 to-violet-600 bg-clip-text text-5xl font-black leading-none text-transparent opacity-70 transition duration-300 group-hover:opacity-100"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="font-display mt-4 text-lg font-black leading-snug tracking-tight text-[#111827]">
-                  <Link
-                    href={`/blog/${a.slug}`}
-                    className="transition duration-300 group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-                  >
-                    {a.title}
-                  </Link>
-                </h3>
-                <p className="mt-2 line-clamp-3 flex-1 text-[0.95rem] leading-relaxed text-slate-600">
-                  {a.excerpt}
-                </p>
-                <p className="mt-4 border-t border-slate-100 pt-3.5 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-slate-600">
-                  <Link
-                    href={`/blog?category=${encodeURIComponent(a.category)}`}
-                    aria-label={`More in ${a.category}`}
-                    className="-my-2 inline-flex min-h-[44px] items-center rounded py-1.5 font-bold text-blue-700 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                  >
-                    {a.category}
-                  </Link>{" "}
-                  · <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.readingTime} min read
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-
-      {/* Pick by task — job-to-be-done tiles, soft band */}
-      <section className="bg-[#f1f5f9]/70" aria-label="Pick by task">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
-          <SectionHeader
-            index="05"
-            eyebrow="Pick by task"
-            title="Start with the job"
-            subhead="Six jobs, six starting points — every tile leads to the guides that do that job best."
-            href="/blog"
-            linkLabel="View all articles"
-          />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {TASKS.map((t, i) => (
-              <TaskTile
-                key={t.label}
-                task={t}
-                index={i}
-                articles={articles}
-                excludeSlugs={reservedSlugs}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* The Lab — hands-on experiments on a deep-navy band */}
       <section className="relative overflow-hidden bg-[#111827]" aria-label="The Lab">
         <div
@@ -1353,7 +1128,7 @@ export default function HomePage() {
         />
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:py-20">
           <SectionHeader
-            index="06"
+            index="01"
             eyebrow="The Lab"
             title="Step into the Lab"
             subhead="Ten hands-on experiments you run yourself — no sign-up, no tracking, nothing you type ever leaves your browser."
@@ -1440,6 +1215,128 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      {/* The Shortlist — ranked picks with verdicts, on a soft-grey band */}
+      {shortlist.length > 0 && (
+        <section
+          className={`bg-[#f1f5f9]/70 ${evergreenPins.length > 0 ? "" : "mt-14"}`}
+          aria-label="The Shortlist"
+        >
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
+            <SectionHeader
+              index="02"
+              eyebrow="The Shortlist"
+              title="Three picks worth your time"
+              subhead="Editor’s picks, refreshed as guides are updated — the ones we would send a friend first, verdict up front."
+              href="/blog"
+              linkLabel="View all articles"
+            />
+            <Shortlist articles={shortlist} />
+          </div>
+        </section>
+      )}
+
+      {/* Versus — head-to-head comparisons */}
+      {versus.length > 0 && (
+        <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20" aria-label="Versus">
+          <SectionHeader
+            index="03"
+            eyebrow="Versus"
+            title="Head to head"
+            subhead="Comparisons, settled plainly — no hype, just the differences that matter."
+            href="/blog?category=Reviews"
+            linkLabel="All comparisons"
+          />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:gap-8">
+            {versus.map((a, i) => (
+              <VersusCard key={a.slug} article={a} index={i} />
+            ))}
+          </div>
+          <p className="mt-8 rounded-2xl bg-blue-50/70 px-5 py-4 text-[0.95rem] leading-relaxed text-slate-700 ring-1 ring-blue-100">
+            Choosing on price alone? Free plans change often, and the limit
+            that matters is rarely the headline one. Check the{" "}
+            <Link
+              href="/free-ai-tools-limits-tracker"
+              className="rounded font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            >
+              Free AI Tools Limits Tracker
+            </Link>{" "}
+            for the current free-plan limits, then read the comparison for
+            the trade-offs behind them.
+          </p>
+        </section>
+      )}
+
+      {/* Fresh off the press — chronological list, soft band */}
+      {fresh.length > 0 && (
+      <section className="bg-[#f1f5f9]/70" aria-label="Fresh off the press">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-20">
+          <SectionHeader
+            index="04"
+            eyebrow="Fresh off the press"
+            title="The newest guides"
+            subhead="The newest guides, in order — newest first."
+            href="/blog"
+            linkLabel="View all articles"
+          />
+          <FreshList articles={fresh} />
+        </div>
+      </section>
+      )}
+
+      {/* Worth your time — the longer reads */}
+      {worthYourTime.length > 0 && (
+        <section className="mx-auto max-w-6xl px-4 py-16 sm:py-20" aria-label="Worth your time">
+          <SectionHeader
+            index="05"
+            eyebrow="Worth your time"
+            title="The longer reads"
+            subhead="The longer, deeper guides, for when you have time to go properly into a topic."
+          />
+          <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {worthYourTime.map((a, i) => (
+              <li
+                key={a.slug}
+                style={stagger(i)}
+                className="animate-fade-up group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-within:-translate-y-1 focus-within:ring-2 focus-within:ring-blue-600"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400"
+                />
+                <span
+                  aria-hidden="true"
+                  className="font-display origin-left bg-gradient-to-b from-blue-700 to-violet-600 bg-clip-text text-5xl font-black leading-none text-transparent opacity-70 transition duration-300 group-hover:opacity-100"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="font-display mt-4 text-lg font-black leading-snug tracking-tight text-[#111827]">
+                  <Link
+                    href={`/blog/${a.slug}`}
+                    className="transition duration-300 group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                  >
+                    {a.title}
+                  </Link>
+                </h3>
+                <p className="mt-2 line-clamp-3 flex-1 text-[0.95rem] leading-relaxed text-slate-600">
+                  {a.excerpt}
+                </p>
+                <p className="mt-4 border-t border-slate-100 pt-3.5 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-slate-600">
+                  <Link
+                    href={`/blog?category=${encodeURIComponent(a.category)}`}
+                    aria-label={`More in ${a.category}`}
+                    className="-my-2 inline-flex min-h-[44px] items-center rounded py-1.5 font-bold text-blue-700 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  >
+                    {a.category}
+                  </Link>{" "}
+                  · <time dateTime={a.date}>{formatDate(a.date)}</time> · {a.readingTime} min read
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       {/* Browse by topic — real per-category counts */}
       <TopicStrip articles={articles} />
 
@@ -1447,7 +1344,7 @@ export default function HomePage() {
           work and when guides were last updated */}
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:pb-20" aria-label="Choose your next step">
         <SectionHeader
-          index="08"
+          index="07"
           eyebrow="Next steps"
           title="Where to go from here"
           subhead="Four honest routes through the site — pick the one that matches what you came to do."
