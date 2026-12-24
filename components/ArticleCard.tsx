@@ -50,7 +50,7 @@ export function ArticleCard({
         <div className="relative block overflow-hidden bg-slate-100">
           <Image
             src={image}
-            alt={`Featured image for “${article.title}”`}
+            alt=""
             width={1200}
             height={675}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"

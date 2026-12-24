@@ -54,7 +54,7 @@ const CATEGORIES = [
  * the server (app/layout.tsx) and passed in as a prop, so it stays correct
  * as new articles are published daily. */
 function statsFor(articleCount: number): readonly string[] {
-  return [`${articleCount} in-depth articles`, "6 topics", "10 free Lab tools"];
+  return [`${articleCount} articles`, "6 topics", "10 free Lab tools"];
 }
 
 type NavItem = {
@@ -734,7 +734,7 @@ export function Header({ articleCount }: { articleCount: number }) {
               Practical AI &amp; tech guides
             </span>
             <span className="mt-1 block text-sm font-medium text-slate-600">
-              New articles, every day
+              New guides, most days
             </span>
           </span>
         </Link>
