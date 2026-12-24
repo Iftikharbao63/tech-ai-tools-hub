@@ -4,7 +4,7 @@ slug: "best-free-note-taking-apps-2026"
 image: "/images/best-free-note-taking-apps-2026.jpg"
 description: "Compare Obsidian, Joplin, Microsoft OneNote and Google Keep free tiers in 2026: sync limits, storage, platforms, offline use and who each app suits."
 category: "Software & Apps"
-updated: "2026-12-23"
+updated: "2026-12-24"
 date: "2026-12-13"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -70,7 +70,7 @@ Keep is free with a Google Account, with no separate paid tier. Google does not 
 
 ## Which One Should You Pick?
 
-Pick **Obsidian** for a long-term personal knowledge base you control as local Markdown files. Pick **Joplin** if you want open-source software and free sync through storage you already have. Pick **OneNote** for structured notebooks, handwriting and mixed media, while watching the 5 GB free quota. Pick **Google Keep** for fast capture and shared lists.
+Pick **Obsidian** for a long-term personal knowledge base you control as local Markdown files. Pick **Joplin** if you want open-source software and free sync through storage you already have. Pick **OneNote** for structured notebooks, handwriting and mixed media, while watching the 5 GB free quota. Pick **Google Keep** for fast capture and shared lists. If your shortlist is specifically Notion, Obsidian and OneNote, our [head-to-head comparison](/blog/notion-vs-obsidian-vs-onenote) weighs their free limits, offline use and export routes side by side.
 
 You can also combine two: Keep for capture, then move anything worth keeping into your archive app weekly. Whatever you choose, keep a backup you control and test opening it.
 
