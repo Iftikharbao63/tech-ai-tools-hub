@@ -387,7 +387,7 @@ export default async function ArticlePage({
         <figure style={{ animationDelay: "220ms" }} className="animate-fade-in mt-12">
           <Image
             src={imagePath}
-            alt=""
+            alt={article.imageAlt || `Original illustration for “${article.title}”`}
             width={1200}
             height={675}
             sizes="(max-width: 896px) 100vw, 896px"
