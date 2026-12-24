@@ -166,6 +166,10 @@ export default function FreeAiToolsLimitsTrackerPage() {
           aria-hidden="true"
           className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400"
         />
+        <p className="flex items-center gap-2.5 px-5 pt-4 text-[13px] font-medium text-slate-600 sm:hidden">
+          <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-blue-600 to-violet-500" />
+          Swipe the table sideways — the tool name stays pinned, and every column is kept.
+        </p>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[62rem] border-collapse text-left text-[15px] leading-relaxed">
             <caption className="sr-only">
@@ -174,8 +178,8 @@ export default function FreeAiToolsLimitsTrackerPage() {
               help pages
             </caption>
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/80 font-mono text-[12px] font-bold uppercase tracking-[0.14em] text-slate-500">
-                <th scope="col" className="px-5 py-4">Tool</th>
+              <tr className="border-b border-slate-200 bg-slate-50/80 font-mono text-[13px] font-bold uppercase tracking-[0.14em] text-slate-600">
+                <th scope="col" className="sticky left-0 z-10 bg-slate-50 px-5 py-4 shadow-[8px_0_12px_-8px_rgba(17,24,39,0.25)]">Tool</th>
                 <th scope="col" className="px-5 py-4">Free limit</th>
                 <th scope="col" className="px-5 py-4">Reset period</th>
                 <th scope="col" className="px-5 py-4">Watermark / credit notes</th>
@@ -189,7 +193,7 @@ export default function FreeAiToolsLimitsTrackerPage() {
                   key={row.tool}
                   className="border-b border-slate-100 align-top transition-colors last:border-b-0 hover:bg-blue-50/40"
                 >
-                  <th scope="row" className="px-5 py-5">
+                  <th scope="row" className="sticky left-0 z-10 bg-white px-5 py-5 shadow-[8px_0_12px_-8px_rgba(17,24,39,0.25)]">
                     <span className="font-display text-[17px] font-black tracking-tight text-[#111827]">
                       {row.tool}
                     </span>
