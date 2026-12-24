@@ -2,6 +2,7 @@
 title: "How to Use Notion AI: Step-by-Step Beginner Guide"
 slug: "how-to-use-notion-ai-productivity-2026"
 image: "/images/how-to-use-notion-ai-productivity-2026.jpg"
+imageAlt: "Original illustration of using Notion AI inside a productivity workspace"
 description: "How to use Notion AI step by step: summarise notes, draft pages, search your workspace, autofill databases and turn meetings into actions."
 category: "How-To"
 updated: "2026-12-24"

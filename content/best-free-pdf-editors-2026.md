@@ -2,6 +2,7 @@
 title: "Best Free PDF Editors in 2026, Compared"
 slug: "best-free-pdf-editors-2026"
 image: "/images/best-free-pdf-editors-2026.jpg"
+imageAlt: "Original illustration of editing a PDF document with free tools"
 description: "Compare iLovePDF, Sejda, PDF24 and Adobe Acrobat online on free limits, editing tools, file sizes and privacy, so you can pick the right PDF editor."
 category: "Software & Apps"
 date: "2026-12-14"

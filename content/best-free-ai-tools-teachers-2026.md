@@ -4,7 +4,7 @@ slug: "best-free-ai-tools-teachers-2026"
 image: "/images/best-free-ai-tools-teachers-2026.jpg"
 description: "Best free AI tools for teachers compared: MagicSchool, Brisk, Diffit and Khanmigo for lesson plans, feedback and levelled reading, with free limits."
 category: "AI Tools"
-updated: "2026-12-23"
+updated: "2026-12-24"
 date: "2026-12-12"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -79,7 +79,7 @@ Canva's free account includes Magic Write, its AI text generator, inside the des
 
 ## 8. Google Gemini
 
-Gemini is free and lives inside Google Docs, Gmail, and Drive, so it suits schools already on Google Workspace. Summarise a long reading, draft an email to a parent, or turn your notes into a revision sheet — all without leaving the app you are in.
+Gemini is free and lives inside Google Docs, Gmail, and Drive, so it suits schools already on Google Workspace. Summarise a long reading, draft an email to a parent, or turn your notes into a revision sheet — all without leaving the app you are in. For class notes themselves, our comparison of [which note-taking app suits your class notes](/blog/notion-vs-obsidian-vs-onenote) weighs Notion, Obsidian and OneNote on free limits and offline use.
 
 **Best for:** Schools that already live in Google Workspace.
 

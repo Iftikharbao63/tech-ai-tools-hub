@@ -2,6 +2,7 @@
 title: "How to Set Up Two-Factor Authentication (2FA) in 2026"
 slug: "how-to-set-up-two-factor-authentication-2026"
 image: "/images/how-to-set-up-two-factor-authentication-2026.jpg"
+imageAlt: "Original illustration of setting up two-factor authentication on an account"
 description: "How to set up two-factor authentication (2FA) step by step for Google, Microsoft and Apple — choose an authenticator app or passkey and save backup codes."
 category: "How-To"
 updated: "2026-12-21"

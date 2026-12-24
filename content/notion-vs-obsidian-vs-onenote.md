@@ -2,6 +2,7 @@
 title: "Notion vs Obsidian vs OneNote: Which to Choose?"
 slug: "notion-vs-obsidian-vs-onenote"
 image: "/images/notion-vs-obsidian-vs-onenote.jpg"
+imageAlt: "Original illustration comparing Notion, Obsidian and OneNote as note-taking workspaces"
 description: "Notion, Obsidian or OneNote? Compare free limits, offline use, storage, collaboration and export, then choose by how you actually take notes."
 category: "Software & Apps"
 date: "2026-12-24"
@@ -10,7 +11,7 @@ author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 8
 excerpt: "Choose Notion for structured shared work, Obsidian for local files you control, and OneNote for a free-form notebook inside Microsoft's world. The free limits decide more than the feature lists."
 tags: "Notion, Obsidian, OneNote, note-taking apps, comparison, productivity, Markdown"
-featured: false
+featured: true
 ---
 
 Choose Notion if your notes need structure — deadlines, databases and shared pages. Choose Obsidian if you want notes as local Markdown files you control. Choose OneNote if you think in notebooks, sections and free-form pages, especially inside Microsoft 365.

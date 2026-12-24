@@ -2,6 +2,7 @@
 title: "Organise Photos on Your Phone Without Losing Memories"
 slug: "organise-photos-on-your-phone"
 image: "/images/organise-photos-on-your-phone.jpg"
+imageAlt: "Original illustration of organising a phone photo library"
 description: "Organise phone photos in calm weekend batches: back up first, triage screenshots and duplicates, use albums and favourites, and delete only with confidence."
 category: "How-To"
 date: "2026-12-21"

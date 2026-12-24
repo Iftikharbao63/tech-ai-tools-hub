@@ -2,6 +2,7 @@
 title: "What Incognito Mode Really Does (and Doesn't Do)"
 slug: "what-incognito-mode-really-does"
 image: "/images/what-incognito-mode-really-does.jpg"
+imageAlt: "Original illustration of a browser incognito window and what it does not hide"
 description: "Incognito mode limits what your browser saves on your device. It does not make you anonymous online. Here is who can still see what, and when it helps."
 category: "Tech Guides"
 updated: "2026-12-21"

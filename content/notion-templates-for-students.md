@@ -2,6 +2,7 @@
 title: "Notion Templates for Students: Free Setups That Work"
 slug: "notion-templates-for-students"
 image: "/images/notion-templates-for-students.jpg"
+imageAlt: "Original illustration of Notion templates set up for student study"
 description: "Free Notion templates for students that actually help: course, assignment, notes and revision setups, Education Plan limits, and mistakes to avoid."
 category: "Software & Apps"
 date: "2026-12-23"
