@@ -36,13 +36,18 @@ export default function ImageCompressor() {
   const [dragging, setDragging] = useState(false);
   const imageRef = useRef<HTMLImageElement | null>(null);
   const encodeSeq = useRef(0);
+  const loadSeq = useRef(0);
+  const settingsRef = useRef({ quality, maxWidth, format });
+  settingsRef.current = { quality, maxWidth, format };
+  const urlsRef = useRef({ previewUrl, resultUrl });
+  urlsRef.current = { previewUrl, resultUrl };
   const [resultFormat, setResultFormat] = useState<OutputFormat>("image/jpeg");
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     return () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-      if (resultUrl) URL.revokeObjectURL(resultUrl);
+      if (urlsRef.current.previewUrl) URL.revokeObjectURL(urlsRef.current.previewUrl);
+      if (urlsRef.current.resultUrl) URL.revokeObjectURL(urlsRef.current.resultUrl);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -50,6 +55,9 @@ export default function ImageCompressor() {
   function compress() {
     const img = imageRef.current;
     if (!img) return;
+    // Read the latest settings, not the ones captured when the file
+    // was picked (settings may change while a large image loads).
+    const { quality, maxWidth, format } = settingsRef.current;
     const seq = ++encodeSeq.current;
     const scale = Math.min(1, maxWidth / img.naturalWidth);
     const width = Math.max(1, Math.round(img.naturalWidth * scale));
@@ -104,10 +112,20 @@ export default function ImageCompressor() {
       setError("That file is not an image. Choose a JPG, PNG, WebP, or similar.");
       return;
     }
+    if (file.type === "image/svg+xml") {
+      setError("SVG files are vector graphics with no fixed pixel size, so there is nothing to compress here. Export a JPG or PNG version first.");
+      return;
+    }
+    if (file.size > 30 * 1024 * 1024) {
+      setError("That file is over 30 MB — too large to process safely in a browser tab. Resize or shrink it first, then try again.");
+      return;
+    }
+    const seq = ++loadSeq.current;
     setError("");
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => {
+      if (seq !== loadSeq.current) { URL.revokeObjectURL(url); return; }
       if (img.naturalWidth * img.naturalHeight > 60_000_000) {
         URL.revokeObjectURL(url);
         setError("That image is over 60 megapixels — too large to process safely in a browser tab. Resize it first, then try again.");
@@ -125,7 +143,8 @@ export default function ImageCompressor() {
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      setError("That image could not be read. Try a JPG or PNG instead.");
+      if (seq !== loadSeq.current) return;
+      setError("That image could not be read. Try a JPG or PNG instead. (HEIC photos from iPhones need converting to JPG first.)");
     };
     img.src = url;
   }
@@ -173,16 +192,16 @@ export default function ImageCompressor() {
           {fileName ? "Choose a different image" : "Drop an image here"}
         </p>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          or tap to browse — JPG, PNG, WebP and most other formats work.
+          or tap to browse — JPG, PNG, WebP and most other formats work (up to 30 MB).
           <br />
-          Your image never leaves this tab: there is no upload.
+          Animated GIFs and WebPs keep only their first frame. Your image never leaves this tab: there is no upload.
         </p>
         <input
           ref={fileInputRef}
           type="file"
           accept="image/*"
           className="hidden"
-          onChange={(e) => loadFile(e.target.files?.[0])}
+          onChange={(e) => { loadFile(e.target.files?.[0]); e.target.value = ""; }}
         />
       </div>
 

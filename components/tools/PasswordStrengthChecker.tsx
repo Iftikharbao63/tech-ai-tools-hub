@@ -107,7 +107,8 @@ function formatDuration(seconds: number): string {
   const years = days / 365;
   if (years < 100) return plural(Math.round(years), "year");
   if (years < 100000) return `${Math.round(years).toLocaleString()} years`;
-  return "centuries";
+  if (years < 1000000000) return "millions of years";
+  return "far longer than the age of the universe";
 }
 
 export default function PasswordStrengthChecker() {
@@ -175,9 +176,12 @@ export default function PasswordStrengthChecker() {
     if (hasUpper) charset += 26;
     if (hasDigit) charset += 10;
     if (hasSymbol) charset += 33;
-    const guesses = charset > 0 ? Math.pow(charset, password.length) / 2 : 0;
-    const seconds = guesses / 10_000_000_000;
+    // Log space so very long passwords do not overflow to Infinity
+    // (which formatDuration would misreport as "instantly").
+    const log2Guesses = charset > 0 ? password.length * Math.log2(charset) - 1 : 0;
+    const seconds = charset > 0 ? Math.pow(2, log2Guesses) / 10_000_000_000 : 0;
     const crackTime = formatDuration(seconds);
+    const hasPattern = isCommon || hasSequence || hasRepeat;
 
     // Nominal entropy: length × log2(charset size). This is an upper bound
     // that only holds if every character was chosen randomly. Common
@@ -186,7 +190,7 @@ export default function PasswordStrengthChecker() {
     const entropyLabel =
       entropyBits < 40 ? "low" : entropyBits < 60 ? "moderate" : entropyBits < 80 ? "strong" : "very strong";
 
-    return { checks, score, label, barColor, crackTime, variety, charset, entropyBits, entropyLabel, isCommon, hasSequence };
+    return { checks, score, label, barColor, crackTime, variety, charset, entropyBits, entropyLabel, isCommon, hasSequence, hasPattern };
   }, [password]);
 
   const passphraseEntropy =
@@ -238,6 +242,11 @@ export default function PasswordStrengthChecker() {
             </p>
             <p className="text-sm text-slate-600">
               Rough crack-time estimate: <strong className="text-[#111827]">{analysis.crackTime}</strong>
+              {analysis.hasPattern && (
+                <span className="block text-[13px] font-semibold text-red-700">
+                  That is the raw brute-force figure — common passwords and patterns are tried first, so a patterned password like this would fall far sooner.
+                </span>
+              )}
             </p>
           </div>
           <div className="mt-2 h-3 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={analysis.score} aria-valuemin={0} aria-valuemax={100} aria-label={`Password strength ${analysis.score} out of 100`}>

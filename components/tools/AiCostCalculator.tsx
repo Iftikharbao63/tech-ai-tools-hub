@@ -292,19 +292,19 @@ export default function AiCostCalculator() {
               </p>
             ) : (
               <p className="mt-1 font-mono text-sm leading-relaxed text-slate-700">
-                Total = ({picked.map((t) => money(t.annual)).join(" + ")}) × {result.yearsCharged} {result.yearsCharged === 1 ? "year" : "years"} (rounded up to whole years)
+                Total = {picked.map((t) => t.hasAnnual === false ? `${money(t.monthly)} × ${months} months (no annual plan)` : `${money(t.annual)} × ${result.yearsCharged} ${result.yearsCharged === 1 ? "year" : "years"}`).join(" + ")} (annual plans rounded up to whole years)
               </p>
             )}
             <ul className="mt-3 space-y-3 text-sm text-slate-600">
               {picked.map((t) => {
-                const toolTotal = billing === "monthly" ? t.monthly * months : t.annual * result.yearsCharged;
+                const toolTotal = billing === "monthly" || t.hasAnnual === false ? t.monthly * months : t.annual * result.yearsCharged;
                 const share = result.total > 0 ? (toolTotal / result.total) * 100 : 0;
                 return (
                   <li key={t.id}>
                     <div className="flex flex-wrap justify-between gap-x-3 gap-y-1">
                       <span>{t.name} ({t.plan})</span>
                       <span className="font-semibold text-[#111827]">
-                        {billing === "monthly" ? `${money(t.monthly)} × ${months} = ${money(toolTotal)}` : `${money(t.annual)} × ${result.yearsCharged} = ${money(toolTotal)}`}
+                        {billing === "monthly" || t.hasAnnual === false ? `${money(t.monthly)} × ${months} months${billing === "annual" ? " (no annual plan)" : ""} = ${money(toolTotal)}` : `${money(t.annual)} × ${result.yearsCharged} = ${money(toolTotal)}`}
                         <span className="ml-2 rounded-full bg-blue-100 px-2 py-0.5 text-[13px] font-bold text-blue-800">{share.toFixed(1)}% of total</span>
                       </span>
                     </div>
