@@ -33,6 +33,9 @@ export type Article = {
   /** Featured-image path, e.g. `/images/<slug>.svg`. Falls back to the
       per-article SVG when frontmatter has no `image`. */
   image: string;
+  /** Descriptive alt for the featured illustration (frontmatter
+      `imageAlt`); empty when not set yet. */
+  imageAlt: string;
   featured: boolean;
   content: string; // markdown body
   html: string; // rendered HTML body
@@ -509,6 +512,7 @@ export function getAllArticles(): Article[] {
         data.image ||
           `/images/${String(data.slug || file.replace(/\.md$/, ""))}.svg`,
       ),
+      imageAlt: String(data.imageAlt || ""),
       featured: data.featured === true,
       content: body,
       html: markdownToHtml(body),
