@@ -882,7 +882,7 @@ export default function HomePage() {
             </div>
             <div style={stagger(3)} className="animate-fade-up mt-5 flex flex-wrap items-center gap-2 text-sm print:hidden">
               <span className="font-mono text-[13px] font-bold uppercase tracking-[0.2em] text-slate-600">
-                Popular
+                Try searching
               </span>
               <Link
                 href="/blog?q=AI+productivity+tools"
@@ -1227,7 +1227,7 @@ export default function HomePage() {
               index="02"
               eyebrow="The Shortlist"
               title="Three picks worth your time"
-              subhead="Editor’s picks, refreshed as guides are updated — the ones we would send a friend first, verdict up front."
+              subhead="Editor’s picks, refreshed as guides are updated — the ones we would send a friend first."
               href="/blog"
               linkLabel="View all articles"
             />
