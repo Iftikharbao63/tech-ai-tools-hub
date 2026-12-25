@@ -57,14 +57,14 @@ export async function generateMetadata({
       section: article.category,
       tags: [article.category, ...article.tags],
       ...(image
-        ? { images: [{ url: image, width: 1600, height: 900, alt: article.title }] }
+        ? { images: [{ url: image, width: 1600, height: 900, alt: article.imageAlt || article.title }] }
         : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: article.title,
       description: article.description,
-      ...(image ? { images: [{ url: image, alt: article.title }] } : {}),
+      ...(image ? { images: [{ url: image, alt: article.imageAlt || article.title }] } : {}),
     },
   };
 }
@@ -93,12 +93,20 @@ export default async function ArticlePage({
   // exists, so proven evergreen articles keep receiving internal links
   // instead of related slots always going to the newest posts.
   const articleTags = new Set(article.tags.map((t) => t.toLowerCase()));
+  // Generic brand/topic tags appear on many guides; they signal less
+  // topical closeness than a specific shared tag, so they score less.
+  const STOP_TAGS = new Set(["chatgpt", "claude", "gemini", "free ai tools", "ai tools", "ai", "free tools"]);
   const latestSlugs = new Set(all.slice(0, 10).map((a) => a.slug));
   const scoredRelated = all
     .map((a, index) => {
-      const tagOverlap = a.tags.filter((t) =>
+      const sharedTags = a.tags.filter((t) =>
         articleTags.has(t.toLowerCase()),
-      ).length;
+      );
+      const tagOverlap = sharedTags.length;
+      const tagScore = sharedTags.reduce(
+        (sum, t) => sum + (STOP_TAGS.has(t.toLowerCase()) ? 2 : 10),
+        0,
+      );
       const sameCategory = a.category === article.category;
       // Recency bonus: 2 for the newest article fading to 0 for the
       // oldest — enough to prefer fresh guides among equals, never
@@ -109,7 +117,7 @@ export default async function ArticlePage({
         a,
         index,
         topical: tagOverlap > 0 || sameCategory,
-        score: tagOverlap * 10 + (sameCategory ? 3 : 0) + recency,
+        score: tagScore + (sameCategory ? 3 : 0) + recency,
       };
     })
     .filter(({ a, index }) => {
@@ -191,13 +199,7 @@ export default async function ArticlePage({
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
       { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: article.category,
-        item: `${SITE_URL}/blog?category=${encodeURIComponent(article.category)}`,
-      },
-      { "@type": "ListItem", position: 4, name: article.title, item: url },
+      { "@type": "ListItem", position: 3, name: article.title, item: url },
     ],
   };
   const faqJsonLd =
