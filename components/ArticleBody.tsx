@@ -50,15 +50,15 @@ function readSaved(): SavedArticle[] {
 /** Pick 3 Lab tools relevant to this article by slug/title keywords,
  *  falling back to popular tools. Honest, free, browser-only tools. */
 const TOOL_KEYWORDS: Record<string, string[]> = {
-  "/tools/password-strength": ["password", "security", "two-factor", "2fa", "passkey", "phishing", "privacy", "vpn", "encryption", "extension", "permissions", "breach", "mfa"],
+  "/tools/password-strength": ["password", "security", "two-factor", "2fa", "passkey", "phishing", "privacy", "vpn", "encryption", "extension", "permissions", "breach", "mfa", "scam", "fake"],
   "/tools/ai-cost-calculator": ["chatgpt", "claude", "gemini", "subscription", "cost", "pricing", "plans"],
-  "/tools/reading-time": ["reading", "summarize", "document", "writing", "student", "essay", "notion", "template"],
+  "/tools/reading-time": ["reading", "summarize", "document", "writing", "student", "essay", "notion", "template", "transcript", "lesson", "teacher", "speaking"],
   "/tools/image-compressor": ["image", "photo", "jpg", "png", "webp", "screenshot", "compress"],
-  "/tools/word-counter": ["word", "writing", "essay", "grammar", "character", "resume", "email", "notion", "template"],
+  "/tools/word-counter": ["word", "writing", "essay", "grammar", "character", "resume", "email", "notion", "template", "transcription", "transcript", "speech", "audio", "meeting", "interview", "teacher", "lesson"],
   "/tools/qr-code-generator": ["qr", "wifi", "wi-fi"],
   "/tools/json-formatter": ["json", "api", "developer", "csv", "spreadsheet"],
   "/tools/color-contrast-checker": ["color", "colour", "contrast", "accessibility", "design", "readable"],
-  "/tools/percentage-calculator": ["percentage", "discount", "budget", "expenses", "spreadsheet"],
+  "/tools/percentage-calculator": ["percentage", "discount", "budget", "expenses", "spreadsheet", "review", "rating", "star", "shopping"],
   "/tools/ai-token-counter": ["token", "prompt", "llm", "ai-agent", "chatgpt", "claude", "hallucination", "context-window"],
 };
 const FALLBACK_TOOLS = ["/tools/word-counter", "/tools/password-strength", "/tools/qr-code-generator"];

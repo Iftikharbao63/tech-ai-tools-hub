@@ -165,7 +165,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
               <div className="relative block overflow-hidden bg-slate-100">
                 <Image
                   src={article.image}
-                  alt={`Featured image for “${article.title}”`}
+                  alt=""
                   width={1200}
                   height={675}
                   sizes="(max-width: 640px) 100vw, 480px"
