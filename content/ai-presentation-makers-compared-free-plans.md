@@ -4,7 +4,7 @@ slug: "ai-presentation-makers-compared-free-plans"
 image: "/images/ai-presentation-makers-compared-free-plans.jpg"
 description: "Compare Gamma, Canva, Beautiful.ai, Copilot in PowerPoint and Gemini in Slides by their real free plans, trials, limits and who each suits."
 category: "AI Tools"
-updated: "2026-12-16"
+updated: "2026-12-25"
 date: "2026-12-16"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -15,7 +15,7 @@ featured: false
 
 "Free" means very different things in AI presentation software. Sometimes it is a lasting plan with a monthly allowance. Sometimes it is a starter balance that never refills, a 14-day trial that asks for a card, or an AI feature included only after you pay for Microsoft 365, Google Workspace or a Google AI plan.
 
-Based on official pricing and help pages checked on 16 December 2026 — not hands-on testing — Gamma and Canva are the clearest genuinely free starts. Beautiful.ai is trial-only; Copilot and Gemini depend on eligible paid subscriptions. Prices and allowances can change, so confirm before a deadline.
+Based on official pricing and help pages checked on 16 December 2026 — not hands-on testing — Gamma and Canva are the clearest genuinely free starts. Beautiful.ai is trial-only; Copilot and Gemini depend on eligible paid subscriptions. Prices and allowances can change, so confirm before a deadline. Teachers pairing slides with a plan can start from our [AI lesson plans for teachers](/blog/ai-lesson-plans-for-teachers) workflow, then build the deck here.
 
 ## Free Plans at a Glance
 
