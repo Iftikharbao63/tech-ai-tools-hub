@@ -231,9 +231,9 @@ export default function EditorialPolicyPage() {
       <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-[#F1F5F9] px-5 py-5 sm:px-6">
         <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">More from Tech &amp; AI Tools Hub</p>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-          <Link href="/author" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the author</Link>
-          <Link href="/about" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the site</Link>
-          <Link href="/contact" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Contact us</Link>
+          <Link href="/author" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the author</Link>
+          <Link href="/about" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#111827] hover:text-[#2563EB]">About the site</Link>
+          <Link href="/contact" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Contact us</Link>
         </div>
       </div>
     </div>
