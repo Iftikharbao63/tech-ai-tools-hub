@@ -170,7 +170,7 @@ export default function FreeAiToolsLimitsTrackerPage() {
           <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-blue-600 to-violet-500" />
           Swipe the table sideways — the tool name stays pinned, and every column is kept.
         </p>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Free-plan limits table, scrollable">
           <table className="w-full min-w-[62rem] border-collapse text-left text-[15px] leading-relaxed">
             <caption className="sr-only">
               Verified free-plan limits for {FREE_PLAN_LIMITS.length} AI tools,
@@ -225,7 +225,7 @@ export default function FreeAiToolsLimitsTrackerPage() {
           </table>
         </div>
       </div>
-      <p className="mt-4 flex items-center gap-2.5 px-1 text-[13px] font-medium text-slate-500">
+      <p className="mt-4 hidden items-center gap-2.5 px-1 text-[13px] font-medium text-slate-500 sm:flex">
         <span
           aria-hidden="true"
           className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-blue-600 to-violet-500"
