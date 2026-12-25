@@ -47,15 +47,15 @@ export default function PrivacyPage() {
       <nav aria-label="On this page" className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-4 shadow-sm sm:px-6">
         <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">On this page</p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-          <li><a href="#information-we-collect" className="text-sm font-medium text-[#2563EB] hover:underline">Information we collect</a></li>
-          <li><a href="#cookies-and-advertising" className="text-sm font-medium text-[#2563EB] hover:underline">Cookies and advertising</a></li>
-          <li><a href="#consent" className="text-sm font-medium text-[#2563EB] hover:underline">Consent</a></li>
-          <li><a href="#analytics" className="text-sm font-medium text-[#2563EB] hover:underline">Analytics</a></li>
-          <li><a href="#links-to-other-websites" className="text-sm font-medium text-[#2563EB] hover:underline">Links to other websites</a></li>
-          <li><a href="#children-s-privacy" className="text-sm font-medium text-[#2563EB] hover:underline">Children’s privacy</a></li>
-          <li><a href="#your-choices" className="text-sm font-medium text-[#2563EB] hover:underline">Your choices</a></li>
-          <li><a href="#changes-to-this-policy" className="text-sm font-medium text-[#2563EB] hover:underline">Changes to this policy</a></li>
-          <li><a href="#contact" className="text-sm font-medium text-[#2563EB] hover:underline">Contact</a></li>
+          <li><a href="#information-we-collect" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Information we collect</a></li>
+          <li><a href="#cookies-and-advertising" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Cookies and advertising</a></li>
+          <li><a href="#consent" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Consent</a></li>
+          <li><a href="#analytics" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Analytics</a></li>
+          <li><a href="#links-to-other-websites" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Links to other websites</a></li>
+          <li><a href="#children-s-privacy" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Children’s privacy</a></li>
+          <li><a href="#your-choices" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Your choices</a></li>
+          <li><a href="#changes-to-this-policy" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Changes to this policy</a></li>
+          <li><a href="#contact" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Contact</a></li>
         </ul>
       </nav>
       <div className="article-body mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-6 shadow-sm sm:px-8 sm:py-8">
@@ -156,9 +156,9 @@ export default function PrivacyPage() {
       <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-[#F1F5F9] px-5 py-5 sm:px-6">
         <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">More from Tech &amp; AI Tools Hub</p>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-          <Link href="/terms" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Terms of Service</Link>
-          <Link href="/disclaimer" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Disclaimer</Link>
-          <Link href="/contact" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Contact us</Link>
+          <Link href="/terms" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Terms of Service</Link>
+          <Link href="/disclaimer" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Disclaimer</Link>
+          <Link href="/contact" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Contact us</Link>
         </div>
       </div>
     </div>
