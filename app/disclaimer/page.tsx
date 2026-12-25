@@ -47,11 +47,11 @@ export default function DisclaimerPage() {
       <nav aria-label="On this page" className="mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-4 shadow-sm sm:px-6">
         <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">On this page</p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-          <li><a href="#accuracy" className="text-sm font-medium text-[#2563EB] hover:underline">Accuracy</a></li>
-          <li><a href="#no-guarantees" className="text-sm font-medium text-[#2563EB] hover:underline">No guarantees</a></li>
-          <li><a href="#security" className="text-sm font-medium text-[#2563EB] hover:underline">Security</a></li>
-          <li><a href="#external-links-and-advertising" className="text-sm font-medium text-[#2563EB] hover:underline">External links and advertising</a></li>
-          <li><a href="#limitation-of-liability" className="text-sm font-medium text-[#2563EB] hover:underline">Limitation of liability</a></li>
+          <li><a href="#accuracy" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Accuracy</a></li>
+          <li><a href="#no-guarantees" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">No guarantees</a></li>
+          <li><a href="#security" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Security</a></li>
+          <li><a href="#external-links-and-advertising" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">External links and advertising</a></li>
+          <li><a href="#limitation-of-liability" className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2563EB] hover:underline">Limitation of liability</a></li>
         </ul>
       </nav>
       <div className="article-body mt-6 rounded-2xl border border-[#E5E7EB] bg-white px-5 py-6 shadow-sm sm:px-8 sm:py-8">
@@ -95,9 +95,9 @@ export default function DisclaimerPage() {
       <div className="mt-8 rounded-2xl border border-[#E5E7EB] bg-[#F1F5F9] px-5 py-5 sm:px-6">
         <p className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">More from Tech &amp; AI Tools Hub</p>
         <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-          <Link href="/terms" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Terms of Service</Link>
-          <Link href="/privacy-policy" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Privacy Policy</Link>
-          <Link href="/editorial-policy" className="text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Editorial Policy</Link>
+          <Link href="/terms" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Terms of Service</Link>
+          <Link href="/privacy-policy" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Privacy Policy</Link>
+          <Link href="/editorial-policy" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#111827] hover:text-[#2563EB]">Editorial Policy</Link>
         </div>
       </div>
     </div>
