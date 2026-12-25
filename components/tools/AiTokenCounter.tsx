@@ -44,7 +44,9 @@ const SAMPLES: { id: string; label: string; text: string }[] = [
 const num = (n: number) => Math.round(n).toLocaleString("en-US");
 
 const money = (n: number) =>
-  n > 0 && n < 0.0001
+  !Number.isFinite(n)
+    ? "too large to display"
+    : n > 0 && n < 0.0001
     ? "<$0.0001"
     : n.toLocaleString("en-US", {
     style: "currency",
@@ -79,19 +81,20 @@ export default function AiTokenCounter() {
     // the non-ASCII character count itself is the better headline.
     const nonAscii = [...collapsed].filter((c) => (c.codePointAt(0) ?? 0) > 127).length;
     const mostlyNonAscii = collapsedChars > 0 && nonAscii / collapsedChars > 0.5;
+    // Always apply the non-ASCII floor: gating it on >50% created a
+    // cliff where swapping two characters doubled the estimate. For
+    // accented Latin the English estimate dominates, so this is safe.
     const estimate = !hasText
       ? 0
-      : Math.max(1, Math.round(mostlyNonAscii ? Math.max(englishEstimate, nonAscii) : englishEstimate));
+      : Math.max(1, Math.round(Math.max(englishEstimate, nonAscii)));
     return {
       chars,
       words,
       hasText,
       mostlyNonAscii,
       estimate,
-      low: Math.round(estimate * 0.85),
-      high: mostlyNonAscii
-        ? Math.round(Math.max(estimate * 1.15, nonAscii))
-        : Math.round(estimate * 1.15),
+      low: estimate === 0 ? 0 : Math.max(1, Math.min(estimate - 1, Math.round(estimate * 0.85)) || 1),
+      high: estimate === 0 ? 0 : Math.max(estimate + 1, Math.round(Math.max(estimate * 1.15, nonAscii))),
       perWord: words > 0 ? estimate / words : 0,
     };
   }, [text]);

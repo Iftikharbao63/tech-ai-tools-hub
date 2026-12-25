@@ -31,6 +31,10 @@ function parse(value: string): number | null {
 /** Format with at most 4 decimal places, trailing zeros trimmed. */
 function fmt(n: number): string {
   if (!Number.isFinite(n)) return "too large to display";
+  // Huge finite values overflow the x10000 rounding below into
+  // Infinity; tiny nonzero values would round away to a false 0.
+  if (Math.abs(n) >= 1e21) return n.toExponential(4);
+  if (n !== 0 && Math.abs(n) < 0.00005) return n.toPrecision(2);
   const rounded = Math.round(n * 10000) / 10000;
   // Normalise -0 (tiny decreases) so headlines never read "-0%".
   return (rounded === 0 ? 0 : rounded).toLocaleString("en-US", { maximumFractionDigits: 4 });

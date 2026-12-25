@@ -339,7 +339,7 @@ export default function ColorContrastChecker() {
             <span className="text-2xl font-bold text-slate-300"> : 1</span>
           </p>
           <p className="text-lg font-bold">{grade}</p>
-          <p aria-label={`${stars} out of 5 stars`} className="text-lg tracking-[0.2em] text-amber-300">
+          <p role="img" aria-label={`${stars} out of 5 stars`} className="text-lg tracking-[0.2em] text-amber-300">
             <span aria-hidden="true">{"★".repeat(stars)}{"☆".repeat(5 - stars)}</span>
           </p>
         </div>
@@ -351,7 +351,7 @@ export default function ColorContrastChecker() {
           </p>
         ) : null}
         <p className="mt-3 font-mono text-[13px] text-slate-300">
-          {fgHex} on {bgHex} · luminance {relativeLuminance(fg).toFixed(3)} vs {relativeLuminance(bg).toFixed(3)}
+          {fgHex} on {bgHex} · luminance {relativeLuminance(fg).toFixed(relativeLuminance(fg) < 0.01 ? 5 : 3)} vs {relativeLuminance(bg).toFixed(relativeLuminance(bg) < 0.01 ? 5 : 3)}
         </p>
       </div>
 

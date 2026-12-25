@@ -65,7 +65,7 @@ function formatMinutes(totalMinutes: number): string {
   const hours = Math.floor(totalSeconds / 3600);
   const whole = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
-  if (hours > 0) return whole > 0 ? `${hours} hr ${whole} min` : `${hours} hr`;
+  if (hours > 0) return whole > 0 ? `${hours} hr ${whole} min` : seconds > 0 ? `${hours} hr ${seconds} sec` : `${hours} hr`;
   if (seconds === 0) return `${whole} ${whole === 1 ? "minute" : "minutes"}`;
   return `${whole} min ${seconds} sec`;
 }
@@ -116,9 +116,30 @@ export default function ReadingTimeCalculator() {
 
   const stats = useMemo(() => {
     const trimmed = text.trim();
-    const wordTokens = trimmed
-      ? trimmed.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w))
-      : [];
+    // Word-segment so scripts without spaces (Chinese, Japanese,
+    // Thai) count as many words, not one whitespace token. English
+    // counts match the old whitespace split for ordinary prose.
+    const wordTokens = (() => {
+      if (!trimmed) return [];
+      const Segmenter = (
+        Intl as unknown as {
+          Segmenter?: new (
+            locale: string,
+            opts: { granularity: string },
+          ) => {
+            segment: (
+              s: string,
+            ) => Iterable<{ segment: string; isWordLike?: boolean }>;
+          };
+        }
+      ).Segmenter;
+      if (Segmenter) {
+        return [...new Segmenter("en", { granularity: "word" }).segment(trimmed)]
+          .filter((s) => s.isWordLike)
+          .map((s) => s.segment);
+      }
+      return trimmed.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
+    })();
     const words = wordTokens.length;
     const characters = graphemeCount(text);
     const charactersNoSpaces = graphemeCount(text.replace(/\s/g, ""));
@@ -265,6 +286,7 @@ export default function ReadingTimeCalculator() {
                 still apply.
               </p>
             )}
+            {stats.fleschApplicable && (<>
             <div
               className="mt-3 h-3 overflow-hidden rounded-full bg-white"
               role="progressbar"
@@ -290,6 +312,7 @@ export default function ReadingTimeCalculator() {
               Syllables are estimated from spelling, so treat the score as approximate — especially for names, abbreviations,
               code, or text that is not ordinary English prose.
             </p>
+            </>)}
           </section>
 
           <section aria-labelledby="repeated-words-heading" className="rounded-2xl border border-[#e5e7eb] bg-white p-5">

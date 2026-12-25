@@ -170,7 +170,7 @@ function highlight(json: string): ReactNode[] {
   while ((match = pattern.exec(json)) !== null) {
     if (match.index > last) {
       nodes.push(
-        <span key={i++} className="text-slate-500">
+        <span key={i++} className="text-slate-400">
           {json.slice(last, match.index)}
         </span>,
       );
@@ -184,7 +184,7 @@ function highlight(json: string): ReactNode[] {
       );
       if (match[2]) {
         nodes.push(
-          <span key={i++} className="text-slate-500">
+          <span key={i++} className="text-slate-400">
             {match[2]}
           </span>,
         );
@@ -206,7 +206,7 @@ function highlight(json: string): ReactNode[] {
   }
   if (last < json.length) {
     nodes.push(
-      <span key={i++} className="text-slate-500">
+      <span key={i++} className="text-slate-400">
         {json.slice(last)}
       </span>,
     );

@@ -173,13 +173,12 @@ export default function QrCodeGenerator() {
 
   return (
     <div>
-      <div role="tablist" aria-label="QR code content type" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="QR code content type" className="flex flex-wrap gap-2">
         {TABS.map((t) => (
           <button
             key={t.id}
             type="button"
-            role="tab"
-            aria-selected={tab === t.id}
+            aria-pressed={tab === t.id}
             onClick={() => setTab(t.id)}
             className={`min-h-10 rounded-full px-4 py-2 text-sm font-bold shadow-sm ring-1 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
               tab === t.id
