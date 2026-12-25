@@ -21,7 +21,7 @@ export function GET() {
   const items = articles
     .map((a) => {
       const url = `${SITE_URL}/blog/${a.slug}`;
-// pubDate is the original publication date; updates are noted in
+      // pubDate is the original publication date; updates are noted in
       // the description so deepened guides do not reappear as new posts.
       const pubDate = new Date(`${a.date}T08:00:00Z`).toUTCString();
       const updatedNote = a.updated && a.updated > a.date ? ` (Updated ${a.updated}.)` : "";
