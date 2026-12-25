@@ -176,7 +176,7 @@ export default function ToolsIndexPage() {
         </ul>
         <p>
           Want a tool we do not have yet? Tell us through the <Link href="/contact">contact page</Link> — we
-          build the ones readers actually ask for.
+          tell us what would help and we will consider it for The Lab.
         </p>
         <h2>Your next step</h2>
         <p>
