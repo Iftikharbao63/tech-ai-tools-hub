@@ -25,16 +25,48 @@ export type SavedArticleMeta = {
 
 type SavedEntry = { slug: string; title: string; savedAt: string };
 
+/**
+ * Strict shape check for one stored entry: slug and title must be
+ * non-empty strings and the slug must look like a slug (no spaces,
+ * slashes or markup). A missing/invalid savedAt does not discard the
+ * entry — it is normalised to "" below so the reader can still see
+ * and remove it, rather than it vanishing (or sticking) silently.
+ */
+function isSavedEntry(value: unknown): value is SavedEntry {
+  if (typeof value !== "object" || value === null) return false;
+  const { slug, title } = value as Record<string, unknown>;
+  return (
+    typeof slug === "string" &&
+    /^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(slug.trim()) &&
+    typeof title === "string" &&
+    title.trim().length > 0
+  );
+}
+
 function readSaved(): SavedEntry[] {
   try {
     const raw = localStorage.getItem(SAVED_KEY);
     const parsed: unknown = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed)
-      ? parsed.filter(
-          (a): a is SavedEntry =>
-            typeof a === "object" && a !== null && "slug" in a && "title" in a,
-        )
-      : [];
+    if (!Array.isArray(parsed)) return [];
+    const seen = new Set<string>();
+    const entries: SavedEntry[] = [];
+    for (const value of parsed) {
+      if (!isSavedEntry(value)) continue;
+      const slug = value.slug.trim();
+      if (seen.has(slug)) continue; // duplicates would share a React key
+      seen.add(slug);
+      entries.push({
+        slug,
+        title: value.title.trim(),
+        savedAt:
+          typeof value.savedAt === "string" &&
+          !Number.isNaN(Date.parse(value.savedAt))
+            ? value.savedAt
+            : "",
+      });
+      if (entries.length >= 500) break;
+    }
+    return entries;
   } catch {
     return [];
   }
@@ -52,10 +84,26 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
   const [saved, setSaved] = useState<SavedEntry[] | null>(null);
   const [undo, setUndo] = useState<SavedEntry[] | null>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
+  const emptyHeadingRef = useRef<HTMLHeadingElement>(null);
+  /* Where focus should land after the next list change. Removing the
+     last item (or clearing all) unmounts both the clicked button and
+     the status line, so focus must be moved explicitly once the new
+     state has rendered — otherwise keyboard focus drops to <body>. */
+  const pendingFocusRef = useRef<"status" | "empty" | null>(null);
 
   useEffect(() => {
     setSaved(readSaved());
   }, []);
+
+  useEffect(() => {
+    if (saved === null || pendingFocusRef.current === null) return;
+    const target =
+      pendingFocusRef.current === "empty"
+        ? emptyHeadingRef.current
+        : statusRef.current;
+    pendingFocusRef.current = null;
+    target?.focus();
+  }, [saved]);
 
   if (saved === null) {
     return (
@@ -71,32 +119,39 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
     .filter((x): x is { entry: SavedEntry; article: SavedArticleMeta } =>
       Boolean(x.article),
     );
+  /* Entries whose article no longer exists (renamed/removed guide).
+     They stay listed below with their own Remove button — filtering
+     them out would leave them in localStorage for ever, unclearable
+     and silently miscounted. */
+  const stale = saved.filter((entry) => !bySlug.has(entry.slug));
 
   const remove = (slug: string) => {
     const next = saved.filter((a) => a.slug !== slug);
     writeSaved(next);
-    setSaved(next);
     setUndo(saved);
-    // The clicked button unmounts; move focus to the status line so
-    // keyboard users are not dropped back to the top of the page.
-    requestAnimationFrame(() => statusRef.current?.focus());
+    // The clicked button unmounts. Land focus on the status line, or
+    // on the empty-state heading when that was the last entry.
+    pendingFocusRef.current = next.length === 0 ? "empty" : "status";
+    setSaved(next);
   };
 
   const clearAll = () => {
     writeSaved([]);
-    setSaved([]);
     setUndo(saved);
-    requestAnimationFrame(() => statusRef.current?.focus());
+    pendingFocusRef.current = "empty";
+    setSaved([]);
   };
 
   const restore = () => {
     if (!undo) return;
     writeSaved(undo);
+    // The Undo button unmounts; return focus to the status line.
+    pendingFocusRef.current = undo.length === 0 ? "empty" : "status";
     setSaved(undo);
     setUndo(null);
   };
 
-  if (items.length === 0) {
+  if (saved.length === 0) {
     return (
       <>
         {undo && undo.length > 0 && (
@@ -110,7 +165,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
       <div className="animate-scale-in mt-10 overflow-hidden rounded-[1.75rem] bg-white shadow-card ring-1 ring-slate-200/80">
         <span aria-hidden="true" className="signal-stripe block h-[3px]" />
         <div className="p-6 sm:p-10">
-        <h2 className="font-display text-[1.4rem] font-black leading-tight text-[#111827] [text-wrap:balance]">Nothing saved yet</h2>
+        <h2 ref={emptyHeadingRef} tabIndex={-1} className="font-display rounded-md text-[1.4rem] font-black leading-tight text-[#111827] outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 [text-wrap:balance]">Nothing saved yet</h2>
         <p className="mt-2.5 max-w-prose text-[0.95rem] leading-[1.7] text-slate-600 [text-wrap:pretty]">
           Open any guide and tap <strong>Save for later</strong> — it will
           appear here, stored only in this browser on this device. No
@@ -134,8 +189,11 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
     <>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <p ref={statusRef} tabIndex={-1} className="rounded-md px-1 py-0.5 text-sm font-medium text-slate-600 outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2" aria-live="polite">
-          {items.length} saved {items.length === 1 ? "article" : "articles"} ·{" "}
-          {totalMinutes} min of reading
+          {saved.length} saved {saved.length === 1 ? "article" : "articles"}
+          {items.length > 0 && <> · {totalMinutes} min of reading</>}
+          {stale.length > 0 && (
+            <> · {stale.length} no longer available</>
+          )}
         </p>
         <button
           type="button"
@@ -153,6 +211,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
             </button>
           </p>
         )}
+      {items.length > 0 && (
       <ul className="mt-6 grid gap-5 sm:grid-cols-2 sm:gap-6">
         {items.map(({ entry, article }, i) => (
           <li
@@ -215,6 +274,52 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
           </li>
         ))}
       </ul>
+      )}
+      {stale.length > 0 && (
+        <section aria-labelledby="saved-unavailable-heading" className="mt-10">
+          <h2 id="saved-unavailable-heading" className="font-display text-[1.25rem] font-black leading-tight text-[#111827]">
+            No longer available
+          </h2>
+          <p className="mt-2 max-w-prose text-sm leading-[1.7] text-slate-600 [text-wrap:pretty]">
+            {stale.length === 1 ? "This guide has" : "These guides have"} been
+            renamed or removed since you saved{" "}
+            {stale.length === 1 ? "it" : "them"}, so{" "}
+            {stale.length === 1 ? "it" : "they"} cannot be opened. You can
+            remove {stale.length === 1 ? "it" : "them"} from your list here.
+          </p>
+          <ul className="mt-4 grid gap-3">
+            {stale.map((entry) => (
+              <li
+                key={entry.slug}
+                className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl bg-white px-5 py-4 shadow-card ring-1 ring-slate-200/80"
+              >
+                <span className="min-w-0">
+                  <span className="block break-words font-semibold leading-snug text-slate-800">
+                    {entry.title}
+                  </span>
+                  <span className="mt-0.5 block text-[13px] font-medium text-slate-600">
+                    {entry.savedAt
+                      ? `Saved ${new Date(entry.savedAt).toLocaleDateString(
+                          "en-GB",
+                          { day: "numeric", month: "short", year: "numeric" },
+                        )} · `
+                      : ""}
+                    No longer available
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => remove(entry.slug)}
+                  aria-label={`Remove ${entry.title} from saved articles`}
+                  className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-[#E5E7EB] px-4 py-2 text-sm font-semibold text-slate-600 transition duration-300 hover:-translate-y-px hover:border-red-200 hover:text-red-600 active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                >
+                  Remove
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <p className="mt-8 max-w-prose text-sm leading-[1.7] text-slate-600 [text-wrap:pretty]">
         Saved articles are stored only in this browser on this device — they
         are not synced to an account and disappear if you clear site data.

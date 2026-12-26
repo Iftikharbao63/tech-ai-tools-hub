@@ -217,7 +217,7 @@ export function SearchBox({
         : ordered.length > 0
         ? `${ordered.length} result${ordered.length === 1 ? "" : "s"} for ${trimmed}`
         : `No results for ${trimmed}`
-      : "Recent and popular searches";
+      : "Recent and suggested searches";
 
   const suggestionChips = (values: string[], label: string) => (
     <div className="flex flex-wrap gap-1.5 px-3 pb-1">
@@ -264,9 +264,9 @@ export function SearchBox({
             </>
           )}
           <p className="px-4 pb-1.5 pt-2.5 font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-slate-600">
-            Popular searches
+            Suggested searches
           </p>
-          {suggestionChips(POPULAR_SEARCHES, "popular")}
+          {suggestionChips(POPULAR_SEARCHES, "suggested")}
           <Link
             href="/blog"
             onClick={() => {
@@ -293,7 +293,7 @@ export function SearchBox({
             No matches for “{trimmed}”
           </p>
           <p className="px-4 pb-2 text-sm leading-relaxed text-slate-600">
-            Try fewer words, or one of these popular searches:
+            Try fewer words, or one of these suggested searches:
           </p>
           {suggestionChips(POPULAR_SEARCHES.slice(0, 4), "noresult")}
           <Link
@@ -391,7 +391,7 @@ export function SearchBox({
                   <span
                     aria-hidden="true"
                     className={`mt-1 shrink-0 transition ${
-                      i === active ? "translate-x-0.5 text-blue-700" : "text-slate-400"
+                      i === active ? "translate-x-0.5 text-blue-700" : "text-slate-600"
                     }`}
                   >
                     →
@@ -451,8 +451,8 @@ export function SearchBox({
       }
       className={
         variant === "home"
-          ? "min-w-0 flex-1 rounded-full bg-transparent py-2.5 pl-4 pr-12 text-base text-slate-900 outline-none placeholder:text-slate-500 [&::-webkit-search-cancel-button]:hidden sm:px-1 sm:pr-1"
-          : "min-w-0 flex-1 bg-transparent px-1 py-2.5 text-base text-slate-900 outline-none placeholder:text-slate-500 [&::-webkit-search-cancel-button]:hidden"
+          ? "min-w-0 flex-1 rounded-full bg-transparent py-2.5 pl-4 pr-12 text-base text-slate-900 outline-none placeholder:text-slate-600 [&::-webkit-search-cancel-button]:hidden sm:px-1 sm:pr-1"
+          : "min-w-0 flex-1 bg-transparent px-1 py-2.5 text-base text-slate-900 outline-none placeholder:text-slate-600 [&::-webkit-search-cancel-button]:hidden"
       }
     />
   );
@@ -466,7 +466,7 @@ export function SearchBox({
         setActive(-1);
         inputRef.current?.focus();
       }}
-      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-slate-500 transition-all duration-300 hover:rotate-90 hover:bg-slate-100 hover:text-slate-800 active:scale-95 motion-reduce:hover:rotate-0 motion-reduce:active:scale-100 ${FOCUS_RING}`}
+      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-slate-600 transition-all duration-300 hover:rotate-90 hover:bg-slate-100 hover:text-slate-800 active:scale-95 motion-reduce:hover:rotate-0 motion-reduce:active:scale-100 ${FOCUS_RING}`}
     >
       <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -487,7 +487,7 @@ export function SearchBox({
           <label htmlFor={inputDomId} className="sr-only">
             Search guides and tools
           </label>
-          <span aria-hidden="true" className="hidden pl-3 text-slate-500 transition-all duration-300 group-focus-within:scale-110 group-focus-within:text-blue-700 motion-reduce:group-focus-within:scale-100 sm:block">
+          <span aria-hidden="true" className="hidden pl-3 text-slate-600 transition-all duration-300 group-focus-within:scale-110 group-focus-within:text-blue-700 motion-reduce:group-focus-within:scale-100 sm:block">
             <SearchIcon size={17} />
           </span>
           {input}
@@ -534,7 +534,7 @@ export function SearchBox({
         <label htmlFor={inputDomId} className="sr-only">
           Search guides and tools
         </label>
-        <span aria-hidden="true" className="shrink-0 text-slate-500 transition-all duration-300 group-focus-within:scale-110 group-focus-within:text-blue-700 motion-reduce:group-focus-within:scale-100">
+        <span aria-hidden="true" className="shrink-0 text-slate-600 transition-all duration-300 group-focus-within:scale-110 group-focus-within:text-blue-700 motion-reduce:group-focus-within:scale-100">
           <SearchIcon size={16} />
         </span>
         {input}

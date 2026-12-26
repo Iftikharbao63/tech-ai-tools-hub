@@ -176,7 +176,7 @@ function MobileNavLink({
       )}
       <span
         aria-hidden="true"
-        className="ml-auto text-slate-500 transition-all duration-300 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:hover:translate-x-0 group-hover:text-blue-600"
+        className="ml-auto text-slate-600 transition-all duration-300 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:hover:translate-x-0 group-hover:text-blue-600"
       >
         →
       </span>
@@ -834,7 +834,7 @@ export function Header({ articleCount }: { articleCount: number }) {
               <NavLinks items={NAV_MAIN} />
             </Suspense>
           </div>
-          <div className="hidden items-center gap-1 xl:flex" role="group" aria-label="Popular topics">
+          <div className="hidden items-center gap-1 xl:flex" role="group" aria-label="Suggested topics">
             <Suspense fallback={<NavLinksFallback items={NAV_TOPICS.slice(0, 3)} variant="chips" />}>
               <NavLinks items={NAV_TOPICS.slice(0, 3)} variant="chips" />
             </Suspense>
