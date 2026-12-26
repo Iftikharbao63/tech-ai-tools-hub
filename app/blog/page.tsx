@@ -9,7 +9,7 @@ import {
   type Article,
 } from "@/lib/articles";
 import { ArticleCard } from "@/components/ArticleCard";
-import { LAB_TOOLS, searchItems } from "@/lib/search";
+import { LAB_TOOLS, normalizeSearchText, searchItems } from "@/lib/search";
 
 const PAGE_SIZE = 9;
 
@@ -75,8 +75,10 @@ export async function generateMetadata({
     (params.q || "").trim() ||
       ((CATEGORIES as readonly string[]).includes(params.category || "") &&
         params.category) ||
-      (params.sort && params.sort !== "newest") ||
-      params.length,
+      (SORT_OPTIONS.some((o) => o.value === params.sort) &&
+        params.sort !== "newest") ||
+      (LENGTH_OPTIONS.some((o) => o.value === params.length) &&
+        params.length),
   );
   const requestedPage = parseInt(params.page || "1", 10);
   const totalPages = Math.max(
@@ -191,7 +193,7 @@ function blogHref(filters: Filters, page = 1): string {
  */
 function matchesQuery(article: Article, terms: string[]): boolean {
   if (terms.length === 0) return true;
-  const haystack = [
+  const joined = [
     article.title,
     article.excerpt,
     article.description,
@@ -199,8 +201,8 @@ function matchesQuery(article: Article, terms: string[]): boolean {
     article.tags.join(" "),
     article.content,
   ]
-    .join("\n")
-    .toLowerCase();
+    .join("\n");
+  const haystack = normalizeSearchText(joined);
   return terms.every((term) => haystack.includes(term));
 }
 
@@ -210,11 +212,11 @@ function matchesQuery(article: Article, terms: string[]): boolean {
  * present and the sort is the default (newest); explicit sorts override.
  */
 function relevanceScore(article: Article, terms: string[]): number {
-  const title = article.title.toLowerCase();
+  const title = normalizeSearchText(article.title);
   const titleWords = title.split(/[^a-z0-9]+/);
-  const tags = article.tags.map((t) => t.toLowerCase());
-  const category = article.category.toLowerCase();
-  const excerpt = `${article.excerpt} ${article.description}`.toLowerCase();
+  const tags = article.tags.map((t) => normalizeSearchText(t));
+  const category = normalizeSearchText(article.category);
+  const excerpt = normalizeSearchText(`${article.excerpt} ${article.description}`);
   let score = 0;
   for (const term of terms) {
     if (titleWords.some((w) => w.startsWith(term))) score += 45;
@@ -260,11 +262,11 @@ function withinOneEdit(a: string, b: string): boolean {
 function didYouMean(articles: Article[], terms: string[]): string | null {
   const vocab = new Set<string>();
   for (const a of articles) {
-    for (const w of a.title.toLowerCase().split(/[^a-z0-9]+/)) {
+    for (const w of normalizeSearchText(a.title).split(/[^a-z0-9]+/)) {
       if (w.length >= 4) vocab.add(w);
     }
     for (const t of a.tags) {
-      for (const w of t.toLowerCase().split(/[^a-z0-9]+/)) {
+      for (const w of normalizeSearchText(t).split(/[^a-z0-9]+/)) {
         if (w.length >= 4) vocab.add(w);
       }
     }
@@ -309,7 +311,7 @@ function sortArticles(articles: Article[], sort: SortKey): Article[] {
 }
 
 /**
- * Real popular-topic suggestions for the empty state, derived from the
+ * Suggested topics for the empty state, derived from the
  * actual article titles: most frequent meaningful words, generic filler
  * removed. Every suggestion is guaranteed to return results.
  */
@@ -373,7 +375,7 @@ export default async function BlogPage({
 }) {
   const params = await searchParams;
   const rawQuery = (params.q || "").trim();
-  const terms = rawQuery.toLowerCase().split(/\s+/).filter(Boolean);
+  const terms = normalizeSearchText(rawQuery).split(/\s+/).filter(Boolean);
   const category = (CATEGORIES as readonly string[]).includes(
     params.category || "",
   )
@@ -693,8 +695,8 @@ export default async function BlogPage({
             ))}
           </ul>
           {popularTags.length > 0 && (
-            <nav aria-label="Popular topics" className="mt-6 flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">Popular topics:</span>
+            <nav aria-label="Suggested topics" className="mt-6 flex flex-wrap items-center gap-2">
+              <span className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">Suggested topics:</span>
               {popularTags.map(([tag, count]) => (
                 <Link key={tag} href={blogHref({ q: tag, category: "", sort: "newest", length: "" })} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[13px] font-bold text-slate-700 ring-1 ring-slate-200 transition hover:text-blue-700 hover:ring-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
                   {tag}
@@ -893,7 +895,7 @@ export default async function BlogPage({
           {suggestions.length > 0 && (
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
               <span className="text-[13px] font-bold uppercase tracking-wider text-slate-600">
-                Popular topics:
+                Suggested topics:
               </span>
               {suggestions.map((term) => (
                 <Link
