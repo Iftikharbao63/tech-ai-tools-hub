@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import Link from "next/link";
 
 /**
@@ -34,8 +34,12 @@ const STOP_WORDS = new Set([
 
 type LimitMode = "words" | "characters";
 
+/** Hard cap so a multi-megabyte paste cannot freeze the tab. Text
+ *  beyond this is not accepted, and the user is told plainly. */
+const MAX_TEXT_LENGTH = 300_000;
+
 const PRESETS: { label: string; target: number; mode: LimitMode }[] = [
-  { label: "Tweet · 280 characters", target: 280, mode: "characters" },
+  { label: "X post · 280 characters", target: 280, mode: "characters" },
   { label: "Meta description · 160 characters", target: 160, mode: "characters" },
   { label: "Essay · 500 words", target: 500, mode: "words" },
 ];
@@ -79,8 +83,10 @@ function countSentences(text: string): number {
 }
 
 /** Character count in user-perceived characters (graphemes), so an
- *  emoji counts as one — matching how social/meta limits feel. */
-function graphemeCount(text: string): number {
+ *  emoji counts as one — matching how social/meta limits feel. One
+ *  shared segmenter, counted by iteration so a long text does not
+ *  build a throwaway array of every grapheme. */
+const graphemeSegmenter = (() => {
   const Segmenter = (
     Intl as unknown as {
       Segmenter?: new (
@@ -89,9 +95,14 @@ function graphemeCount(text: string): number {
       ) => { segment: (s: string) => Iterable<unknown> };
     }
   ).Segmenter;
-  if (Segmenter) {
-    return [...new Segmenter("en", { granularity: "grapheme" }).segment(text)]
-      .length;
+  return Segmenter ? new Segmenter("en", { granularity: "grapheme" }) : null;
+})();
+
+function graphemeCount(text: string): number {
+  if (graphemeSegmenter) {
+    let count = 0;
+    for (const _segment of graphemeSegmenter.segment(text)) count += 1;
+    return count;
   }
   return [...text].length;
 }
@@ -110,8 +121,26 @@ export default function WordCounter() {
   const [targetInput, setTargetInput] = useState("");
   const [limitMode, setLimitMode] = useState<LimitMode>("words");
   const [status, setStatus] = useState("");
+  const [capNotice, setCapNotice] = useState("");
+  // Stats recompute from the deferred value so typing and pasting
+  // stay responsive; React catches the counts up straight after.
+  const deferredText = useDeferredValue(text);
+  const countsUpdating = deferredText !== text;
+
+  const handleTextChange = (value: string) => {
+    if (value.length > MAX_TEXT_LENGTH) {
+      setText(value.slice(0, MAX_TEXT_LENGTH));
+      setCapNotice(
+        `That was over the ${MAX_TEXT_LENGTH.toLocaleString()}-character limit for this counter, so only the first ${MAX_TEXT_LENGTH.toLocaleString()} characters were kept and counted. The rest was not included.`,
+      );
+    } else {
+      setText(value);
+      setCapNotice("");
+    }
+  };
 
   const stats = useMemo(() => {
+    const text = deferredText;
     const trimmed = text.trim();
     // Punctuation-only tokens ("—", "!!!") are not words.
     const words = trimmed
@@ -127,7 +156,9 @@ export default function WordCounter() {
       : 0;
     const lines = text ? text.split("\n").filter((line) => line.trim().length > 0).length : 0;
 
-    const totalWordChars = words.reduce((sum, word) => sum + word.length, 0);
+    // Graphemes, not UTF-16 code units, so emoji and accented
+    // characters do not inflate the average.
+    const totalWordChars = words.reduce((sum, word) => sum + graphemeCount(word), 0);
     const avgWordLength = wordCount > 0 ? totalWordChars / wordCount : 0;
     const avgSentenceLength = sentences > 0 ? wordCount / sentences : 0;
 
@@ -182,7 +213,7 @@ export default function WordCounter() {
       keywords,
       phrases,
     };
-  }, [text]);
+  }, [deferredText]);
 
   const target = Math.floor(Number(targetInput));
   const hasTarget = Number.isFinite(target) && target > 0;
@@ -255,7 +286,8 @@ export default function WordCounter() {
       <textarea
         id="word-counter-input"
         value={text}
-        onChange={(e) => setText(e.target.value)}
+        onChange={(e) => handleTextChange(e.target.value)}
+        aria-describedby="word-counter-cap-notice"
         rows={10}
         placeholder="Start typing, or paste an essay, email, or social post — counts update as you go. Your text never leaves this page."
         className="mt-2 w-full resize-y rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 text-base leading-relaxed text-slate-900 shadow-sm outline-none placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
@@ -264,12 +296,23 @@ export default function WordCounter() {
         <span aria-hidden="true" className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-green-100 text-green-700">✓</span>
         Counted only in your browser. Nothing is sent, stored, or logged.
       </p>
+      <div id="word-counter-cap-notice" aria-live="polite">
+        {capNotice && (
+          <p className="mt-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900">
+            {capNotice}
+          </p>
+        )}
+        {countsUpdating && !capNotice && (
+          <p className="mt-2 text-[13px] font-medium text-slate-500">Updating counts…</p>
+        )}
+      </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => {
             setText(SAMPLE_TEXT);
+            setCapNotice("");
             setStatus("Sample text loaded. Paste your own text over it whenever you are ready.");
           }}
           className="min-h-10 rounded-xl border border-[#e5e7eb] bg-white inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
@@ -288,6 +331,7 @@ export default function WordCounter() {
           type="button"
           onClick={() => {
             setText("");
+            setCapNotice("");
             setStatus("Text cleared.");
           }}
           disabled={!text}
@@ -315,13 +359,13 @@ export default function WordCounter() {
 
       <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {detailStats.map((stat) => (
-          <div key={stat.label} className="rounded-2xl border border-[#e5e7eb] bg-white p-4">
-            <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-slate-500">{stat.label}</p>
-            <p className="mt-1 text-xl font-black tracking-tight text-[#111827]">{stat.value}</p>
+          <div key={stat.label} className="min-w-0 rounded-2xl border border-[#e5e7eb] bg-white p-4">
+            <p className="break-words font-mono text-[13px] font-bold uppercase tracking-wide text-slate-500 sm:tracking-widest">{stat.label}</p>
+            <p className="mt-1 break-words text-xl font-black tracking-tight text-[#111827]">{stat.value}</p>
           </div>
         ))}
-        <div className="rounded-2xl border border-blue-200 bg-blue-50/60 p-4">
-          <p className="font-mono text-[13px] font-bold uppercase tracking-widest text-blue-700">Need more detail?</p>
+        <div className="min-w-0 rounded-2xl border border-blue-200 bg-blue-50/60 p-4">
+          <p className="break-words font-mono text-[13px] font-bold uppercase tracking-wide text-blue-700 sm:tracking-widest">Need more detail?</p>
           <p className="mt-1 text-sm leading-relaxed text-slate-600">
             Slow/fast speeds and readability live in the{" "}
             <Link
@@ -358,6 +402,14 @@ export default function WordCounter() {
             </button>
           ))}
         </div>
+
+        {hasTarget && target === 280 && limitMode === "characters" && (
+          <p className="mt-3 text-[13px] leading-relaxed text-slate-500">
+            Note: this counts ordinary characters. X weighs some characters (such as many emoji and
+            CJK characters) double and counts links at a fixed length, so leave a little headroom and
+            check the final count in X itself.
+          </p>
+        )}
 
         <div className="mt-4 flex flex-wrap items-end gap-3">
           <div>
@@ -419,7 +471,7 @@ export default function WordCounter() {
       </section>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
-        <section aria-labelledby="keyword-density-heading" className="rounded-2xl border border-[#e5e7eb] bg-white p-5">
+        <section aria-labelledby="keyword-density-heading" className="min-w-0 rounded-2xl border border-[#e5e7eb] bg-white p-5">
           <p className="text-[13px] font-bold uppercase tracking-widest text-slate-500">Keyword density</p>
           <h2 id="keyword-density-heading" className="font-display mt-1 text-2xl font-black tracking-tight text-[#111827]">
             Most-used words
@@ -456,7 +508,7 @@ export default function WordCounter() {
           </p>
         </section>
 
-        <section aria-labelledby="repeated-phrases-heading" className="rounded-2xl border border-violet-200 bg-violet-50/60 p-5">
+        <section aria-labelledby="repeated-phrases-heading" className="min-w-0 rounded-2xl border border-violet-200 bg-violet-50/60 p-5">
           <p className="text-[13px] font-bold uppercase tracking-widest text-violet-700">Repeated phrases</p>
           <h2 id="repeated-phrases-heading" className="font-display mt-1 text-2xl font-black tracking-tight text-[#111827]">
             Two-word repeats

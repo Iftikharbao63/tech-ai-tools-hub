@@ -30,6 +30,69 @@ const ERROR_LEVEL_INFO: Record<ErrorLevel, string> = {
   H: "High — about 30% damage tolerance. Most resilient, but the code gets denser.",
 };
 
+/** Per-field input caps. A QR code itself holds at most a few
+ *  thousand characters, so anything beyond these caps could never
+ *  be encoded — and capping stops a multi-megabyte paste from
+ *  freezing the tab. Over-cap input is trimmed with a plain notice. */
+const FIELD_CAPS = {
+  text: 3_000,
+  ssid: 64,
+  wifiPassword: 128,
+  emailAddress: 254,
+  emailSubject: 200,
+  emailBody: 2_000,
+  phoneNumber: 32,
+  smsMessage: 1_000,
+} as const;
+
+/** Plain-address check for mailto:. Deliberately stricter than the
+ *  full email grammar: characters such as / ; = ? & # % and spaces
+ *  would corrupt or re-interpret the mailto URI, so they are
+ *  rejected rather than encoded into something mail clients may
+ *  read differently. Unicode letters are allowed. */
+function isValidEmailAddress(address: string): boolean {
+  if (address.length > 254) return false;
+  const at = address.lastIndexOf("@");
+  if (at <= 0 || at !== address.indexOf("@")) return false;
+  const local = address.slice(0, at);
+  const domain = address.slice(at + 1);
+  if (local.length > 64) return false;
+  if (!/^[\p{L}\p{N}._+-]+$/u.test(local)) return false;
+  if (local.startsWith(".") || local.endsWith(".") || local.includes("..")) return false;
+  return /^[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?(?:\.[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?)+$/u.test(
+    domain,
+  ) && /\.[\p{L}]{2,}$/u.test(domain);
+}
+
+/** Phone check for tel:/sms:. Formatting characters (spaces,
+ *  hyphens, brackets, dots) are fine and are removed for the URI,
+ *  but * and # are rejected outright — silently dropping them
+ *  would change the number being dialled. Letters are rejected
+ *  too. Requires a plausible 7–15 digits (15 is the E.164 maximum). */
+function parsePhoneNumber(raw: string): { number: string } | { error: string } {
+  const trimmed = raw.trim();
+  if (/[*#]/.test(trimmed)) {
+    return {
+      error:
+        "Numbers containing * or # cannot be put in a QR code safely, so they are not accepted here — removing them would change the number. Enter an ordinary phone number instead.",
+    };
+  }
+  if (!/^\+?[\d\s().-]+$/.test(trimmed)) {
+    return {
+      error:
+        "Use digits only, with an optional leading + for the country code. Spaces, hyphens and brackets are fine for readability.",
+    };
+  }
+  const digits = trimmed.replace(/\D/g, "");
+  if (digits.length < 7) {
+    return { error: "That number looks too short — enter at least 7 digits, including the country code if you can." };
+  }
+  if (digits.length > 15) {
+    return { error: "That number looks too long — phone numbers have at most 15 digits including the country code." };
+  }
+  return { number: `${trimmed.startsWith("+") ? "+" : ""}${digits}` };
+}
+
 /** Escape the characters that have special meaning in a WIFI: payload. */
 function escapeWifi(value: string): string {
   return value.replace(/([\\;,:"])/g, "\\$1");
@@ -77,8 +140,29 @@ export default function QrCodeGenerator() {
   const [background, setBackground] = useState("#ffffff");
 
   const [dataUrl, setDataUrl] = useState("");
+  const [dataUrlFor, setDataUrlFor] = useState("");
   const [qrError, setQrError] = useState("");
   const [status, setStatus] = useState("");
+  const [capNotice, setCapNotice] = useState("");
+  const [showWifiPassword, setShowWifiPassword] = useState(false);
+  const [emailBlurred, setEmailBlurred] = useState(false);
+  const [phoneBlurred, setPhoneBlurred] = useState(false);
+
+  /** Setter that enforces a field cap with an honest notice instead
+   *  of silently swallowing the excess. */
+  const capped =
+    (setter: (value: string) => void, cap: number, label: string) =>
+    (value: string) => {
+      if (value.length > cap) {
+        setter(value.slice(0, cap));
+        setCapNotice(
+          `${label} is limited to ${cap.toLocaleString()} characters here — a QR code cannot hold more — so the extra text was not kept.`,
+        );
+      } else {
+        setter(value);
+        setCapNotice((notice) => (notice.startsWith(label) ? "" : notice));
+      }
+    };
 
   const payload = useMemo(() => {
     switch (tab) {
@@ -96,11 +180,12 @@ export default function QrCodeGenerator() {
       }
       case "email": {
         const address = emailAddress.trim();
-        // Validate before interpolating: an unencoded "?" or spaces in
-        // the address would corrupt the mailto URI. Query values use
-        // encodeURIComponent so spaces stay spaces (URLSearchParams
-        // would encode them as "+", which mail clients show literally).
-        if (!/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(address)) return "";
+        // Validate before interpolating: characters such as / ; = ?
+        // & # % or spaces in the address would corrupt the mailto
+        // URI. Query values use encodeURIComponent so spaces stay
+        // spaces (URLSearchParams would encode them as "+", which
+        // mail clients show literally).
+        if (!isValidEmailAddress(address)) return "";
         const params: string[] = [];
         if (emailSubject.trim())
           params.push(`subject=${encodeURIComponent(emailSubject.trim())}`);
@@ -109,10 +194,10 @@ export default function QrCodeGenerator() {
         return `mailto:${address}${params.length ? `?${params.join("&")}` : ""}`;
       }
       case "phone": {
-        // Keep only dialable characters: letters or "#" would truncate
-        // or invalidate the tel:/sms: URI.
-        const number = phoneNumber.replace(/[^+0-9]/g, "").replace(/(?!^)\+/g, "");
-        if (!number || number === "+") return "";
+        if (!phoneNumber.trim()) return "";
+        const parsed = parsePhoneNumber(phoneNumber);
+        if ("error" in parsed) return "";
+        const number = parsed.number;
         if (phoneMode === "tel") return `tel:${number}`;
         return smsMessage.trim()
           ? `sms:${number}?&body=${encodeURIComponent(smsMessage.trim())}`
@@ -121,35 +206,74 @@ export default function QrCodeGenerator() {
     }
   }, [tab, text, ssid, wifiPassword, wifiSecurity, wifiHidden, emailAddress, emailSubject, emailBody, phoneMode, phoneNumber, smsMessage]);
 
+  // Corrupting characters are flagged straight away; an ordinary
+  // half-typed address is only flagged once the field loses focus.
+  const emailError =
+    tab === "email" &&
+    emailAddress.trim() &&
+    (/[/;=?&#%\s]/.test(emailAddress.trim()) || emailBlurred) &&
+    !isValidEmailAddress(emailAddress.trim())
+      ? "That email address does not look valid. Use a plain address like name@example.com — characters such as / ; = ? & # and spaces cannot be used here because they would break the mail link inside the code."
+      : "";
+
+  const phoneParsed = phoneNumber.trim() ? parsePhoneNumber(phoneNumber) : null;
+  const phoneError =
+    tab === "phone" &&
+    phoneParsed &&
+    "error" in phoneParsed &&
+    (phoneBlurred || /[*#\p{L}]/u.test(phoneNumber) || phoneNumber.replace(/\D/g, "").length > 15)
+      ? phoneParsed.error
+      : "";
+
+  /** What is shown on the page. The Wi-Fi password is masked with a
+   *  fixed-length mask (so even its length is not revealed); the
+   *  real password is still inside the QR code itself, which is
+   *  how phones join the network. */
+  const displayPayload =
+    tab === "wifi" && wifiPassword
+      ? payload.replace(`P:${escapeWifi(wifiPassword)}`, "P:••••••••")
+      : payload;
+
+  const currentQrKey = [payload, size, errorLevel, foreground, background].join("\u0000");
+  const qrUpToDate = Boolean(dataUrl) && dataUrlFor === currentQrKey;
+
   useEffect(() => {
     let cancelled = false;
     if (!payload) {
       setDataUrl("");
+      setDataUrlFor("");
       setQrError("");
       return;
     }
-    QRCode.toDataURL(payload, {
-      width: size,
-      margin: 2,
-      errorCorrectionLevel: errorLevel,
-      color: { dark: foreground, light: background },
-    })
-      .then((url) => {
-        if (cancelled) return;
-        setDataUrl(url);
-        setQrError("");
+    // Debounced so fast typing or a large paste does not redraw the
+    // code on every keystroke.
+    const timer = setTimeout(() => {
+      QRCode.toDataURL(payload, {
+        width: size,
+        margin: 2,
+        errorCorrectionLevel: errorLevel,
+        color: { dark: foreground, light: background },
       })
-      .catch(() => {
-        if (cancelled) return;
-        setDataUrl("");
-        setQrError(
-          "That content is too long to fit in a QR code at this error-correction level. Shorten it, or choose a lower level (L or M) to make room."
-        );
-      });
+        .then((url) => {
+          if (cancelled) return;
+          setDataUrl(url);
+          setDataUrlFor(currentQrKey);
+          setQrError("");
+        })
+        .catch(() => {
+          if (cancelled) return;
+          setDataUrl("");
+          setDataUrlFor("");
+          setQrError(
+            "That content is too long to fit in a QR code at this error-correction level. Shorten it, or choose a lower level (L or M) to make room."
+          );
+        });
+    }, 250);
     return () => {
       cancelled = true;
+      clearTimeout(timer);
     };
-  }, [payload, size, errorLevel, foreground, background]);
+  }, [payload, size, errorLevel, foreground, background, currentQrKey]);
 
   const contrast = useMemo(() => {
     const fg = hexToRgb(foreground);
@@ -165,9 +289,13 @@ export default function QrCodeGenerator() {
     if (!payload) return;
     try {
       await navigator.clipboard.writeText(payload);
-      setStatus("QR content copied to your clipboard.");
+      setStatus(
+        tab === "wifi"
+          ? "QR content copied — it includes your Wi-Fi password, so paste it carefully."
+          : "QR content copied to your clipboard.",
+      );
     } catch {
-      setStatus("Copy was blocked by your browser. Select the content text below and copy it manually.");
+      setStatus("Copy was blocked by your browser. The content is shown below to copy manually (the Wi-Fi password stays masked there).");
     }
   };
 
@@ -191,15 +319,23 @@ export default function QrCodeGenerator() {
         ))}
       </div>
 
-      <div className="mt-6 grid gap-8 md:grid-cols-[1fr_auto]">
-        <div>
+      <div aria-live="polite">
+        {capNotice && (
+          <p className="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900">
+            {capNotice}
+          </p>
+        )}
+      </div>
+
+      <div className="mt-6 grid min-w-0 gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="min-w-0">
           {tab === "text" && (
             <div>
               <label htmlFor="qr-text" className={labelClass}>URL or text</label>
               <textarea
                 id="qr-text"
                 value={text}
-                onChange={(e) => setText(e.target.value)}
+                onChange={(e) => capped(setText, FIELD_CAPS.text, "URL or text")(e.target.value)}
                 rows={4}
                 autoComplete="off"
                 spellCheck={false}
@@ -216,7 +352,7 @@ export default function QrCodeGenerator() {
             <div className="space-y-4">
               <div>
                 <label htmlFor="qr-ssid" className={labelClass}>Network name (SSID)</label>
-                <input id="qr-ssid" type="text" value={ssid} onChange={(e) => setSsid(e.target.value)} autoComplete="off" spellCheck={false} placeholder="Your Wi-Fi network name" className={inputClass} />
+                <input id="qr-ssid" type="text" value={ssid} onChange={(e) => capped(setSsid, FIELD_CAPS.ssid, "Network name")(e.target.value)} autoComplete="off" spellCheck={false} placeholder="Your Wi-Fi network name" className={inputClass} />
               </div>
               <div>
                 <label htmlFor="qr-wifi-security" className={labelClass}>Security</label>
@@ -229,7 +365,20 @@ export default function QrCodeGenerator() {
               {wifiSecurity !== "nopass" && (
                 <div>
                   <label htmlFor="qr-wifi-password" className={labelClass}>Wi-Fi password</label>
-                  <input id="qr-wifi-password" type="text" value={wifiPassword} onChange={(e) => setWifiPassword(e.target.value)} autoComplete="off" spellCheck={false} placeholder="Network password" className={inputClass} />
+                  <div className="flex items-start gap-2">
+                    <input id="qr-wifi-password" type={showWifiPassword ? "text" : "password"} value={wifiPassword} onChange={(e) => capped(setWifiPassword, FIELD_CAPS.wifiPassword, "Wi-Fi password")(e.target.value)} autoComplete="off" spellCheck={false} placeholder="Network password" className={inputClass} />
+                    <button
+                      type="button"
+                      aria-pressed={showWifiPassword}
+                      onClick={() => setShowWifiPassword((shown) => !shown)}
+                      className="mt-2 inline-flex min-h-10 shrink-0 items-center rounded-xl border border-[#e5e7eb] bg-white px-3 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                    >
+                      {showWifiPassword ? "Hide" : "Show"}
+                    </button>
+                  </div>
+                  <p className="mt-2 text-[13px] leading-relaxed text-slate-500">
+                    Masked on this page and in the summary below. The real password is still inside the QR code itself — that is how phones join the network.
+                  </p>
                 </div>
               )}
               <label className="flex min-h-10 cursor-pointer items-center gap-3 text-sm font-semibold text-slate-700">
@@ -251,15 +400,20 @@ export default function QrCodeGenerator() {
             <div className="space-y-4">
               <div>
                 <label htmlFor="qr-email" className={labelClass}>Email address</label>
-                <input id="qr-email" type="email" value={emailAddress} onChange={(e) => setEmailAddress(e.target.value)} autoComplete="off" spellCheck={false} placeholder="name@example.com" className={inputClass} />
+                <input id="qr-email" type="email" onBlur={() => setEmailBlurred(true)} aria-describedby={emailError ? "qr-email-error" : undefined} aria-invalid={emailError ? true : undefined} value={emailAddress} onChange={(e) => capped(setEmailAddress, FIELD_CAPS.emailAddress, "Email address")(e.target.value)} autoComplete="off" spellCheck={false} placeholder="name@example.com" className={inputClass} />
               </div>
+              {emailError && (
+                <p id="qr-email-error" role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-800">
+                  {emailError}
+                </p>
+              )}
               <div>
                 <label htmlFor="qr-email-subject" className={labelClass}>Subject <span className="font-semibold text-slate-500">(optional)</span></label>
-                <input id="qr-email-subject" type="text" value={emailSubject} onChange={(e) => setEmailSubject(e.target.value)} autoComplete="off" placeholder="What the email is about" className={inputClass} />
+                <input id="qr-email-subject" type="text" value={emailSubject} onChange={(e) => capped(setEmailSubject, FIELD_CAPS.emailSubject, "Subject")(e.target.value)} autoComplete="off" placeholder="What the email is about" className={inputClass} />
               </div>
               <div>
                 <label htmlFor="qr-email-body" className={labelClass}>Message <span className="font-semibold text-slate-500">(optional)</span></label>
-                <textarea id="qr-email-body" value={emailBody} onChange={(e) => setEmailBody(e.target.value)} rows={3} autoComplete="off" placeholder="Pre-filled message text" className={inputClass} />
+                <textarea id="qr-email-body" value={emailBody} onChange={(e) => capped(setEmailBody, FIELD_CAPS.emailBody, "Message")(e.target.value)} rows={3} autoComplete="off" placeholder="Pre-filled message text" className={inputClass} />
               </div>
             </div>
           )}
@@ -275,15 +429,20 @@ export default function QrCodeGenerator() {
               </div>
               <div>
                 <label htmlFor="qr-phone" className={labelClass}>Phone number</label>
-                <input id="qr-phone" type="tel" value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} autoComplete="off" spellCheck={false} placeholder="+92 300 1234567" className={inputClass} />
+                <input id="qr-phone" type="tel" onBlur={() => setPhoneBlurred(true)} aria-describedby={phoneError ? "qr-phone-error" : undefined} aria-invalid={phoneError ? true : undefined} value={phoneNumber} onChange={(e) => capped(setPhoneNumber, FIELD_CAPS.phoneNumber, "Phone number")(e.target.value)} autoComplete="off" spellCheck={false} placeholder="+92 300 1234567" className={inputClass} />
                 <p className="mt-2 text-[13px] leading-relaxed text-slate-500">
                   Include the country code (for example +92) so it works from anywhere.
                 </p>
+                {phoneError && (
+                  <p id="qr-phone-error" role="alert" className="mt-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-800">
+                    {phoneError}
+                  </p>
+                )}
               </div>
               {phoneMode === "sms" && (
                 <div>
                   <label htmlFor="qr-sms" className={labelClass}>Message <span className="font-semibold text-slate-500">(optional)</span></label>
-                  <textarea id="qr-sms" value={smsMessage} onChange={(e) => setSmsMessage(e.target.value)} rows={3} autoComplete="off" placeholder="Pre-filled text message" className={inputClass} />
+                  <textarea id="qr-sms" value={smsMessage} onChange={(e) => capped(setSmsMessage, FIELD_CAPS.smsMessage, "Message")(e.target.value)} rows={3} autoComplete="off" placeholder="Pre-filled text message" className={inputClass} />
                 </div>
               )}
             </div>
@@ -333,8 +492,8 @@ export default function QrCodeGenerator() {
           )}
         </div>
 
-        <div className="flex flex-col items-center">
-          <div className="flex h-64 w-64 items-center justify-center rounded-2xl border border-[#e5e7eb] bg-[#FAFBFD] p-3 shadow-sm">
+        <div className="flex min-w-0 w-full flex-col items-center">
+          <div className="flex aspect-square w-full max-w-64 items-center justify-center rounded-2xl border border-[#e5e7eb] bg-[#FAFBFD] p-3 shadow-sm">
             {dataUrl ? (
               // eslint-disable-next-line @next/next/no-img-element -- data URL generated locally
               <img src={dataUrl} alt="Generated QR code preview" width={256} height={256} className="h-full w-full object-contain" />
@@ -346,13 +505,13 @@ export default function QrCodeGenerator() {
           </div>
 
           {qrError && (
-            <p role="alert" className="mt-4 max-w-64 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-800">
+            <p role="alert" className="mt-4 w-full max-w-64 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-800">
               {qrError}
             </p>
           )}
 
           <div className="mt-4 flex flex-wrap justify-center gap-2">
-            {dataUrl ? (
+            {qrUpToDate ? (
               <a
                 href={dataUrl}
                 download={`qr-code-${size}.png`}
@@ -374,6 +533,9 @@ export default function QrCodeGenerator() {
               Copy QR content
             </button>
           </div>
+          {payload && !qrUpToDate && !qrError && (
+            <p className="mt-3 text-center text-[13px] font-medium text-slate-500" aria-live="polite">Updating code…</p>
+          )}
           <p className="mt-3 min-h-5 text-center text-[13px] font-medium text-slate-500" aria-live="polite">{status}</p>
         </div>
       </div>
@@ -381,7 +543,12 @@ export default function QrCodeGenerator() {
       {payload && (
         <div className="mt-6 rounded-2xl border border-[#e5e7eb] bg-[#FAFBFD] p-4 sm:p-5">
           <p className="text-[13px] font-bold uppercase tracking-widest text-slate-500">Exactly what the code contains</p>
-          <p className="mt-2 break-all font-mono text-[13px] leading-relaxed text-slate-700">{payload}</p>
+          <p className="mt-2 break-all font-mono text-[13px] leading-relaxed text-slate-700">{displayPayload}</p>
+          {tab === "wifi" && wifiPassword && (
+            <p className="mt-2 text-[13px] leading-relaxed text-slate-500">
+              Your Wi-Fi password is masked here so it is not readable on screen, but it is inside the QR code itself — anyone who scans the code can join the network.
+            </p>
+          )}
         </div>
       )}
 

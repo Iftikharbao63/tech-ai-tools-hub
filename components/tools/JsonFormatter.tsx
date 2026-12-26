@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
 
 /**
  * JSON Formatter & Validator.
@@ -14,6 +14,8 @@ import { useMemo, useState, type ReactNode } from "react";
 const SAMPLE = `{"name":"Tech & AI Tools Hub","type":"blog","topics":["AI tools","tech guides","how-to"],"free":true,"tools":3,"rating":4.8,"newsletter":null}`;
 
 const HIGHLIGHT_LIMIT = 50_000; // characters — above this, show plain text (highlighting creates a node per token)
+const MAX_INPUT_LENGTH = 500_000; // characters — hard cap so a multi-megabyte paste cannot freeze the tab
+const DISPLAY_LIMIT = 100_000; // characters of output rendered; copy/download always carry the full output
 
 type ParseResult =
   | { ok: true; value: unknown }
@@ -119,18 +121,41 @@ function fidelityWarnings(input: string): string[] {
   return warnings;
 }
 
-function sortKeysDeep(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(sortKeysDeep);
-  if (value !== null && typeof value === "object") {
-    // Null-prototype object so a "__proto__" key is kept as data
-    // instead of silently setting the prototype and vanishing.
-    const out: Record<string, unknown> = Object.create(null);
-    for (const key of Object.keys(value as Record<string, unknown>).sort()) {
-      out[key] = sortKeysDeep((value as Record<string, unknown>)[key]);
-    }
-    return out;
+/** Serialise with object keys sorted A–Z at every level.
+ *  A plain object cannot do this: JavaScript always orders
+ *  integer-like keys ("2", "10") numerically first, whatever order
+ *  they were inserted in, so {"10":…,"2":…} would come back as
+ *  2, 10 instead of the alphabetical 10, 2. Writing the JSON
+ *  directly keeps the promised A–Z order for every key, including
+ *  "__proto__", which is emitted as ordinary data. */
+function stringifySortedKeys(value: unknown, space: string, level = 0): string {
+  if (value === null || typeof value !== "object") {
+    // Covers strings, numbers (including Infinity/NaN -> null),
+    // booleans and null, exactly as JSON.stringify renders them.
+    return JSON.stringify(value) ?? "null";
   }
-  return value;
+  const pad = space.repeat(level);
+  const childPad = space.repeat(level + 1);
+  const newline = space ? "\n" : "";
+  const colon = space ? ": " : ":";
+  if (Array.isArray(value)) {
+    if (value.length === 0) return "[]";
+    const items = value.map(
+      (item) => `${childPad}${stringifySortedKeys(item, space, level + 1)}`,
+    );
+    return `[${newline}${items.join(`,${newline}`)}${newline}${pad}]`;
+  }
+  const keys = Object.keys(value as Record<string, unknown>).sort();
+  if (keys.length === 0) return "{}";
+  const entries = keys.map(
+    (key) =>
+      `${childPad}${JSON.stringify(key)}${colon}${stringifySortedKeys(
+        (value as Record<string, unknown>)[key],
+        space,
+        level + 1,
+      )}`,
+  );
+  return `{${newline}${entries.join(`,${newline}`)}${newline}${pad}}`;
 }
 
 function statsOf(value: unknown): { keys: number; arrays: number; depth: number } {
@@ -225,19 +250,40 @@ export default function JsonFormatter() {
   const [sortKeys, setSortKeys] = useState(false);
   const [mode, setMode] = useState<"format" | "minify">("format");
   const [status, setStatus] = useState("");
+  const [capNotice, setCapNotice] = useState("");
+  // Parsing/formatting run on the deferred value so typing and
+  // pasting stay responsive; results catch up straight after.
+  const deferredInput = useDeferredValue(input);
+  const updating = deferredInput !== input;
 
-  const trimmed = input.trim();
+  const handleInputChange = (value: string) => {
+    if (value.length > MAX_INPUT_LENGTH) {
+      setInput(value.slice(0, MAX_INPUT_LENGTH));
+      setCapNotice(
+        `That was over the ${MAX_INPUT_LENGTH.toLocaleString()}-character limit for this formatter, so only the first ${MAX_INPUT_LENGTH.toLocaleString()} characters were kept. The rest was not included — if the JSON now looks incomplete, that is why.`,
+      );
+    } else {
+      setInput(value);
+      setCapNotice("");
+    }
+  };
+
+  const trimmed = deferredInput.trim();
   const parsed = useMemo(
-    () => (trimmed ? parseJson(input) : null),
-    [input, trimmed],
+    () => (trimmed ? parseJson(deferredInput) : null),
+    [deferredInput, trimmed],
   );
 
   const output = useMemo(() => {
     if (!parsed?.ok) return "";
-    const value = sortKeys ? sortKeysDeep(parsed.value) : parsed.value;
-    if (mode === "minify") return JSON.stringify(value);
+    if (sortKeys) {
+      const space =
+        mode === "minify" ? "" : indent === "tab" ? "\t" : " ".repeat(Number(indent));
+      return stringifySortedKeys(parsed.value, space);
+    }
+    if (mode === "minify") return JSON.stringify(parsed.value);
     const space = indent === "tab" ? "\t" : Number(indent);
-    return JSON.stringify(value, null, space);
+    return JSON.stringify(parsed.value, null, space);
   }, [parsed, sortKeys, mode, indent]);
 
   const stats = useMemo(
@@ -245,13 +291,16 @@ export default function JsonFormatter() {
     [parsed],
   );
   const inputBytes = useMemo(
-    () => new TextEncoder().encode(input).length,
-    [input],
+    () => new TextEncoder().encode(deferredInput).length,
+    [deferredInput],
   );
   const tooBigToHighlight = output.length > HIGHLIGHT_LIMIT;
+  const displayOutput =
+    output.length > DISPLAY_LIMIT ? output.slice(0, DISPLAY_LIMIT) : output;
+  const outputTruncated = displayOutput.length < output.length;
   const warnings = useMemo(
-    () => (parsed?.ok ? fidelityWarnings(input) : []),
-    [parsed, input],
+    () => (parsed?.ok ? fidelityWarnings(deferredInput) : []),
+    [parsed, deferredInput],
   );
 
   async function copyOutput() {
@@ -280,16 +329,27 @@ export default function JsonFormatter() {
 
   function escapeInput() {
     if (!input) return;
-    setInput(JSON.stringify(input));
+    const escaped = JSON.stringify(input);
+    if (escaped.length > MAX_INPUT_LENGTH) {
+      setStatus(
+        `Escaping would take this past the ${MAX_INPUT_LENGTH.toLocaleString()}-character limit, so it was left unchanged.`,
+      );
+      return;
+    }
+    setInput(escaped);
+    setCapNotice("");
     setStatus("Input escaped as a JSON string.");
   }
 
   function unescapeInput() {
     if (!trimmed) return;
     try {
-      const value: unknown = JSON.parse(input);
+      // Strip a byte-order mark first, as the main parser does —
+      // JSON.parse alone rejects a leading BOM.
+      const value: unknown = JSON.parse(input.replace(/^\uFEFF/, ""));
       if (typeof value === "string") {
         setInput(value);
+        setCapNotice("");
         setStatus("Input unescaped.");
       } else {
         setStatus("Unescape needs a quoted JSON string as input.");
@@ -319,6 +379,7 @@ export default function JsonFormatter() {
             className={btnGhost}
             onClick={() => {
               setInput(SAMPLE);
+              setCapNotice("");
               setStatus("Sample JSON loaded.");
             }}
           >
@@ -330,6 +391,7 @@ export default function JsonFormatter() {
             disabled={!input}
             onClick={() => {
               setInput("");
+              setCapNotice("");
               setStatus("Cleared.");
             }}
           >
@@ -341,13 +403,24 @@ export default function JsonFormatter() {
       <textarea
         id="json-input"
         value={input}
-        onChange={(e) => setInput(e.target.value)}
+        onChange={(e) => handleInputChange(e.target.value)}
         rows={9}
         spellCheck={false}
         placeholder='{"paste": "your JSON here"}'
-        aria-describedby="json-status"
+        aria-describedby="json-status json-cap-notice"
         className="mt-3 w-full rounded-2xl bg-[#FAFBFD] px-4 py-3 font-mono text-sm leading-relaxed text-slate-800 ring-1 ring-slate-300 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600"
       />
+
+      <div id="json-cap-notice" aria-live="polite">
+        {capNotice && (
+          <p className="mt-3 rounded-2xl bg-amber-50 px-4 py-3 text-[13px] font-medium text-amber-900 ring-1 ring-amber-200">
+            {capNotice}
+          </p>
+        )}
+        {updating && !capNotice && (
+          <p className="mt-3 text-[13px] font-medium text-slate-600">Updating…</p>
+        )}
+      </div>
 
       <div id="json-status" aria-live="polite" className="mt-3">
         {!trimmed && (
@@ -428,7 +501,7 @@ export default function JsonFormatter() {
         <button type="button" className={btnGhost} disabled={!input} onClick={escapeInput}>
           Escape string
         </button>
-        <button type="button" className={btnGhost} disabled={!trimmed} onClick={unescapeInput}>
+        <button type="button" className={btnGhost} disabled={!input.trim()} onClick={unescapeInput}>
           Unescape
         </button>
       </div>
@@ -450,7 +523,7 @@ export default function JsonFormatter() {
       <div className="mt-3 overflow-hidden rounded-2xl bg-[#111827] ring-1 ring-slate-800">
         {output ? (
           <pre className="max-h-[480px] overflow-auto px-4 py-4 font-mono text-sm leading-relaxed text-slate-200">
-            {tooBigToHighlight ? output : highlight(output)}
+            {tooBigToHighlight ? displayOutput : highlight(displayOutput)}
           </pre>
         ) : (
           <p className="px-4 py-6 text-[13px] font-medium text-slate-300">
@@ -464,6 +537,13 @@ export default function JsonFormatter() {
         <p className="mt-2 text-[13px] font-medium text-slate-600">
           Output is large, so syntax highlighting is paused to keep the
           page fast. Copy and download still work.
+        </p>
+      )}
+      {outputTruncated && (
+        <p className="mt-2 text-[13px] font-medium text-slate-600">
+          Only the first {DISPLAY_LIMIT.toLocaleString()} characters are
+          shown here to keep the page fast. Copy and download still give
+          you the complete output.
         </p>
       )}
       <p aria-live="polite" className="mt-3 min-h-5 text-[13px] font-medium text-slate-600">
