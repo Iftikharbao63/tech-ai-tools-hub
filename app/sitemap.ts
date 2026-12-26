@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, getAllArticles } from "@/lib/articles";
+import { LIMITS_TRACKER_LAST_CHECKED_ISO } from "@/lib/limits-tracker";
 
 const STATIC_PAGES = [
   "about",
@@ -46,7 +47,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/free-ai-tools-limits-tracker`,
-      lastModified: "2026-12-23",
+      // Single source of truth: bump LIMITS_TRACKER_LAST_CHECKED_ISO in
+      // lib/limits-tracker.ts when the tracker rows are re-checked.
+      lastModified: LIMITS_TRACKER_LAST_CHECKED_ISO,
       changeFrequency: "monthly",
       priority: 0.8,
     },
