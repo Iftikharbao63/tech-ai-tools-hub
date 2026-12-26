@@ -57,7 +57,7 @@ const FAQS = [
   },
   {
     q: "Is there a size limit?",
-    a: "There is no hard limit, and formatting runs locally so it is fast. Above about 200 KB of output, syntax highlighting pauses (with a note on the page) to keep scrolling smooth; validation, copy, and download keep working at any size your browser can hold.",
+    a: "Yes — input is capped at 500,000 characters so a huge paste cannot freeze your tab; anything beyond that is not kept, and the tool tells you. Within the cap, formatting runs locally. Above about 50,000 characters of output, syntax highlighting pauses (with a note on the page) to keep scrolling smooth, and very long output is shown truncated on screen while copy and download still give you the complete result.",
   },
 ];
 
