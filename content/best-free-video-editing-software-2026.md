@@ -171,7 +171,7 @@ This comparison is based on publicly available feature and pricing information f
 - Less polished interface than iMovie or CapCut
 - Some tasks take more clicks than in its rivals
 
-Before you edit, capture clean footage with [the best free screen recording software](/blog/best-free-screen-recording-software-2026) and [free photo editing apps for thumbnails and stills](/blog/best-free-photo-editing-apps-beginners-2026).
+Before you edit, capture clean footage with the best free screen recording software and free photo editing apps for thumbnails and stills.
 
 ## Sources & Further Reading
 

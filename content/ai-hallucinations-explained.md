@@ -2,6 +2,7 @@
 title: "AI Hallucinations: Why Chatbots Make Things Up"
 slug: "ai-hallucinations-explained"
 image: "/images/ai-hallucinations-explained.jpg"
+imageAlt: "Original illustration of an AI chatbot giving a confident but incorrect answer"
 description: "AI chatbots can state falsehoods with total confidence. Learn why hallucinations happen, how to spot them, and a simple workflow for checking any claim."
 category: "Tech Guides"
 date: "2026-12-23"

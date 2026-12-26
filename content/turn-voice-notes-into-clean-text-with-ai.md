@@ -2,6 +2,7 @@
 title: "Turn Voice Notes Into Clean Text With AI"
 slug: "turn-voice-notes-into-clean-text-with-ai"
 image: "/images/turn-voice-notes-into-clean-text-with-ai.jpg"
+imageAlt: "Original illustration of a voice note being turned into clean written text with AI"
 description: "Record a voice note, transcribe it with built-in phone or PC tools, then clean it up with AI prompts — with privacy checks and accuracy tips."
 category: "How-To"
 updated: "2026-12-23"
@@ -89,7 +90,7 @@ Then check the output against the audio for names, numbers, dates and negations 
 
 ## Worked example: from ramble to sendable update
 
-Imagine you record: “Priya — P-R-I-Y-A — said the draft can go Friday, not Thursday, the budget is fifteen, no, fifty pounds, and I need to ask Daniel whether Legal have seen it.” Clean in two passes: first remove fillers only, then check the risky items against the audio — Priya, Friday, and fifty rather than fifteen. Only then ask for a summary, with “not stated” for anything missing. The result keeps uncertainty honest: “Priya said the draft can go on Friday. The stock-photo budget is £50. Open question: has Daniel confirmed whether Legal has seen it?” Check length in our [Word Counter](/tools/word-counter), read-aloud time in the [Reading Time Calculator](/tools/reading-time), store the checked version in a [free note-taking app](/blog/best-free-note-taking-apps-2026), and see [AI tools for writing better emails](/blog/ai-tools-write-better-emails) if it becomes an email.
+Imagine you record: “Priya — P-R-I-Y-A — said the draft can go Friday, not Thursday, the budget is fifteen, no, fifty pounds, and I need to ask Daniel whether Legal have seen it.” Clean in two passes: first remove fillers only, then check the risky items against the audio — Priya, Friday, and fifty rather than fifteen. Only then ask for a summary, with “not stated” for anything missing. The result keeps uncertainty honest: “Priya said the draft can go on Friday. The stock-photo budget is £50. Open question: has Daniel confirmed whether Legal has seen it?” Check length in our Word Counter, read-aloud time in the [Reading Time Calculator](/tools/reading-time), store the checked version in a [free note-taking app](/blog/best-free-note-taking-apps-2026), and see [AI tools for writing better emails](/blog/ai-tools-write-better-emails) if it becomes an email.
 
 ## A two-minute verification checklist
 

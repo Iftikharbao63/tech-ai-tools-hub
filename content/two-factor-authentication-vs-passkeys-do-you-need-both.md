@@ -120,7 +120,7 @@ An unlocked phone endangers many accounts, passkeys included. Use a strong passc
 
 ### Do passkeys replace two-factor authentication?
 
-At sign-in, mostly yes: unlocking a passkey on your device already provides two factors, so most services skip the extra code. But 2FA still matters wherever a password, SMS recovery or another weaker route into the account remains. If you have not set either up yet, start with our [step-by-step 2FA setup guide](/blog/how-to-set-up-two-factor-authentication-2026).
+At sign-in, mostly yes: unlocking a passkey on your device already provides two factors, so most services skip the extra code. But 2FA still matters wherever a password, SMS recovery or another weaker route into the account remains. If you have not set either up yet, start with our step-by-step 2FA setup guide.
 
 ### Is a passkey safer than an authenticator app?
 

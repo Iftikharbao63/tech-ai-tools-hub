@@ -2,6 +2,7 @@
 title: "How to Protect Your Privacy on Social Media in 2026"
 slug: "how-to-protect-privacy-social-media-2026"
 image: "/images/how-to-protect-privacy-social-media-2026.jpg"
+imageAlt: "Original illustration of protecting privacy on social media with profile privacy settings"
 description: "Practical steps to protect your privacy on social media in 2026 — profile settings, what not to post, location, third-party apps, and two-factor authentication."
 category: "Tech Guides"
 updated: "2026-12-26"
@@ -146,7 +147,7 @@ Each platform has its own privacy quirks:
 
 Setting names change from time to time, but the options are always under Privacy or Settings.
 
-Go further with account security using [how to set up two-factor authentication](/blog/how-to-set-up-two-factor-authentication-2026) and [our guide to staying safe online](/blog/stay-safe-online-cybersecurity-tips-2026).
+Go further with account security using [how to set up two-factor authentication](/blog/how-to-set-up-two-factor-authentication-2026) and our guide to staying safe online.
 
 ## Frequently Asked Questions
 

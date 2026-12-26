@@ -39,7 +39,7 @@ The splits below are **illustrative only**. They show the kind of pieces a subwo
 
 Notice: common words stay whole; long words split into meaningful fragments like "un-" and "-ably". Numbers often split into digits or small groups — one reason arithmetic is fiddly for models that may never see "2026" as one unit. Code, tables, other languages, emoji and long URLs use more tokens per word than the rule suggests, sometimes far more.
 
-For a count of your own text, paste it into our free [AI Token Counter](/tools/ai-token-counter). For an exact figure for a specific provider, use that provider's own tokeniser tool or counting endpoint — only their tokeniser knows their vocabulary.
+For a count of your own text, paste it into our free AI Token Counter. For an exact figure for a specific provider, use that provider's own tokeniser tool or counting endpoint — only their tokeniser knows their vocabulary.
 
 ### Worked examples: from a sentence to a document
 
@@ -52,7 +52,7 @@ The table below uses the approximate English rule of thumb above (about four cha
 | A code snippet of about 20 lines, with indentation, brackets and variable names | Often a few hundred tokens; typically more tokens per "word" than plain English | Symbols, spacing and uncommon names split into extra pieces, so code fills a context window faster than its word count suggests. Paste only the relevant function, not the whole file. |
 | An article of about 1,000 words | ~1,300 tokens | Comfortable in most modern context windows, but ten such documents plus a long conversation and a detailed reply start to add up — that is when trimming begins to matter. |
 
-Two lessons fall out of the comparison. First, ordinary questions are tiny; it is pasted documents, code and long histories that consume a window. Second, where usage is billed per token, cost follows these counts: the paragraph uses roughly 20 times as many input tokens as the sentence, so at any given per-token price it costs roughly 20 times as much to send. Try it yourself: paste a sentence, then a full article, into the [AI Token Counter](/tools/ai-token-counter) and watch how the estimate — and the share of a context window it would take — changes.
+Two lessons fall out of the comparison. First, ordinary questions are tiny; it is pasted documents, code and long histories that consume a window. Second, where usage is billed per token, cost follows these counts: the paragraph uses roughly 20 times as many input tokens as the sentence, so at any given per-token price it costs roughly 20 times as much to send. Try it yourself: paste a sentence, then a full article, into the AI Token Counter and watch how the estimate — and the share of a context window it would take — changes.
 
 ## Why not just use words or characters?
 
@@ -110,7 +110,7 @@ For ordinary English, roughly 750 words, from the rule that 100 tokens is about 
 
 ### How many tokens is 1,000 words?
 
-Approximately 1,300 tokens for ordinary English, using the rough rule of about four characters — or three-quarters of a word — per token. Treat that as a planning estimate only: different tokenisers, and text full of numbers, code, tables or non-English words, can land noticeably higher or lower. Paste the actual text into our [AI Token Counter](/tools/ai-token-counter) for a closer estimate.
+Approximately 1,300 tokens for ordinary English, using the rough rule of about four characters — or three-quarters of a word — per token. Treat that as a planning estimate only: different tokenisers, and text full of numbers, code, tables or non-English words, can land noticeably higher or lower. Paste the actual text into our AI Token Counter for a closer estimate.
 
 ### Do tokens include spaces and punctuation?
 

@@ -2,6 +2,7 @@
 title: "8 Best Free AI Tools for Teachers in 2026"
 slug: "best-free-ai-tools-teachers-2026"
 image: "/images/best-free-ai-tools-teachers-2026.jpg"
+imageAlt: "Original illustration of free AI tools helping a teacher with classroom planning and feedback"
 description: "Best free AI tools for teachers compared: MagicSchool, Brisk, Diffit and Khanmigo for lesson plans, feedback and levelled reading, with free limits."
 category: "AI Tools"
 updated: "2026-12-25"
@@ -15,7 +16,7 @@ featured: false
 
 **Short answer:** start with MagicSchool for lesson plans, rubrics and parent emails; add Brisk for feedback in Google Docs, Diffit for levelled reading, and Khanmigo for tutor-style help. All eight tools below are built for teachers with a genuine free option — the comparison table maps each one to its best job and its free-plan limit.
 
-Teaching already fills every hour, and the paperwork follows teachers home. AI tools built for classrooms can take some of that load off — drafting a lesson plan, levelling one reading three ways, or giving every student a first round of writing feedback in minutes. For student-facing writing help, see [free AI writing tools for students](/blog/best-free-ai-writing-tools-students-2026); for slides, [AI presentation makers compared](/blog/ai-presentation-makers-compared-free-plans). For the planning itself, our [10-minute AI lesson plan workflow](/blog/ai-lesson-plans-for-teachers) shows how to brief, generate and check a plan quickly.
+Teaching already fills every hour, and the paperwork follows teachers home. AI tools built for classrooms can take some of that load off — drafting a lesson plan, levelling one reading three ways, or giving every student a first round of writing feedback in minutes. For student-facing writing help, see [free AI writing tools for students](/blog/best-free-ai-writing-tools-students-2026); for slides, AI presentation makers compared. For the planning itself, our [10-minute AI lesson plan workflow](/blog/ai-lesson-plans-for-teachers) shows how to brief, generate and check a plan quickly.
 
 ## Before You Pick a Tool
 
@@ -108,7 +109,7 @@ Free plans change, so check the pricing page before building a whole term's work
 
 Check every AI-generated fact before it reaches students — AI tools can state wrong dates and facts with total confidence. Keep student data out of general-purpose chatbots; use teacher-built tools designed around classroom privacy, and follow your school's policy. Be open with students about when AI helped make a worksheet — modelling honest AI use teaches more than any policy document.
 
-Teachers who want the basics first can start with [our beginner's guide to artificial intelligence](/blog/what-is-artificial-intelligence-beginners-guide) and [the best free AI writing tools for students](/blog/best-free-ai-writing-tools-students-2026).
+Teachers who want the basics first can start with [our beginner's guide to artificial intelligence](/blog/what-is-artificial-intelligence-beginners-guide) and the best free AI writing tools for students.
 
 ## Sources & Further Reading
 

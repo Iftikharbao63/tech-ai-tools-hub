@@ -2,6 +2,7 @@
 title: "What Is an LLM? Large Language Models Explained"
 slug: "what-is-an-llm-large-language-models-explained"
 image: "/images/what-is-an-llm-large-language-models-explained.jpg"
+imageAlt: "Original illustration explaining how a large language model works with text"
 description: "What is an LLM? Tokens, training, context windows and hallucinations explained in plain English, with worked examples and practical tips for using AI well."
 category: "AI Tools"
 updated: "2026-12-23"

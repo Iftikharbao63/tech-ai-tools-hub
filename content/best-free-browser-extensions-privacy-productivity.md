@@ -2,6 +2,7 @@
 title: "Best Free Browser Extensions for Privacy and Work"
 slug: "best-free-browser-extensions-privacy-productivity"
 image: "/images/best-free-browser-extensions-privacy-productivity.jpg"
+imageAlt: "Original illustration of browser extensions for privacy and everyday work"
 description: "Five genuinely free browser extensions for privacy and everyday work, what each one does, which browsers they support, and the permissions to check first."
 category: "Software & Apps"
 date: "2026-12-22"

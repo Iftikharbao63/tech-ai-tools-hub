@@ -2,6 +2,7 @@
 title: "How to Check Browser Extension Permissions Safely"
 slug: "check-browser-extension-permissions-safely"
 image: "/images/check-browser-extension-permissions-safely.jpg"
+imageAlt: "Original illustration of checking a browser extension's permissions before installing it"
 description: "Check browser extension permissions in Chrome, Firefox and Edge: what each warning allows, how to narrow site access, and when to remove an extension."
 category: "How-To"
 date: "2026-12-23"

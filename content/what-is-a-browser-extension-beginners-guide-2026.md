@@ -2,6 +2,7 @@
 title: "What Is a Browser Extension? Safety Guide for Beginners"
 slug: "what-is-a-browser-extension-beginners-guide-2026"
 image: "/images/what-is-a-browser-extension-beginners-guide-2026.jpg"
+imageAlt: "Original illustration of a browser extension adding a feature to a web browser"
 description: "A browser extension adds features to Chrome, Firefox or Edge — but can read pages you visit. Learn permissions, safety checks, and how to remove one."
 category: "Tech Guides"
 updated: "2026-12-23"

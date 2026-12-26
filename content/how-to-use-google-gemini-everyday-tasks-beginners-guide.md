@@ -2,6 +2,7 @@
 title: "How to Use Google Gemini for Everyday Tasks"
 slug: "how-to-use-google-gemini-everyday-tasks-beginners-guide"
 image: "/images/how-to-use-google-gemini-everyday-tasks-beginners-guide.jpg"
+imageAlt: "Original illustration of using Google Gemini for everyday tasks such as email, planning and learning"
 description: "A beginner's guide to Google Gemini — what it is, where to find it, and how to use it for emails, planning, learning, and everyday tasks."
 category: "How-To"
 updated: "2026-12-26"
@@ -106,7 +107,7 @@ That last question is the habit worth learning: Gemini structures options, you v
 - **Treating Gemini like a search box.** One or two keywords produce a generic answer. State the outcome, audience, length and constraints.
 - **Assuming Gmail and Docs features are free for everyone.** Some are, some need Google AI Plus or Pro, and work accounts depend on the Workspace edition and administrator. Check your account rather than a screenshot in a guide.
 - **Sending the first draft.** Gemini does not know your relationship with the reader, what you promised last week, or which detail is confidential. Edit before sending.
-- **Trusting specific facts because they sound confident.** Prices, opening hours, deadlines and statistics need a check against an official source — see [why AI hallucinations happen](/blog/ai-hallucinations-explained).
+- **Trusting specific facts because they sound confident.** Prices, opening hours, deadlines and statistics need a check against an official source — see why AI hallucinations happen.
 - **Pasting secrets to get a better answer.** Passwords, bank details, ID numbers and confidential documents do not belong in a chat prompt, however convenient the summary would be.
 - **Starting a new chat for every follow-up.** Within one task, follow-ups let Gemini keep the context you have already given it. Start fresh when the topic genuinely changes.
 

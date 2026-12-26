@@ -2,6 +2,7 @@
 title: "7 Best Free Photo Editing Apps for Beginners in 2026"
 slug: "best-free-photo-editing-apps-beginners-2026"
 image: "/images/best-free-photo-editing-apps-beginners-2026.jpg"
+imageAlt: "Original illustration of free photo editing apps for beginners on a phone and computer"
 description: "Discover the 7 best free photo editing apps for beginners in 2026, from quick phone fixes to full desktop editing, with no experience needed."
 category: "Software & Apps"
 updated: "2026-12-26"
@@ -174,6 +175,6 @@ Checked on official pages on 26 December 2026:
 - Canva — Free online photo editor (Background Remover and Magic Eraser on paid plans): [official page](https://www.canva.com/photo-editor/)
 - Adobe — Express pricing (free templates, assets, storage and version history): [official page](https://www.adobe.com/express/pricing?country=us&tab=1)
 - Photopea — For Schools (free use without an account; ads support the editor): [official page](https://www.photopea.com/schools/)
-- GIMP — Introduction (free software, platforms, layers and plug-ins): [official page](https://docs.gimp.org/3.2/kk/introduction.html)
+- GIMP — Introduction (free software, platforms, layers and plug-ins): [official page](https://docs.gimp.org/3.2/en/introduction.html)
 - Pixlr — AI photo editor (free online editor; premium removes ads and save limits): [official page](https://pixlr.com/tools/photo-editor/)
 - Adobe Help — Download and install Lightroom on mobile (core tools free; Masking, Lens Blur and Generative Remove premium): [official page](https://helpx.adobe.com/lightroom/mobile/get-started/download-and-install-lightroom.html)

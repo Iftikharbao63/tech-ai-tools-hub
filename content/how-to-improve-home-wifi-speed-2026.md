@@ -2,6 +2,7 @@
 title: "How to Improve Home Wi-Fi Speed: 8 Fixes in Order"
 slug: "how-to-improve-home-wifi-speed-2026"
 image: "/images/how-to-improve-home-wifi-speed-2026.jpg"
+imageAlt: "Original illustration of improving home Wi-Fi speed and signal coverage"
 description: "Slow Wi-Fi at home? Fix router placement, bands, channels and firmware first, then decide on mesh, an extender, or a Wi-Fi 6, 6E or 7 upgrade."
 category: "How-To"
 updated: "2026-12-23"
@@ -19,7 +20,7 @@ Real-world speeds vary with distance, walls, interference, devices, and househol
 
 **Short answer:** test beside the router first, then move it central, raised and in the open. Use 5 GHz nearby and 2.4 GHz through walls, leave channels on Auto, update firmware and cable fixed devices. Only then consider mesh or a Wi-Fi 6, 6E or 7 upgrade for rooms still struggling.
 
-Related: [Bluetooth vs Wi-Fi](/blog/bluetooth-vs-wifi), and [how to speed up a slow laptop](/blog/how-to-speed-up-slow-laptop-12-easy-fixes) if the device, not the network, is the bottleneck.
+Related: Bluetooth vs Wi-Fi, and how to speed up a slow laptop if the device, not the network, is the bottleneck.
 
 ## Step 1: Check Whether Wi-Fi Is the Problem
 

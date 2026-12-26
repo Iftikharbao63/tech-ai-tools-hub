@@ -2,6 +2,7 @@
 title: "Best Free AI Writing Tools for Students in 2026"
 slug: "best-free-ai-writing-tools-students-2026"
 image: "/images/best-free-ai-writing-tools-students-2026.jpg"
+imageAlt: "Original illustration of free AI writing tools helping a student draft and improve coursework"
 description: "The best free AI writing tools for students in 2026 — grammar, essays, research, citations, and summarising, with academic-integrity tips."
 category: "AI Tools"
 updated: "2026-12-25"

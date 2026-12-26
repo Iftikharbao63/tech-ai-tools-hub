@@ -2,6 +2,7 @@
 title: "How AI Is Changing Everyday Work in 2026"
 slug: "how-ai-is-changing-everyday-work"
 image: "/images/how-ai-is-changing-everyday-work.jpg"
+imageAlt: "Original illustration of AI tools being used in everyday office work"
 description: "How AI is changing everyday work: writing, meetings, design, data and admin — what it does well, what it still cannot do, and how to start this week."
 category: "Tech News"
 updated: "2026-12-23"
@@ -130,7 +131,7 @@ AI is automating routine drafting, summarising, meeting notes, design variations
 
 **Which everyday work tasks does AI help with most?**
 
-The repetitive first steps: drafting emails and documents, summarising meetings and long files, cleaning spreadsheet data, and producing design variations. The pattern is consistent — AI does the slow first draft, a person checks, decides and sends. For the tools themselves, see [free AI tools for office work](/blog/free-ai-tools-for-office-work).
+The repetitive first steps: drafting emails and documents, summarising meetings and long files, cleaning spreadsheet data, and producing design variations. The pattern is consistent — AI does the slow first draft, a person checks, decides and sends. For the tools themselves, see our guide to free AI tools for office work.
 
 **Will AI replace my job?**
 

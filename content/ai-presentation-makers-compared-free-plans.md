@@ -2,6 +2,7 @@
 title: "AI Presentation Makers Compared: Free Plans"
 slug: "ai-presentation-makers-compared-free-plans"
 image: "/images/ai-presentation-makers-compared-free-plans.jpg"
+imageAlt: "Original illustration of AI presentation makers creating slides from an outline"
 description: "Compare Gamma, Canva, Beautiful.ai, Copilot in PowerPoint and Gemini in Slides by their real free plans, trials, limits and who each suits."
 category: "AI Tools"
 updated: "2026-12-25"
