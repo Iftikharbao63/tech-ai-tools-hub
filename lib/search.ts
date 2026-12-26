@@ -48,8 +48,29 @@ export function buildSearchIndex(articles: ArticleLike[]): SearchItem[] {
   return [...LAB_TOOLS, ...articleItems];
 }
 
-function normalize(s: string): string {
+/**
+ * Accent- and case-insensitive normalisation ("Café" -> "cafe").
+ * Exported so the /blog search can share exactly this behaviour
+ * instead of its own toLowerCase-only matching.
+ */
+export function normalizeSearchText(s: string): string {
   return s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function normalize(s: string): string {
+  return normalizeSearchText(s);
+}
+
+/**
+ * Query terms: normalised, whitespace-split, with surrounding
+ * punctuation trimmed so "chatgpt," or "(vpn)" still match.
+ * Internal punctuation ("wi-fi", "two-factor") is kept.
+ */
+function queryTerms(query: string): string[] {
+  return normalize(query)
+    .split(/\s+/)
+    .map((t) => t.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ""))
+    .filter(Boolean);
 }
 
 /** Small Levenshtein check: true when edit distance <= 1 (for typo tolerance). */
@@ -109,7 +130,7 @@ export function searchItems(
   query: string,
   limit = 8,
 ): SearchResult[] {
-  const terms = normalize(query).split(/\s+/).filter(Boolean);
+  const terms = queryTerms(query);
   if (terms.length === 0) return [];
   const results: SearchResult[] = [];
   for (const item of index) {
@@ -131,20 +152,63 @@ export function searchItems(
   return results.sort((a, b) => b.score - a.score).slice(0, limit);
 }
 
-/** Split text into parts, flagging the ones matching any query term. */
+/**
+ * Split text into parts, flagging the ones matching any query term.
+ * Matching is accent-insensitive, like searchItems: searching "cafe"
+ * highlights "Café". Implemented by searching a normalised copy of the
+ * text and mapping match ranges back to the original characters, so
+ * the displayed text is never altered.
+ */
 export function highlightParts(
   text: string,
   query: string,
 ): { text: string; match: boolean }[] {
-  const terms = normalize(query).split(/\s+/).filter((t) => t.length >= 2);
-  if (terms.length === 0) return [{ text, match: false }];
-  const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
-  const pattern = new RegExp(`(${escaped})`, "gi");
-  const tester = new RegExp(`^(${escaped})$`, "i");
-  return text
-    .split(pattern)
-    .filter((part) => part.length > 0)
-    .map((part) => ({ text: part, match: tester.test(part) }));
+  const terms = queryTerms(query).filter((t) => t.length >= 2);
+  if (terms.length === 0 || !text) return [{ text, match: false }];
+
+  // Normalised text plus, per normalised character, the original
+  // [start, end) range it came from (NFKD can expand one character
+  // into several, or drop a combining mark entirely).
+  let normalized = "";
+  const ranges: [number, number][] = [];
+  let index = 0;
+  for (const ch of text) {
+    const folded = normalize(ch);
+    for (const foldedCh of folded) {
+      normalized += foldedCh;
+      ranges.push([index, index + ch.length]);
+    }
+    index += ch.length;
+  }
+
+  const hits: [number, number][] = [];
+  for (const term of terms) {
+    let from = 0;
+    for (;;) {
+      const at = normalized.indexOf(term, from);
+      if (at === -1) break;
+      hits.push([ranges[at][0], ranges[at + term.length - 1][1]]);
+      from = at + 1;
+    }
+  }
+  if (hits.length === 0) return [{ text, match: false }];
+
+  hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const parts: { text: string; match: boolean }[] = [];
+  let cursor = 0;
+  for (const [start, end] of hits) {
+    if (end <= cursor) continue; // fully inside a previous hit
+    const hitStart = Math.max(start, cursor);
+    if (hitStart > cursor) {
+      parts.push({ text: text.slice(cursor, hitStart), match: false });
+    }
+    parts.push({ text: text.slice(hitStart, end), match: true });
+    cursor = end;
+  }
+  if (cursor < text.length) {
+    parts.push({ text: text.slice(cursor), match: false });
+  }
+  return parts.filter((part) => part.text.length > 0);
 }
 
 /* ---------------- Recent searches (localStorage only) ---------------- */
@@ -225,4 +289,120 @@ export function loadSearchIndex(): Promise<SearchItem[]> {
       });
   }
   return indexPromise;
+}
+
+/* ---------------- Relevant Lab tools for an article ---------------- */
+
+/**
+ * Keyword lists per Lab tool, matched as whole tokens against an
+ * article's slug + title + context (category, tags, excerpt).
+ * The AI cost / token / limits-tracker entries are scored by the
+ * gated rules in relevantTools below, not by these lists alone.
+ */
+export const TOOL_KEYWORDS: Record<string, string[]> = {
+  "/tools/password-strength": ["password", "security", "two-factor", "2fa", "passkey", "phishing", "privacy", "vpn", "encryption", "extension", "permissions", "breach", "mfa", "scam", "fake"],
+  "/tools/reading-time": ["reading", "summarize", "document", "writing", "student", "essay", "notion", "template", "transcript", "lesson", "teacher", "speaking"],
+  "/tools/image-compressor": ["image", "photo", "jpg", "png", "webp", "screenshot", "compress"],
+  "/tools/word-counter": ["word", "writing", "essay", "grammar", "character", "resume", "email", "notion", "template", "transcription", "transcript", "speech", "audio", "meeting", "interview", "teacher", "lesson"],
+  "/tools/qr-code-generator": ["qr", "wifi", "wi-fi"],
+  "/tools/json-formatter": ["json", "api", "developer", "csv", "spreadsheet"],
+  "/tools/color-contrast-checker": ["color", "colour", "contrast", "accessibility", "design", "readable"],
+  "/tools/percentage-calculator": ["percentage", "discount", "budget", "expenses", "spreadsheet", "review", "rating", "star", "shopping"],
+};
+
+const AI_BRANDS = ["chatgpt", "claude", "gemini"];
+const FALLBACK_TOOLS = [
+  "/tools/word-counter",
+  "/tools/password-strength",
+  "/tools/qr-code-generator",
+];
+
+/**
+ * Pick up to 3 Lab tools relevant to an article.
+ *
+ * A brand mention alone never triggers the AI Subscription Cost
+ * Calculator: it needs money intent (subscription, or cost/pricing/
+ * price/billing/cheaper/"free plan"/"paid plan" alongside a brand or
+ * "ai"), or a multi-brand comparison ("ChatGPT vs Claude vs Gemini").
+ * Generic "plan(s)" does not count, so lesson-planning articles are
+ * not treated as pricing articles. Brand guides instead match the
+ * AI Token Counter weakly (prompt/context length is the everyday
+ * concern there), and strong token keywords (token, prompt, llm,
+ * context window, hallucination) outweigh that. The limits tracker
+ * matches free-plan-limit articles about AI tools.
+ *
+ * Whole-token matching throughout: "word" must not match "password";
+ * hyphenated keywords match when every part is a token; a trailing
+ * plural "s" still counts ("passwords" matches "password").
+ */
+export function relevantTools(
+  slug: string,
+  title: string,
+  context = "",
+): SearchItem[] {
+  const haystack = `${slug} ${title} ${context}`;
+  const tokens = new Set(
+    haystack.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean),
+  );
+  const hasToken = (t: string) => tokens.has(t) || tokens.has(`${t}s`);
+  const count = (keywords: string[]) =>
+    keywords.filter((k) => k.split("-").every(hasToken)).length;
+
+  const brands = count(AI_BRANDS);
+  const money = count(["cost", "pricing", "price", "billing", "cheaper"]);
+  const phrase = ` ${haystack.toLowerCase().replace(/[^a-z0-9]+/g, " ")} `;
+  const planPhrase = / (free|paid|pricing) plans? /.test(phrase) ? 1 : 0;
+  const costIntent =
+    (hasToken("subscription") ? 1 : 0) +
+    (brands > 0 || hasToken("ai") ? money + planPhrase : 0);
+  const comparison =
+    brands >= 2 &&
+    (hasToken("vs") || hasToken("compared") || hasToken("comparison"));
+  const tokenStrong = count([
+    "token",
+    "prompt",
+    "llm",
+    "ai-agent",
+    "hallucination",
+    "context-window",
+    "context",
+  ]);
+
+  const scoreFor = (href: string): number => {
+    switch (href) {
+      case "/tools/ai-cost-calculator":
+        return costIntent > 0 || comparison
+          ? costIntent * 2 + (brands > 0 ? 1 : 0)
+          : 0;
+      case "/tools/ai-token-counter":
+        return tokenStrong * 2 + (brands > 0 ? 1 : 0);
+      case "/free-ai-tools-limits-tracker":
+        return hasToken("limit") &&
+          hasToken("free") &&
+          (hasToken("ai") || brands > 0)
+          ? 2
+          : 0;
+      default:
+        return count(TOOL_KEYWORDS[href] ?? []);
+    }
+  };
+
+  const picked = LAB_TOOLS.map((tool, index) => ({
+    tool,
+    index,
+    score: scoreFor(tool.href),
+  }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .map((x) => x.tool);
+  // Only pad with generic tools when nothing matched at all; with 1-2
+  // real matches, showing just those is more honest than filling the
+  // row with irrelevant cards.
+  if (picked.length === 0) {
+    for (const href of FALLBACK_TOOLS) {
+      const tool = LAB_TOOLS.find((x) => x.href === href);
+      if (tool) picked.push(tool);
+    }
+  }
+  return picked.slice(0, 3);
 }
