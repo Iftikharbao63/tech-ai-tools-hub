@@ -133,6 +133,8 @@ Answer out loud, as you would in the room. If you get stuck, it is fine to ask C
 
 New to AI assistants? Read [our beginner's guide to artificial intelligence](/blog/what-is-artificial-intelligence-beginners-guide) and [how AI is changing everyday work](/blog/how-ai-is-changing-everyday-work).
 
+Working on one specific vacancy rather than the whole search? Our [ChatGPT prompts for job applications](/blog/chatgpt-prompts-for-job-applications) walk through matching a single advert, tailoring bullet points and answering form questions in sequence.
+
 ## Sources & Further Reading
 
 - OpenAI — ChatGPT

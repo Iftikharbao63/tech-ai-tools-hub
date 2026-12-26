@@ -141,6 +141,8 @@ Still choosing an assistant? Compare [ChatGPT, Claude and Gemini side by side](/
 
 Use AI for what slows you down — the blank page, the awkward paragraph, the proofread — and keep judgement, facts and voice for yourself. One drafting tool plus one checker beats a folder of apps you never open.
 
+Applying for a job is a special case of writing with AI: our [ChatGPT prompts for job applications](/blog/chatgpt-prompts-for-job-applications) cover cover letters, form answers and follow-up emails with honesty checks built in.
+
 ## Frequently Asked Questions
 
 ### Can AI tools write emails for me completely on their own?

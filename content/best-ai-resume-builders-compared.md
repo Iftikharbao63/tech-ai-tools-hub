@@ -80,6 +80,8 @@ Choose Canva if design control and matching documents matter most. Choose Kickre
 
 There is no single winner because the free plans solve different problems. Teal and Kickresume are clearest about unlimited free downloads, Rezi emphasises AI writing and keyword feedback, and Canva offers the widest design choice. Start free, export a real PDF, check that the text reads in order, and only pay for a limit you have actually hit. Your experience remains the substance; the builder is only the frame.
 
+Once your CV is built, the next step is tailoring it to each advert — see our [ChatGPT prompts for job applications](/blog/chatgpt-prompts-for-job-applications) for the advert-matching and cover-letter prompts.
+
 ## Frequently Asked Questions
 
 ### Which AI resume builder is genuinely free to download?
