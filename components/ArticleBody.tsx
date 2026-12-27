@@ -642,7 +642,7 @@ export function ShareBar({ url, title }: { url: string; title: string }) {
           href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Share on X (Twitter)"
+          aria-label="Share on X (Twitter) (opens in new tab)"
           className={linkClass}
         >
           X (Twitter) <span aria-hidden="true" className="text-[13px] text-slate-500">↗</span>
@@ -651,7 +651,7 @@ export function ShareBar({ url, title }: { url: string; title: string }) {
           href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Share on Facebook"
+          aria-label="Share on Facebook (opens in new tab)"
           className={linkClass}
         >
           Facebook <span aria-hidden="true" className="text-[13px] text-slate-500">↗</span>
@@ -660,7 +660,7 @@ export function ShareBar({ url, title }: { url: string; title: string }) {
           href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Share on LinkedIn"
+          aria-label="Share on LinkedIn (opens in new tab)"
           className={linkClass}
         >
           LinkedIn <span aria-hidden="true" className="text-[13px] text-slate-500">↗</span>

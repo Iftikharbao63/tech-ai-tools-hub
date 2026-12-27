@@ -886,7 +886,7 @@ export function Header({ articleCount }: { articleCount: number }) {
           aria-label="Mobile navigation"
           aria-hidden={!open}
           inert={!open}
-          className="max-h-[calc(100dvh-7rem)] min-h-0 overflow-y-auto overscroll-contain bg-white/95 shadow-[0_24px_40px_-24px_rgba(17,24,39,0.35)] backdrop-blur-xl"
+          className="max-h-[calc(100dvh-9rem)] min-h-0 overflow-y-auto overscroll-contain bg-white/95 shadow-[0_24px_40px_-24px_rgba(17,24,39,0.35)] backdrop-blur-xl"
         >
           <div className="mx-auto max-w-6xl px-4 py-5">
             <p className="flex items-center gap-2 px-3 font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-slate-600">

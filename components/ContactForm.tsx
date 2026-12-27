@@ -25,11 +25,21 @@ export function ContactForm() {
   const [message, setMessage] = useState("");
   const [composed, setComposed] = useState("");
   const statusRef = useRef<HTMLParagraphElement>(null);
+  const returnFocusRef = useRef(false);
 
   // The form is replaced on submit; move focus to the status message
   // so keyboard/screen-reader users land on the outcome.
   useEffect(() => {
     if (draftReady) statusRef.current?.focus();
+  }, [draftReady]);
+
+  // "Write another message" unmounts itself and remounts the form;
+  // land focus on the (cleared) message field, not on <body>.
+  useEffect(() => {
+    if (!draftReady && returnFocusRef.current) {
+      returnFocusRef.current = false;
+      document.getElementById("contact-message")?.focus();
+    }
   }, [draftReady]);
 
   function buildDraft() {
@@ -93,7 +103,7 @@ export function ContactForm() {
           If your email app didn&apos;t open, you can copy the message below
           and paste it into an email yourself.
         </p>
-        <pre className="mt-3 max-h-64 overflow-auto whitespace-pre-wrap rounded-xl border border-[#E5E7EB] bg-[#F1F5F9] px-4 py-3 text-[13px] leading-relaxed text-slate-700">
+        <pre tabIndex={0} role="region" aria-label="Composed message" className="mt-3 max-h-64 overflow-auto whitespace-pre-wrap rounded-xl border border-[#E5E7EB] bg-[#F1F5F9] px-4 py-3 text-[13px] leading-relaxed text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
           {composed}
         </pre>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -107,6 +117,7 @@ export function ContactForm() {
           <button
             type="button"
             onClick={() => {
+              returnFocusRef.current = true;
               setDraftReady(false);
               setCopied(false);
               setMessage("");

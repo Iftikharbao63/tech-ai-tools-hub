@@ -209,6 +209,10 @@ export function SearchBox({
 
   const showEmptyState = open && !trimmed;
   const showResults = open && trimmed.length > 0;
+  /* The listbox only exists when there are results to list; the
+     combobox attributes below must describe that same state, not
+     merely "dropdown open" (suggestions/empty states have no listbox). */
+  const listboxVisible = showResults && ordered.length > 0;
   const liveMessage = !open
     ? ""
     : trimmed
@@ -254,6 +258,9 @@ export function SearchBox({
                   onClick={() => {
                     clearRecentSearches();
                     setRecent([]);
+                    // This button unmounts with the recent list; keep
+                    // keyboard focus in the search input, not on <body>.
+                    inputRef.current?.focus();
                   }}
                   className={`inline-flex min-h-10 items-center rounded-md px-2.5 py-1 text-[13px] font-bold text-blue-700 transition hover:bg-blue-50 ${FOCUS_RING}`}
                 >
@@ -424,11 +431,11 @@ export function SearchBox({
       name="q"
       type="search"
       role="combobox"
-      aria-expanded={open}
+      aria-expanded={listboxVisible}
       aria-haspopup="listbox"
-      aria-controls={showResults && ordered.length > 0 ? listboxId : undefined}
+      aria-controls={listboxVisible ? listboxId : undefined}
       aria-activedescendant={
-        open && active >= 0 ? `${listboxId}-option-${active}` : undefined
+        listboxVisible && active >= 0 ? `${listboxId}-option-${active}` : undefined
       }
       aria-autocomplete="list"
       autoComplete="off"
