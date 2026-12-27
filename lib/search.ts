@@ -307,7 +307,7 @@ export const TOOL_KEYWORDS: Record<string, string[]> = {
   "/tools/qr-code-generator": ["qr", "wifi", "wi-fi"],
   "/tools/json-formatter": ["json", "api", "developer", "csv", "spreadsheet"],
   "/tools/color-contrast-checker": ["color", "colour", "contrast", "accessibility", "design", "readable"],
-  "/tools/percentage-calculator": ["percentage", "discount", "budget", "expenses", "spreadsheet", "review", "rating", "star", "shopping"],
+  "/tools/percentage-calculator": ["percentage", "discount", "budget", "expenses", "spreadsheet", "review", "rating", "star", "shopping", "storage", "capacity"],
 };
 
 const AI_BRANDS = ["chatgpt", "claude", "gemini"];
@@ -387,14 +387,18 @@ export function relevantTools(
     }
   };
 
-  const picked = LAB_TOOLS.map((tool, index) => ({
+  const scored = LAB_TOOLS.map((tool, index) => ({
     tool,
     index,
     score: scoreFor(tool.href),
   }))
     .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score || a.index - b.index)
-    .map((x) => x.tool);
+    .sort((a, b) => b.score - a.score || a.index - b.index);
+  // A single weak keyword hit is noise when stronger matches exist:
+  // with at least two tools scoring 2+, drop the score-1 picks rather
+  // than padding the row with barely-related cards.
+  const strong = scored.filter((x) => x.score >= 2);
+  const picked = (strong.length >= 2 ? strong : scored).map((x) => x.tool);
   // Only pad with generic tools when nothing matched at all; with 1-2
   // real matches, showing just those is more honest than filling the
   // row with irrelevant cards.
