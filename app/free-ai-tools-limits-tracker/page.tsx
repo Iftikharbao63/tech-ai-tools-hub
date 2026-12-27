@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Free AI Tools Limits Tracker — Verified Free-Plan Limits | ${SITE_NAME}`,
     description:
-      "Free-plan limits for 12 popular AI tools, checked on the vendors' own pricing and help pages: the limit, when it resets, watermark and credit catches, and a source link for every row.",
+      "Free-plan limits for 12 AI tools, checked on the vendors' own pricing and help pages: the limit, when it resets, watermark and credit catches, and a source link for every row.",
     url: `${SITE_URL}/free-ai-tools-limits-tracker`,
     type: "website",
     images: [
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Free AI Tools Limits Tracker — Verified Free-Plan Limits | ${SITE_NAME}`,
     description:
-      "Free-plan limits for 12 popular AI tools, checked on the vendors' own pricing and help pages: the limit, when it resets, watermark and credit catches, and a source link for every row.",
+      "Free-plan limits for 12 AI tools, checked on the vendors' own pricing and help pages: the limit, when it resets, watermark and credit catches, and a source link for every row.",
     images: [
       {
         url: `${SITE_URL}/og-image.png`,
@@ -191,9 +191,12 @@ export default function FreeAiToolsLimitsTrackerPage() {
               {FREE_PLAN_LIMITS.map((row) => (
                 <tr
                   key={row.tool}
-                  className="border-b border-slate-100 align-top transition-colors last:border-b-0 hover:bg-blue-50/40"
+                  className="group border-b border-slate-100 align-top transition-colors last:border-b-0 hover:bg-blue-50/40"
                 >
-                  <th scope="row" className="sticky left-0 z-10 bg-white px-5 py-5 shadow-[8px_0_12px_-8px_rgba(17,24,39,0.25)]">
+                  {/* Sticky cell needs its own bg; match the row's
+                      hover tint (blue-50/40 over white) on group-hover
+                      so the pinned column doesn't stay white. */}
+                  <th scope="row" className="sticky left-0 z-10 bg-white px-5 py-5 shadow-[8px_0_12px_-8px_rgba(17,24,39,0.25)] transition-colors group-hover:bg-[#f7fbff]">
                     <span className="font-display text-[17px] font-black tracking-tight text-[#111827]">
                       {row.tool}
                     </span>
@@ -211,6 +214,7 @@ export default function FreeAiToolsLimitsTrackerPage() {
                       href={row.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`${row.tool}: ${row.sourceLabel} (opens in new tab)`}
                       className="inline-flex min-h-[44px] items-center font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 transition hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                     >
                       {row.sourceLabel}
