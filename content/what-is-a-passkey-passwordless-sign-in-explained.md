@@ -4,7 +4,7 @@ slug: "what-is-a-passkey-passwordless-sign-in-explained"
 image: "/images/what-is-a-passkey-passwordless-sign-in-explained.jpg"
 description: "What is a passkey? How passwordless sign-in works, how passkeys sync, what happens if you lose your phone, and how they compare with passwords and 2FA."
 category: "Software & Apps"
-updated: "2026-12-16"
+updated: "2026-12-27"
 date: "2026-12-16"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -96,6 +96,8 @@ If your devices are current and your services offer passkeys, switching importan
 ## The Bottom Line
 
 A passkey replaces a typed secret with two keys: a private key that stays with you and a public key the website stores. Start with email and your main platform account, save passkeys to a synced manager, keep recovery options current, and keep passwords plus 2FA for the rest.
+
+Passkeys live inside a password manager or your browser's built-in vault — [password manager vs browser saving](/blog/password-managers-vs-browser-saving) explains how to choose between them.
 
 ## Frequently Asked Questions
 

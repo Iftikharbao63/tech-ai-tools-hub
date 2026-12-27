@@ -5,7 +5,7 @@ image: "/images/how-to-set-up-two-factor-authentication-2026.jpg"
 imageAlt: "Original illustration of setting up two-factor authentication on an account"
 description: "How to set up two-factor authentication (2FA) step by step for Google, Microsoft and Apple — choose an authenticator app or passkey and save backup codes."
 category: "How-To"
-updated: "2026-12-21"
+updated: "2026-12-27"
 date: "2026-12-13"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -97,6 +97,8 @@ Microsoft warns that losing your contact method can mean a 30-day wait — or lo
 Two-factor authentication works best on top of a strong password, so if yours is short or reused, run it through our free [password strength checker](/tools/password-strength) — it works entirely in your browser — and upgrade it before you rely on codes alone.
 
 See also our [cybersecurity tips to stay safe online](/blog/stay-safe-online-cybersecurity-tips-2026).
+
+Where your passwords live matters as much as the second factor: see [password manager vs browser saving](/blog/password-managers-vs-browser-saving) for when built-in saving is enough.
 
 ## Frequently Asked Questions
 
