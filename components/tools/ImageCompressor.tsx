@@ -15,6 +15,11 @@ const FORMAT_LABELS: Record<OutputFormat, string> = {
   "image/png": "PNG — lossless, larger files",
 };
 
+// Browser canvases have hard limits; very tall or huge images can come
+// back blank if these are exceeded, so cap the output dimensions.
+const MAX_CANVAS_HEIGHT = 16384;
+const MAX_CANVAS_AREA = 16_700_000; // ~16.7 megapixels
+
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -33,6 +38,8 @@ export default function ImageCompressor() {
   const [maxWidth, setMaxWidth] = useState(1920);
   const [format, setFormat] = useState<OutputFormat>("image/jpeg");
   const [error, setError] = useState("");
+  const [processing, setProcessing] = useState(false);
+  const [capped, setCapped] = useState(false);
   const [dragging, setDragging] = useState(false);
   const imageRef = useRef<HTMLImageElement | null>(null);
   const encodeSeq = useRef(0);
@@ -52,14 +59,36 @@ export default function ImageCompressor() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Drop any previous result so a stale image can never be downloaded
+  // while a new file or new settings are being processed. Bumping the
+  // encode sequence also discards any encode still in flight.
+  function clearResult() {
+    encodeSeq.current++;
+    setResultUrl((old) => {
+      if (old) URL.revokeObjectURL(old);
+      return "";
+    });
+    setResultSize(0);
+    setResultDims("");
+    setCapped(false);
+  }
+
   function compress() {
     const img = imageRef.current;
-    if (!img) return;
+    if (!img) { setProcessing(false); return; }
     // Read the latest settings, not the ones captured when the file
     // was picked (settings may change while a large image loads).
     const { quality, maxWidth, format } = settingsRef.current;
+    clearResult();
+    setProcessing(true);
     const seq = ++encodeSeq.current;
-    const scale = Math.min(1, maxWidth / img.naturalWidth);
+    const widthScale = Math.min(1, maxWidth / img.naturalWidth);
+    const scale = Math.min(
+      widthScale,
+      MAX_CANVAS_HEIGHT / img.naturalHeight,
+      Math.sqrt(MAX_CANVAS_AREA / (img.naturalWidth * img.naturalHeight)),
+    );
+    setCapped(scale < widthScale);
     const width = Math.max(1, Math.round(img.naturalWidth * scale));
     const height = Math.max(1, Math.round(img.naturalHeight * scale));
     const canvas = document.createElement("canvas");
@@ -67,6 +96,7 @@ export default function ImageCompressor() {
     canvas.height = height;
     const ctx = canvas.getContext("2d");
     if (!ctx) {
+      setProcessing(false);
       setError("Your browser could not process this image.");
       return;
     }
@@ -79,6 +109,7 @@ export default function ImageCompressor() {
     canvas.toBlob(
       (blob) => {
         if (seq !== encodeSeq.current) return; // a newer encode superseded this one
+        setProcessing(false);
         if (!blob) {
           setError("Compression failed — try a different format.");
           return;
@@ -100,14 +131,24 @@ export default function ImageCompressor() {
     );
   }
 
-  // Re-compress whenever the settings change and an image is loaded.
+  // Re-compress whenever the settings change and an image is loaded,
+  // debounced so dragging the quality slider does not encode on every
+  // step. The stale result is cleared straight away, before the wait.
   useEffect(() => {
-    if (imageRef.current) compress();
+    if (!imageRef.current) return;
+    clearResult();
+    setProcessing(true);
+    const timer = setTimeout(compress, 200);
+    return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [quality, maxWidth, format]);
 
   function loadFile(file: File | undefined) {
     if (!file) return;
+    // Any new attempt — valid or not — invalidates the old result, so
+    // the previous image can never be downloaded by mistake.
+    clearResult();
+    setProcessing(false);
     if (!file.type.startsWith("image/")) {
       setError("That file is not an image. Choose a JPG, PNG, WebP, or similar.");
       return;
@@ -122,12 +163,14 @@ export default function ImageCompressor() {
     }
     const seq = ++loadSeq.current;
     setError("");
+    setProcessing(true);
     const url = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => {
       if (seq !== loadSeq.current) { URL.revokeObjectURL(url); return; }
       if (img.naturalWidth * img.naturalHeight > 60_000_000) {
         URL.revokeObjectURL(url);
+        setProcessing(false);
         setError("That image is over 60 megapixels — too large to process safely in a browser tab. Resize it first, then try again.");
         return;
       }
@@ -144,6 +187,7 @@ export default function ImageCompressor() {
     img.onerror = () => {
       URL.revokeObjectURL(url);
       if (seq !== loadSeq.current) return;
+      setProcessing(false);
       setError("That image could not be read. Try a JPG or PNG instead. (HEIC photos from iPhones need converting to JPG first.)");
     };
     img.src = url;
@@ -209,6 +253,10 @@ export default function ImageCompressor() {
         <p role="alert" className="mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">
           {error}
         </p>
+      )}
+
+      {processing && !previewUrl && (
+        <p className="mt-4 text-sm font-semibold text-slate-600" aria-live="polite">Processing…</p>
       )}
 
       {previewUrl && (
@@ -284,24 +332,42 @@ export default function ImageCompressor() {
               </figcaption>
             </figure>
             <figure className="overflow-hidden rounded-3xl ring-1 ring-slate-200">
-              {resultUrl && (
+              {processing ? (
+                <div className="flex min-h-40 items-center justify-center bg-[#FAFBFD] px-4 py-10 text-sm font-semibold text-slate-600" aria-live="polite">
+                  Processing…
+                </div>
+              ) : resultUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={resultUrl} alt="Compressed preview" className="max-h-64 w-full bg-[#FAFBFD] object-contain" />
+              ) : (
+                <div className="flex min-h-40 items-center justify-center bg-[#FAFBFD] px-4 py-10 text-sm text-slate-500">
+                  No compressed image yet.
+                </div>
               )}
               <figcaption className="bg-white px-4 py-3 text-sm">
                 <span className="font-bold text-[#111827]">Compressed</span>{" "}
                 <span className="text-slate-600">
-                  — {formatBytes(resultSize)} · {resultDims}
-                  {saving !== null &&
-                    (saving > 0
-                      ? ` · ${saving}% smaller`
-                      : " · no saving at these settings — try lower quality or width")}
+                  {processing
+                    ? "— processing…"
+                    : resultUrl
+                      ? <>— {formatBytes(resultSize)} · {resultDims}
+                          {saving !== null &&
+                            (saving > 0
+                              ? ` · ${saving}% smaller`
+                              : " · no saving at these settings — try lower quality or width")}
+                        </>
+                      : "— nothing to download yet"}
                 </span>
+                {capped && !processing && resultUrl && (
+                  <span className="mt-1 block text-[13px] leading-relaxed text-slate-500">
+                    Output size was capped to stay within browser canvas limits (at most {MAX_CANVAS_HEIGHT.toLocaleString()}px tall and about 16.7 megapixels), so this image was scaled down more than the max-width setting alone would suggest.
+                  </span>
+                )}
               </figcaption>
             </figure>
           </div>
 
-          {resultUrl && (
+          {resultUrl && !processing && (
             <a
               href={resultUrl}
               download={downloadName}

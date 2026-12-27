@@ -41,7 +41,7 @@ function fmt(n: number): string {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base font-semibold text-[#111827] shadow-sm transition placeholder:font-normal placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/40";
+  "w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base font-semibold text-[#111827] shadow-sm transition placeholder:font-normal focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/40";
 const labelClass = "block text-sm font-bold text-[#111827]";
 const chipClass = (active: boolean) =>
   `rounded-full inline-flex min-h-10 items-center px-3.5 py-1.5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${

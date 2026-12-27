@@ -174,7 +174,7 @@ function ColourField({ id, label, colour, text, onTextChange, onPick, onBlur, on
           placeholder="#2563EB"
           aria-invalid={invalid}
           aria-describedby={invalid ? `${id}-error` : undefined}
-          className="min-w-0 flex-1 rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 font-mono text-base uppercase text-slate-900 shadow-sm outline-none placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
+          className="min-w-0 flex-1 rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 font-mono text-base uppercase text-slate-900 shadow-sm outline-none focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
         />
       </div>
       {invalid && (

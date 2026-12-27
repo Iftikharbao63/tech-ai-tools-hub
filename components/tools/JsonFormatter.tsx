@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
+import { useDeferredValue, useMemo, useRef, useState, type ReactNode } from "react";
 
 /**
  * JSON Formatter & Validator.
@@ -251,6 +251,7 @@ export default function JsonFormatter() {
   const [mode, setMode] = useState<"format" | "minify">("format");
   const [status, setStatus] = useState("");
   const [capNotice, setCapNotice] = useState("");
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   // Parsing/formatting run on the deferred value so typing and
   // pasting stay responsive; results catch up straight after.
   const deferredInput = useDeferredValue(input);
@@ -393,6 +394,8 @@ export default function JsonFormatter() {
               setInput("");
               setCapNotice("");
               setStatus("Cleared.");
+              // Clear disables itself once empty; return focus to input.
+              inputRef.current?.focus();
             }}
           >
             Clear
@@ -401,6 +404,7 @@ export default function JsonFormatter() {
       </div>
 
       <textarea
+        ref={inputRef}
         id="json-input"
         value={input}
         onChange={(e) => handleInputChange(e.target.value)}
@@ -408,7 +412,7 @@ export default function JsonFormatter() {
         spellCheck={false}
         placeholder='{"paste": "your JSON here"}'
         aria-describedby="json-status json-cap-notice"
-        className="mt-3 w-full rounded-2xl bg-[#FAFBFD] px-4 py-3 font-mono text-sm leading-relaxed text-slate-800 ring-1 ring-slate-300 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600"
+        className="mt-3 w-full rounded-2xl bg-[#FAFBFD] px-4 py-3 font-mono text-sm leading-relaxed text-slate-800 ring-1 ring-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600"
       />
 
       <div id="json-cap-notice" aria-live="polite">
@@ -522,7 +526,12 @@ export default function JsonFormatter() {
 
       <div className="mt-3 overflow-hidden rounded-2xl bg-[#111827] ring-1 ring-slate-800">
         {output ? (
-          <pre className="max-h-[480px] overflow-auto px-4 py-4 font-mono text-sm leading-relaxed text-slate-200">
+          <pre
+            tabIndex={0}
+            role="region"
+            aria-label={mode === "format" ? "Formatted JSON output" : "Minified JSON output"}
+            className="max-h-[480px] overflow-auto px-4 py-4 font-mono text-sm leading-relaxed text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-400"
+          >
             {tooBigToHighlight ? displayOutput : highlight(displayOutput)}
           </pre>
         ) : (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 /**
  * Reading Time Calculator.
@@ -113,6 +113,7 @@ function graphemeCount(text: string): number {
 
 export default function ReadingTimeCalculator() {
   const [text, setText] = useState("");
+  const textRef = useRef<HTMLTextAreaElement>(null);
 
   const stats = useMemo(() => {
     const trimmed = text.trim();
@@ -200,12 +201,13 @@ export default function ReadingTimeCalculator() {
         Paste your text below
       </label>
       <textarea
+        ref={textRef}
         id="reading-text"
         value={text}
         onChange={(e) => setText(e.target.value)}
         rows={9}
         placeholder="Paste an article, essay, email, or any text here…"
-        className="mt-2 w-full resize-y rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 text-base leading-relaxed text-slate-900 shadow-sm outline-none placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
+        className="mt-2 w-full resize-y rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 text-base leading-relaxed text-slate-900 shadow-sm outline-none focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
       />
       <div className="mt-3 flex flex-wrap gap-2">
         <button
@@ -218,7 +220,11 @@ export default function ReadingTimeCalculator() {
         {text && (
           <button
             type="button"
-            onClick={() => setText("")}
+            onClick={() => {
+              setText("");
+              // Clear unmounts itself; return focus to the textarea.
+              textRef.current?.focus();
+            }}
             className="rounded-xl border border-[#e5e7eb] bg-white inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             Clear

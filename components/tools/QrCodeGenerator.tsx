@@ -114,7 +114,7 @@ function relativeLuminance([r, g, b]: [number, number, number]): number {
 }
 
 const inputClass =
-  "mt-2 w-full rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 text-base text-slate-900 shadow-sm outline-none placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2";
+  "mt-2 w-full rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 text-base text-slate-900 shadow-sm outline-none focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2";
 const labelClass = "text-sm font-bold text-[#111827]";
 const selectClass =
   "mt-1 block w-full rounded-xl border border-[#e5e7eb] bg-white px-3 py-2.5 text-base font-semibold text-slate-900 shadow-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2";

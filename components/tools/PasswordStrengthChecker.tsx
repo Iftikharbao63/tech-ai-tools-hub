@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 /**
  * Password Strength Checker.
@@ -97,15 +97,17 @@ function formatDuration(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds <= 0) return "instantly";
   if (seconds < 1) return "less than a second";
   const plural = (n: number, unit: string) => `${n} ${unit}${n === 1 ? "" : "s"}`;
-  if (seconds < 60) return plural(Math.round(seconds), "second");
+  // Thresholds sit half a unit below each boundary so rounding can
+  // never produce "60 seconds", "24 hours", "365 days", etc.
+  if (seconds < 59.5) return plural(Math.round(seconds), "second");
   const minutes = seconds / 60;
-  if (minutes < 60) return plural(Math.round(minutes), "minute");
+  if (minutes < 59.5) return plural(Math.round(minutes), "minute");
   const hours = minutes / 60;
-  if (hours < 24) return plural(Math.round(hours), "hour");
+  if (hours < 23.5) return plural(Math.round(hours), "hour");
   const days = hours / 24;
-  if (days < 365) return plural(Math.round(days), "day");
+  if (days < 364.5) return plural(Math.round(days), "day");
   const years = days / 365;
-  if (years < 100) return plural(Math.round(years), "year");
+  if (years < 99.5) return plural(Math.round(years), "year");
   if (years < 100000) return `${Math.round(years).toLocaleString()} years`;
   if (years < 1000000000) return "millions of years";
   return "far longer than the age of the universe";
@@ -116,14 +118,22 @@ export default function PasswordStrengthChecker() {
   const [wordCount, setWordCount] = useState(6);
   const [passphrase, setPassphrase] = useState("");
   const [generatorStatus, setGeneratorStatus] = useState("");
+  const passwordInputRef = useRef<HTMLInputElement | null>(null);
+  const passphraseInputRef = useRef<HTMLInputElement | null>(null);
 
   const analysis = useMemo(() => {
     if (!password) return null;
     const lower = password.toLowerCase();
+    // Count code points, not UTF-16 units, so e.g. 8 emoji count as 8
+    // characters (password.length would say 16 and double the estimate).
+    const chars = [...password];
+    const length = chars.length;
     const hasLower = /[a-z]/.test(password);
     const hasUpper = /[A-Z]/.test(password);
     const hasDigit = /[0-9]/.test(password);
-    const hasSymbol = /[^a-zA-Z0-9]/.test(password);
+    const hasAsciiSymbol = /[!-/:-@\[-`{-~]/.test(password);
+    const hasNonAscii = /[^\x00-\x7F]/.test(password);
+    const hasSymbol = hasAsciiSymbol || hasNonAscii;
     const variety = [hasLower, hasUpper, hasDigit, hasSymbol].filter(Boolean).length;
 
     // Also catch decorated variants like "Password1!" by stripping trailing
@@ -137,12 +147,21 @@ export default function PasswordStrengthChecker() {
       }
       return false;
     });
-    const hasRepeat = /(.)\1\1/.test(password);
-    const onlyOneType = variety <= 1 && password.length > 0;
+    const hasRepeat = chars.some((ch, i) => i >= 2 && ch === chars[i - 1] && ch === chars[i - 2]);
+    // Repeated chunk, e.g. "abcabcabc": find the smallest period
+    // (<= half the length) that the whole password repeats, allowing a
+    // partial final repeat. Only one period is really being guessed.
+    let repeatPeriod = 0;
+    for (let period = 1; period <= Math.floor(length / 2); period++) {
+      if (chars.every((ch, i) => ch === chars[i % period])) { repeatPeriod = period; break; }
+    }
+    const hasRepeatedChunk = repeatPeriod > 0;
+    const effectiveLength = hasRepeatedChunk ? repeatPeriod : length;
+    const onlyOneType = variety <= 1 && length > 0;
 
     const checks: Check[] = [
-      { label: "At least 12 characters", passed: password.length >= 12, hint: "Longer passwords are much harder to guess." },
-      { label: "At least 16 characters", passed: password.length >= 16, hint: "16+ characters is a good target for important accounts." },
+      { label: "At least 12 characters", passed: length >= 12, hint: "Longer passwords are much harder to guess." },
+      { label: "At least 16 characters", passed: length >= 16, hint: "16+ characters is a good target for important accounts." },
       { label: "Lowercase letters (a–z)", passed: hasLower, hint: "Mixing character types grows the search space." },
       { label: "Uppercase letters (A–Z)", passed: hasUpper, hint: "Mixing character types grows the search space." },
       { label: "Numbers (0–9)", passed: hasDigit, hint: "Mixing character types grows the search space." },
@@ -150,18 +169,22 @@ export default function PasswordStrengthChecker() {
       { label: "Not a common password", passed: !isCommon, hint: "Common passwords like “password” or “123456” are tried first." },
       { label: "No obvious sequence (1234, abcd, qwert)", passed: !hasSequence, hint: "Sequences are among the first guesses attackers try." },
       { label: "No character repeated 3+ times in a row", passed: !hasRepeat, hint: "Repeats like “aaa” add almost no strength." },
+      { label: "No repeated chunk (abcabc…)", passed: !hasRepeatedChunk, hint: hasRepeatedChunk ? `This is a ${repeatPeriod}-character chunk repeated, so only that chunk really has to be guessed.` : "Repeating a chunk adds almost no strength." },
     ];
 
-    // Score: length up to 56, variety up to 30, length bonus, deductions.
+    // Score: length up to 60, variety up to 35, length bonus, deductions,
+    // so a 20+ character password using all four types can reach 100.
     // A 16-character password using all four types reaches "Strong" (80+),
-    // matching the 16+ guidance in the checklist above.
+    // matching the 16+ guidance in the checklist above. A repeated chunk
+    // scores on one period only, not on the full repeated length.
     let score = 0;
-    score += Math.min(password.length, 20) * 2.8; // 0–56
-    score += variety * 7.5; // 0–30
-    if (password.length >= 16) score += 5;
+    score += Math.min(effectiveLength, 20) * 3; // 0–60
+    score += variety * 8.75; // 0–35
+    if (effectiveLength >= 16) score += 5;
     if (isCommon) score -= 30;
     if (hasSequence) score -= 10;
     if (hasRepeat) score -= 5;
+    if (hasRepeatedChunk) score -= 10;
     if (onlyOneType) score -= 10;
     score = Math.max(0, Math.min(100, Math.round(score)));
 
@@ -175,30 +198,43 @@ export default function PasswordStrengthChecker() {
     if (hasLower) charset += 26;
     if (hasUpper) charset += 26;
     if (hasDigit) charset += 10;
-    if (hasSymbol) charset += 33;
+    if (hasAsciiSymbol) charset += 33;
+    // Non-ASCII (accents, other scripts, emoji) is counted conservatively
+    // as a separate ~33-character set rather than the whole of Unicode,
+    // which would flatter the estimate — see the footnote under the result.
+    if (hasNonAscii) charset += 33;
     // Log space so very long passwords do not overflow to Infinity
-    // (which formatDuration would misreport as "instantly").
-    const log2Guesses = charset > 0 ? password.length * Math.log2(charset) - 1 : 0;
-    const seconds = charset > 0 ? Math.pow(2, log2Guesses) / 10_000_000_000 : 0;
-    const crackTime = formatDuration(seconds);
-    const hasPattern = isCommon || hasSequence || hasRepeat;
+    // (which formatDuration would misreport as "instantly"). Past
+    // 2^220 guesses the exact figure is meaningless, so say so directly
+    // instead of computing Math.pow at all.
+    const log2Guesses = charset > 0 ? effectiveLength * Math.log2(charset) - 1 : 0;
+    const crackTime =
+      log2Guesses > 220
+        ? "far longer than the age of the universe"
+        : formatDuration(charset > 0 ? Math.pow(2, log2Guesses) / 10_000_000_000 : 0);
+    const hasPattern = isCommon || hasSequence || hasRepeat || hasRepeatedChunk;
 
     // Nominal entropy: length × log2(charset size). This is an upper bound
     // that only holds if every character was chosen randomly. Common
     // passwords and predictable patterns have far less real entropy.
-    const entropyBits = charset > 0 ? password.length * Math.log2(charset) : 0;
+    const entropyBits = charset > 0 ? effectiveLength * Math.log2(charset) : 0;
     const entropyLabel =
       entropyBits < 40 ? "low" : entropyBits < 60 ? "moderate" : entropyBits < 80 ? "strong" : "very strong";
 
-    return { checks, score, label, barColor, crackTime, variety, charset, entropyBits, entropyLabel, isCommon, hasSequence, hasPattern };
+    return { checks, score, label, barColor, crackTime, variety, charset, entropyBits, entropyLabel, isCommon, hasSequence, hasPattern, length, effectiveLength, hasRepeatedChunk, repeatPeriod, hasNonAscii };
   }, [password]);
 
   const passphraseEntropy =
     wordCount * Math.log2(PASSPHRASE_WORDS.length) + Math.log2(100) + Math.log2(PASSPHRASE_SYMBOLS.length);
 
   const handleGenerate = () => {
-    setPassphrase(generatePassphrase(wordCount));
-    setGeneratorStatus("A new passphrase was generated locally in your browser.");
+    try {
+      setPassphrase(generatePassphrase(wordCount));
+      setGeneratorStatus("A new passphrase was generated locally in your browser.");
+    } catch {
+      setPassphrase("");
+      setGeneratorStatus("Your browser could not generate a passphrase here (its cryptographic random generator was unavailable). Try a current browser, or make one up from random words yourself.");
+    }
   };
 
   const copyPassphrase = async () => {
@@ -217,8 +253,10 @@ export default function PasswordStrengthChecker() {
         Type a password to check it
       </label>
       <input
+        ref={passwordInputRef}
         id="password-input"
         type="password"
+        maxLength={256}
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         autoComplete="off"
@@ -226,7 +264,7 @@ export default function PasswordStrengthChecker() {
         autoCorrect="off"
         spellCheck={false}
         placeholder="Type a password — it never leaves this page"
-        className="mt-2 w-full rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 font-mono text-base text-slate-900 shadow-sm outline-none placeholder:font-sans placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
+        className="mt-2 w-full rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 font-mono text-base text-slate-900 shadow-sm outline-none placeholder:font-sans focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
       />
       <p className="mt-2 flex items-center gap-2 text-[13px] leading-relaxed text-slate-500">
         <span aria-hidden="true" className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-green-100 text-green-700">✓</span>
@@ -262,11 +300,14 @@ export default function PasswordStrengthChecker() {
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
               Entropy is a way of counting possibilities. Each extra bit doubles the number of guesses an
               attacker would need to try, so 60 bits means roughly a quintillion combinations. This estimate uses
-              length × log₂(character set) — {password.length} × log₂({analysis.charset}) — and it is an{" "}
+              length × log₂(character set) — {analysis.effectiveLength} × log₂({analysis.charset}){analysis.hasRepeatedChunk ? ` (one ${analysis.repeatPeriod}-character chunk, not the full ${analysis.length} repeated characters)` : ""} — and it is an{" "}
               <strong className="text-[#111827]">upper bound</strong>: it only applies if the characters were chosen
               randomly.
-              {(analysis.isCommon || analysis.hasSequence) && (
+              {(analysis.isCommon || analysis.hasSequence || analysis.hasRepeatedChunk) && (
                 <> Because this password is common or follows an obvious pattern, its real protection is far lower than the bit count suggests.</>
+              )}
+              {analysis.hasNonAscii && (
+                <> Characters outside plain ASCII (accents, other scripts, emoji) are counted conservatively as one extra set of about 33 possible characters, and each counts as one character — so a row of emoji is not credited with the whole of Unicode.</>
               )}
             </p>
           </div>
@@ -297,7 +338,7 @@ export default function PasswordStrengthChecker() {
           {password && (
             <button
               type="button"
-              onClick={() => setPassword("")}
+              onClick={() => { setPassword(""); passwordInputRef.current?.focus(); }}
               className="mt-4 rounded-xl border border-[#e5e7eb] bg-white inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
             >
               Clear the password field
@@ -323,10 +364,10 @@ export default function PasswordStrengthChecker() {
             <select
               id="passphrase-word-count"
               value={wordCount}
-              onChange={(e) => setWordCount(Number(e.target.value))}
+              onChange={(e) => { setWordCount(Number(e.target.value)); setPassphrase(""); setGeneratorStatus(""); }}
               className="mt-1 block rounded-xl border border-[#e5e7eb] bg-white px-3 py-2.5 text-base font-semibold text-slate-900 shadow-sm focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
             >
-              <option value={4}>4 words</option>
+              <option value={4}>4 words (low-value accounts only)</option>
               <option value={5}>5 words</option>
               <option value={6}>6 words (recommended)</option>
             </select>
@@ -347,6 +388,7 @@ export default function PasswordStrengthChecker() {
           Generated passphrase
         </label>
         <input
+          ref={passphraseInputRef}
           id="generated-passphrase"
           type="text"
           readOnly
@@ -354,7 +396,7 @@ export default function PasswordStrengthChecker() {
           placeholder="Press “Generate passphrase”"
           autoComplete="off"
           spellCheck={false}
-          className="mt-2 w-full rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 font-mono text-base text-slate-900 shadow-sm placeholder:font-sans placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
+          className="mt-2 w-full rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 font-mono text-base text-slate-900 shadow-sm placeholder:font-sans focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
         />
         <div className="mt-3 flex flex-wrap gap-2">
           <button
@@ -382,6 +424,7 @@ export default function PasswordStrengthChecker() {
               onClick={() => {
                 setPassphrase("");
                 setGeneratorStatus("Generated passphrase cleared from this page.");
+                passphraseInputRef.current?.focus();
               }}
               className="rounded-xl border border-[#e5e7eb] bg-white inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
             >

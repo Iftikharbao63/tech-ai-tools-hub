@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 
 /**
@@ -122,6 +122,7 @@ export default function WordCounter() {
   const [limitMode, setLimitMode] = useState<LimitMode>("words");
   const [status, setStatus] = useState("");
   const [capNotice, setCapNotice] = useState("");
+  const textRef = useRef<HTMLTextAreaElement>(null);
   // Stats recompute from the deferred value so typing and pasting
   // stay responsive; React catches the counts up straight after.
   const deferredText = useDeferredValue(text);
@@ -284,13 +285,14 @@ export default function WordCounter() {
         Paste or type your text
       </label>
       <textarea
+        ref={textRef}
         id="word-counter-input"
         value={text}
         onChange={(e) => handleTextChange(e.target.value)}
         aria-describedby="word-counter-cap-notice"
         rows={10}
         placeholder="Start typing, or paste an essay, email, or social post — counts update as you go. Your text never leaves this page."
-        className="mt-2 w-full resize-y rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 text-base leading-relaxed text-slate-900 shadow-sm outline-none placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
+        className="mt-2 w-full resize-y rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 text-base leading-relaxed text-slate-900 shadow-sm outline-none focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
       />
       <p className="mt-2 flex items-center gap-2 text-[13px] leading-relaxed text-slate-500">
         <span aria-hidden="true" className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-green-100 text-green-700">✓</span>
@@ -333,6 +335,8 @@ export default function WordCounter() {
             setText("");
             setCapNotice("");
             setStatus("Text cleared.");
+            // Clear disables itself once empty; return focus to the text.
+            textRef.current?.focus();
           }}
           disabled={!text}
           className="min-h-10 rounded-xl border border-[#e5e7eb] bg-white inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition enabled:hover:border-blue-300 enabled:hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
@@ -424,7 +428,7 @@ export default function WordCounter() {
               value={targetInput}
               onChange={(e) => setTargetInput(e.target.value)}
               placeholder="e.g. 500"
-              className="mt-1 block w-36 rounded-xl border border-[#e5e7eb] bg-white px-3 py-2.5 text-base font-semibold text-slate-900 shadow-sm placeholder:font-normal placeholder:text-slate-500 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
+              className="mt-1 block w-36 rounded-xl border border-[#e5e7eb] bg-white px-3 py-2.5 text-base font-semibold text-slate-900 shadow-sm placeholder:font-normal focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
             />
           </div>
           <div>

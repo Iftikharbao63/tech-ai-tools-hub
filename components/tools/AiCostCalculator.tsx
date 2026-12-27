@@ -102,12 +102,17 @@ export default function AiCostCalculator() {
       0,
     );
     const total = billing === "monthly" ? monthlyScenario : annualScenario;
+    // Only talk about years charged up front when a picked tool actually
+    // offers annual billing; a monthly-only pick (e.g. ChatGPT alone)
+    // is never charged a year up front.
+    const hasAnnualTool = picked.some((t) => t.hasAnnual !== false);
     return {
+      hasAnnualTool,
       total,
       perMonth: total / months,
       monthlyIfMonthly: monthlyScenario,
       annualIfAnnual: annualScenario,
-      yearsCharged: billing === "annual" ? years : 0,
+      yearsCharged: billing === "annual" && hasAnnualTool ? years : 0,
       annualYears: years,
       cheapestBilling: annualScenario < monthlyScenario ? "annual" as const : "monthly" as const,
       cheapestTotal: Math.min(monthlyScenario, annualScenario),
@@ -124,7 +129,9 @@ export default function AiCostCalculator() {
       `Selected billing: ${billing}`,
       `Total: ${money(result.total)} (about ${money(result.perMonth)} per month)`,
       `Paying monthly would cost: ${money(result.monthlyIfMonthly)}`,
-      `Paying annually would cost: ${money(result.annualIfAnnual)} (${result.annualYears} whole ${result.annualYears === 1 ? "year" : "years"} charged up front)`,
+      result.hasAnnualTool
+        ? `Paying annually would cost: ${money(result.annualIfAnnual)} (${result.annualYears} whole ${result.annualYears === 1 ? "year" : "years"} charged up front)`
+        : `Paying annually would cost: ${money(result.annualIfAnnual)} (no annual plan for these subscriptions, so the same monthly payments)`,
       `Cheapest way to keep these: pay ${result.cheapestBilling === "annual" ? "annually" : "monthly"} — ${money(result.cheapestTotal)}${result.comparisonSaving > 0 ? `, saving ${money(result.comparisonSaving)}` : ""}.`,
       "Prices checked 11 December 2026; re-check vendor pricing before subscribing.",
     ];
@@ -136,8 +143,19 @@ export default function AiCostCalculator() {
     }
   };
 
-  const toggle = (id: string) =>
+  // Any input change makes a previous "copied" note stale, so clear it.
+  const toggle = (id: string) => {
+    setCopyStatus("");
     setSelected((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+  const changeBilling = (next: "monthly" | "annual") => {
+    setCopyStatus("");
+    setBilling(next);
+  };
+  const changeMonths = (next: number) => {
+    setCopyStatus("");
+    setMonths(next);
+  };
 
   return (
     <div>
@@ -145,7 +163,7 @@ export default function AiCostCalculator() {
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Billing period">
         <button
           type="button"
-          onClick={() => setBilling("monthly")}
+          onClick={() => changeBilling("monthly")}
           aria-pressed={billing === "monthly"}
           className={`rounded-full inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${billing === "monthly" ? "bg-blue-600 text-white shadow-sm" : "bg-[#f1f5f9] text-slate-700 hover:bg-blue-50"}`}
         >
@@ -153,15 +171,17 @@ export default function AiCostCalculator() {
         </button>
         <button
           type="button"
-          onClick={() => setBilling("annual")}
+          onClick={() => changeBilling("annual")}
           aria-pressed={billing === "annual"}
           className={`rounded-full inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${billing === "annual" ? "bg-blue-600 text-white shadow-sm" : "bg-[#f1f5f9] text-slate-700 hover:bg-blue-50"}`}
         >
           Pay annually
         </button>
-        <span className="text-[13px] text-slate-500">
-          Annual billing charges whole years up front.
-        </span>
+        {picked.some((t) => t.hasAnnual !== false) && (
+          <span className="text-[13px] text-slate-500">
+            Annual billing charges whole years up front.
+          </span>
+        )}
       </div>
 
       {/* Tool picker */}
@@ -210,7 +230,7 @@ export default function AiCostCalculator() {
           max={24}
           step={1}
           value={months}
-          onChange={(e) => setMonths(Number(e.target.value))}
+          onChange={(e) => changeMonths(Number(e.target.value))}
           className="mt-2 w-full accent-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2" aria-describedby="ai-cost-months-help"
         />
         <div id="ai-cost-months-help" className="flex justify-between text-[13px] font-medium text-slate-500">
@@ -228,7 +248,7 @@ export default function AiCostCalculator() {
           <p className="mt-2 text-4xl font-black tracking-tight text-[#111827]">{money(result.total)}</p>
           <p className="mt-1 text-sm text-slate-600">
             That is about <strong className="text-[#111827]">{money(result.perMonth)} a month</strong> over {months} {months === 1 ? "month" : "months"}
-            {billing === "annual" && result.yearsCharged > 0 && (
+            {billing === "annual" && result.hasAnnualTool && result.yearsCharged > 0 && (
               <> — annual billing charges {result.yearsCharged} {result.yearsCharged === 1 ? "full year" : "full years"} up front</>
             )}
             .
@@ -261,7 +281,7 @@ export default function AiCostCalculator() {
             <div className="mt-4 space-y-3">
               {[
                 { label: "Pay monthly", value: result.monthlyIfMonthly, bar: "bg-[#2563EB]" },
-                { label: `Pay annually (${result.annualYears} whole ${result.annualYears === 1 ? "year" : "years"})`, value: result.annualIfAnnual, bar: "bg-violet-500" },
+                { label: result.hasAnnualTool ? `Pay annually (${result.annualYears} whole ${result.annualYears === 1 ? "year" : "years"} up front)` : "Pay annually (no annual plan — same monthly payments)", value: result.annualIfAnnual, bar: "bg-violet-500" },
               ].map((row) => {
                 const width = Math.max(4, (row.value / Math.max(result.monthlyIfMonthly, result.annualIfAnnual)) * 100);
                 return (
@@ -292,7 +312,7 @@ export default function AiCostCalculator() {
               </p>
             ) : (
               <p className="mt-1 font-mono text-sm leading-relaxed text-slate-700">
-                Total = {picked.map((t) => t.hasAnnual === false ? `${money(t.monthly)} × ${months} months (no annual plan)` : `${money(t.annual)} × ${result.yearsCharged} ${result.yearsCharged === 1 ? "year" : "years"}`).join(" + ")} (annual plans rounded up to whole years)
+                Total = {picked.map((t) => t.hasAnnual === false ? `${money(t.monthly)} × ${months} months (no annual plan)` : `${money(t.annual)} × ${result.yearsCharged} ${result.yearsCharged === 1 ? "year" : "years"}`).join(" + ")}{result.hasAnnualTool ? " (annual plans rounded up to whole years)" : ""}
               </p>
             )}
             <ul className="mt-3 space-y-3 text-sm text-slate-600">

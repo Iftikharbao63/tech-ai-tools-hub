@@ -233,7 +233,7 @@ export default function LabIndex() {
               }
             }}
             placeholder="Search experiments — try “password”, “QR”, “tokens”…"
-            className="min-h-[48px] w-full rounded-full bg-white py-3 pl-5 pr-14 text-base text-slate-800 shadow-sm ring-1 ring-slate-200/80 transition duration-300 ease-out placeholder:text-slate-500 focus:scale-[1.01] focus:shadow-[0_14px_36px_-16px_rgb(37_99_235/0.45)] focus:outline-none focus:ring-2 focus:ring-blue-600 motion-reduce:transform-none"
+            className="min-h-[48px] w-full rounded-full bg-white py-3 pl-5 pr-14 text-base text-slate-800 shadow-sm ring-1 ring-slate-200/80 transition duration-300 ease-out focus:scale-[1.01] focus:shadow-[0_14px_36px_-16px_rgb(37_99_235/0.45)] focus:outline-none focus:ring-2 focus:ring-blue-600 motion-reduce:transform-none"
           />
           {query ? (
             <button
@@ -304,6 +304,9 @@ export default function LabIndex() {
             onClick={() => {
               setQuery("");
               setCategory("All");
+              // This empty-state button unmounts once results return;
+              // move focus to the search input instead of <body>.
+              searchRef.current?.focus();
             }}
             className="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-[#111827] px-5 py-2.5 text-sm font-bold text-white transition duration-200 hover:-translate-y-px hover:bg-blue-700 active:scale-95 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
