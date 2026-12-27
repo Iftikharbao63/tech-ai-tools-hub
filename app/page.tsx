@@ -960,7 +960,7 @@ export default function HomePage() {
                     <Link
                       href={`/blog?q=${encodeURIComponent(t.query)}`}
                       aria-label={`Guides to help you ${t.label.toLowerCase()}`}
-                      className="rounded transition duration-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                      className="-my-2 inline-flex min-h-[44px] items-center rounded py-2 transition duration-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                     >
                       {t.label}
                     </Link>
@@ -973,7 +973,7 @@ export default function HomePage() {
                       </span>
                       <Link
                         href={`/blog/${start.slug}`}
-                        className="rounded font-semibold text-slate-800 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                        className="-my-2.5 inline-flex min-h-[44px] items-center rounded py-2.5 font-semibold text-slate-800 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                       >
                         {start.title}
                       </Link>{" "}
@@ -1029,7 +1029,7 @@ export default function HomePage() {
                 <h3 className="font-display mt-2.5 text-lg font-black leading-snug tracking-tight text-[#111827]">
                   <Link
                     href={`/blog/${a.slug}`}
-                    className="rounded transition duration-300 group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                    className="-my-2 inline-flex min-h-[44px] items-center rounded py-2 transition duration-300 group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                   >
                     {a.title}
                   </Link>
@@ -1089,7 +1089,7 @@ export default function HomePage() {
                       <span className="text-sm leading-snug">
                         <Link
                           href={`/blog/${a.slug}`}
-                          className="rounded font-semibold text-slate-800 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                          className="-my-2.5 inline-flex min-h-[44px] items-center rounded py-2.5 font-semibold text-slate-800 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                         >
                           {a.title}
                         </Link>{" "}
@@ -1313,7 +1313,7 @@ export default function HomePage() {
                 <h3 className="font-display mt-4 text-lg font-black leading-snug tracking-tight text-[#111827]">
                   <Link
                     href={`/blog/${a.slug}`}
-                    className="transition duration-300 group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                    className="-my-2 inline-flex min-h-[44px] items-center rounded py-2 transition duration-300 group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                   >
                     {a.title}
                   </Link>
