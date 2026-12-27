@@ -2,6 +2,7 @@
 title: "What Is a VPN? A Beginner's Guide to Staying Private Online"
 slug: "what-is-a-vpn-beginners-guide-2026"
 image: "/images/what-is-a-vpn-beginners-guide-2026.jpg"
+imageAlt: "Original illustration of a VPN tunnel protecting a laptop connection on public Wi-Fi"
 description: "Learn what a VPN is, how it works, what it can and cannot protect, and how to choose one — a clear beginner's guide to staying private online."
 category: "Tech Guides"
 updated: "2026-12-18"

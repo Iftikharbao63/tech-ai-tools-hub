@@ -38,6 +38,8 @@ Canva's free plan suits owners who need social posts, price lists, flyers, and s
 
 **Example:** Start from a template, add your photo and price, and use AI help only for the headline.
 
+For pitch decks and client presentations specifically, compare the [AI presentation makers and their free plans](/blog/ai-presentation-makers-compared-free-plans) before committing to one tool.
+
 ## 3. HubSpot Free CRM — Know Your Customers
 
 Spreadsheets lose leads. HubSpot's free CRM keeps contacts, deals, and tasks in one place, with email tracking, meeting scheduling, live chat, and its Breeze Assistant. It supports up to two users and 1,000 contacts, with no expiration date or credit card required. Trade-offs: HubSpot branding on emails, forms, and meeting links, plus tighter automation than paid plans.

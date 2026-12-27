@@ -2,6 +2,7 @@
 title: "5 Best Free Password Managers in 2026"
 slug: "best-free-password-managers-2026"
 image: "/images/best-free-password-managers-2026.jpg"
+imageAlt: "Original illustration of a password manager vault holding unique passwords for different accounts"
 description: "Compare the 5 best free password managers in 2026, from Bitwarden to Apple Passwords, and find a secure free option for every device."
 category: "Software & Apps"
 updated: "2026-12-27"

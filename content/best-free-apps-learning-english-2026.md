@@ -2,6 +2,7 @@
 title: "Best Free Apps for Learning English in 2026"
 slug: "best-free-apps-learning-english-2026"
 image: "/images/best-free-apps-learning-english-2026.jpg"
+imageAlt: "Original illustration of learning English vocabulary and conversation practice on a phone"
 description: "The best free apps for learning English in 2026 — vocabulary, grammar, speaking, and listening — with a simple daily routine that actually sticks."
 category: "Software & Apps"
 updated: "2026-12-23"

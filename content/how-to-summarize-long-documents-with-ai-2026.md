@@ -2,6 +2,7 @@
 title: "How to Summarize Long Documents with AI (2026)"
 slug: "how-to-summarize-long-documents-with-ai-2026"
 image: "/images/how-to-summarize-long-documents-with-ai-2026.jpg"
+imageAlt: "Original illustration of a long document being condensed into a short AI summary"
 description: "Compare NotebookLM, ChatGPT and Claude for summarizing long documents, with verified free-plan limits, a step-by-step workflow and example prompts."
 category: "AI Tools"
 updated: "2026-12-22"

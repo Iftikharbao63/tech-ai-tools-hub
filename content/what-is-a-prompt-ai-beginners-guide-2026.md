@@ -2,6 +2,7 @@
 title: "What Is a Prompt? A Beginner's Guide to Talking to AI"
 slug: "what-is-a-prompt-ai-beginners-guide-2026"
 image: "/images/what-is-a-prompt-ai-beginners-guide-2026.jpg"
+imageAlt: "Original illustration of typing a clear prompt into an AI chatbot"
 description: "Learn what an AI prompt is and how to write clear prompts with task, context, format, and examples for better answers from ChatGPT, Gemini, and Claude."
 category: "AI Tools"
 date: "2026-12-15"

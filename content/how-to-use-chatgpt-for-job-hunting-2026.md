@@ -2,6 +2,7 @@
 title: "How to Use ChatGPT for Job Hunting: Prompts & CV Tips"
 slug: "how-to-use-chatgpt-for-job-hunting-2026"
 image: "/images/how-to-use-chatgpt-for-job-hunting-2026.jpg"
+imageAlt: "Original illustration of using ChatGPT to draft a CV and prepare for a job application"
 description: "Use ChatGPT for job hunting with copy-paste prompts for CV bullets, cover letters, job matching and interview practice — without inventing experience."
 category: "How-To"
 updated: "2026-12-21"

@@ -2,6 +2,7 @@
 title: "Best Free AI Meeting Assistants in 2026, Compared"
 slug: "best-free-ai-meeting-assistants-2026"
 image: "/images/best-free-ai-meeting-assistants-2026.jpg"
+imageAlt: "Original illustration of an AI meeting assistant taking notes during a video call"
 description: "Compare the best free AI meeting assistants in 2026 — Otter.ai, Fireflies.ai, Fathom and tl;dv — by free-plan minutes, storage, summaries and limits."
 category: "AI Tools"
 updated: "2026-12-21"

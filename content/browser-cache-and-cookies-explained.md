@@ -2,6 +2,7 @@
 title: "Browser Cache and Cookies Explained Simply"
 slug: "browser-cache-and-cookies-explained"
 image: "/images/browser-cache-and-cookies-explained.jpg"
+imageAlt: "Original illustration of a web browser storing cache files and cookies"
 description: "Cache, cookies and history do different jobs. Learn what each stores, when clearing helps, and how to clear them in Chrome, Edge, Firefox and Safari."
 category: "Software & Apps"
 updated: "2026-12-21"

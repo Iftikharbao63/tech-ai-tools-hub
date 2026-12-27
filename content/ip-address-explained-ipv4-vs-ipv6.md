@@ -5,7 +5,7 @@ image: "/images/ip-address-explained-ipv4-vs-ipv6.jpg"
 description: "IP addresses explained simply: how to read IPv4 and IPv6, public vs private, static vs dynamic, NAT, and what an IP address can and cannot reveal."
 category: "Tech Guides"
 date: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-27"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
 excerpt: "Every device online needs an address for replies to find their way back. Here is how IPv4 and IPv6 work, and why your home has two kinds at once."
@@ -62,6 +62,8 @@ Only second numbers 16 to 31 are private in the middle range, so `172.32.1.5` is
 If every phone and television needed its own public IPv4 address, the shortage would bite immediately. Instead, your router performs network address translation, or NAT.
 
 Here is a worked example. Your laptop, at private address `192.168.1.20`, requests a web page. The router rewrites the packet's source to the home's single public address and notes which internal device asked, using a port number to keep conversations apart. When the reply arrives, the router checks its notes and forwards it to `192.168.1.20`. To the website, the whole household appears as one address.
+
+Not every nearby connection joins that home network, though: headphones and other short-range accessories use a different wireless link, and our comparison of [Bluetooth vs Wi-Fi](/blog/bluetooth-vs-wifi) explains when each one wins.
 
 NAT is translation, not a security product; a firewall decides what may pass. It also explains why hosting a game server or camera needs extra configuration, and why provider-level carrier-grade NAT can make that impossible from your side.
 

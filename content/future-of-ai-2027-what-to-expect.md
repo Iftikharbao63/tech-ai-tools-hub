@@ -2,6 +2,7 @@
 title: "The Future of AI in 2027: What to Expect"
 slug: "future-of-ai-2027-what-to-expect"
 image: "/images/future-of-ai-2027-what-to-expect.jpg"
+imageAlt: "Original illustration looking ahead to future AI assistants and tools"
 description: "What will AI look like in 2027? A grounded look at smarter assistants, AI at work, education, health, creativity, and the rules catching up."
 category: "Tech News"
 updated: "2026-12-15"

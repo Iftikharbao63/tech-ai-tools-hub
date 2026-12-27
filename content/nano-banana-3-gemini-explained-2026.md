@@ -2,6 +2,7 @@
 title: "Nano Banana 3 in Gemini, Explained"
 slug: "nano-banana-3-gemini-explained-2026"
 image: "/images/nano-banana-3-gemini-explained-2026.jpg"
+imageAlt: "Original illustration of AI image editing with Nano Banana in Gemini"
 description: "Google's Nano Banana 3 adds object-level edits, layers and transparent backgrounds to Gemini. Here is what Google announced and who can use it."
 category: "Tech News"
 updated: "2026-12-15"

@@ -2,6 +2,7 @@
 title: "Best Laptops for Students on a Budget in 2026"
 slug: "best-laptops-students-budget-2026"
 image: "/images/best-laptops-students-budget-2026.jpg"
+imageAlt: "Original illustration of a student laptop with notebooks and study materials on a desk"
 description: "The best budget laptops for students in 2026, with picks for study, programming, design, and all-day battery life — plus the specs that actually matter."
 category: "Reviews"
 updated: "2026-12-18"

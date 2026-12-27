@@ -2,6 +2,7 @@
 title: "Free Grammar Checkers Compared: Honest Limits"
 slug: "free-grammar-checkers-compared-honest-limits"
 image: "/images/free-grammar-checkers-compared-honest-limits.jpg"
+imageAlt: "Original illustration of a grammar checker highlighting errors in a piece of writing"
 description: "Grammarly, LanguageTool, Microsoft Editor, Google Docs and Hemingway compared on documented free features, limits, privacy and who each one suits."
 category: "Reviews"
 updated: "2026-12-16"

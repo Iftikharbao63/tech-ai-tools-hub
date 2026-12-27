@@ -2,6 +2,7 @@
 title: "Best Free Screen Recording Software 2026 (No Watermark)"
 slug: "best-free-screen-recording-software-2026"
 image: "/images/best-free-screen-recording-software-2026.jpg"
+imageAlt: "Original illustration of recording a computer screen for a tutorial"
 description: "The best free screen recording software for Windows and Mac in 2026, compared: no-watermark recorders, webcam support, limits, and how to choose."
 category: "Software & Apps"
 updated: "2026-12-21"

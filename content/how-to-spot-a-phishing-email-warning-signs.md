@@ -2,6 +2,7 @@
 title: "How to Spot a Phishing Email: 9 Warning Signs"
 slug: "how-to-spot-a-phishing-email-warning-signs"
 image: "/images/how-to-spot-a-phishing-email-warning-signs.jpg"
+imageAlt: "Original illustration of a suspicious phishing email with warning signs highlighted"
 description: "Learn nine warning signs of a phishing email, how to check senders and links safely, and what to do if you clicked or entered your password."
 category: "How-To"
 updated: "2026-12-16"

@@ -2,6 +2,7 @@
 title: "What Is a Passkey? Passwordless Sign-In Explained"
 slug: "what-is-a-passkey-passwordless-sign-in-explained"
 image: "/images/what-is-a-passkey-passwordless-sign-in-explained.jpg"
+imageAlt: "Original illustration of signing in with a passkey using a fingerprint instead of a password"
 description: "What is a passkey? How passwordless sign-in works, how passkeys sync, what happens if you lose your phone, and how they compare with passwords and 2FA."
 category: "Software & Apps"
 updated: "2026-12-27"

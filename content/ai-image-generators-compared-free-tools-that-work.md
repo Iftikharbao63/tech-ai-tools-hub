@@ -2,6 +2,7 @@
 title: "AI Image Generators Compared: Free Tools That Actually Work"
 slug: "ai-image-generators-compared-free-tools-that-work"
 image: "/images/ai-image-generators-compared-free-tools-that-work.jpg"
+imageAlt: "Original illustration of an AI image generator creating artwork from a text prompt"
 description: "A comparison of 7 free AI image generators on quality, free limits, ease of use, and commercial rights — so you can pick the right one for your project."
 category: "Reviews"
 updated: "2026-12-18"
