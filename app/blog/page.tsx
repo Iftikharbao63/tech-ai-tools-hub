@@ -566,7 +566,7 @@ export default async function BlogPage({
             type="search"
             defaultValue={rawQuery}
             placeholder="Search articles…"
-            className="min-h-[52px] w-full rounded-2xl border border-slate-200 bg-[#fafbfd] py-3.5 pl-4 pr-14 text-base text-[#111827] outline-none transition duration-300 hover:border-blue-300 placeholder:text-slate-500 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 sm:pl-11"
+            className="min-h-[52px] w-full rounded-2xl border border-slate-200 bg-[#fafbfd] py-3.5 pl-4 pr-14 text-base text-[#111827] outline-none transition duration-300 hover:border-blue-300 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 sm:pl-11"
           />
           {rawQuery && (
             <Link
