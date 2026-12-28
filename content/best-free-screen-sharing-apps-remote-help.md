@@ -2,6 +2,7 @@
 title: "Free Screen-Sharing Apps for Remote Help, Compared"
 slug: "best-free-screen-sharing-apps-remote-help"
 image: "/images/best-free-screen-sharing-apps-remote-help.jpg"
+imageAlt: "Original illustration of one person sharing their screen to help another person remotely"
 description: "Help a parent or colleague remotely for free: Windows Quick Assist, Mac Screen Sharing, Chrome Remote Desktop and more, with honest limits and safety rules."
 category: "Reviews"
 date: "2026-12-17"

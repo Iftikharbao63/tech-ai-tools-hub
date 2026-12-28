@@ -2,6 +2,7 @@
 title: "How to Check If an Image Was Made by AI"
 slug: "how-to-check-if-an-image-was-made-by-ai"
 image: "/images/how-to-check-if-an-image-was-made-by-ai.jpg"
+imageAlt: "Original illustration of a person examining an image closely for signs it was made by AI"
 description: "No AI image detector is fully reliable. Learn visual clues, reverse image search, Content Credentials and context checks that actually help."
 category: "How-To"
 date: "2026-12-17"

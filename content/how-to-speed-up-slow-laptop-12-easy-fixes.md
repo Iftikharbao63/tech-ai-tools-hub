@@ -11,7 +11,7 @@ author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 9
 excerpt: "Before you buy a new laptop, try these 12 fixes. Most slow laptops just need a restart, fewer startup apps, and some freed-up storage — and you can do all of it today."
 tags: "slow laptop, laptop speed, SSD upgrade, Windows, Mac, tech guides"
-featured: true
+featured: false
 ---
 
 A laptop that takes minutes to boot or freezes when you open a browser rarely means the machine is finished. Most slow laptops have a build-up of small problems: too many startup programs, a nearly full drive, outdated software, or dozens of open tabs. Fix the problem you actually have, rather than trying every tip at random.

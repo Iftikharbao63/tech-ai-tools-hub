@@ -2,6 +2,7 @@
 title: "AI Video Generators: A Beginner's Guide"
 slug: "ai-video-generators-for-beginners"
 image: "/images/ai-video-generators-for-beginners.jpg"
+imageAlt: "Original illustration of an AI video generator turning a text prompt into a short video clip"
 description: "Text-to-video, image-to-video and avatar tools explained: realistic clip lengths, costs, a first-project walkthrough, and copyright cautions."
 category: "AI Tools"
 date: "2026-12-17"

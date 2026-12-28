@@ -2,6 +2,7 @@
 title: "Spreadsheet Formulas Beginners Should Learn"
 slug: "spreadsheet-formulas-beginners-should-learn"
 image: "/images/spreadsheet-formulas-beginners-should-learn.jpg"
+imageAlt: "Original illustration of a beginner spreadsheet with simple formulas highlighted"
 description: "Learn SUM, AVERAGE, COUNT, IF, lookups and absolute references in Excel and Google Sheets with a worked mini-budget and common errors explained."
 category: "Software & Apps"
 date: "2026-12-17"

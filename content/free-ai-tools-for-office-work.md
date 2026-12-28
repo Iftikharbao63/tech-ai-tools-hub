@@ -2,6 +2,7 @@
 title: "Free AI Tools for Office Work: Email, Docs, Meetings"
 slug: "free-ai-tools-for-office-work"
 image: "/images/free-ai-tools-for-office-work.jpg"
+imageAlt: "Original illustration of free AI tools helping with office email, documents and meetings"
 description: "Free AI tools for office work that genuinely help with email, documents and meetings — honest free-plan limits, a worked day, and what to skip."
 category: "AI Tools"
 date: "2026-12-22"

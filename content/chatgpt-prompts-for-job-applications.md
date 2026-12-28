@@ -1,12 +1,12 @@
 ---
-title: "ChatGPT Prompts for Job Applications That Work"
+title: "ChatGPT Prompts for One Job Application"
 slug: "chatgpt-prompts-for-job-applications"
 image: "/images/chatgpt-prompts-for-job-applications.jpg"
 imageAlt: "Original illustration of a job applicant comparing a job advert with a cover letter draft on a laptop"
-description: "Copy-paste ChatGPT prompts for one job application: match the advert, tailor bullet points, draft a cover letter, answer form questions and prepare honestly."
+description: "Copy-paste ChatGPT prompts for one specific job advert: match its criteria to your real evidence, tailor bullets, outline the cover letter, prep honestly."
 category: "AI Tools"
 date: "2026-12-26"
-updated: "2026-12-26"
+updated: "2026-12-28"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
 excerpt: "The useful prompts for a single application ask ChatGPT to analyse, compare and tighten — using your real evidence — rather than invent a polished stranger."

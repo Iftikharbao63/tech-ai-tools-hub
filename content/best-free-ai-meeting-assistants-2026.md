@@ -1,11 +1,11 @@
 ---
-title: "Best Free AI Meeting Assistants in 2026, Compared"
+title: "Best Free AI Meeting Assistants (2026)"
 slug: "best-free-ai-meeting-assistants-2026"
 image: "/images/best-free-ai-meeting-assistants-2026.jpg"
 imageAlt: "Original illustration of an AI meeting assistant taking notes during a video call"
-description: "Compare the best free AI meeting assistants in 2026 — Otter.ai, Fireflies.ai, Fathom and tl;dv — by free-plan minutes, storage, summaries and limits."
+description: "Compare free AI meeting assistants — Fathom, Fireflies.ai, Otter.ai and tl;dv — by live-call capture, summaries, action items and free-plan limits."
 category: "AI Tools"
-updated: "2026-12-21"
+updated: "2026-12-28"
 date: "2026-12-13"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 7
@@ -14,11 +14,11 @@ tags: "AI meeting assistants, Otter.ai, Fireflies.ai, Fathom, tl;dv, meeting tra
 featured: false
 ---
 
-An AI meeting assistant captures your call, transcribes who said what, and turns it into a summary with decisions and action items. Several well-known tools have real free plans in 2026, not just short trials — but each caps something different: minutes, storage, AI summaries, or how long recordings are kept.
+An AI meeting assistant captures your call, transcribes who said what, and turns it into a summary with decisions and action items. This guide is about tools that join or record live calls. If you already have a recording and just need the text, see our [best free AI transcription tools](/blog/best-free-ai-transcription-tools-2026) instead. Several well-known tools have real free plans in 2026, not just short trials — but each caps something different: minutes, storage, AI summaries, or how long recordings are kept.
 
 This guide compares Otter.ai, Fireflies.ai, Fathom, and tl;dv using limits published on their official pricing and help pages at the time of writing. Free plans change often, so confirm the numbers on the official pages linked at the end before relying on a tool for important meetings. See also our [best free AI tools for productivity](/blog/best-free-ai-tools-productivity-2026) and [best free AI tools for small business](/blog/best-free-ai-tools-small-business-2026).
 
-## Free-plan limits at a glance
+## Free-plan limits for live meetings at a glance
 
 | Tool and free plan | Transcription / recording | Per-meeting limit | Storage / history | AI summaries and chat |
 |---|---|---|---|---|
@@ -64,7 +64,7 @@ Start with your meeting load, not the feature list:
 - **Short calls and live transcripts:** Otter Basic, if conversations finish within 30 minutes and 300 minutes a month is enough.
 - **Video first, summaries second:** tl;dv Free, if 3-month retention and 10 fully AI-noted meetings are acceptable.
 
-Also check platform support, downloads, CRM sync, retention needs, and whether a visible bot is acceptable to participants. If you mainly need a transcript from a recording you already have, compare [the best free AI transcription tools](/blog/best-free-ai-transcription-tools-2026) instead. And if what you actually need is a plain recording of your own screen — a demo or walkthrough to share after the call, with no AI notes attached — [the best free screen recording software](/blog/best-free-screen-recording-software-2026) covers watermark-free options for Windows and Mac. The same transcription tools also handle solo recordings, so if that is your main need, see how to [turn voice notes into clean text with AI](/blog/turn-voice-notes-into-clean-text-with-ai).
+Also check platform support, downloads, CRM sync, retention needs, and whether a visible bot is acceptable to participants. If you mainly need a transcript from a recording you already have, compare [free tools for transcribing a recording](/blog/best-free-ai-transcription-tools-2026) instead. And if what you actually need is a plain recording of your own screen — a demo or walkthrough to share after the call, with no AI notes attached — [the best free screen recording software](/blog/best-free-screen-recording-software-2026) covers watermark-free options for Windows and Mac. The same transcription tools also handle solo recordings, so if that is your main need, see how to [turn voice notes into clean text with AI](/blog/turn-voice-notes-into-clean-text-with-ai).
 
 ## Privacy and recording consent
 

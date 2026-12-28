@@ -2,6 +2,7 @@
 title: "JPG vs PNG vs WebP: Which Format to Use?"
 slug: "jpg-vs-png-vs-webp-which-image-format"
 image: "/images/jpg-vs-png-vs-webp-which-image-format.jpg"
+imageAlt: "Original illustration of the same photo saved as JPG, PNG and WebP files"
 description: "JPG, PNG or WebP? A plain-English guide to lossy and lossless compression, transparency, screenshots, photos and file size, with a decision table."
 category: "How-To"
 updated: "2026-12-18"

@@ -1,11 +1,11 @@
 ---
-title: "How to Use ChatGPT for Job Hunting: Prompts & CV Tips"
+title: "ChatGPT for Job Hunting: CV & Interview Guide"
 slug: "how-to-use-chatgpt-for-job-hunting-2026"
 image: "/images/how-to-use-chatgpt-for-job-hunting-2026.jpg"
 imageAlt: "Original illustration of using ChatGPT to draft a CV and prepare for a job application"
-description: "Use ChatGPT for job hunting with copy-paste prompts for CV bullets, cover letters, job matching and interview practice — without inventing experience."
+description: "Plan a whole job search with ChatGPT: build a CV from your real experience, match roles, practise interviews and write follow-ups — honestly."
 category: "How-To"
-updated: "2026-12-21"
+updated: "2026-12-28"
 date: "2026-12-12"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 10
@@ -18,7 +18,7 @@ Looking for a job is a lot of writing: a resume, a cover letter for every applic
 
 Used well, it turns a messy list of jobs into a clear resume, tailors it to a job description in minutes, and helps you practise interview answers. Used badly, it produces generic applications.
 
-This guide shows you how, with prompts you can copy and the checks that keep your applications honest.
+This guide shows you how, with prompts you can copy and the checks that keep your applications honest. This is the whole-search guide. If you already have one specific vacancy in front of you, use our [ChatGPT prompts for one job application](/blog/chatgpt-prompts-for-job-applications) instead — they work through a single advert in sequence.
 
 ## How ChatGPT Fits Into a Job Search
 
@@ -88,7 +88,7 @@ A short follow-up after an interview keeps you memorable — ChatGPT can draft i
 
 You can also use it to research before you apply — ask it to summarise what a company does, or explain an unfamiliar term from the job description. Verify anything important, such as salary ranges and company facts, against the employer's own website.
 
-## Copy-Paste Prompt Library for Job Hunting
+## Prompt Starters for Each Stage
 
 The prompts below pull the steps above into one reusable set. Replace everything in [square brackets] with your own details before sending. One rule applies to all four: **never let ChatGPT invent experience, qualifications, dates, or results for you.** An application that claims things you have not done can unravel at interview, in reference checks, or after you start the job — and if a prompt produces a claim you cannot back up, delete it rather than sending it.
 

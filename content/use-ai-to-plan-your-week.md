@@ -2,6 +2,7 @@
 title: "How to Use AI to Plan Your Week"
 slug: "use-ai-to-plan-your-week"
 image: "/images/use-ai-to-plan-your-week.jpg"
+imageAlt: "Original illustration of a weekly planner being organised with help from an AI assistant"
 description: "Use AI to turn a messy brain dump into a realistic weekly plan with copy-ready prompts, time-blocking, privacy cautions, and a simple weekly review."
 category: "AI Tools"
 date: "2026-12-17"

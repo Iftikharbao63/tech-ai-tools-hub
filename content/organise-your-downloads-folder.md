@@ -2,6 +2,7 @@
 title: "How to Organise Your Downloads Folder in 30 Minutes"
 slug: "organise-your-downloads-folder"
 image: "/images/organise-your-downloads-folder.jpg"
+imageAlt: "Original illustration of a messy downloads folder being sorted into tidy subfolders"
 description: "A 30-minute Downloads folder clean-up for Windows and Mac: sort by size and type, rename keepers, delete safely, archive the rest and automate upkeep."
 category: "Software & Apps"
 date: "2026-12-17"

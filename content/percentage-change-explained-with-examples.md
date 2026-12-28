@@ -2,6 +2,7 @@
 title: "Percentage Change Explained, With Examples"
 slug: "percentage-change-explained-with-examples"
 image: "/images/percentage-change-explained-with-examples.jpg"
+imageAlt: "Original illustration of a price rising and falling with percentage change arrows"
 description: "Percentage change explained with worked examples: increases, decreases, reverse discounts, percentage points and the mistakes that distort prices."
 category: "Tech Guides"
 date: "2026-12-18"

@@ -1,11 +1,11 @@
 ---
-title: "Best Free AI Transcription Tools 2026: Honest Limits"
+title: "Best Free AI Transcription Tools (2026)"
 slug: "best-free-ai-transcription-tools-2026"
 image: "/images/best-free-ai-transcription-tools-2026.jpg"
 imageAlt: "Original illustration of AI tools transcribing speech into text"
-description: "Compare free AI transcription tools in 2026 — Whisper, Otter.ai, TurboScribe, Descript and Notta — by real free-plan minutes, caps and export limits."
+description: "Compare free AI transcription tools for audio and video files — Whisper, TurboScribe, Otter.ai, Descript, Notta — by minutes, file caps and exports."
 category: "Reviews"
-updated: "2026-12-25"
+updated: "2026-12-28"
 date: "2026-12-15"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 10
@@ -14,11 +14,11 @@ tags: "AI transcription, speech to text, Whisper, Otter.ai, TurboScribe, Descrip
 featured: true
 ---
 
-Free AI transcription is genuinely useful in 2026, but "free" means very different things from one tool to the next. One service gives a few short files a day, another a monthly pool of minutes with a strict per-conversation cap, and one has no minute counter at all because it runs on your own computer.
+Free AI transcription is genuinely useful in 2026, but "free" means very different things from one tool to the next. This guide covers turning recordings you already have into text. For tools that capture live calls and write summaries and action items, see our [best free AI meeting assistants](/blog/best-free-ai-meeting-assistants-2026). One service gives a few short files a day, another a monthly pool of minutes with a strict per-conversation cap, and one has no minute counter at all because it runs on your own computer.
 
 This is a limits-and-features comparison based on published plans, rechecked on each vendor's official pricing or project page on 25 December 2026. It is not a hands-on accuracy test and makes no accuracy claims of its own; vendor accuracy wording is marketing, not a measured result here. Free plans change, so confirm figures on the official pages linked at the end before building a workflow around them.
 
-## Free-plan limits at a glance
+## Free-plan limits for transcribing files at a glance
 
 | Tool | Free allowance | Per-file / per-conversation cap | Free export | Languages stated officially | Best for |
 |---|---|---|---|---|---|
@@ -44,7 +44,7 @@ The catch is shape, not volume: a 45-minute recording does not fit in one piece,
 
 ## Otter.ai: best free fit for short meetings
 
-Otter.ai is built around live meetings. Its pricing page, checked on 25 December 2026, lists free Basic at 300 minutes a month with a 30-minute cap per conversation, as a shared pool across meeting, recording and imported-file transcription. It transcribes in 17 named languages, joins Zoom, Google Meet and Microsoft Teams, and keeps the 25 most recent conversations. Our guide to [the best free AI meeting assistants](/blog/best-free-ai-meeting-assistants-2026) compares that category in depth.
+Otter.ai is built around live meetings. Its pricing page, checked on 25 December 2026, lists free Basic at 300 minutes a month with a 30-minute cap per conversation, as a shared pool across meeting, recording and imported-file transcription. It transcribes in 17 named languages, joins Zoom, Google Meet and Microsoft Teams, and keeps the 25 most recent conversations. Our guide to [AI assistants that capture live meetings](/blog/best-free-ai-meeting-assistants-2026) compares that category in depth.
 
 Two quieter limits matter as much. Imported pre-recorded files are capped at 3 in total over the life of a free account, so Basic is not a bulk file transcriber. And free export is MP3 and TXT only; PDF, DOCX and SRT sit on paid plans. Pro is $8.33 per user per month billed annually, with 1,200 minutes a month and conversations up to 90 minutes. Treat free Otter as an option for stand-ups and short interviews, not long workshops or an archive of old recordings.
 

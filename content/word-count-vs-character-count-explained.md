@@ -2,6 +2,7 @@
 title: "Word Count vs Character Count Explained"
 slug: "word-count-vs-character-count-explained"
 image: "/images/word-count-vs-character-count-explained.jpg"
+imageAlt: "Original illustration of a paragraph with its words and characters being counted"
 description: "Word count and character count measure different things. Learn how spaces, hyphens and numbers are counted, with worked examples for essays and posts."
 category: "How-To"
 updated: "2026-12-18"

@@ -2,6 +2,7 @@
 title: "AI Resume Builders Compared: Free Plans Checked"
 slug: "best-ai-resume-builders-compared"
 image: "/images/best-ai-resume-builders-compared.jpg"
+imageAlt: "Original illustration of AI resume builders turning work experience into a polished CV"
 description: "Canva, Kickresume, Rezi and Teal free plans compared on 19 Dec 2026: downloads, templates, AI limits, ATS basics and who each builder suits."
 category: "Reviews"
 date: "2026-12-19"

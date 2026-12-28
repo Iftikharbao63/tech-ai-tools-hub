@@ -2,6 +2,7 @@
 title: "How to Scan Documents With Your Phone"
 slug: "how-to-scan-documents-with-phone"
 image: "/images/how-to-scan-documents-with-phone.jpg"
+imageAlt: "Original illustration of a phone scanning a paper document on a desk"
 description: "Scan documents with your phone using built-in iPhone Notes, Files or Android Google Drive tools, with clear steps, PDF tips and privacy checks."
 category: "How-To"
 date: "2026-12-19"

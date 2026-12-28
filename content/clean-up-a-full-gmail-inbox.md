@@ -2,6 +2,7 @@
 title: "How to Clean Up a Full Gmail Inbox Safely"
 slug: "clean-up-a-full-gmail-inbox"
 image: "/images/clean-up-a-full-gmail-inbox.jpg"
+imageAlt: "Original illustration of a full Gmail inbox being sorted and cleared"
 description: "Clean up a full Gmail inbox safely: search-operator recipes for big attachments and old promotions, what to archive, and filters that stop clutter returning."
 category: "Software & Apps"
 date: "2026-12-21"

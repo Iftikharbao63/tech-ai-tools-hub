@@ -2,6 +2,7 @@
 title: "Reading Speed Explained: How Long to Read?"
 slug: "reading-speed-and-reading-time-explained"
 image: "/images/reading-speed-and-reading-time-explained.jpg"
+imageAlt: "Original illustration of a reader with a clock showing how long an article takes to read"
 description: "How long will that document take to read? Reading speed in words per minute, what research says about averages, and how to estimate your own time."
 category: "Software & Apps"
 date: "2026-12-18"

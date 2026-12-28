@@ -2,6 +2,7 @@
 title: "What Is Colour Contrast? Readable Text Guide"
 slug: "what-is-colour-contrast-readable-text-guide"
 image: "/images/what-is-colour-contrast-readable-text-guide.jpg"
+imageAlt: "Original illustration of text shown in low and high colour contrast for readability"
 description: "Colour contrast explained: WCAG ratios, worked examples, colour blindness, dark mode, and a simple workflow for checking readable text."
 category: "Tech Guides"
 date: "2026-12-16"

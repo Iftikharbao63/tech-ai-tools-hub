@@ -2,6 +2,7 @@
 title: "CSV vs Excel vs Google Sheets: Which to Send?"
 slug: "csv-vs-excel-vs-google-sheets"
 image: "/images/csv-vs-excel-vs-google-sheets.jpg"
+imageAlt: "Original illustration of the same spreadsheet data shown as a CSV file, an Excel workbook and a Google Sheet"
 description: "CSV, Excel and Google Sheets compared with one dataset: formatting, formulas, multiple sheets, compatibility, and which format to send in each situation."
 category: "Software & Apps"
 date: "2026-12-19"

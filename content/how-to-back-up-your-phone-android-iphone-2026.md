@@ -1,11 +1,11 @@
 ---
-title: "How to Back Up Your Phone: Android and iPhone Guide for 2026"
+title: "How to Back Up Android & iPhone (2026 Guide)"
 slug: "how-to-back-up-your-phone-android-iphone-2026"
 image: "/images/how-to-back-up-your-phone-android-iphone-2026.jpg"
 imageAlt: "Original illustration of backing up an Android phone and an iPhone"
 description: "Back up your Android or iPhone safely in 2026: step-by-step Google and iCloud instructions, free storage limits, and how to check it worked."
 category: "How-To"
-updated: "2026-12-24"
+updated: "2026-12-28"
 date: "2026-12-13"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 10

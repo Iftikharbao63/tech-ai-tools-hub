@@ -1,12 +1,12 @@
 ---
-title: "Notion Templates for Students: Free Setups That Work"
+title: "Free Notion Templates for Students That Work"
 slug: "notion-templates-for-students"
 image: "/images/notion-templates-for-students.jpg"
 imageAlt: "Original illustration of Notion templates set up for student study"
 description: "Free Notion templates for students that actually help: course, assignment, notes and revision setups, Education Plan limits, and mistakes to avoid."
 category: "Software & Apps"
 date: "2026-12-23"
-updated: "2026-12-24"
+updated: "2026-12-28"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 8
 excerpt: "The best student template is the smallest one you will still open in week six. Start with one course hub, one assignment tracker and one notes database, then delete everything else."

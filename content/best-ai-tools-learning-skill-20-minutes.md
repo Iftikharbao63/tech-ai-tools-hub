@@ -2,6 +2,7 @@
 title: "Learn a Skill 20 Minutes a Day With AI Tools"
 slug: "best-ai-tools-learning-skill-20-minutes"
 image: "/images/best-ai-tools-learning-skill-20-minutes.jpg"
+imageAlt: "Original illustration of a learner practising a new skill in a short daily session with AI tools"
 description: "A practical 20-minute daily routine using free AI chat, Anki spaced repetition and Duolingo, with a Spanish week plan and honest limits."
 category: "AI Tools"
 date: "2026-12-19"

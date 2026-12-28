@@ -2,6 +2,7 @@
 title: "Track Your Expenses in a Spreadsheet"
 slug: "track-expenses-in-a-spreadsheet"
 image: "/images/track-expenses-in-a-spreadsheet.jpg"
+imageAlt: "Original illustration of monthly expenses being tracked in a spreadsheet"
 description: "Build a simple expense tracker in Excel or Google Sheets with categories, SUMIF totals, a worked sample month and a weekly 10-minute routine."
 category: "How-To"
 date: "2026-12-20"

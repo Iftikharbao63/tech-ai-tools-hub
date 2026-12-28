@@ -1,11 +1,11 @@
 ---
-title: "Best Free Video Editing Software for Windows and Mac in 2026"
+title: "Free Video Editors for Windows & Mac 2026"
 slug: "best-free-video-editing-software-2026"
 image: "/images/best-free-video-editing-software-2026.jpg"
 imageAlt: "Original illustration of a video editing timeline with clips being trimmed on a computer"
 description: "Compare the best free video editing software for Windows and Mac in 2026, from DaVinci Resolve to CapCut, and find the right editor for your projects."
 category: "Reviews"
-updated: "2026-12-23"
+updated: "2026-12-28"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 9

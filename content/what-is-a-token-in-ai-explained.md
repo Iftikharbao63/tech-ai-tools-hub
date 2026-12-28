@@ -1,12 +1,12 @@
 ---
-title: "What Is a Token in AI? Words, Cost & Limits Explained"
+title: "AI Tokens Explained: Words, Cost & Limits"
 slug: "what-is-a-token-in-ai-explained"
 image: "/images/what-is-a-token-in-ai-explained.jpg"
 imageAlt: "Original illustration of a sentence being broken into smaller token pieces for an AI model"
 description: "Learn what a token in AI is, roughly how many tokens 1,000 words makes, why spaces and punctuation count, and how tokens affect context windows and API cost."
 category: "AI Tools"
 date: "2026-12-18"
-updated: "2026-12-22"
+updated: "2026-12-28"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 10
 excerpt: "AI models do not read words; they read tokens — chunks of text smaller than words. Here is how counting works and why it affects price and memory."
