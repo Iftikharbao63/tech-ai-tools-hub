@@ -99,7 +99,9 @@ export async function generateMetadata({
     ? (params.category as string)
     : "";
   const title = category
-    ? `${category} Guides`
+    ? category.endsWith("Guides")
+      ? category
+      : `${category} Guides`
     : page > 1
       ? `Blog — All Articles, Page ${page}`
       : "Blog — All Articles";
@@ -507,7 +509,7 @@ export default async function BlogPage({
           <span className="text-[13px] text-slate-600">{all.length} articles · {CATEGORIES.length} topics</span>
         </p>
         <h1 className="font-display mt-5 text-5xl font-black leading-[1.02] tracking-tight text-[#111827] sm:text-6xl">
-          {category ? `${category} guides` : "All articles"}
+          {category ? (category.endsWith("Guides") ? category : `${category} guides`) : "All articles"}
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg sm:leading-relaxed">
           {categoryIntro
