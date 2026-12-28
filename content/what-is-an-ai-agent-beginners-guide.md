@@ -2,6 +2,7 @@
 title: "What Is an AI Agent? A Beginner's Guide"
 slug: "what-is-an-ai-agent-beginners-guide"
 image: "/images/what-is-an-ai-agent-beginners-guide.jpg"
+imageAlt: "Original illustration of an AI agent planning steps and using tools on a computer to complete a task"
 description: "What is an AI agent? How agents differ from chatbots and automation, how they plan and use tools, a worked example, and how to try one safely."
 category: "Tech Guides"
 date: "2026-12-17"

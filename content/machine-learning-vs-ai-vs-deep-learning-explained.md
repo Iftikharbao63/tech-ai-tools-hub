@@ -2,6 +2,7 @@
 title: "Machine Learning vs AI vs Deep Learning"
 slug: "machine-learning-vs-ai-vs-deep-learning-explained"
 image: "/images/machine-learning-vs-ai-vs-deep-learning-explained.jpg"
+imageAlt: "Original illustration of nested circles showing deep learning inside machine learning inside artificial intelligence"
 description: "AI, machine learning and deep learning are nested ideas, not rivals. Learn the differences with spam-filter and image-recognition examples."
 category: "Tech Guides"
 date: "2026-12-18"

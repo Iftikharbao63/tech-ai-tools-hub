@@ -2,6 +2,7 @@
 title: "USB-C Explained: One Plug, Many Speeds"
 slug: "usb-c-explained"
 image: "/images/usb-c-explained.jpg"
+imageAlt: "Original illustration of a USB-C plug and cable connecting a laptop, phone and accessories"
 description: "USB-C is a connector, not a speed. Learn USB 2, USB 3, USB4 and Thunderbolt, charging watts, video modes, and how to read a cable rating."
 category: "Tech Guides"
 date: "2026-12-19"

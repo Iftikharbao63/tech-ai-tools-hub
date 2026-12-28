@@ -8,7 +8,7 @@ category: "AI Tools"
 updated: "2026-12-23"
 date: "2026-12-16"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 7
+readingTime: 11
 excerpt: "ChatGPT, Claude and Gemini are all built on large language models, or LLMs. This guide explains what an LLM is, how tokens and context windows work, why models invent facts, and how to use them well."
 tags: "LLM, large language models, AI explained, tokens, context window, ChatGPT"
 featured: false

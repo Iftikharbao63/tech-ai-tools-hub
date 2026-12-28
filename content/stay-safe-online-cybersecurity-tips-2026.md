@@ -101,7 +101,7 @@ The same pause-and-check habit helps when shopping: [how to spot fake reviews on
 
 ## Sources
 
-- [UK National Cyber Security Centre: using three random words for passwords](https://www.ncsc.gov.uk/guidance/three-random-words)
+- [UK National Cyber Security Centre: using three random words for passwords](https://www.ncsc.gov.uk/guidance/three-random-words) — guidance checked 28 December 2026.
 - [UK National Cyber Security Centre: setting up two-step verification](https://www.ncsc.gov.uk/guidance/setting-2-step-verification-2sv)
 - [UK National Cyber Security Centre: data breach guidance for individuals](https://www.ncsc.gov.uk/guidance/data-breaches)
 - [CISA Secure Our World: secure yourself and your family](https://www.cisa.gov/secure-yourself-your-family)
@@ -117,7 +117,7 @@ Do not panic, but act quickly. Do not enter any information on the page. Close i
 
 ### Is it safe to save passwords in my browser?
 
-Saving passwords in a modern browser is much safer than reusing the same weak password everywhere, especially if your browser account is protected with a strong password and two-factor authentication. A dedicated password manager is usually the safer choice, because it works across devices and can generate stronger passwords.
+Saving passwords in a modern browser is much safer than reusing the same weak password everywhere, especially if your browser account is protected with a strong password and two-factor authentication. A dedicated password manager is usually the safer choice, because it works across devices and can generate stronger passwords. For the full comparison, see [password managers vs saving passwords in your browser](/blog/password-managers-vs-browser-saving).
 
 ### Do I really need a VPN?
 

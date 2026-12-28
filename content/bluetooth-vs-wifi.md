@@ -2,6 +2,7 @@
 title: "Bluetooth vs Wi-Fi: When Each One Wins"
 slug: "bluetooth-vs-wifi"
 image: "/images/bluetooth-vs-wifi.jpg"
+imageAlt: "Original illustration comparing short-range Bluetooth connections with wider home Wi-Fi coverage"
 description: "Bluetooth vs Wi-Fi compared honestly: range, speed, power use, headphones, file transfers and smart homes, and how to choose the right wireless link."
 category: "Tech Guides"
 date: "2026-12-19"

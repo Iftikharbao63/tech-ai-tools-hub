@@ -2,6 +2,7 @@
 title: "2FA vs Passkeys: Do You Need Both in 2026?"
 slug: "two-factor-authentication-vs-passkeys-do-you-need-both"
 image: "/images/two-factor-authentication-vs-passkeys-do-you-need-both.jpg"
+imageAlt: "Original illustration comparing a two-factor authentication code with a passkey sign-in on a phone"
 description: "Do you need both 2FA and passkeys? Usually keep both available: passkeys replace most codes, but 2FA protects password sign-in and account recovery."
 category: "Software & Apps"
 date: "2026-12-18"

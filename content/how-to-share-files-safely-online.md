@@ -137,7 +137,7 @@ Remove access or set general access back to restricted immediately, then check w
 
 ## Sources & Further Reading
 
-- [Google Drive Help on sharing files and managing access and roles](https://support.google.com/drive/answer/7166529)
+- [Google Drive Help on sharing files and managing access and roles](https://support.google.com/drive/answer/7166529) — sharing settings checked 28 December 2026.
 - [Microsoft Support on sharing files and folders in OneDrive](https://support.microsoft.com/en-us/onedrive/share-files-and-folders-in-microsoft-onedrive)
 - [Dropbox Help on setting shared link permissions, passwords and expiry](https://help.dropbox.com/share/set-link-permissions)
 - [Google Workspace Updates on setting sharing expirations in shared drives](https://workspaceupdates.googleblog.com/2025/11/set-sharing-expirations-files-and-folders.html)

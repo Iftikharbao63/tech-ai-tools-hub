@@ -2,6 +2,7 @@
 title: "What Is End-to-End Encryption?"
 slug: "what-is-encryption-end-to-end-explained"
 image: "/images/what-is-encryption-end-to-end-explained.jpg"
+imageAlt: "Original illustration of a private message being encrypted on one phone and decrypted only on the recipient's phone"
 description: "End-to-end encryption keeps messages readable only by sender and recipient. Learn how keys work, what metadata still shows, and the backup caveat."
 category: "Tech Guides"
 updated: "2026-12-18"

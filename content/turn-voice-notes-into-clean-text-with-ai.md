@@ -8,7 +8,7 @@ category: "How-To"
 updated: "2026-12-23"
 date: "2026-12-16"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 8
+readingTime: 11
 excerpt: "A practical workflow for turning rambling voice notes into tidy, usable text: record well, transcribe with tools you already have, then clean up carefully."
 tags: "voice notes, AI transcription, speech to text, dictation, productivity, how-to"
 featured: false

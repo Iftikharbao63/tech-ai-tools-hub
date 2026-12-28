@@ -2,6 +2,7 @@
 title: "What Is HTTPS and Why the Padlock Matters"
 slug: "what-is-https-padlock-explained"
 image: "/images/what-is-https-padlock-explained.jpg"
+imageAlt: "Original illustration of a browser address bar with a padlock showing a secure HTTPS connection"
 description: "HTTPS encrypts your connection to a website, but the padlock does not prove a site is honest. Learn what TLS does, and how to handle browser warnings."
 category: "Tech Guides"
 updated: "2026-12-18"

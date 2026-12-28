@@ -2,6 +2,7 @@
 title: "What Is a QR Code? How to Use One Safely"
 slug: "what-is-a-qr-code-how-to-use-safely"
 image: "/images/what-is-a-qr-code-how-to-use-safely.jpg"
+imageAlt: "Original illustration of a phone scanning a QR code with a safety check before opening the link"
 description: "What QR codes store, static vs dynamic codes, everyday uses, and how to spot quishing scams and sticker tricks before you tap, pay or sign in."
 category: "Tech Guides"
 date: "2026-12-17"

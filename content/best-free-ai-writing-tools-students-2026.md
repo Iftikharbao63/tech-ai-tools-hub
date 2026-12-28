@@ -8,7 +8,7 @@ category: "AI Tools"
 updated: "2026-12-25"
 date: "2026-12-11"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 7
+readingTime: 11
 excerpt: "Essays, research, citations, and grammar checks — these free AI writing tools help students study smarter without costing anything, as long as you use them honestly."
 tags: "AI writing tools, students, essays, grammar checkers, Grammarly, free software"
 featured: false

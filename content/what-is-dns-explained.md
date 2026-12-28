@@ -2,6 +2,7 @@
 title: "What Is DNS? The Internet's Phone Book Explained"
 slug: "what-is-dns-explained"
 image: "/images/what-is-dns-explained.jpg"
+imageAlt: "Original illustration of a domain name being looked up and matched to a server address"
 description: "DNS explained: how a domain name becomes an IP address, the lookup steps, A, AAAA, CNAME, MX and TXT records, caching, and privacy limits."
 category: "Tech Guides"
 date: "2026-12-19"

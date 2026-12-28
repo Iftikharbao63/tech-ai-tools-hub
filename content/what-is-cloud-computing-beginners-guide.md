@@ -2,6 +2,7 @@
 title: "What Is Cloud Computing? A Beginner's Guide"
 slug: "what-is-cloud-computing-beginners-guide"
 image: "/images/what-is-cloud-computing-beginners-guide.jpg"
+imageAlt: "Original illustration of files and apps stored on remote cloud servers and accessed from a laptop and phone"
 description: "Cloud computing explained in plain English: servers, SaaS, PaaS and IaaS, public, private and hybrid cloud, benefits, trade-offs, and a small-business example."
 category: "Tech Guides"
 date: "2026-12-17"

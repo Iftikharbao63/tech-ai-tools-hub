@@ -2,6 +2,7 @@
 title: "What Is RAM? How Much Memory You Really Need"
 slug: "what-is-ram-how-much-memory-you-need"
 image: "/images/what-is-ram-how-much-memory-you-need.jpg"
+imageAlt: "Original illustration of RAM memory sticks beside a computer with several apps open"
 description: "RAM explained simply: how it differs from storage, how to check yours on Windows and Mac, and whether 8GB, 16GB or 32GB suits your use."
 category: "Tech Guides"
 updated: "2026-12-16"

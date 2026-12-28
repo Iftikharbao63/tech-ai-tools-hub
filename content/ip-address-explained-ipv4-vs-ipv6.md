@@ -2,6 +2,7 @@
 title: "IP Address Explained: IPv4 vs IPv6 for Beginners"
 slug: "ip-address-explained-ipv4-vs-ipv6"
 image: "/images/ip-address-explained-ipv4-vs-ipv6.jpg"
+imageAlt: "Original illustration comparing a short IPv4 address with a longer IPv6 address on connected devices"
 description: "IP addresses explained simply: how to read IPv4 and IPv6, public vs private, static vs dynamic, NAT, and what an IP address can and cannot reveal."
 category: "Tech Guides"
 date: "2026-12-19"

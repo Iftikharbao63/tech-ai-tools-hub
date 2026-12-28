@@ -2,6 +2,7 @@
 title: "What Is JSON? A Beginner's Guide"
 slug: "what-is-json-beginners-guide"
 image: "/images/what-is-json-beginners-guide.jpg"
+imageAlt: "Original illustration of structured JSON data with keys and values shown on a computer screen"
 description: "JSON explained for beginners: objects, arrays, data types, valid and invalid examples, common errors, and how JSON compares with XML and CSV."
 category: "Tech Guides"
 date: "2026-12-16"

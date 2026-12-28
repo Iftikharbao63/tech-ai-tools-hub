@@ -2,6 +2,7 @@
 title: "What Is an API? A Beginner's Guide"
 slug: "what-is-an-api-beginners-guide"
 image: "/images/what-is-an-api-beginners-guide.jpg"
+imageAlt: "Original illustration of two apps exchanging data through an API connection"
 description: "APIs explained for beginners: endpoints, requests, responses, keys, rate limits and REST, walked through with one weather-app example."
 category: "Tech Guides"
 date: "2026-12-18"

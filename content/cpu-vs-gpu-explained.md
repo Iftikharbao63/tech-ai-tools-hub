@@ -2,6 +2,7 @@
 title: "CPU vs GPU: What Each Chip Actually Does"
 slug: "cpu-vs-gpu-explained"
 image: "/images/cpu-vs-gpu-explained.jpg"
+imageAlt: "Original illustration comparing a CPU chip handling a few tasks with a GPU chip handling many tasks in parallel"
 description: "CPU vs GPU explained plainly: cores, threads, serial versus parallel work, integrated versus discrete graphics, and what matters for your tasks."
 category: "Tech Guides"
 date: "2026-12-19"

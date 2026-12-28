@@ -2,6 +2,7 @@
 title: "What Is a Context Window in AI? Explained Simply"
 slug: "what-is-a-context-window-in-ai"
 image: "/images/what-is-a-context-window-in-ai.jpg"
+imageAlt: "Original illustration of an AI chat window holding a limited amount of conversation text"
 description: "A context window is an AI model's working memory, measured in tokens. Learn what fills it, what happens when it runs out, and how to handle long chats."
 category: "Tech Guides"
 date: "2026-12-22"

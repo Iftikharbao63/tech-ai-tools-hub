@@ -2,6 +2,7 @@
 title: "Domain Name vs Web Hosting: What's the Difference?"
 slug: "domain-name-vs-web-hosting"
 image: "/images/domain-name-vs-web-hosting.jpg"
+imageAlt: "Original illustration of a website domain name as an address pointing to web hosting servers"
 description: "Domain name vs web hosting explained: the address and the building, registrar vs host vs DNS, renewals, transfers, and what you actually need."
 category: "Tech Guides"
 date: "2026-12-19"
