@@ -16,6 +16,11 @@ The technology behind it is called machine learning. Instead of following fixed 
 
 None of this means computers understand the world the way people do. They are very good at spotting patterns in data, and very bad at common sense. That gap is why AI is best used as a helper: it drafts, summarises and suggests, while a person checks the result and makes the final call.`;
 
+/** Input cap: keeps counting responsive on very large pastes. */
+const MAX_CHARS = 200_000;
+/** Show the cap note once the input gets within 5% of the cap. */
+const CAP_NOTE_FROM = 190_000;
+
 const STOP_WORDS = new Set([
   "a", "about", "above", "after", "again", "against", "all", "am", "an", "and", "any", "are", "as", "at",
   "be", "because", "been", "before", "being", "below", "between", "both", "but", "by", "can", "could",
@@ -36,7 +41,9 @@ const STOP_WORDS = new Set([
  */
 function estimateSyllables(rawWord: string): number {
   const word = rawWord.toLowerCase().replace(/[^a-z]/g, "");
-  if (!word) return 0;
+  // A purely numeric token ("2026", "3.50") is still spoken, so it
+  // counts as one syllable rather than dragging the average to zero.
+  if (!word) return /\d/.test(rawWord) ? 1 : 0;
   if (word.length <= 3) return 1;
   // Pronounced -ed/-es after t/d or sibilants keep their syllable
   // (wanted, watches, horses); other -ed/-es endings are silent.
@@ -65,7 +72,14 @@ function formatMinutes(totalMinutes: number): string {
   const hours = Math.floor(totalSeconds / 3600);
   const whole = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
-  if (hours > 0) return whole > 0 ? `${hours} hr ${whole} min` : seconds > 0 ? `${hours} hr ${seconds} sec` : `${hours} hr`;
+  if (hours > 0) {
+    // Keep every non-zero part: dropping the seconds here silently
+    // truncated e.g. 1 hr 1 min 59 sec to "1 hr 1 min".
+    const parts = [`${hours} hr`];
+    if (whole > 0) parts.push(`${whole} min`);
+    if (seconds > 0) parts.push(`${seconds} sec`);
+    return parts.join(" ");
+  }
   if (seconds === 0) return `${whole} ${whole === 1 ? "minute" : "minutes"}`;
   return `${whole} min ${seconds} sec`;
 }
@@ -184,6 +198,7 @@ export default function ReadingTimeCalculator() {
       wordsPerSentence,
       syllablesPerWord,
       flesch,
+      fleschRaw,
       fleschApplicable,
       fleschLabel: readabilityLabel(flesch),
       repeatedWords,
@@ -205,10 +220,19 @@ export default function ReadingTimeCalculator() {
         id="reading-text"
         value={text}
         onChange={(e) => setText(e.target.value)}
+        maxLength={MAX_CHARS}
         rows={9}
         placeholder="Paste an article, essay, email, or any text here…"
+        aria-describedby={text.length >= CAP_NOTE_FROM ? "reading-cap-note" : undefined}
         className="mt-2 w-full resize-y rounded-xl border border-[#e5e7eb] bg-white px-4 py-3 text-base leading-relaxed text-slate-900 shadow-sm outline-none focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2"
       />
+      {text.length >= CAP_NOTE_FROM && (
+        <p id="reading-cap-note" className="mt-2 text-[13px] leading-relaxed text-slate-600" aria-live="polite">
+          {text.length >= MAX_CHARS
+            ? "Counting the first 200,000 characters — longer pastes are trimmed at that limit."
+            : "Approaching the 200,000-character limit — only the first 200,000 characters are counted."}
+        </p>
+      )}
       <div className="mt-3 flex flex-wrap gap-2">
         <button
           type="button"
@@ -279,7 +303,11 @@ export default function ReadingTimeCalculator() {
               {stats.fleschApplicable ? (
                 <>
                   {Math.round(stats.flesch)} / 100
-                  <span className="ml-2 align-middle text-sm font-bold text-slate-500">{stats.fleschLabel}</span>
+                  <span className="ml-2 align-middle text-sm font-bold text-slate-500">
+                    {stats.fleschLabel}
+                    {stats.fleschRaw > 100 && " (capped at 100)"}
+                    {stats.fleschRaw < 0 && " (floored at 0)"}
+                  </span>
                 </>
               ) : (
                 "Not applicable"

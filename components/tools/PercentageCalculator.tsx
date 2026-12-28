@@ -275,10 +275,33 @@ export default function PercentageCalculator() {
               kicker={`${fmt(r1.p)}% of ${fmt(r1.y)}`}
               headline={fmt(r1.result)}
               detail={
-                <>
-                  That leaves <strong className="text-[#111827]">{fmt(r1.y - r1.result)}</strong> — the other{" "}
-                  {fmt(100 - r1.p)}% of {fmt(r1.y)}.
-                </>
+                r1.y === 0 ? (
+                  <>Any percentage of zero is zero.</>
+                ) : r1.y > 0 && r1.p >= 0 && r1.p <= 100 ? (
+                  <>
+                    That leaves <strong className="text-[#111827]">{fmt(r1.y - r1.result)}</strong> — the other{" "}
+                    {fmt(100 - r1.p)}% of {fmt(r1.y)}.
+                  </>
+                ) : r1.y > 0 && r1.p > 100 ? (
+                  <>
+                    That is <strong className="text-[#111827]">{fmt(r1.result - r1.y)}</strong> more than{" "}
+                    {fmt(r1.y)} itself — {fmt(r1.p)}% goes {fmt(r1.p - 100)} percentage points beyond the
+                    whole (100%), so there is no &ldquo;other&rdquo; share left over.
+                  </>
+                ) : r1.y > 0 && r1.p < 0 ? (
+                  <>
+                    A negative percentage gives a negative share: its size is{" "}
+                    <strong className="text-[#111827]">{fmt(Math.abs(r1.result))}</strong>, which is{" "}
+                    {fmt(Math.abs(r1.p))}% of {fmt(r1.y)}, on the opposite side of zero.
+                  </>
+                ) : (
+                  <>
+                    Because {fmt(r1.y)} is negative, read this as a signed share: its size is{" "}
+                    <strong className="text-[#111827]">{fmt(Math.abs(r1.result))}</strong>, which is{" "}
+                    {fmt(Math.abs(r1.p))}% of {fmt(Math.abs(r1.y))}. A &ldquo;remaining&rdquo; share does not
+                    apply to a negative whole.
+                  </>
+                )
               }
               formula={`${fmt(r1.p)}% of ${fmt(r1.y)} = ${fmt(r1.p / 100)} × ${fmt(r1.y)} = ${fmt(r1.result)}`}
               copyText={`${fmt(r1.p)}% of ${fmt(r1.y)} = ${fmt(r1.result)}`}
@@ -286,7 +309,11 @@ export default function PercentageCalculator() {
               <ProportionBar
                 part={r1.result}
                 whole={r1.y}
-                caption={`${fmt(r1.result)} out of ${fmt(r1.y)} — the shaded part is ${fmt(r1.p)}% of the whole bar.`}
+                caption={
+                  r1.p > 100
+                    ? `${fmt(r1.result)} is more than the whole ${fmt(r1.y)}, so the bar is shown full.`
+                    : `${fmt(r1.result)} out of ${fmt(r1.y)} — the shaded part is ${fmt(r1.p)}% of the whole bar.`
+                }
               />
             </ResultPanel>
           ) : (
@@ -332,15 +359,30 @@ export default function PercentageCalculator() {
               kicker={`${fmt(r2.x)} out of ${fmt(r2.y)}`}
               headline={`${fmt(r2.result)}%`}
               detail={
-                r2.result > 100 ? (
+                r2.x === 0 ? (
+                  <>Zero is 0% of any non-zero whole.</>
+                ) : r2.y > 0 && r2.x > r2.y ? (
                   <>
                     The part is bigger than the whole, so the answer is over 100% — {fmt(r2.x)} is{" "}
                     {fmt(r2.x / r2.y)}× {fmt(r2.y)}.
                   </>
-                ) : (
+                ) : r2.y > 0 && r2.x > 0 ? (
                   <>
                     So {fmt(r2.x)} is {fmt(r2.result)}% of {fmt(r2.y)}, and the remaining{" "}
                     {fmt(r2.y - r2.x)} is {fmt(100 - r2.result)}%.
+                  </>
+                ) : r2.y > 0 ? (
+                  <>
+                    The part is negative, so the percentage is negative too: its size,{" "}
+                    {fmt(Math.abs(r2.x))}, is {fmt(Math.abs(r2.result))}% of {fmt(r2.y)}, on the opposite
+                    side of zero. There is no &ldquo;remaining&rdquo; share in this case.
+                  </>
+                ) : (
+                  <>
+                    Because the whole is negative, read this as a signed ratio: the size{" "}
+                    {fmt(Math.abs(r2.x))} is {fmt(Math.abs(r2.result))}% of the size {fmt(Math.abs(r2.y))}
+                    {r2.result < 0 ? ", with opposite signs giving the negative percentage" : ""}. A
+                    &ldquo;remaining&rdquo; share does not apply to a negative whole.
                   </>
                 )
               }
@@ -350,7 +392,11 @@ export default function PercentageCalculator() {
               <ProportionBar
                 part={r2.x}
                 whole={r2.y}
-                caption={`${fmt(r2.x)} out of ${fmt(r2.y)} — the shaded part is ${fmt(r2.result)}% of the whole bar.`}
+                caption={
+                  r2.result > 100
+                    ? `${fmt(r2.x)} is more than the whole ${fmt(r2.y)}, so the bar is shown full.`
+                    : `${fmt(r2.x)} out of ${fmt(r2.y)} — the shaded part is ${fmt(r2.result)}% of the whole bar.`
+                }
               />
             </ResultPanel>
           ) : (
@@ -420,7 +466,11 @@ export default function PercentageCalculator() {
                 )
               }
               formula={`((${fmt(r3.to)} − ${fmt(r3.from)}) ÷ ${fmt(Math.abs(r3.from))}) × 100 = ${fmt(r3.result)}%`}
-              copyText={`From ${fmt(r3.from)} to ${fmt(r3.to)} is a ${fmt(Math.abs(r3.result))}% ${r3.diff >= 0 ? "increase" : "decrease"}`}
+              copyText={
+                r3.diff === 0
+                  ? `No change from ${fmt(r3.from)} to ${fmt(r3.to)} (0%)`
+                  : `From ${fmt(r3.from)} to ${fmt(r3.to)} is a ${fmt(Math.abs(r3.result))}% ${r3.diff > 0 ? "increase" : "decrease"}`
+              }
             />
           ) : (
             <EmptyHint>
@@ -560,7 +610,8 @@ export default function PercentageCalculator() {
       )}
 
       <p className="mt-5 text-[13px] leading-relaxed text-slate-500">
-        Results are rounded to at most four decimal places for display; the underlying maths is exact.
+        Results are rounded to at most four decimal places for display; the calculation itself is carried
+        at full precision before that rounding.
         Percentages over 100% are allowed — they simply mean &ldquo;more than the whole&rdquo;. Nothing you
         type is sent anywhere.
       </p>

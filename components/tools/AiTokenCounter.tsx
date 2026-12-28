@@ -15,6 +15,11 @@ import { useMemo, useState } from "react";
  * Nothing is sent anywhere: everything runs in the browser.
  */
 
+/** Input cap: keeps the estimate responsive on very large pastes. */
+const MAX_CHARS = 200_000;
+/** Show the cap note once the input gets within 5% of the cap. */
+const CAP_NOTE_FROM = 190_000;
+
 const CONTEXT_SIZES = [
   { label: "8K tokens", tokens: 8_000 },
   { label: "32K tokens", tokens: 32_000 },
@@ -96,6 +101,7 @@ export default function AiTokenCounter() {
       low: estimate === 0 ? 0 : Math.max(1, Math.min(estimate - 1, Math.round(estimate * 0.85)) || 1),
       high: estimate === 0 ? 0 : Math.max(estimate + 1, Math.round(Math.max(estimate * 1.15, nonAscii))),
       perWord: words > 0 ? estimate / words : 0,
+      perChar: chars > 0 ? estimate / chars : 0,
     };
   }, [text]);
 
@@ -157,11 +163,23 @@ export default function AiTokenCounter() {
           id="token-counter-text"
           value={text}
           onChange={(e) => setText(e.target.value)}
+          maxLength={MAX_CHARS}
           rows={8}
           placeholder="Paste a prompt, an article, or a chunk of code here. The estimate updates as you type, and nothing leaves your browser."
           className="mt-2 w-full rounded-xl border border-[#e5e7eb] bg-white p-4 text-base leading-relaxed text-slate-700 placeholder:text-slate-600 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
-          aria-describedby="token-counter-help"
+          aria-describedby={
+            text.length >= CAP_NOTE_FROM
+              ? "token-counter-help token-counter-cap-note"
+              : "token-counter-help"
+          }
         />
+        {text.length >= CAP_NOTE_FROM && (
+          <p id="token-counter-cap-note" className="mt-2 text-[13px] leading-relaxed text-slate-600" aria-live="polite">
+            {text.length >= MAX_CHARS
+              ? "Counting the first 200,000 characters — longer pastes are trimmed at that limit."
+              : "Approaching the 200,000-character limit — only the first 200,000 characters are counted."}
+          </p>
+        )}
         <p id="token-counter-help" className="mt-2 text-[13px] leading-relaxed text-slate-600">
           Estimate only: exact token counts need each model&apos;s own tokenizer. This tool assumes roughly
           4 characters per token and 0.75 words per token for English, and takes the larger estimate.
@@ -191,7 +209,12 @@ export default function AiTokenCounter() {
             {[
               { label: "Words", value: num(stats.words) },
               { label: "Characters", value: num(stats.chars) },
-              { label: "Tokens / word", value: stats.perWord.toFixed(2) },
+              // Whitespace "words" are meaningless for mostly
+              // non-ASCII (e.g. CJK) text, so swap in a per-character
+              // rate there — same three-card layout either way.
+              stats.mostlyNonAscii
+                ? { label: "Tokens / character", value: stats.perChar.toFixed(2) }
+                : { label: "Tokens / word", value: stats.perWord.toFixed(2) },
             ].map((item) => (
               <div key={item.label} className="min-w-0 rounded-xl bg-white/80 px-2 py-3 ring-1 ring-blue-100">
                 <dt className="break-words text-[13px] font-bold uppercase tracking-wide text-slate-600 sm:tracking-widest">{item.label}</dt>
