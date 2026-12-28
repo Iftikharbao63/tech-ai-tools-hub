@@ -232,7 +232,7 @@ function Spotlight({ article, related }: { article: Article; related: Article[] 
                   <span className="text-sm leading-snug">
                     <Link
                       href={`/blog/${a.slug}`}
-                      className="rounded font-semibold text-slate-800 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                      className="-my-2 inline-flex min-h-[44px] items-center rounded font-semibold text-slate-800 transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                     >
                       {a.title}
                     </Link>{" "}
@@ -326,7 +326,7 @@ function Shortlist({ articles }: { articles: Article[] }) {
                 <h3 className="font-display mt-2 text-2xl font-black leading-tight tracking-tight text-[#111827] sm:text-[2rem] sm:leading-[1.12]">
                   <Link
                     href={`/blog/${a.slug}`}
-                    className="transition duration-300 group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                    className="-my-2 inline-flex min-h-[44px] items-center rounded transition duration-300 group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                   >
                     {a.title}
                   </Link>
@@ -423,7 +423,7 @@ function VersusCard({ article, index = 0 }: { article: Article; index?: number }
         <h3 className="font-display mt-2.5 text-[1.45rem] font-black leading-snug tracking-tight text-[#111827]">
           <Link
             href={`/blog/${article.slug}`}
-            className="transition duration-300 group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+            className="-my-2 inline-flex min-h-[44px] items-center rounded transition duration-300 group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             {article.title}
           </Link>
@@ -476,7 +476,7 @@ function FreshList({ articles }: { articles: Article[] }) {
               <h3 className="font-display text-xl font-black leading-snug tracking-tight text-[#111827] transition duration-300 group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0 sm:text-[1.35rem]">
                 <Link
                   href={`/blog/${a.slug}`}
-                  className="transition duration-300 group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                  className="-my-2 inline-flex min-h-[44px] items-center rounded transition duration-300 group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                 >
                   {a.title}
                 </Link>
@@ -655,7 +655,7 @@ function LabExperiment({
       <h3 className="font-display relative mt-5 text-[1.4rem] font-black leading-snug tracking-tight text-white">
         <Link
           href={href}
-          className="transition duration-300 group-hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111827]"
+          className="-my-2 inline-flex min-h-[44px] items-center rounded transition duration-300 group-hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#111827]"
         >
           {title}
         </Link>
@@ -1496,7 +1496,7 @@ export default function HomePage() {
                     <span className="min-w-0">
                       <Link
                         href={`/blog/${a.slug}`}
-                        className="font-display block rounded text-base font-black leading-snug tracking-tight text-white transition duration-300 hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                        className="font-display -my-2 flex min-h-[44px] items-center rounded text-base font-black leading-snug tracking-tight text-white transition duration-300 hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                       >
                         {a.title}
                       </Link>
