@@ -121,7 +121,7 @@ function formatEscaped(text: string, inheritedCodeSpans?: string[]): string {
         }
       }
       return external
-        ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+        ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${inner}<span class="sr-only"> (opens in new tab)</span></a>`
         : `<a href="${href}">${inner}</a>`;
     },
   );
@@ -132,7 +132,11 @@ function formatEscaped(text: string, inheritedCodeSpans?: string[]): string {
 }
 
 function inlineMd(s: string): string {
-  return formatEscaped(escapeHtml(s));
+  // Honour backslash escapes for punctuation (e.g. \<alerts@…\> in a
+  // quoted example) instead of showing the backslash.
+  return formatEscaped(
+    escapeHtml(s).replace(/\\(&lt;|&gt;|&amp;|&quot;)/g, "$1"),
+  );
 }
 
 /** Base slug for a heading, before de-duplication. Strips Markdown emphasis. */
@@ -161,8 +165,14 @@ export type TocItem = { id: string; text: string; level: 2 | 3 };
 export function extractToc(md: string): TocItem[] {
   const used = new Map<string, number>();
   const items: TocItem[] = [];
+  let inFence = false;
   for (const rawLine of md.split("\n")) {
     const line = rawLine.trim();
+    if (/^```/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
     const m = line.match(/^(#{2,3})\s+(.*)$/);
     if (!m) continue;
     const text = stripInlineMd(m[2]).trim();
@@ -208,7 +218,8 @@ function parseTableSep(line: string): ("left" | "center" | "right")[] | null {
 
 /**
  * Minimal, safe Markdown renderer: ## / ### headings, paragraphs, - and 1.
- * lists, `code`, images, links, **bold**, *italic*, and | tables |.
+ * lists, `code`, fenced code blocks, > blockquotes, images, links,
+ * **bold**, *italic*, and | tables |.
  */
 export function markdownToHtml(md: string): string {
   const lines = md.split("\n");
@@ -233,6 +244,48 @@ export function markdownToHtml(md: string): string {
   for (let i = 0; i < lines.length; i++) {
     const rawLine = lines[i];
     const line = rawLine.trim();
+
+    // Fenced code block: ``` with an optional language tag, closed by
+    // a bare ``` line (or the end of the article). Content is verbatim
+    // — HTML-escaped, with no inline formatting applied inside.
+    if (/^```[^`]*$/.test(line)) {
+      flushPara();
+      closeList();
+      const code: string[] = [];
+      i++;
+      while (i < lines.length && !/^```\s*$/.test(lines[i].trim())) {
+        code.push(lines[i]);
+        i++;
+      }
+      // i is on the closing fence (or past the end); the loop's i++
+      // moves past it.
+      out.push(
+        `<pre tabindex="0" role="region" aria-label="Code sample"><code>${escapeHtml(code.join("\n"))}</code></pre>`,
+      );
+      continue;
+    }
+
+    // Blockquote: consecutive "> " lines, where a bare ">" starts a
+    // new quoted paragraph. Inline formatting applies inside.
+    if (/^>(?:\s|$)/.test(line)) {
+      flushPara();
+      closeList();
+      const paras: string[][] = [[]];
+      while (i < lines.length) {
+        const m = lines[i].trim().match(/^>\s?(.*)$/);
+        if (!m) break;
+        if (m[1].trim()) paras[paras.length - 1].push(m[1].trim());
+        else if (paras[paras.length - 1].length) paras.push([]);
+        i++;
+      }
+      i--; // the loop's i++ lands on the first non-quote line
+      const inner = paras
+        .filter((p) => p.length)
+        .map((p) => `<p>${inlineMd(p.join(" "))}</p>`)
+        .join("");
+      if (inner) out.push(`<blockquote>${inner}</blockquote>`);
+      continue;
+    }
 
     // Table: header row followed by a separator row.
     if (line.startsWith("|")) {
