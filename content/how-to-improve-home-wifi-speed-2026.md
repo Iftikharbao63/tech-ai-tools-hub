@@ -18,7 +18,7 @@ Slow Wi-Fi rarely has one cause: walls, neighbouring networks, the wrong band, o
 
 Real-world speeds vary with distance, walls, interference, devices, and household load. Box headline speeds are maximums, not promises for every room.
 
-**Short answer:** test beside the router first, then move it central, raised and in the open. Use 5 GHz nearby and 2.4 GHz through walls, leave channels on Auto, update firmware and cable fixed devices. Only then consider mesh or a Wi-Fi 6, 6E or 7 upgrade for rooms still struggling.
+**Short answer:** test beside the router first, then move it central, raised and in the open. Use 5 GHz nearby and 2.4 GHz through walls, leave channels on Auto, update firmware and cable fixed devices. Only then consider mesh or a Wi-Fi 6, 6E or 7 upgrade for rooms still struggling. Speed is only half the job: our [router security checklist](/blog/how-to-secure-your-wi-fi-router) covers the settings that keep strangers off the network.
 
 Related: Bluetooth vs Wi-Fi, and how to speed up a slow laptop if the device, not the network, is the bottleneck.
 

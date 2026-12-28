@@ -2,12 +2,13 @@
 title: "How to Share Files Safely Online"
 slug: "how-to-share-files-safely-online"
 image: "/images/how-to-share-files-safely-online.jpg"
+imageAlt: "Illustration of file-sharing permission settings controlling who can view or edit a shared file"
 description: "Viewer vs editor permissions, link settings, passwords and expiry dates in Google Drive, OneDrive and Dropbox, with worked examples."
 category: "How-To"
 date: "2026-12-17"
-updated: "2026-12-17"
+updated: "2026-12-28"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 7
+readingTime: 9
 excerpt: "A sharing link is a key, not just an address. Learn who can view or edit, when to add a password or expiry date, and how to check access before you send."
 tags: "file sharing, Google Drive, OneDrive, Dropbox, online safety"
 featured: false
@@ -30,6 +31,21 @@ Google Drive names the roles Viewer, Commenter and Editor. Viewers can open file
 The safe habit is least privilege: view first, comment for feedback, edit only for people actively changing the document — a mistaken delete or reshare by an editor affects everyone. For a final version, share a view-only PDF; [best free PDF editors](/blog/best-free-pdf-editors-2026) can help prepare it.
 
 Folders deserve extra care: sharing one generally shares everything inside, including later additions. Look inside first, and share a single file or a fresh folder made for that audience if anything should stay private.
+
+## Permissions compared: what each service offers, and on which plans
+
+Plan features change, so treat this as the position on the official help pages checked on 28 December 2026 and confirm in your own account before relying on a control.
+
+| Control | Google Drive | OneDrive | Dropbox |
+| --- | --- | --- | --- |
+| Named people only | Yes: Restricted general access, invite by email | Yes: Specific people | Yes: add people directly to the file or folder |
+| Anyone-with-the-link access | Yes; they can open it without signing in to a Google Account | Yes: Anyone link; it works for whoever receives it, including by forwarding | Yes: Anyone with link, on viewing or editing links |
+| View / comment / edit roles | Viewer, Commenter, Editor | Can view, can review, can edit (wording varies by account type) | Separate links for viewing and for editing |
+| Link password | No link password for general access; restrict to named people instead | Microsoft 365 subscribers only; send the password separately | Professional, Essentials, Standard, Advanced, Business, Business Plus and Enterprise only — not free Basic or Plus |
+| Link expiry date | Expiring access for named people is a work or school account feature | Microsoft 365 subscribers only | Same paid tiers as link passwords; the link stops at 11:59 pm in your time zone on the chosen day |
+| Block downloads | Owners can prevent viewers downloading, printing or copying in sharing settings | Offered in some account types when editing is off | Disable downloads on viewing links, on the same paid tiers as above |
+
+Two patterns stand out. Free tiers generally give you audience and role choices, while passwords and expiry dates are paid extras — so on a free plan your protection is named people plus removing access yourself. And link settings bind only people arriving through the link: someone added directly keeps their own access whatever password or expiry you set.
 
 ## Passwords, expiry dates and download blocks
 
@@ -63,6 +79,18 @@ Create a dedicated album folder containing only the photos you mean to share, ch
 
 Same tools, different settings: sensitivity decides.
 
+## Worked example three: a spreadsheet for your accountant
+
+Suppose you need to send a year's income-and-expenses spreadsheet to an accountant, and you are on a free plan with no link password or expiry available.
+
+1. Make a copy for sharing rather than sharing your working file, and remove sheets or columns the accountant does not need.
+2. Share the copy with the accountant's named email address only, as Viewer if they just need the figures, or Editor only if they must annotate the same file.
+3. Set general access to restricted or specific-people, then reopen the sharing panel and read back who is listed before sending.
+4. Tell the accountant in a separate message what you sent and roughly when you will remove access — for example, after the filing is done — and put that date in your own calendar, because a free plan will not expire it for you.
+5. When the work ends, remove their access and delete the sharing copy if you no longer need it.
+
+The free plan is not the weak point here; an open link or a forgotten share would be. If the file were highly sensitive, [end-to-end encryption explained](/blog/what-is-encryption-end-to-end-explained) covers why the channel itself matters as well as the permissions.
+
 ## Checking and cleaning up access
 
 After a project ends, review the sharing or manage-access panel: remove former collaborators, downgrade editors who no longer edit, and switch old anyone-with-the-link files back to restricted. Access rarely ends by itself on personal accounts.
@@ -77,6 +105,8 @@ Protect the account behind the files, too: use a strong, unique password — our
 - **Putting the password in the same message as the link.** One forward defeats both.
 - **Assuming view-only means uncopyable.** Downloads can be limited; screenshots cannot be fully prevented.
 - **Forgetting old shares.** Access rarely expires by itself on personal accounts, so review and remove it.
+- **Assuming a link password covers everyone.** People added directly to the file keep their own access; the password only gates the link.
+- **Sharing from the wrong account.** A work or school account may apply your organisation's rules — or block external sharing — while a personal account has none of those guardrails. Check which account owns the file before you share.
 
 
 ## The bottom line
@@ -111,3 +141,4 @@ Remove access or set general access back to restricted immediately, then check w
 - [Microsoft Support on sharing files and folders in OneDrive](https://support.microsoft.com/en-us/onedrive/share-files-and-folders-in-microsoft-onedrive)
 - [Dropbox Help on setting shared link permissions, passwords and expiry](https://help.dropbox.com/share/set-link-permissions)
 - [Google Workspace Updates on setting sharing expirations in shared drives](https://workspaceupdates.googleblog.com/2025/11/set-sharing-expirations-files-and-folders.html)
+- [Google Drive Help on sharing documents with visitors](https://support.google.com/drive/answer/9195194)

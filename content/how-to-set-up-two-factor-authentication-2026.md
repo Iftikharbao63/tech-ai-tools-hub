@@ -98,7 +98,7 @@ Two-factor authentication works best on top of a strong password, so if yours is
 
 See also our [cybersecurity tips to stay safe online](/blog/stay-safe-online-cybersecurity-tips-2026).
 
-Where your passwords live matters as much as the second factor: see [password manager vs browser saving](/blog/password-managers-vs-browser-saving) for when built-in saving is enough.
+Where your passwords live matters as much as the second factor: see [password manager vs browser saving](/blog/password-managers-vs-browser-saving) for when built-in saving is enough. And protect the network those accounts travel over with our [Wi-Fi router security checklist](/blog/how-to-secure-your-wi-fi-router).
 
 ## Frequently Asked Questions
 
