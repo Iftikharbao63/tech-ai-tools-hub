@@ -719,7 +719,6 @@ export function Header({ articleCount }: { articleCount: number }) {
             alt=""
             width="400"
             height="96"
-            fetchPriority="high"
             decoding="async"
             className={`w-auto origin-left transition-all duration-500 ease-in-out group-hover:scale-[1.02] motion-reduce:group-hover:scale-100 ${
               scrolled ? "h-9 sm:h-10" : "h-12 sm:h-14"

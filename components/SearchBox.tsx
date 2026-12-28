@@ -289,7 +289,7 @@ export function SearchBox({
       )}
 
       {showResults && !index && (
-        <p className="px-4 py-4 text-sm font-semibold text-slate-600" role="status">
+        <p className="px-4 py-4 text-sm font-semibold text-slate-600">
           Loading search…
         </p>
       )}

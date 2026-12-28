@@ -127,6 +127,9 @@ export function ContactForm() {
             Write another message
           </button>
         </div>
+        <span aria-live="polite" role="status" className="sr-only">
+          {copied ? "Message copied to clipboard." : ""}
+        </span>
         {error && <p role="alert" className="mt-2 text-sm font-medium text-red-600">{error}</p>}
       </div>
     );
