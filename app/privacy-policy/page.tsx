@@ -100,10 +100,10 @@ export default function PrivacyPage() {
           Google’s use of advertising cookies enables it and its partners to
           serve ads to you based on your visit to this site and/or other sites
           on the internet. You may opt out of personalised advertising by
-          visiting Google Ads Settings at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a>. You may also
+          visiting Google Ads Settings at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com<span className="sr-only"> (opens in new tab)</span></a>. You may also
           opt out of a third-party vendor’s use of cookies for personalised
-          advertising by visiting <a href="https://aboutads.info/choices" target="_blank" rel="noopener noreferrer">aboutads.info/choices</a>. You can learn more in
-          Google’s Privacy &amp; Terms at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/ads</a>.
+          advertising by visiting <a href="https://aboutads.info/choices" target="_blank" rel="noopener noreferrer">aboutads.info/choices<span className="sr-only"> (opens in new tab)</span></a>. You can learn more in
+          Google’s Privacy &amp; Terms at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/ads<span className="sr-only"> (opens in new tab)</span></a>.
         </p>
         <h2 id="consent" className="scroll-mt-24">Consent</h2>
         <p>
@@ -113,8 +113,8 @@ export default function PrivacyPage() {
           future, we will ask for your consent first where required, and this
           policy will be updated to explain what is collected and how to opt
           out. For personalised advertising specifically, you can opt out at
-          any time through Google Ads Settings at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a> or
-          at <a href="https://aboutads.info/choices" target="_blank" rel="noopener noreferrer">aboutads.info/choices</a>, as described above — opting out does not
+          any time through Google Ads Settings at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com<span className="sr-only"> (opens in new tab)</span></a> or
+          at <a href="https://aboutads.info/choices" target="_blank" rel="noopener noreferrer">aboutads.info/choices<span className="sr-only"> (opens in new tab)</span></a>, as described above — opting out does not
           remove advertising from the site, but the ads you see will no
           longer be personalised.
         </p>
