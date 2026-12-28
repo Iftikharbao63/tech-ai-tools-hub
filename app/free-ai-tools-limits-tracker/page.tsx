@@ -234,7 +234,7 @@ export default function FreeAiToolsLimitsTrackerPage() {
           aria-hidden="true"
           className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-blue-600 to-violet-500"
         />
-        On a phone, swipe the table sideways — every column is kept, nothing is hidden.
+        Scroll the table sideways if it does not fit — every column is kept, nothing is hidden.
       </p>
 
       <div className="article-body animate-fade-up relative mt-10 overflow-hidden rounded-[1.75rem] bg-white px-5 py-7 pt-8 shadow-[0_18px_45px_-24px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/80 sm:px-9 sm:py-9 sm:pt-10">
