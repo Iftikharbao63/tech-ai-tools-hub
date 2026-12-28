@@ -5,7 +5,7 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://techaitools.blog";
 export const SITE_NAME = "Tech & AI Tools Hub";
 export const SITE_TAGLINE =
-  "Practical guides, honest reviews and simple explanations of the AI tools and technology shaping everyday work.";
+  "Practical guides and honest reviews of AI tools and everyday tech — free-plan limits checked, worked examples included, no hype or invented testing.";
 
 export const CATEGORIES = [
   "AI Tools",
