@@ -143,8 +143,8 @@ export default function ToolsIndexPage() {
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400" />
         <h2>How the Lab works</h2>
         <p>
-          Every experiment in the Lab is a small calculator that runs in your own browser. There is no server, no
-          database, and no tracking — when you close the tab, everything you typed is gone. That is a deliberate
+          Every experiment in the Lab is a small calculator that runs in your own browser. Nothing you type is
+          sent to a server; recents and saved items stay in your browser on this device. That is a deliberate
           choice: a password checker you cannot trust with your password is useless, and a cost calculator does
           not need to know who you are.
         </p>
