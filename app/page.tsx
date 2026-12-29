@@ -809,10 +809,45 @@ export default function HomePage() {
   );
 
   // This week's reading for the newsletter card = the three newest
-  // guides (evergreen pins excluded — already linked above).
+  // guides not already shown in another homepage section (spotlight,
+  // shortlist, versus, fresh, worth-your-time, spotlight-related and
+  // the reserved evergreen/cluster slugs). If exclusion ever leaves
+  // fewer than three, fill with the next newest not already picked.
+  const shownSlugs = new Set<string>([
+    ...reservedSlugs,
+    ...(spotlight ? [spotlight.slug] : []),
+    ...shortlistSlugs,
+    ...versusSlugs,
+    ...freshSlugs,
+    ...worthSlugs,
+    ...spotlightRelated.map((a) => a.slug),
+  ]);
   const newestThree = articles
-    .filter((a) => !reservedSlugs.has(a.slug))
+    .filter((a) => !shownSlugs.has(a.slug))
     .slice(0, 3);
+  if (newestThree.length < 3) {
+    for (const a of articles) {
+      if (newestThree.length >= 3) break;
+      if (!newestThree.some((picked) => picked.slug === a.slug)) {
+        newestThree.push(a);
+      }
+    }
+  }
+
+  // Intent-picker "start here" picks, precomputed so each task gets a
+  // distinct guide that no other homepage section already shows.
+  const intentUsedSlugs = new Set<string>([
+    ...shownSlugs,
+    ...newestThree.map((a) => a.slug),
+  ]);
+  const intentPicks = TASKS.map((t) => {
+    const start = taskStartHere(
+      t,
+      articles.filter((a) => !intentUsedSlugs.has(a.slug)),
+    );
+    if (start) intentUsedSlugs.add(start.slug);
+    return start;
+  });
 
   return (
     <div>
@@ -934,10 +969,7 @@ export default function HomePage() {
           </div>
           <div className="relative mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {TASKS.map((t, i) => {
-              const start = taskStartHere(
-                t,
-                articles.filter((a) => !reservedSlugs.has(a.slug)),
-              );
+              const start = intentPicks[i];
               const count = taskMatches(t, articles).length;
               return (
                 <div
@@ -1131,7 +1163,7 @@ export default function HomePage() {
             index="01"
             eyebrow="The Lab"
             title="Step into the Lab"
-            subhead="Ten hands-on experiments you run yourself — no sign-up, no tracking, nothing you type ever leaves your browser."
+            subhead="Ten hands-on experiments you run yourself — no sign-up, and nothing you type leaves your browser; recents and saved items stay on your device."
             href="/tools"
             linkLabel="Enter the Lab"
             dark
@@ -1454,35 +1486,18 @@ export default function HomePage() {
             <div>
               <Kicker dark>Newsletter</Kicker>
               <h2 className="font-display mt-3.5 max-w-2xl text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-[2.75rem]">
-                One useful tech guide a week — coming soon
+                One useful tech guide a week
               </h2>
-              <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-300">
-                We are building a short weekly roundup of practical AI and tech
-                advice without the hype. It is not open yet, so we are not
-                collecting email addresses for it.
-              </p>
               <div className="mt-7 max-w-xl">
-                <NewsletterForm variant="dark" />
+                <NewsletterForm />
               </div>
-              <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-300">
-                Prefer not to wait? Follow the newest guides by{" "}
-                <a
-                  href="/feed.xml"
-                  className="rounded font-bold text-blue-300 underline decoration-blue-400/60 decoration-2 underline-offset-4 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-                >
-                  RSS
-                </a>{" "}
-                today — no email address needed, and nothing to unsubscribe
-                from. The feed lists our newest guides; the newsletter above
-                is still being built.
-              </p>
             </div>
             <div style={stagger(1)} className="animate-fade-up rounded-3xl bg-white/[0.045] p-6 ring-1 ring-white/10 backdrop-blur-sm transition duration-300 hover:bg-white/[0.07] hover:ring-blue-400/30 sm:p-7">
               <p className="font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-300">
                 This week&apos;s reading
               </p>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-slate-300">
-                While the newsletter is on its way, start with our three newest guides.
+                Three guides to start with while you are here.
               </p>
               <ul className="mt-5 space-y-4">
                 {newestThree.map((a, i) => (
