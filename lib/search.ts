@@ -300,11 +300,14 @@ export function loadSearchIndex(): Promise<SearchItem[]> {
  * gated rules in relevantTools below, not by these lists alone.
  */
 export const TOOL_KEYWORDS: Record<string, string[]> = {
-  "/tools/password-strength": ["password", "security", "two-factor", "2fa", "passkey", "phishing", "privacy", "vpn", "encryption", "extension", "permissions", "breach", "mfa", "scam", "fake"],
-  "/tools/reading-time": ["reading", "summarize", "document", "writing", "student", "essay", "notion", "template", "transcript", "lesson", "teacher", "speaking"],
+  "/tools/password-strength": ["password", "security", "two-factor", "2fa", "passkey", "phishing", "privacy", "vpn", "encryption", "extension", "permissions", "breach", "mfa", "scam", "fake", "incognito", "cookie"],
+  // "recording": timing a narration/tutorial script before recording it.
+  "/tools/reading-time": ["reading", "summarize", "document", "writing", "student", "essay", "notion", "template", "transcript", "lesson", "teacher", "speaking", "recording"],
   "/tools/image-compressor": ["image", "photo", "jpg", "png", "webp", "screenshot", "compress"],
   "/tools/word-counter": ["word", "writing", "essay", "grammar", "character", "resume", "email", "notion", "template", "transcription", "transcript", "speech", "audio", "meeting", "interview", "teacher", "lesson"],
-  "/tools/qr-code-generator": ["qr", "wifi", "wi-fi"],
+  // "hosting": a reader setting up a hosted site has a URL worth
+  // sharing as a QR code; a DNS explainer alone does not imply that.
+  "/tools/qr-code-generator": ["qr", "wifi", "wi-fi", "hosting"],
   "/tools/json-formatter": ["json", "api", "developer", "csv", "spreadsheet"],
   "/tools/color-contrast-checker": ["color", "colour", "contrast", "accessibility", "design", "readable"],
   "/tools/percentage-calculator": ["percentage", "discount", "budget", "expenses", "spreadsheet", "review", "rating", "star", "shopping", "storage", "capacity"],
@@ -328,7 +331,10 @@ const FALLBACK_TOOLS = [
  * not treated as pricing articles. Brand guides instead match the
  * AI Token Counter weakly (prompt/context length is the everyday
  * concern there), and strong token keywords (token, prompt, llm,
- * context window, hallucination) outweigh that. The limits tracker
+ * context window, hallucination) outweigh that. AI explainers
+ * (artificial intelligence / machine learning / deep learning, or
+ * learning with AI) also match the token counter: prompt and token
+ * basics are the practical next step from those guides. The limits tracker
  * matches free-plan-limit articles about AI tools.
  *
  * Whole-token matching throughout: "word" must not match "password";
@@ -366,6 +372,10 @@ export function relevantTools(
     "hallucination",
     "context-window",
     "context",
+    "artificial-intelligence",
+    "machine-learning",
+    "deep-learning",
+    "ai-learning",
   ]);
 
   const scoreFor = (href: string): number => {
@@ -395,10 +405,13 @@ export function relevantTools(
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || a.index - b.index);
   // A single weak keyword hit is noise when stronger matches exist:
-  // with at least two tools scoring 2+, drop the score-1 picks rather
-  // than padding the row with barely-related cards.
+  // with at least two tools scoring 2+, or any single tool scoring
+  // 3+, drop the score-1 picks rather than padding the row with
+  // barely-related cards (e.g. a VPN guide's lone "wi-fi"/"review"
+  // hits next to a 3-point password/security match).
   const strong = scored.filter((x) => x.score >= 2);
-  const picked = (strong.length >= 2 ? strong : scored).map((x) => x.tool);
+  const dropWeak = strong.length >= 2 || scored.some((x) => x.score >= 3);
+  const picked = (dropWeak ? strong : scored).map((x) => x.tool);
   // Only pad with generic tools when nothing matched at all; with 1-2
   // real matches, showing just those is more honest than filling the
   // row with irrelevant cards.
