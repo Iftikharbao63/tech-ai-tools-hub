@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 
 /**
@@ -108,6 +108,60 @@ function graphemeCount(text: string): number {
 }
 
 
+/** Word segmentation, shared approach with the Reading Time
+ *  Calculator so both tools report the same count: Intl.Segmenter
+ *  word granularity counts scripts without spaces (Chinese,
+ *  Japanese, Thai) as many words instead of one whitespace token,
+ *  and matches the old whitespace split for ordinary English prose.
+ *  Punctuation-only tokens ("—", "!!!") are not words. Also records
+ *  which words end a sentence, since the segmenter drops the
+ *  punctuation the repeated-phrase check used to look for. */
+const wordSegmenter = (() => {
+  const Segmenter = (
+    Intl as unknown as {
+      Segmenter?: new (
+        locale: string,
+        opts: { granularity: string },
+      ) => {
+        segment: (
+          s: string,
+        ) => Iterable<{ segment: string; isWordLike?: boolean }>;
+      };
+    }
+  ).Segmenter;
+  return Segmenter ? new Segmenter("en", { granularity: "word" }) : null;
+})();
+
+function splitWords(trimmed: string): {
+  words: string[];
+  sentenceEndAfter: boolean[];
+} {
+  if (!trimmed) return { words: [], sentenceEndAfter: [] };
+  if (wordSegmenter) {
+    const words: string[] = [];
+    const sentenceEndAfter: boolean[] = [];
+    for (const part of wordSegmenter.segment(trimmed)) {
+      if (part.isWordLike) {
+        words.push(part.segment);
+        sentenceEndAfter.push(false);
+      } else if (
+        words.length > 0 &&
+        /[.!?…。؟۔]/.test(part.segment)
+      ) {
+        sentenceEndAfter[sentenceEndAfter.length - 1] = true;
+      }
+    }
+    return { words, sentenceEndAfter };
+  }
+  const words = trimmed
+    .split(/\s+/)
+    .filter((w) => /[\p{L}\p{N}]/u.test(w));
+  return {
+    words,
+    sentenceEndAfter: words.map((w) => /[.!?…]["')\]]?$/.test(w)),
+  };
+}
+
 /** Lowercase a word and strip punctuation from its edges for density counts. */
 function normalizeWord(raw: string): string {
   // Unicode-aware so accented and non-Latin words keep their letters.
@@ -143,10 +197,7 @@ export default function WordCounter() {
   const stats = useMemo(() => {
     const text = deferredText;
     const trimmed = text.trim();
-    // Punctuation-only tokens ("—", "!!!") are not words.
-    const words = trimmed
-      ? trimmed.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w))
-      : [];
+    const { words, sentenceEndAfter } = splitWords(trimmed);
     const wordCount = words.length;
     const characters = graphemeCount(text);
     const charactersNoSpaces = graphemeCount(text.replace(/\s/g, ""));
@@ -186,7 +237,7 @@ export default function WordCounter() {
     // A pair split by sentence-ending punctuation is not a phrase.
     const phraseCounts = new Map<string, number>();
     for (let i = 0; i + 1 < normalized.length; i++) {
-      if (/[.!?…]["')\]]?$/.test(words[i])) continue;
+      if (sentenceEndAfter[i]) continue;
       const first = normalized[i];
       const second = normalized[i + 1];
       if (first.length < 3 || second.length < 3) continue;
@@ -229,6 +280,37 @@ export default function WordCounter() {
         ? "bg-amber-500"
         : "bg-blue-600";
 
+  // The visual limit line updates per keystroke, so it is not a
+  // live region (the progressbar already exposes the value). Only
+  // crossing into the 90% / at-limit / over zones is announced.
+  const limitZone = !hasTarget
+    ? "none"
+    : limitDiff < 0
+      ? "over"
+      : limitDiff === 0
+        ? "at"
+        : limitCurrent / target >= 0.9
+          ? "near"
+          : "under";
+  const [limitAnnouncement, setLimitAnnouncement] = useState("");
+  const previousLimitZone = useRef(limitZone);
+  useEffect(() => {
+    if (previousLimitZone.current === limitZone) return;
+    previousLimitZone.current = limitZone;
+    setLimitAnnouncement(
+      limitZone === "near"
+        ? `${Math.floor((limitCurrent / target) * 100)}% of your ${target.toLocaleString()} ${limitMode} limit reached — ${limitDiff.toLocaleString()} to go.`
+        : limitZone === "at"
+          ? `Limit reached: exactly ${target.toLocaleString()} ${limitMode}.`
+          : limitZone === "over"
+            ? `Over your ${target.toLocaleString()} ${limitMode} limit by ${Math.abs(limitDiff).toLocaleString()}.`
+            : "",
+    );
+    // Only the zone transition should trigger an announcement; the
+    // counts in the message are read as they stand at that moment.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [limitZone]);
+
   const applyPreset = (preset: (typeof PRESETS)[number]) => {
     setTargetInput(String(preset.target));
     setLimitMode(preset.mode);
@@ -236,6 +318,9 @@ export default function WordCounter() {
   };
 
   const copySummary = async () => {
+    // Stats come from the deferred text; don't copy stale counts
+    // while they are still catching up with what was typed.
+    if (countsUpdating) return;
     const lines = [
       `Words: ${stats.wordCount.toLocaleString()}`,
       `Characters: ${stats.characters.toLocaleString()} (${stats.charactersNoSpaces.toLocaleString()} without spaces)`,
@@ -324,7 +409,7 @@ export default function WordCounter() {
         <button
           type="button"
           onClick={copySummary}
-          disabled={stats.wordCount === 0}
+          disabled={stats.wordCount === 0 || countsUpdating}
           className="min-h-10 rounded-xl border border-[#e5e7eb] bg-white inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition enabled:hover:border-blue-300 enabled:hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           Copy stats summary
@@ -445,8 +530,11 @@ export default function WordCounter() {
               <option value="characters">Characters</option>
             </select>
           </div>
+          <p className="sr-only" aria-live="polite">
+            {limitAnnouncement}
+          </p>
           {hasTarget && (
-            <p className="pb-2 text-sm font-semibold text-slate-600" aria-live="polite">
+            <p className="pb-2 text-sm font-semibold text-slate-600">
               {limitCurrent.toLocaleString()} of {target.toLocaleString()} {limitMode}
               {" — "}
               {limitDiff > 0 ? (

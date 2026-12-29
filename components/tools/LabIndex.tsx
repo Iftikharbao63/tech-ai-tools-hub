@@ -332,8 +332,8 @@ export default function LabIndex() {
                 <span className="font-display text-right text-[15px] font-bold italic text-slate-500">{tool.question}</span>
               </p>
               <h2 className="font-display mt-3 text-2xl font-black leading-snug tracking-tight text-[#111827] sm:text-[1.7rem]">
-                <Link href={tool.href} className="transition group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
-                  {query.trim()
+                <Link href={tool.href} className="-my-2 inline-flex min-h-[44px] items-center rounded transition group-hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+                  <span>{query.trim()
                     ? highlightParts(tool.name, query).map((part, i) =>
                         part.match ? (
                           <mark key={i} className="rounded bg-blue-100 px-0.5 text-inherit">
@@ -343,7 +343,7 @@ export default function LabIndex() {
                           <span key={i}>{part.text}</span>
                         ),
                       )
-                    : tool.name}
+                    : tool.name}</span>
                 </Link>
               </h2>
               <p className="mt-2.5 text-base leading-relaxed text-slate-600">{tool.blurb}</p>

@@ -202,11 +202,11 @@ export default function AiCostCalculator() {
               <span className="flex-1">
                 <span className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="font-bold text-[#111827]">
-                    {tool.name} <span className="font-medium text-slate-500">· {tool.plan}</span>
+                    {tool.name} <span className="font-medium text-slate-600">· {tool.plan}</span>
                   </span>
                   <span className="text-sm font-bold text-[#111827]">
                     {money(tool.monthly)}/mo
-                    <span className="block text-right text-[13px] font-medium text-slate-500">
+                    <span className="block text-right text-[13px] font-medium text-slate-600">
                       {tool.hasAnnual === false ? "no annual plan" : `${money(tool.annual)}/yr`}
                     </span>
                   </span>

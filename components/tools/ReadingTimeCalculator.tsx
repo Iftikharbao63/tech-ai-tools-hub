@@ -303,7 +303,7 @@ export default function ReadingTimeCalculator() {
               {stats.fleschApplicable ? (
                 <>
                   {Math.round(stats.flesch)} / 100
-                  <span className="ml-2 align-middle text-sm font-bold text-slate-500">
+                  <span className="ml-2 align-middle text-sm font-bold text-slate-600">
                     {stats.fleschLabel}
                     {stats.fleschRaw > 100 && " (capped at 100)"}
                     {stats.fleschRaw < 0 && " (floored at 0)"}

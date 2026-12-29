@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useMemo, useRef, useState, type ReactNode } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 /**
  * JSON Formatter & Validator.
@@ -304,8 +304,27 @@ export default function JsonFormatter() {
     [parsed, deferredInput],
   );
 
+  // The visual status below updates on every keystroke (stats, error
+  // position), so it is not a live region — that would chatter. Only
+  // a valid <-> invalid transition is announced, via the sr-only
+  // live region next to the status.
+  const validity = !trimmed ? "empty" : parsed?.ok ? "valid" : "invalid";
+  const [validityAnnouncement, setValidityAnnouncement] = useState("");
+  const previousValidity = useRef(validity);
+  useEffect(() => {
+    if (previousValidity.current === validity) return;
+    previousValidity.current = validity;
+    setValidityAnnouncement(
+      validity === "valid"
+        ? "Valid JSON."
+        : validity === "invalid"
+          ? "Invalid JSON."
+          : "",
+    );
+  }, [validity]);
+
   async function copyOutput() {
-    if (!output) return;
+    if (!output || updating) return;
     try {
       await navigator.clipboard.writeText(output);
       setStatus("Output copied to clipboard.");
@@ -315,7 +334,7 @@ export default function JsonFormatter() {
   }
 
   function downloadOutput() {
-    if (!output) return;
+    if (!output || updating) return;
     const blob = new Blob([output], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -343,7 +362,10 @@ export default function JsonFormatter() {
   }
 
   function unescapeInput() {
-    if (!trimmed) return;
+    // Guard on the live input, not the deferred value: the button
+    // enables from input.trim(), so a just-typed string must work
+    // even before the deferred parse catches up.
+    if (!input.trim()) return;
     try {
       // Strip a byte-order mark first, as the main parser does —
       // JSON.parse alone rejects a leading BOM.
@@ -421,12 +443,15 @@ export default function JsonFormatter() {
             {capNotice}
           </p>
         )}
-        {updating && !capNotice && (
-          <p className="mt-3 text-[13px] font-medium text-slate-600">Updating…</p>
-        )}
       </div>
+      {updating && !capNotice && (
+        <p className="mt-3 text-[13px] font-medium text-slate-600">Updating…</p>
+      )}
 
-      <div id="json-status" aria-live="polite" className="mt-3">
+      <p className="sr-only" aria-live="polite">
+        {validityAnnouncement}
+      </p>
+      <div id="json-status" className="mt-3">
         {!trimmed && (
           <p className="text-[13px] font-medium text-slate-600">
             Waiting for input — validation, formatting, and stats appear here
@@ -515,10 +540,10 @@ export default function JsonFormatter() {
           {mode === "format" ? "Formatted output" : "Minified output"}
         </p>
         <div className="flex flex-wrap gap-2">
-          <button type="button" className={btnGhost} disabled={!output} onClick={copyOutput}>
+          <button type="button" className={btnGhost} disabled={!output || updating} onClick={copyOutput}>
             Copy output
           </button>
-          <button type="button" className={btnGhost} disabled={!output} onClick={downloadOutput}>
+          <button type="button" className={btnGhost} disabled={!output || updating} onClick={downloadOutput}>
             Download .json
           </button>
         </div>

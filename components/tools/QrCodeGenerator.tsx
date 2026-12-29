@@ -164,6 +164,18 @@ export default function QrCodeGenerator() {
       }
     };
 
+  /** Switching tabs starts fresh: a status or cap notice from the
+   *  previous tab, and its blurred-field error state, must not
+   *  carry over and greet the user on the new tab (or on return). */
+  const switchTab = (next: ContentType) => {
+    if (next === tab) return;
+    setTab(next);
+    setStatus("");
+    setCapNotice("");
+    setEmailBlurred(false);
+    setPhoneBlurred(false);
+  };
+
   const payload = useMemo(() => {
     switch (tab) {
       case "text":
@@ -307,7 +319,7 @@ export default function QrCodeGenerator() {
             key={t.id}
             type="button"
             aria-pressed={tab === t.id}
-            onClick={() => setTab(t.id)}
+            onClick={() => switchTab(t.id)}
             className={`min-h-10 rounded-full px-4 py-2 text-sm font-bold shadow-sm ring-1 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${
               tab === t.id
                 ? "bg-[#111827] text-white ring-[#111827]"
@@ -400,7 +412,7 @@ export default function QrCodeGenerator() {
             <div className="space-y-4">
               <div>
                 <label htmlFor="qr-email" className={labelClass}>Email address</label>
-                <input id="qr-email" type="email" onBlur={() => setEmailBlurred(true)} aria-describedby={emailError ? "qr-email-error" : undefined} aria-invalid={emailError ? true : undefined} value={emailAddress} onChange={(e) => capped(setEmailAddress, FIELD_CAPS.emailAddress, "Email address")(e.target.value)} autoComplete="off" spellCheck={false} placeholder="name@example.com" className={inputClass} />
+                <input id="qr-email" type="email" onBlur={() => setEmailBlurred(true)} aria-describedby={emailError ? "qr-email-error" : undefined} aria-invalid={emailError ? true : undefined} value={emailAddress} onChange={(e) => { if (!e.target.value.trim()) setEmailBlurred(false); capped(setEmailAddress, FIELD_CAPS.emailAddress, "Email address")(e.target.value); }} autoComplete="off" spellCheck={false} placeholder="name@example.com" className={inputClass} />
               </div>
               {emailError && (
                 <p id="qr-email-error" role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-800">
@@ -413,7 +425,7 @@ export default function QrCodeGenerator() {
               </div>
               <div>
                 <label htmlFor="qr-email-body" className={labelClass}>Message <span className="font-semibold text-slate-500">(optional)</span></label>
-                <textarea id="qr-email-body" value={emailBody} onChange={(e) => capped(setEmailBody, FIELD_CAPS.emailBody, "Message")(e.target.value)} rows={3} autoComplete="off" placeholder="Pre-filled message text" className={inputClass} />
+                <textarea id="qr-email-body" value={emailBody} onChange={(e) => capped(setEmailBody, FIELD_CAPS.emailBody, "Email message")(e.target.value)} rows={3} autoComplete="off" placeholder="Pre-filled message text" className={inputClass} />
               </div>
             </div>
           )}
@@ -429,7 +441,7 @@ export default function QrCodeGenerator() {
               </div>
               <div>
                 <label htmlFor="qr-phone" className={labelClass}>Phone number</label>
-                <input id="qr-phone" type="tel" onBlur={() => setPhoneBlurred(true)} aria-describedby={phoneError ? "qr-phone-error" : undefined} aria-invalid={phoneError ? true : undefined} value={phoneNumber} onChange={(e) => capped(setPhoneNumber, FIELD_CAPS.phoneNumber, "Phone number")(e.target.value)} autoComplete="off" spellCheck={false} placeholder="+92 300 1234567" className={inputClass} />
+                <input id="qr-phone" type="tel" onBlur={() => setPhoneBlurred(true)} aria-describedby={phoneError ? "qr-phone-error" : undefined} aria-invalid={phoneError ? true : undefined} value={phoneNumber} onChange={(e) => { if (!e.target.value.trim()) setPhoneBlurred(false); capped(setPhoneNumber, FIELD_CAPS.phoneNumber, "Phone number")(e.target.value); }} autoComplete="off" spellCheck={false} placeholder="+92 300 1234567" className={inputClass} />
                 <p className="mt-2 text-[13px] leading-relaxed text-slate-500">
                   Include the country code (for example +92) so it works from anywhere.
                 </p>
@@ -442,7 +454,7 @@ export default function QrCodeGenerator() {
               {phoneMode === "sms" && (
                 <div>
                   <label htmlFor="qr-sms" className={labelClass}>Message <span className="font-semibold text-slate-500">(optional)</span></label>
-                  <textarea id="qr-sms" value={smsMessage} onChange={(e) => capped(setSmsMessage, FIELD_CAPS.smsMessage, "Message")(e.target.value)} rows={3} autoComplete="off" placeholder="Pre-filled text message" className={inputClass} />
+                  <textarea id="qr-sms" value={smsMessage} onChange={(e) => capped(setSmsMessage, FIELD_CAPS.smsMessage, "SMS message")(e.target.value)} rows={3} autoComplete="off" placeholder="Pre-filled text message" className={inputClass} />
                 </div>
               )}
             </div>
@@ -484,7 +496,7 @@ export default function QrCodeGenerator() {
           </div>
 
           {contrast && (contrast.ratio < 3 || contrast.inverted) && (
-            <p role="alert" className="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900">
+            <p role="status" className="mt-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900">
               {contrast.inverted
                 ? "This code is inverted (light on dark). Many scanners expect a dark code on a light background and may refuse to read it — swap the colours to be safe."
                 : `Low contrast (${contrast.ratio.toFixed(1)}:1). Scanners need a clear dark-on-light difference; below about 3:1 many phones will struggle. Darken the code colour or lighten the background.`}
