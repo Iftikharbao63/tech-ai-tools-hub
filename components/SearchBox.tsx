@@ -431,7 +431,7 @@ export function SearchBox({
       name="q"
       type="search"
       role="combobox"
-      aria-expanded={listboxVisible}
+      aria-expanded={open}
       aria-haspopup="listbox"
       aria-controls={listboxVisible ? listboxId : undefined}
       aria-activedescendant={

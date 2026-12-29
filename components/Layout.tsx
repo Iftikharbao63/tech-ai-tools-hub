@@ -634,6 +634,7 @@ export function Header({ articleCount }: { articleCount: number }) {
      publication's keyboard shortcut. Pauses while typing in a field. */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented) return;
       if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
       if (
@@ -711,7 +712,7 @@ export function Header({ articleCount }: { articleCount: number }) {
       >
         <Link
           href="/"
-          className={`group flex min-w-0 items-center gap-3.5 rounded-xl ${FOCUS_RING}`}
+          className={`group flex min-h-10 min-w-0 items-center gap-3.5 rounded-xl ${FOCUS_RING}`}
           aria-label="Tech & AI Tools Hub — home"
         >
           <img

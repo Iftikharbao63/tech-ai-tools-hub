@@ -245,7 +245,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
                 </span>
               </div>
               <h2 className="font-display mt-3.5 break-words text-[1.3rem] font-black leading-[1.22] text-[#111827] [text-wrap:balance]">
-                <Link href={`/blog/${article.slug}`} className="rounded decoration-blue-300 decoration-2 underline-offset-4 transition-colors duration-300 group-hover:text-blue-800 group-hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+                <Link href={`/blog/${article.slug}`} className="-my-2 inline-flex min-h-[44px] items-center rounded decoration-blue-300 decoration-2 underline-offset-4 transition-colors duration-300 group-hover:text-blue-800 group-hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
                   {article.title}
                 </Link>
               </h2>
