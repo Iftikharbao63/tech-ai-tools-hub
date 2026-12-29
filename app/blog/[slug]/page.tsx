@@ -522,11 +522,6 @@ export default async function ArticlePage({
         <h2 className="font-display relative text-2xl font-black tracking-tight text-white">
           Get the next guide by RSS
         </h2>
-        <p className="relative mt-2.5 max-w-xl text-sm leading-relaxed text-slate-300">
-          Our newsletter has not launched yet, so we are not asking for your
-          email address. RSS is the working way to follow new guides today —
-          free, no account, and you can stop any time in your reader.
-        </p>
         <div className="relative mt-6">
           <NewsletterForm />
         </div>
