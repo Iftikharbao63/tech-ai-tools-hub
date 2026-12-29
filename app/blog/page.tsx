@@ -779,7 +779,7 @@ export default async function BlogPage({
                 <h3 className="font-display text-lg font-black leading-snug tracking-tight text-[#111827]">
                   <Link
                     href={`/blog/${a.slug}`}
-                    className="rounded transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                    className="-my-2 inline-flex min-h-[44px] items-center rounded transition hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                   >
                     {a.title}
                   </Link>
