@@ -5,10 +5,10 @@ image: "/images/how-to-spot-a-phishing-email-warning-signs.jpg"
 imageAlt: "Original illustration of a suspicious phishing email with warning signs highlighted"
 description: "Learn nine warning signs of a phishing email, how to check senders and links safely, and what to do if you clicked or entered your password."
 category: "How-To"
-updated: "2026-12-16"
+updated: "2026-12-29"
 date: "2026-12-16"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 7
+readingTime: 9
 excerpt: "Phishing emails no longer rely on obvious spelling mistakes. These nine checks help you pause, verify through a route you trust, and report the message safely."
 tags: "phishing, email security, online safety, scams, passwords"
 featured: false
@@ -29,6 +29,16 @@ This message is an illustrative example written for this guide, not copied from 
 
 The warnings cluster: generic greeting, claimed authority, deadline, threat, password-and-code request, unrequested attachment, and a domain padded with "secure". A genuine alert survives independent checking via the app or the number on your card.
 
+### A second illustrative example: the parcel redelivery fee
+
+Imagine this invented message: "Your parcel could not be delivered. Pay a small redelivery fee within 12 hours," with a **Reschedule delivery** button:
+
+1. **Expectation.** Are you actually expecting a parcel, and from whom? If not, the story fails immediately.
+2. **Sender.** Expand the address; a courier name in the display name means nothing if the domain is padded with extra words.
+3. **The request.** The small fee is the hook — it feels too trivial to be a scam, but the payment page can harvest full card details.
+4. **The destination.** Preview the button without tapping it; if the domain is not the courier's, stop.
+5. **Independent check.** Open the retailer's or courier's app yourself with your original tracking reference. A genuinely stuck parcel shows there; if nothing shows, report and delete.
+
 ## The 9 Warning Signs
 
 ### 1. You were not expecting it
@@ -41,7 +51,7 @@ A display name is only sender-chosen text. Expand the details and read the domai
 
 ### 3. It uses authority and urgency to rush you
 
-Phishing often claims to be a bank, government department or employer, then adds a deadline or threat. The NCSC lists authority, urgency, emotion, scarcity and current events as recurring pressure tactics. Urgency is a reason to slow down, not skip checks.
+Phishing often claims to be a bank, government department or employer, then adds a deadline or threat. The NCSC stresses pressure to act fast as a tell-tale sign. Urgency is a reason to slow down, not skip checks.
 
 ### 4. The greeting and details are generic
 
@@ -49,7 +59,7 @@ Phishing often claims to be a bank, government department or employer, then adds
 
 ### 5. It asks for passwords, codes or payment details
 
-Treat requests for a password, PIN, one-time code or full card number as a major warning. Microsoft states it will never ask for your password by email, Google advises against entering a password after following a link in a message, and the FTC warns that legitimate companies will not email or text a link asking you to update payment information. Navigate to the account yourself instead.
+Treat requests for a password, PIN, one-time code or full card number as a major warning. Google advises against entering a password after following a link in a message, and the FTC warns that legitimate companies will not email or text a link asking you to update payment information. Navigate to the account yourself instead.
 
 ### 6. The link text hides a different destination
 
@@ -66,6 +76,21 @@ A surprise refund, prize or limited offer can make hope override caution, and me
 ### 9. The design or language feels slightly off
 
 Poor spelling, strange logos and awkward phrasing remain useful clues, but they are no longer the main test: fluent text and copied branding are now common, so a professional appearance should never cancel out a suspicious request. Judge the whole pattern — sender, story, pressure, request and destination.
+
+## Red Flag or Innocent Explanation?
+
+Almost every warning sign has a possible innocent explanation, so single clues mislead. It only counts once confirmed via a route the sender does not control:
+
+| What you see | Possible innocent explanation | What would confirm it safely |
+|---|---|---|
+| Generic greeting ("Dear customer") | A genuine automated notification | The same notice appears inside the official app |
+| Urgent deadline or account warning | A real payment failure or security alert | The problem shows when you sign in via a saved bookmark |
+| Link domain differs from the brand | A legitimate mailing or tracking service | The organisation's own website names that service |
+| Unexpected attachment | A document you discussed with a colleague | The colleague confirms via a channel you already use |
+| Your name and a recent purchase mentioned | A genuine order update | The order appears in your account history on the retailer's site |
+| Flawless spelling, professional design | A well-produced genuine email | Sender, request and destination all check out independently |
+
+Confirmation always comes from outside the email; evidence inside the message alone is no evidence.
 
 ## A 60-Second Check Before You Act
 
@@ -85,11 +110,22 @@ In Gmail on a computer, Google's instructions are to open the message, choose **
 
 In the UK, forward suspicious email to the NCSC at report@phishing.gov.uk, even if unsure — without clicking links; mail already in spam need not be forwarded. If you lost money in England, Wales or Northern Ireland, report to Report Fraud; in Scotland, Police Scotland on 101.
 
+In the United States, the FTC advises forwarding phishing email to the Anti-Phishing Working Group at reportphishing@apwg.org and reporting the attempt at ReportFraud.ftc.gov. The US Cybersecurity and Infrastructure Security Agency (CISA) sums up the sequence as recognise, resist and delete — including not clicking "unsubscribe" in a suspected message, since the sender controls that link too.
+
 ## What to Do If You Already Clicked
 
 Close the page. If you entered nothing, run an up-to-date security scan, especially if anything downloaded.
 
-If you entered a password, change it immediately through the genuine service, starting with email and banking. Choose a long, unique password for each account — our [password strength checker](/tools/password-strength) can help you judge a new one. Turn on two-factor authentication, sign out other sessions where offered, and check for unfamiliar forwarding addresses or recovery details. Change any account where the password was reused.
+If you entered a password, change it immediately through the genuine service, starting with email and banking. Choose a long, unique password for each account — our [password strength checker](/tools/password-strength) can help you judge a new one, and a [free password manager](/blog/best-free-password-managers-2026) makes unique passwords practical. Turn on [two-factor authentication](/blog/how-to-set-up-two-factor-authentication-2026), sign out other sessions where offered, and check for unfamiliar forwarding addresses or recovery details. Change any account where the password was reused.
+
+Keep the response in order:
+
+| When | Do this |
+|---|---|
+| First minutes | Close the page; note what you entered, downloaded or approved |
+| First hour | Change exposed passwords via the genuine service; call your bank if payment details were entered; tell IT on a work device |
+| Same day | Enable two-factor authentication, sign out other sessions, check forwarding/recovery settings, scan if anything downloaded |
+| Following days | Watch for reset emails you did not request, unfamiliar sign-in alerts and unexplained transactions |
 
 If you entered bank details or sent money, contact your bank on a trusted number promptly; recovery cannot be promised. Keep the message for reporting, and at work tell IT straight away.
 
@@ -98,7 +134,7 @@ If you entered bank details or sent money, contact your bank on a trusted number
 - **Trusting the logo or display name.** Both can be copied or invented.
 - **Calling the number in the email.** Use a card, statement or official website instead.
 - **Replying to ask whether it is real.** That reaches whoever controls the address.
-- **Assuming a padlock means genuine.** Encryption protects the connection, not the site's identity.
+- **Assuming a padlock means genuine.** Encryption protects the connection, not the site's identity — see [what the HTTPS padlock really means](/blog/what-is-https-padlock-explained).
 - **Only checking spelling.** A flawless message can still be phishing.
 - **Waiting out of embarrassment.** Fast password changes and bank contact limit damage.
 
@@ -130,6 +166,14 @@ Start with the affected account, then email if the password was reused. Change r
 
 In the UK, the NCSC accepts suspicious emails at report@phishing.gov.uk, including uncertain ones. Do not click links first, and do not forward messages already in spam or junk.
 
+### Should I click "unsubscribe" to stop phishing emails?
+
+No. In a suspected message every link is sender-controlled, including unsubscribe. CISA's advice: report it and delete it without clicking anything.
+
+### A colleague's email asks me to buy gift cards urgently. What should I do?
+
+Treat it as unverified: display names can be copied and accounts compromised. Confirm via a channel you already use before buying anything.
+
 ### Does two-factor authentication stop phishing completely?
 
 No. It helps if a password is stolen, but a fake page may also ask for a code. Never share one-time codes in response to an email, and approve sign-in prompts only when you initiated the sign-in.
@@ -141,4 +185,4 @@ No. It helps if a password is stolen, but a fake page may also ask for a code. N
 - [FTC guide to recognising and avoiding phishing scams](https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams)
 - [Google Gmail Help: avoid and report phishing emails](https://support.google.com/mail/answer/8253)
 - [Microsoft Support: phishing and suspicious behaviour in Outlook](https://support.microsoft.com/en-gb/outlook/mail/phishing-and-suspicious-behavior-in-outlook)
-- [Microsoft Support: help protect your Outlook.com email account](https://support.microsoft.com/en-gb/outlook/help-protect-your-outlook-com-email-account)
+- [CISA guidance on recognising and reporting phishing](https://www.cisa.gov/audiences/individuals-and-families/recognize-and-report-phishing)

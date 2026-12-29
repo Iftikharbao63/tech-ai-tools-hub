@@ -5,10 +5,10 @@ image: "/images/what-incognito-mode-really-does.jpg"
 imageAlt: "Original illustration of a browser incognito window and what it does not hide"
 description: "Incognito mode limits what your browser saves on your device. It does not make you anonymous online. Here is who can still see what, and when it helps."
 category: "Tech Guides"
-updated: "2026-12-21"
+updated: "2026-12-29"
 date: "2026-12-21"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 7
+readingTime: 9
 excerpt: "A private window is useful on a shared computer and for gift shopping, but it is not an invisibility cloak. This guide separates the real protection from the myths."
 tags: "incognito mode, private browsing, browser privacy, online safety, cookies"
 featured: true
@@ -66,6 +66,43 @@ Judge any offer on total price, delivery, returns, and the seller's trustworthin
 | Employer or school | Activity on their network or managed device; private browsing may be restricted |
 | Spyware or a keylogger on the device | Whatever that software captures; private browsing gives no protection against it |
 
+## Browser by Browser: What Is Not Saved
+
+Each maker documents slightly different details:
+
+| Browser | Not saved after all private windows close | Notable extras and exceptions |
+| --- | --- | --- |
+| Chrome (Incognito) | Browsing history, cookies and site data | Third-party cookies blocked by default; bookmarks, reading-list items and downloaded files are kept |
+| Firefox (Private Browsing) | Visited pages, cookies and site data | Bookmarks and downloaded files remain (files not in the download list) |
+| Safari (Private Browsing) | Pages visited, search history, AutoFill information | Known trackers blocked and tracking parameters removed from URLs; private windows can lock behind Face ID, Touch ID or a passcode on supported versions |
+| Edge (InPrivate) | Browsing history, cookies, site data and form entries | Favourites and downloads saved |
+
+Every browser keeps what you deliberately save; none hides activity from your provider, school or employer.
+
+## Is a Private Window Enough? A Decision Table
+
+| Your goal | Private window enough? | What to use instead or as well |
+| --- | --- | --- |
+| Keep gift shopping out of shared history | Yes, if you close all private windows | Avoid signing in to a shared shop account |
+| Check a second email or social account briefly | Yes | Sign out afterwards; the service still records the session |
+| Hide browsing from your employer or school | No | Your own device and connection; see [VPN vs proxy vs Tor compared](/blog/vpn-vs-proxy-vs-tor) for routing tools |
+| Stop websites tracking you entirely | No — it only limits local cookies | Review [privacy-focused browser extensions](/blog/best-free-browser-extensions-privacy-productivity) and site permissions |
+| Avoid scams and phishing | No | Learn [how to spot a phishing email](/blog/how-to-spot-a-phishing-email-warning-signs); the window adds no protection |
+| Hide your IP address from websites | No | A VPN changes the address sites see; our [IP address guide](/blog/ip-address-explained-ipv4-vs-ipv6) explains what an IP address reveals |
+
+## Worked Example: The Second Account, Done Properly
+
+This example is illustrative. To check a second email account on a shared family laptop: open a private window (leaving the main account's session untouched), sign in — remembering the provider still records the session on its servers — and avoid downloading attachments unless you will delete them afterwards. Then sign out explicitly and close **all** private windows, not just the tab, so temporary cookies and site data are removed. The next user finds no history, cookies or lingering session: exactly the job private browsing was designed for, and no more.
+
+## Common Mistakes in Private Windows
+
+- **Closing one window and assuming the session ended.** Temporary data is kept until every private window is closed.
+- **Letting extensions run unchecked.** An extension you allow in private windows may still see — and save — what you do there; check which extensions are enabled.
+- **Treating locked Safari tabs as closed tabs.** Locking hides open tabs behind authentication; it does not end the session.
+- **Downloading first, thinking later.** Files, bookmarks and favourites are kept by design. Delete downloads you do not want found.
+- **Expecting a clean address bar.** Suggestions from earlier normal browsing can still appear as you type.
+- **Using it on a managed device for personal matters.** Work and school devices may restrict it or monitor activity outside the browser.
+
 ## Three Scenarios, Worked Through
 
 **The shared laptop.** You check your bank on a partner's laptop in a private window, sign out, and close all private windows. The browser should not keep that session's history or cookies. Download a statement, though, and the file remains until deleted. The window did its local job; the download is your responsibility.
@@ -99,6 +136,14 @@ Yes. The session ends only when all private windows are closed. While one remain
 ### Can my employer or school see private browsing?
 
 They may observe activity on their network or a managed device, just as in normal browsing. Private browsing only limits what is saved in the browser, and some managed devices restrict it entirely.
+
+### Does incognito mode stop tracking and adverts?
+
+Only partly. Chrome blocks third-party cookies by default in Incognito; Safari blocks known trackers and strips tracking parameters from URLs. Websites can still gather information about your visit, and signing in identifies you.
+
+### Why is the private window option missing or greyed out?
+
+Whoever manages the device can restrict it — an employer or school policy, family controls or activity reporting. On a managed device the restriction is deliberate; do personal browsing elsewhere.
 
 ### Is Safari Private Browsing different from Chrome Incognito?
 

@@ -56,7 +56,7 @@ A VPN does not protect you from phishing. If a scammer tricks you into entering 
 
 A VPN does not guarantee your data is never logged. Some providers keep records of your activity, and some have shared data with authorities when required by law — which is why independent audits of their no-logs claims matter.
 
-Finally, a VPN does not make your internet faster. Routing traffic through an extra server usually slows it down slightly, so be sceptical of any VPN that claims to speed up your connection.
+Finally, a VPN does not make your internet faster. Routing traffic through an extra server usually slows it down slightly, so be sceptical of any VPN that claims to speed up your connection. If you are weighing a VPN against the other routing tools, our comparison of [VPN vs proxy vs Tor](/blog/vpn-vs-proxy-vs-tor) shows what each one actually hides — and what it does not.
 
 ## VPN Protection at a Glance
 
