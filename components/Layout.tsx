@@ -635,6 +635,8 @@ export function Header({ articleCount }: { articleCount: number }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented) return;
+      // On /tools the Lab filter owns "/" (its input shows the hint).
+      if (pathname === "/tools") return;
       if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
       if (
@@ -655,7 +657,7 @@ export function Header({ articleCount }: { articleCount: number }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [pathname]);
 
   return (
     <>

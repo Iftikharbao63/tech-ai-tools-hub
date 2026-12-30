@@ -61,6 +61,7 @@ export function ArticleBody({
   /** Category + tags + excerpt, for relevant-tool matching. */
   context?: string;
 }) {
+  const labTools = relevantTools(slug, title, context);
   const [progress, setProgress] = useState(0);
   const [dark, setDark] = useState(false);
   const [textSize, setTextSize] = useState<TextSize>("default");
@@ -444,7 +445,9 @@ export function ArticleBody({
         />
       </div>
 
-      {/* Free Lab tools strip: relevant, honest, browser-only tools. */}
+      {/* Free Lab tools strip: relevant, honest, browser-only tools.
+          Hidden entirely when no tool genuinely matches the article. */}
+      {labTools.length > 0 && (
       <section
         aria-label="Free tools from The Lab"
         className={`animate-fade-up mt-12 rounded-3xl border p-5 print:hidden sm:p-6 ${dark ? "border-slate-700 bg-[#111827]" : "border-slate-200 bg-gradient-to-b from-white to-blue-50/60 shadow-card"}`}
@@ -457,7 +460,7 @@ export function ArticleBody({
           No sign-up, nothing uploaded — these run entirely in your browser.
         </p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-          {relevantTools(slug, title, context).map((tool, i) => (
+          {labTools.map((tool, i) => (
             <li key={tool.href} className="animate-fade-up" style={{ animationDelay: `${i * 70}ms` }}>
               <Link
                 href={tool.href}
@@ -483,6 +486,7 @@ export function ArticleBody({
           See all 10 Lab experiments
         </Link>
       </section>
+      )}
     </>
   );
 }
@@ -493,7 +497,9 @@ export function ArticleBody({
  * can expand it. `open` is set after mount to avoid a hydration mismatch.
  */
 export function TableOfContents({ items }: { items: TocItem[] }) {
-  const [open, setOpen] = useState(true);
+  // Closed in SSR so mobile never flashes expanded-then-collapsed;
+  // the effect below opens it on desktop after mount.
+  const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -671,8 +677,11 @@ export function ShareBar({ url, title }: { url: string; title: string }) {
           aria-label="Copy link to this article"
           className={copied ? linkClass + " border-blue-300 bg-blue-50 text-blue-700" : linkClass}
         >
-          <span key={String(copied)} aria-live="polite" className="animate-scale-in inline-block">{copied ? "Copied ✓" : "Copy link"}</span>
+          <span aria-hidden="true">{copied ? "Copied ✓" : "Copy link"}</span>
         </button>
+        <span role="status" className="sr-only">
+          {copied ? "Link copied to clipboard." : ""}
+        </span>
       </div>
       {copyFailed && (
         <p role="alert" className="mt-3 text-[13px] font-medium text-red-700">

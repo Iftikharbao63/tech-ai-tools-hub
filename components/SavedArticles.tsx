@@ -93,6 +93,13 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
 
   useEffect(() => {
     setSaved(readSaved());
+    // Keep an open /saved tab in sync when articles are saved or
+    // removed in another tab (storage events fire only cross-tab).
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === SAVED_KEY || e.key === null) setSaved(readSaved());
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   useEffect(() => {
@@ -156,7 +163,7 @@ export function SavedArticles({ articles }: { articles: SavedArticleMeta[] }) {
       <>
         {undo && undo.length > 0 && (
           <p className="mt-4 flex flex-wrap items-center gap-3 rounded-xl bg-blue-50 px-4 py-3 text-sm font-medium text-blue-900 ring-1 ring-blue-100" role="status">
-            Removed from your saved list.
+            Your saved list is now empty.
             <button type="button" onClick={restore} className="inline-flex min-h-10 items-center rounded-full bg-blue-600 px-4 py-1.5 font-bold text-white transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
               Undo
             </button>

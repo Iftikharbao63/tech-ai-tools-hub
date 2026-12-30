@@ -85,6 +85,7 @@ export function ContactForm() {
   async function copyMessage() {
     try {
       await navigator.clipboard.writeText(composed);
+      setError("");
       setCopied(true);
     } catch {
       setError("Copy didn't work in this browser — please select the text manually.");
@@ -120,6 +121,7 @@ export function ContactForm() {
               returnFocusRef.current = true;
               setDraftReady(false);
               setCopied(false);
+              setError("");
               setMessage("");
             }}
             className="rounded-xl border border-[#E5E7EB] bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:bg-[#F1F5F9]"
