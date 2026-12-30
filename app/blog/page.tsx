@@ -459,6 +459,7 @@ export default async function BlogPage({
           .filter(
             (a) =>
               a.category === category &&
+              matchesLength(a, length) &&
               !pageArticles.some((p) => p.slug === a.slug),
           )
           .sort(
@@ -478,14 +479,20 @@ export default async function BlogPage({
   // subject instead of scrolling the newest-first list.
   const showClusters = !hasFilters && currentPage === 1;
   const clusters = CATEGORIES.map((c) => {
-    const inCategory = all.filter((a) => a.category === c);
+    const inCategory = all.filter(
+      (a) => a.category === c && !pageArticles.some((p) => p.slug === a.slug),
+    );
     const startHere = [...inCategory].sort(
       (a, b) =>
         Number(b.featured) - Number(a.featured) ||
         b.readingTime - a.readingTime ||
         (a.date < b.date ? 1 : -1),
     )[0];
-    return { category: c, count: inCategory.length, startHere };
+    return {
+      category: c,
+      count: all.filter((a) => a.category === c).length,
+      startHere,
+    };
   }).filter((c) => c.count > 0 && c.startHere);
   const tagCounts = new Map<string, number>();
   for (const a of all) {
@@ -568,7 +575,7 @@ export default async function BlogPage({
             type="search"
             defaultValue={rawQuery}
             placeholder="Search articles…"
-            className="min-h-[52px] w-full rounded-2xl border border-slate-200 bg-[#fafbfd] py-3.5 pl-4 pr-14 text-base text-[#111827] outline-none transition duration-300 hover:border-blue-300 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 sm:pl-11"
+            className="min-h-[52px] w-full rounded-2xl border border-slate-200 bg-[#fafbfd] py-3.5 pl-4 pr-14 [&::-webkit-search-cancel-button]:hidden text-base text-[#111827] outline-none transition duration-300 hover:border-blue-300 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 sm:pl-11"
           />
           {rawQuery && (
             <Link
@@ -872,9 +879,9 @@ export default async function BlogPage({
           >
             ⌕
           </span>
-          <p className="font-display mt-6 text-2xl font-black tracking-tight text-[#111827]">
+          <h2 className="font-display mt-6 text-2xl font-black tracking-tight text-[#111827]">
             No articles found
-          </p>
+          </h2>
           <p className="mx-auto mt-2 max-w-md text-[0.95rem] leading-relaxed text-slate-600">
             We couldn&apos;t find anything
             {rawQuery ? ` matching “${rawQuery}”` : ""}
@@ -887,7 +894,7 @@ export default async function BlogPage({
               Did you mean{" "}
               <Link
                 href={blogHref({ q: suggestion, category: "", sort: "newest", length: "" })}
-                className="font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="-my-2 inline-flex min-h-[44px] items-center font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 {suggestion}
               </Link>
@@ -929,11 +936,11 @@ export default async function BlogPage({
           </p>
         </div>
       )}
-      {/* Escape clears the search (server-rendered page, tiny enhancement) */}
+      {/* Escape clears the search. Delegated + URL-derived so it stays
+          correct after soft navigation/filter changes (next/script is
+          deduped by id, so a baked-in href would go stale). */}
       <Script id="blog-search-escape" strategy="afterInteractive">
-        {`document.getElementById('blog-search')?.addEventListener('keydown',function(e){if(e.key==='Escape'&&this.value){window.location.href=${JSON.stringify(
-          blogHref({ ...filters, q: "" }),
-        )};}});`}
+        {`if(!window.__blogSearchEscape){window.__blogSearchEscape=1;document.addEventListener('keydown',function(e){var el=document.getElementById('blog-search');if(el&&e.target===el&&e.key==='Escape'&&el.value){var u=new URL(window.location.href);u.searchParams.delete('q');u.searchParams.delete('page');window.location.href=u.pathname+(u.search?u.search:'');}});}`}
       </Script>
     </div>
   );
