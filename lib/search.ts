@@ -304,21 +304,16 @@ export const TOOL_KEYWORDS: Record<string, string[]> = {
   // "recording": timing a narration/tutorial script before recording it.
   "/tools/reading-time": ["reading", "summarize", "document", "writing", "student", "essay", "notion", "template", "transcript", "lesson", "teacher", "speaking", "recording"],
   "/tools/image-compressor": ["image", "photo", "jpg", "png", "webp", "screenshot", "compress"],
-  "/tools/word-counter": ["word", "writing", "essay", "grammar", "character", "resume", "email", "notion", "template", "transcription", "transcript", "speech", "audio", "meeting", "interview", "teacher", "lesson"],
+  "/tools/word-counter": ["word", "writing", "essay", "grammar", "character", "resume", "email", "notion", "template", "transcription", "transcript", "speech", "audio", "meeting", "interview", "teacher", "lesson", "script", "narration", "recording"],
   // "hosting": a reader setting up a hosted site has a URL worth
   // sharing as a QR code; a DNS explainer alone does not imply that.
   "/tools/qr-code-generator": ["qr", "wifi", "wi-fi", "hosting"],
   "/tools/json-formatter": ["json", "api", "developer", "csv", "spreadsheet"],
   "/tools/color-contrast-checker": ["color", "colour", "contrast", "accessibility", "design", "readable"],
-  "/tools/percentage-calculator": ["percentage", "discount", "budget", "expenses", "spreadsheet", "review", "rating", "star", "shopping", "storage", "capacity"],
+  "/tools/percentage-calculator": ["percentage", "discount", "budget", "expenses", "spreadsheet", "star", "shopping"],
 };
 
 const AI_BRANDS = ["chatgpt", "claude", "gemini"];
-const FALLBACK_TOOLS = [
-  "/tools/word-counter",
-  "/tools/password-strength",
-  "/tools/qr-code-generator",
-];
 
 /**
  * Pick up to 3 Lab tools relevant to an article.
@@ -412,14 +407,8 @@ export function relevantTools(
   const strong = scored.filter((x) => x.score >= 2);
   const dropWeak = strong.length >= 2 || scored.some((x) => x.score >= 3);
   const picked = (dropWeak ? strong : scored).map((x) => x.tool);
-  // Only pad with generic tools when nothing matched at all; with 1-2
-  // real matches, showing just those is more honest than filling the
-  // row with irrelevant cards.
-  if (picked.length === 0) {
-    for (const href of FALLBACK_TOOLS) {
-      const tool = LAB_TOOLS.find((x) => x.href === href);
-      if (tool) picked.push(tool);
-    }
-  }
+  // No generic fallback: when nothing genuinely matches (CPU, DNS,
+  // RAM explainers), an empty row is more honest than padding with
+  // irrelevant cards. ArticleBody hides the strip when this is empty.
   return picked.slice(0, 3);
 }
