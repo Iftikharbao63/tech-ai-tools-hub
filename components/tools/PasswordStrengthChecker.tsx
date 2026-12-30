@@ -133,6 +133,7 @@ export default function PasswordStrengthChecker() {
     const hasDigit = /[0-9]/.test(password);
     const hasAsciiSymbol = /[!-/:-@\[-`{-~]/.test(password);
     const hasNonAscii = /[^\x00-\x7F]/.test(password);
+    const hasSpace = password.includes(" ");
     const hasSymbol = hasAsciiSymbol || hasNonAscii;
     const variety = [hasLower, hasUpper, hasDigit, hasSymbol].filter(Boolean).length;
 
@@ -199,6 +200,11 @@ export default function PasswordStrengthChecker() {
     if (hasUpper) charset += 26;
     if (hasDigit) charset += 10;
     if (hasAsciiSymbol) charset += 33;
+    // A space adds one character to the set (the 33 above already
+    // includes it when symbols are present). Without this, a
+    // whitespace-only password scored charset 0 yet still earned
+    // length points.
+    if (hasSpace && !hasAsciiSymbol) charset += 1;
     // Non-ASCII (accents, other scripts, emoji) is counted conservatively
     // as a separate ~33-character set rather than the whole of Unicode,
     // which would flatter the estimate — see the footnote under the result.

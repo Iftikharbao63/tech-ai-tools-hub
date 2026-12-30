@@ -629,7 +629,7 @@ export default function WordCounter() {
               will show up here — a quick check for accidental repetition.
             </p>
           )}
-          <p className="mt-4 text-[13px] leading-relaxed text-slate-500">
+          <p className="mt-4 text-[13px] leading-relaxed text-slate-600">
             Only pairs of meaningful words count, so everyday combinations like “of the” never clutter the list.
           </p>
         </section>

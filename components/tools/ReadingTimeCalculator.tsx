@@ -340,7 +340,7 @@ export default function ReadingTimeCalculator() {
               <br />
               = 206.835 − 1.015 × {stats.wordsPerSentence.toFixed(1)} − 84.6 × {stats.syllablesPerWord.toFixed(2)}
             </p>
-            <p className="mt-2 text-[13px] leading-relaxed text-slate-500">
+            <p className="mt-2 text-[13px] leading-relaxed text-slate-600">
               Inputs from your text: {stats.words.toLocaleString()} words, {stats.sentences.toLocaleString()}{" "}
               {stats.sentences === 1 ? "sentence" : "sentences"}, and an estimated {stats.syllables.toLocaleString()} syllables.
               Syllables are estimated from spelling, so treat the score as approximate — especially for names, abbreviations,

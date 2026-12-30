@@ -233,7 +233,7 @@ export default function LabIndex() {
               }
             }}
             placeholder="Search experiments — try “password”, “QR”, “tokens”…"
-            className="min-h-[48px] w-full rounded-full bg-white py-3 pl-5 pr-14 text-base text-slate-800 shadow-sm ring-1 ring-slate-200/80 transition duration-300 ease-out focus:scale-[1.01] focus:shadow-[0_14px_36px_-16px_rgb(37_99_235/0.45)] focus:outline-none focus:ring-2 focus:ring-blue-600 motion-reduce:transform-none"
+            className="min-h-[48px] w-full rounded-full bg-white py-3 pl-5 pr-14 [&::-webkit-search-cancel-button]:hidden text-base text-slate-800 shadow-sm ring-1 ring-slate-200/80 transition duration-300 ease-out focus:scale-[1.01] focus:shadow-[0_14px_36px_-16px_rgb(37_99_235/0.45)] focus:outline-none focus:ring-2 focus:ring-blue-600 motion-reduce:transform-none"
           />
           {query ? (
             <button

@@ -145,19 +145,34 @@ export default function ImageCompressor() {
 
   function loadFile(file: File | undefined) {
     if (!file) return;
-    // Any new attempt — valid or not — invalidates the old result, so
-    // the previous image can never be downloaded by mistake.
+    // Any new attempt — valid or not — invalidates the old result and
+    // any still-loading previous file, so the previous image can
+    // never be shown or downloaded by mistake.
+    loadSeq.current++;
     clearResult();
     setProcessing(false);
+    const clearPreview = () => {
+      imageRef.current = null;
+      setPreviewUrl((old) => {
+        if (old) URL.revokeObjectURL(old);
+        return "";
+      });
+      setFileName("");
+      setOriginalSize(0);
+      setOriginalDims("");
+    };
     if (!file.type.startsWith("image/")) {
+      clearPreview();
       setError("That file is not an image. Choose a JPG, PNG, WebP, or similar.");
       return;
     }
     if (file.type === "image/svg+xml") {
+      clearPreview();
       setError("SVG files are vector graphics with no fixed pixel size, so there is nothing to compress here. Export a JPG or PNG version first.");
       return;
     }
     if (file.size > 30 * 1024 * 1024) {
+      clearPreview();
       setError("That file is over 30 MB — too large to process safely in a browser tab. Resize or shrink it first, then try again.");
       return;
     }
@@ -170,6 +185,7 @@ export default function ImageCompressor() {
       if (seq !== loadSeq.current) { URL.revokeObjectURL(url); return; }
       if (img.naturalWidth * img.naturalHeight > 60_000_000) {
         URL.revokeObjectURL(url);
+        clearPreview();
         setProcessing(false);
         setError("That image is over 60 megapixels — too large to process safely in a browser tab. Resize it first, then try again.");
         return;
@@ -187,6 +203,7 @@ export default function ImageCompressor() {
     img.onerror = () => {
       URL.revokeObjectURL(url);
       if (seq !== loadSeq.current) return;
+      clearPreview();
       setProcessing(false);
       setError("That image could not be read. Try a JPG or PNG instead. (HEIC photos from iPhones need converting to JPG first.)");
     };
