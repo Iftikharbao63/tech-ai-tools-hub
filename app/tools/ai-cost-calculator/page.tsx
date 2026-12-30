@@ -40,7 +40,7 @@ const FAQ = [
   {
     question: "Does annual billing always save money?",
     answer:
-      "Not always. ChatGPT Plus has no annual option, so a year costs the same either way. Claude Pro, Google AI Pro, Perplexity Pro, and Midjourney Basic all discount annual billing — the calculator shows the saving for the period you chose.",
+      "Not always. ChatGPT Plus has no annual option, so a year costs the same either way. Claude Pro, Google AI Pro, Perplexity Pro, and Midjourney Basic all discount annual billing over a full year — for just a few months, paying monthly can still be cheaper, and the calculator compares both for the period you chose.",
   },
   {
     question: "Why is the total higher than I expected?",
@@ -154,7 +154,7 @@ export default function AiCostCalculatorPage() {
         <p>
           <strong>Does annual billing always save money?</strong> Not always. ChatGPT Plus has no annual option,
           so a year costs the same either way. Claude Pro, Google AI Pro, Perplexity Pro, and Midjourney Basic all
-          discount annual billing — the calculator shows the saving for the period you chose.
+          discount annual billing over a full year — for just a few months, paying monthly can still be cheaper, and the calculator compares both for the period you chose.
         </p>
         <p>
           <strong>Why is the total higher than I expected?</strong> That is the point of the tool. Five
