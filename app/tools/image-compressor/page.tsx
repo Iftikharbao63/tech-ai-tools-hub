@@ -61,7 +61,7 @@ const FAQ = [
   {
     question: "Is my image uploaded to a server?",
     answer:
-      "No. There is no server involved — the compression runs in your browser tab, which is also why it works instantly and why there is no file-size limit from us.",
+      "No. There is no server involved — the compression runs in your browser tab, which is also why it works instantly and why the only limits are the ones that keep your tab responsive: 30 MB and 60 megapixels.",
   },
 ];
 
@@ -175,7 +175,7 @@ export default function ImageCompressorPage() {
         <p>
           <strong>Is my image uploaded to a server?</strong> No. There is no server involved —
           the compression runs in your browser tab, which is also why it works instantly and
-          why there is no file-size limit from us.
+          why the only limits are the ones that keep your tab responsive: 30 MB and 60 megapixels.
         </p>
       </div>
     </div>
