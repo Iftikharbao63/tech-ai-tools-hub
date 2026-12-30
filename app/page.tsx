@@ -636,7 +636,7 @@ function LabExperiment({
   blurb: string;
 }) {
   return (
-    <li style={stagger(index)} className="animate-fade-up group relative overflow-hidden rounded-[1.5rem] bg-white/[0.045] p-6 ring-1 ring-white/10 backdrop-blur-sm transition duration-300 hover:-translate-y-1.5 motion-reduce:hover:translate-y-0 hover:bg-white/[0.07] hover:shadow-[0_24px_48px_-20px_rgba(37,99,235,0.65)] hover:ring-blue-400/50 focus-within:-translate-y-1.5 focus-within:ring-2 focus-within:ring-blue-400 sm:p-7">
+    <li style={stagger(index)} className="animate-fade-up group relative overflow-hidden rounded-[1.5rem] bg-white/[0.045] p-6 ring-1 ring-white/10 backdrop-blur-sm transition duration-300 hover:-translate-y-1.5 motion-reduce:hover:translate-y-0 hover:bg-white/[0.07] hover:shadow-[0_24px_48px_-20px_rgba(37,99,235,0.65)] hover:ring-blue-400/50 focus-within:-translate-y-1.5 motion-reduce:focus-within:translate-y-0 focus-within:ring-2 focus-within:ring-blue-400 sm:p-7">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-blue-500/15 blur-2xl transition duration-500 group-hover:scale-125 group-hover:bg-blue-500/30 motion-reduce:group-hover:scale-100"
@@ -975,7 +975,7 @@ export default function HomePage() {
                 <div
                   key={t.label}
                   style={stagger(i)}
-                  className="animate-fade-up group/intent flex flex-col rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 focus-within:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_16px_32px_-16px_rgba(37,99,235,0.5)] hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-600"
+                  className="animate-fade-up group/intent flex flex-col rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 focus-within:-translate-y-1 motion-reduce:focus-within:translate-y-0 motion-reduce:hover:translate-y-0 hover:shadow-[0_16px_32px_-16px_rgba(37,99,235,0.5)] hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-600"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span
@@ -1046,7 +1046,7 @@ export default function HomePage() {
               <li
                 key={a.slug}
                 style={stagger(i)}
-                className="animate-fade-up group relative flex flex-col overflow-hidden rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 focus-within:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_16px_32px_-16px_rgba(37,99,235,0.5)] hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-600"
+                className="animate-fade-up group relative flex flex-col overflow-hidden rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 focus-within:-translate-y-1 motion-reduce:focus-within:translate-y-0 motion-reduce:hover:translate-y-0 hover:shadow-[0_16px_32px_-16px_rgba(37,99,235,0.5)] hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-600"
               >
                 <span
                   aria-hidden="true"
@@ -1102,7 +1102,7 @@ export default function HomePage() {
                 key={cluster.label}
                 style={stagger(i)}
                 aria-labelledby={`cluster-${i}`}
-                className="animate-fade-up group relative flex flex-col overflow-hidden rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 focus-within:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_16px_32px_-16px_rgba(37,99,235,0.5)] hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-600 sm:p-7"
+                className="animate-fade-up group relative flex flex-col overflow-hidden rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 focus-within:-translate-y-1 motion-reduce:focus-within:translate-y-0 motion-reduce:hover:translate-y-0 hover:shadow-[0_16px_32px_-16px_rgba(37,99,235,0.5)] hover:ring-blue-300 focus-within:ring-2 focus-within:ring-blue-600 sm:p-7"
               >
                 <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#111827] via-[#2563eb] to-violet-400" />
                 <h3 id={`cluster-${i}`} className="font-display text-xl font-black tracking-tight text-[#111827]">
@@ -1258,7 +1258,7 @@ export default function HomePage() {
             <SectionHeader
               index="02"
               eyebrow="The Shortlist"
-              title="Three picks worth your time"
+              title="Picks worth your time"
               subhead="Editor’s picks, refreshed as guides are updated — the ones we would send a friend first."
               href="/blog"
               linkLabel="View all articles"
@@ -1279,7 +1279,7 @@ export default function HomePage() {
             href="/blog?category=Reviews"
             linkLabel="All comparisons"
           />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:gap-8">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {versus.map((a, i) => (
               <VersusCard key={a.slug} article={a} index={i} />
             ))}
@@ -1330,7 +1330,7 @@ export default function HomePage() {
               <li
                 key={a.slug}
                 style={stagger(i)}
-                className="animate-fade-up group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-within:-translate-y-1 focus-within:ring-2 focus-within:ring-blue-600"
+                className="animate-fade-up group relative flex flex-col overflow-hidden rounded-[1.5rem] bg-white p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_14px_32px_-20px_rgba(17,24,39,0.35)] ring-1 ring-slate-200/90 transition duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 hover:shadow-[0_24px_44px_-20px_rgba(37,99,235,0.35)] hover:ring-blue-200 focus-within:-translate-y-1 motion-reduce:focus-within:translate-y-0 focus-within:ring-2 focus-within:ring-blue-600"
               >
                 <span
                   aria-hidden="true"
@@ -1486,7 +1486,7 @@ export default function HomePage() {
             <div>
               <Kicker dark>Newsletter</Kicker>
               <h2 className="font-display mt-3.5 max-w-2xl text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-[2.75rem]">
-                One useful tech guide a week
+                A weekly roundup, soon
               </h2>
               <div className="mt-7 max-w-xl">
                 <NewsletterForm />
@@ -1494,7 +1494,7 @@ export default function HomePage() {
             </div>
             <div style={stagger(1)} className="animate-fade-up rounded-3xl bg-white/[0.045] p-6 ring-1 ring-white/10 backdrop-blur-sm transition duration-300 hover:bg-white/[0.07] hover:ring-blue-400/30 sm:p-7">
               <p className="font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-300">
-                This week&apos;s reading
+                More reading to start with
               </p>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-slate-300">
                 Three guides to start with while you are here.

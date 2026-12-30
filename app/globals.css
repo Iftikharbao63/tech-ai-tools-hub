@@ -182,6 +182,10 @@ summary:focus-visible,
   /* No border-radius here: the outline follows each element's own
      radius, so pill buttons keep a pill-shaped ring. */
 }
+/* Skip-link target: no page-sized outline around all of <main>. */
+#main-content:focus {
+  outline: none;
+}
 @media (forced-colors: active) {
   a:focus-visible,
   button:focus-visible,
