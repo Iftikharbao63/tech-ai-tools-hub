@@ -86,7 +86,7 @@ No install needed for a quick capture. On Windows 10 or 11, Xbox Game Bar record
 
 Know the limits before you rely on it: Game Bar records one app window at a time, not your whole desktop, and it will not record File Explorer or the Windows desktop itself. It also has no webcam overlay and no editing tools. For a full-desktop tutorial or a webcam in the corner, use OBS Studio, Loom, or Clipchamp instead.
 
-On a Mac, the equivalent shortcut is **Shift + Command + 5**, which opens the macOS screenshot toolbar with options to record the whole screen or a selected portion, with microphone choices under **Options**. QuickTime Player (above) does the same job through its File menu if you prefer an app window to a toolbar.
+For step-by-step built-in instructions across Windows, Mac and phones, see [how to record your screen on Windows, Mac and phone](/blog/how-to-record-your-screen-windows-mac-phone). On a Mac, the equivalent shortcut is **Shift + Command + 5**, which opens the macOS screenshot toolbar with options to record the whole screen or a selected portion, with microphone choices under **Options**. QuickTime Player (above) does the same job through its File menu if you prefer an app window to a toolbar.
 
 ## Who Each Type of Recorder Is For — and Who Should Skip It
 

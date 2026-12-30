@@ -83,7 +83,7 @@ A useful family rule: "If anyone phones and asks to connect to your computer, ha
 
 Your parent's document will not print. You open Quick Assist, choose **Help someone**, sign in, and read them the code; they enter it and allow sharing. You spot the wrong printer selected and talk them through changing it, so they learn. If a settings page is fiddly, request control, fix it, and end the session — no permanent access left behind. Across Windows and Mac, the same call would use Chrome Remote Desktop's one-time code instead.
 
-If the same problem keeps coming back, record the fix once so they can replay it without you: [the best free screen recording software](/blog/best-free-screen-recording-software-2026) includes built-in Windows and Mac options that need no install and add no watermark — just make sure nothing private is visible on screen while you record.
+If the same problem keeps coming back, record the fix once so they can replay it without you: [how to record your screen with built-in tools](/blog/how-to-record-your-screen-windows-mac-phone) covers Windows, Mac and phones, and [the best free screen recording software](/blog/best-free-screen-recording-software-2026) includes built-in Windows and Mac options that need no install and add no watermark — just make sure nothing private is visible on screen while you record.
 
 ## Who This Is For — and Who Should Skip It
 

@@ -6,9 +6,9 @@ imageAlt: "Original illustration of two apps exchanging data through an API conn
 description: "APIs explained for beginners: endpoints, requests, responses, keys, rate limits and REST, walked through with one weather-app example."
 category: "Tech Guides"
 date: "2026-12-18"
-updated: "2026-12-18"
+updated: "2026-12-30"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 7
+readingTime: 10
 excerpt: "An API is how one program asks another for data or an action. Follow a single weather request from tap to forecast, then learn keys, limits and REST."
 tags: "API, REST, web basics, JSON, beginners guide"
 featured: false
@@ -69,6 +69,41 @@ Servers and data cost money, so providers cap each caller: a **rate limit** of s
 
 This shapes design. Refreshing a forecast every few seconds would burn the limit for nothing, so apps cache — reuse the last response for a while. "Updated 20 minutes ago" often reflects exactly that.
 
+
+## Authentication: keys, sign-in tokens, or nothing
+
+"Authentication" simply means proving who is calling. APIs use a few common patterns, and they are not interchangeable:
+
+| Pattern | How it works | Typical use | Watch out for |
+|---|---|---|---|
+| No authentication | Anyone may call, within limits | Public data such as some weather or reference feeds | Tighter rate limits, and no way to lift them without an account |
+| API key | A secret string sent with each request, identifying the developer or app | Metered and billed services, where usage must be counted | A leaked key can be abused at the owner's expense; revoke and replace it if exposed |
+| User sign-in (often OAuth) | The user approves access, and the app receives a token acting on their behalf | Anything touching a person's own account, such as their files or messages | Tokens expire and can be withdrawn by the user; the app must handle both |
+
+A key identifies the calling program; a sign-in token carries a person's permission. Never paste either into a site you do not trust, and be wary of any service asking for your account password instead of the provider's sign-in flow.
+
+## Reading an API error: a worked example
+
+Suppose your weather app suddenly shows no forecast. The status code in the response tells you where to look first:
+
+| Code | What it generally means | Sensible first step |
+|---|---|---|
+| 401 | Not authenticated: credentials missing or invalid | Check the key or token is present, current and sent in the form the documentation specifies |
+| 403 | Authenticated, but not allowed to do this | Check permissions, plan level and whether that endpoint is included in your access |
+| 404 | The address or the thing requested does not exist | Re-read the endpoint URL and identifiers for typos; the resource may have been removed |
+| 429 | Too many requests: the rate limit is exhausted | Slow down and retry later; if the response includes a `Retry-After` hint, honour it |
+| 500 | A server-side error at the provider | Retrying immediately rarely helps; wait, then check the provider's status page if it has one |
+
+Worked through: a 429 after adding a refresh button that polls every few seconds is the limit doing its job — cache the last response and refresh less often. A 401 after a key was rotated usually means the old key is still configured somewhere. The response body often adds a short error message worth reading first.
+
+## Versioning, deprecation and pagination
+
+Providers change APIs, so many put a version in the address, such as `/v1/`. A new version may rename fields while the old one keeps working for a while, until it is **deprecated** — announced for removal, then switched off. An integration can therefore break on a published date, which is why developers read changelogs.
+
+**Pagination** is the other quiet concept. When a request could return thousands of results, the API usually returns one page at a time, with a page number, offset or cursor token for the next. An export of exactly 100 items is probably just the first page — follow the documented next-page mechanism.
+
+Usage-based APIs make costs worth estimating first. AI services often charge by the token — see [what a token in AI is](/blog/what-is-a-token-in-ai-explained) and our [AI Cost Calculator](/tools/ai-cost-calculator) — and always check current pricing and limits in the provider's documentation.
+
 ## REST in plain language
 
 Many APIs are **REST** or "RESTful". REST (Representational State Transfer) is a design style, not a product:
@@ -127,6 +162,15 @@ A password identifies a person signing in; an API key identifies a program or de
 ### Are APIs always about internet data?
 
 No — it also covers interfaces inside a device, such as operating-system functions for camera or notifications. Web APIs are simply where beginners meet the idea first.
+
+
+### What should I do if my API key is exposed?
+
+Revoke or rotate it in the provider's dashboard straight away, then issue a replacement and update your app. Until you do, anyone holding the key can make requests counted — and possibly billed — against your account. Check recent usage for activity you do not recognise.
+
+### Why does an API return only some of my results?
+
+Usually pagination: the response is one page of a longer list. Look for a next-page link, cursor or page parameter in the documentation and keep requesting until the API says there are no more pages, rather than treating the first response as the full set.
 
 ## Sources & Further Reading
 

@@ -6,9 +6,9 @@ imageAlt: "Original illustration comparing a CPU chip handling a few tasks with 
 description: "CPU vs GPU explained plainly: cores, threads, serial versus parallel work, integrated versus discrete graphics, and what matters for your tasks."
 category: "Tech Guides"
 date: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-30"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 7
+readingTime: 10
 excerpt: "The CPU runs the show; the GPU crunches huge numbers of similar calculations at once. Here is how they divide work in games, video, AI and office tasks."
 tags: "CPU, GPU, computer hardware, beginners guide, processors"
 featured: false
@@ -66,6 +66,45 @@ Integrated graphics keep laptops thin and affordable; a discrete GPU earns its p
 
 **Slow computer?** Check storage, memory pressure and startup apps first — see [speeding up a slow laptop](/blog/how-to-speed-up-slow-laptop-12-easy-fixes).
 
+
+## A buying decision, by workload
+
+Start from the work, not the chip name. This table is about the shape of the spending, not particular models or prices, which change constantly.
+
+| Your main workload | Prioritise | Graphics choice that usually fits | What to check before buying |
+|---|---|---|---|
+| Documents, browsing, video calls, study | CPU responsiveness, enough RAM, fast storage | Integrated | RAM amount, storage type and screen quality; a discrete GPU adds little |
+| Photo editing and light video work | Balanced CPU and RAM | Integrated or modest discrete | Whether your app uses GPU acceleration for your effects |
+| Modern games at higher settings or resolution | GPU first, CPU that can keep up | Discrete, with enough VRAM | Game requirements, cooling, desktop power supply |
+| 3D, heavy video, local AI models | GPU throughput and memory | Discrete with generous VRAM, or cloud | Whether the project or model fits in VRAM |
+| Mixed work, tight budget | The bottleneck you hit most often | Integrated; spend the saving on RAM/storage | Whether an upgrade path exists later |
+
+Our [best budget laptops for students](/blog/best-laptops-students-budget-2026) guide applies the same logic; storage speed is covered in [SSD versus HDD explained](/blog/ssd-vs-hdd-explained-2026).
+
+## Bottlenecks: an illustrative worked example
+
+A **bottleneck** is whichever part sets the ceiling for the whole system. This example is illustrative, not a measurement of any real game. Imagine a simulation title where the CPU needs about 20 milliseconds to update the world for each frame, while the GPU could draw that frame in about 8 milliseconds. Even with perfect overlap, the CPU side can only supply about 1,000 ÷ 20 = **50 frames per second**, so a faster graphics card alone would not lift the result much. Lowering the resolution would ease the GPU's work, but the CPU still has the same world to simulate.
+
+Reverse it — CPU 10 milliseconds, GPU 25 — and the ceiling is roughly 1,000 ÷ 25 = **40 frames per second**; reducing resolution or detail, GPU work, is the lever that helps. Real engines overlap the two in more complicated ways, so treat this as a way to see which part limits you, not a prediction.
+
+## VRAM is not system RAM
+
+System RAM is general working memory for the operating system and apps. **VRAM** is memory attached to a discrete GPU, holding textures, frame buffers and model data. Integrated graphics usually borrow system RAM instead, so graphics work competes with everything else for the same pool.
+
+The two are not interchangeable: adding system RAM does not give a card more VRAM, and generous VRAM cannot rescue a system short of RAM. When software states a memory requirement, check which kind it means.
+
+## Check your own machine before upgrading
+
+You can see which part is straining without buying anything:
+
+1. Open Task Manager on Windows (Performance tab) or Activity Monitor on macOS.
+2. Run the actual slow task — the game scene, export or model — not an idle desktop.
+3. Note which resource stays near its limit while others have headroom: a pinned CPU with a quiet GPU points one way, a busy GPU with a relaxed CPU the other.
+4. Watch memory. If RAM is nearly full and the system is swapping to storage, neither processor is the first fix.
+5. Repeat after lowering a setting such as game resolution; if performance barely moves, the limit sits elsewhere.
+
+Brief spikes are normal; sustained pressure during the real workload is the useful signal.
+
 ## Honest limits of core counts
 
 Core counts only compare fairly within the same family and generation. Newer cores do more per clock cycle, laptop power limits and cooling cap sustained speed, and GPU figures hide memory bandwidth and VRAM differences. Match the chip to the workload, check software requirements, and distrust single-number comparisons across brands.
@@ -117,6 +156,15 @@ Both, in balance. The GPU usually governs resolution and visual detail, while th
 ### Why are GPUs used for AI?
 
 AI models rely on large amounts of parallel matrix maths, which matches the GPU's design. Memory capacity also matters, because the model and its data must fit where the calculations happen.
+
+
+### How much VRAM do I need?
+
+It depends on the workload — game resolution and textures, video project size, or local AI model size. Check your software's requirements; VRAM is separate from system RAM and neither substitutes for the other.
+
+### Can I upgrade the GPU in a laptop later?
+
+Usually not — in most laptops the GPU is fixed to the main board. In a desktop a discrete card can normally be swapped, if case, power supply and cooling suit the replacement.
 
 ## Sources
 

@@ -6,9 +6,9 @@ imageAlt: "Original illustration of a price rising and falling with percentage c
 description: "Percentage change explained with worked examples: increases, decreases, reverse discounts, percentage points and the mistakes that distort prices."
 category: "Tech Guides"
 date: "2026-12-18"
-updated: "2026-12-18"
+updated: "2026-12-30"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 7
+readingTime: 10
 excerpt: "A price rises from £80 to £100, then falls back to £80. Those moves are not the same percentage. Learn why, and how to reverse a discount without the usual trap."
 tags: "percentage change, percentages, discounts, maths basics, spreadsheets, money"
 featured: false
@@ -86,6 +86,47 @@ Apply a 20% increase, then a 20% decrease, to £100: £100 × 1.20 = £120, then
 
 Stacked discounts behave likewise. Two successive 10% discounts are not 20% off: £100 becomes £90, then £81, which is 19% off overall. For changes in sequence, multiply the multipliers (0.90 × 0.90 = 0.81) rather than adding the percentages.
 
+
+## Worked example: a pay rise, then fewer hours
+
+Percentages in real life rarely arrive one at a time. Suppose you earn £15 an hour for 40 hours a week: £15 × 40 = **£600 a week**. You receive a 5% pay rise, taking the rate to £15 × 1.05 = **£15.75**, but your hours are cut by 10%, from 40 to 36.
+
+New weekly pay: £15.75 × 36 = **£567**. Despite the rise, you are £33 a week worse off. As a percentage change: (£567 − £600) ÷ £600 × 100 = **−5.5%**. The multipliers confirm it in one step: 1.05 × 0.90 = 0.945, and £600 × 0.945 = £567. Adding the percentages (+5% − 10% = −5%) would have given the wrong answer, because the hours cut acted on the already-raised rate. Whenever two changes stack — a price rise followed by a discount, a pay rise with fewer hours — multiply the multipliers.
+
+## A percentage of a percentage
+
+"25% of the 40% who replied" is a percentage of a percentage, and it is smaller than it sounds. Multiply the decimals: 0.25 × 0.40 = 0.10, so it is **10% of the whole group**.
+
+With people attached: of 200 customers surveyed, 40% reply, which is 80 people. If 25% of those replies are complaints, that is 20 people — 10% of the original 200, not 25% of them. Reports that quote only the inner percentage ("a quarter of respondents complained") can mislead unless you also know how large the inner group was. The same check applies to conversion rates, pass rates within a subgroup, and any claim of the form "x% of the y% who…".
+
+## Small bases make big percentages
+
+The same absolute change looks dramatic or trivial depending on where it starts:
+
+| Starting value | After adding 10 | Percentage change |
+|---|---|---|
+| 10 | 20 | +100% |
+| 100 | 110 | +10% |
+| 1,000 | 1,010 | +1% |
+
+Nothing here is wrong; each percentage is correct against its own base. The trap is comparing them as if they meant the same thing, or a headline choosing the percentage because it sounds larger. A shop whose sales rise from 3 to 6 has genuinely doubled, and also sold three more items. Ask for the starting value — the base rate — whenever a percentage is quoted without one, especially for rare events, small samples and new products.
+
+## Copying the formula down a spreadsheet
+
+Percentage change is where spreadsheets earn their keep, because one correct formula can be copied down a whole column. Put original values in column A, new values in column B, and in C2 enter:
+
+`=(B2-A2)/A2`
+
+Format column C as a percentage. Copy C2 down and the row numbers shift with it — C3 becomes `=(B3-A3)/A3` — which is exactly what you want when each row compares its own pair of values:
+
+| Original (A) | New (B) | Formula result (C) |
+|---|---|---|
+| £80 | £100 | 25% |
+| £450 | £540 | 20% |
+| £600 | £510 | −15% |
+
+The exception is comparing every row against one fixed base, such as January's figure in A2. Then lock that reference with dollar signs — `=(B3-$A$2)/$A$2` — so copying down does not drift the base. Forgetting the lock is a classic source of quietly wrong columns. Our guide to [tracking expenses in a spreadsheet](/blog/track-expenses-in-a-spreadsheet) shows the same copy-down habit applied to monthly spending, and the [percentage calculator](/tools/percentage-calculator) remains handy for checking a single row by hand.
+
 ## Which measure should you use?
 
 | Measure | Best for | Strength | Weakness |
@@ -132,6 +173,15 @@ Percentage points are the plain gap between two percentages, found by subtractio
 ### How do I calculate percentage change in a spreadsheet?
 
 With the original in A2 and the new value in B2, use `=(B2-A2)/A2` and format the result as a percentage. The formatting multiplies by 100 for display, so do not multiply by 100 yourself as well.
+
+
+### How do I calculate a percentage of a percentage?
+
+Convert both to decimals and multiply: 30% of 50% is 0.30 × 0.50 = 0.15, which is 15% of the whole. Attach real numbers to sanity-check it — 50% of 200 people is 100, and 30% of those 100 is 30 people, which is indeed 15% of 200.
+
+### What if the original value is zero?
+
+Percentage change is undefined, because the formula divides by the original value. Going from 0 to 50 is not a "50% increase" or any other percentage; report the absolute change instead, and be suspicious of any chart that shows a percentage rise from a zero base.
 
 ## Sources & Further Reading
 
