@@ -97,7 +97,7 @@ The most useful preparation for an AI-shaped future is not learning to code AI s
 
 - **Clear writing and communication.** AI can draft, but it cannot know what you mean unless you explain it clearly.
 - **Critical thinking.** Checking AI output and knowing when to trust a result will be a core skill in every profession.
-- **Prompting and directing AI.** Knowing how to give an AI tool good instructions, context, constraints, examples, is becoming as useful as using a spreadsheet.
+- **Prompting and directing AI.** Knowing how to give an AI tool good instructions, context, constraints, examples, is becoming as useful as using a spreadsheet. Start with [what a prompt actually is](/blog/what-is-a-prompt-ai-beginners-guide-2026).
 - **Domain expertise.** The people who get the most from AI are the ones who know their field well enough to judge whether its answer is right.
 
 ## What Probably Will Not Happen in 2027
@@ -109,7 +109,7 @@ It is worth being honest about the limits. AI will not become conscious, replace
 AI news in 2027 is likely to be loud, and a lot of it will be exaggerated. A few habits will help you tell real progress from marketing.
 
 - **Look for the demonstration, not the claim.** A tool that is shown working on a real task is worth more than a press release promising a breakthrough.
-- **Check the date on the evidence.** Old results are often recycled as if they were new, so look for when a test or study was actually published.
+- **Check the date on the evidence.** Old results are often recycled as if they were new, so look for when a test or study was actually published. The same caution applies to model answers themselves — see [why AI hallucinates](/blog/ai-hallucinations-explained).
 - **Follow official announcements, not rumours.** The companies and researchers building AI tools publish their own updates, and those are the most reliable record of what has actually shipped.
 - **Ask what changed for a real user.** If a new development does not change what someone can do with the tool in front of them, it is probably not as important as the headline suggests.
 

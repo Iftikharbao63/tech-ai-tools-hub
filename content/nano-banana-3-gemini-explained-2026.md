@@ -66,13 +66,13 @@ Gemini Notebook's Comic feature is one consumer example, turning notes into a co
 
 ## How Google marks AI-generated images
 
-Google says every generated or edited image carries its imperceptible SynthID watermark and C2PA Content Credentials, checkable in the Gemini app, Google Search, and Gemini in Chrome, or via its SynthID Detector. If you publish images commercially, plan for outputs being identifiable as AI-made and check platform disclosure rules.
+Google says every generated or edited image carries its imperceptible SynthID watermark and C2PA Content Credentials, checkable in the Gemini app, Google Search, and Gemini in Chrome, or via its SynthID Detector. If you publish images commercially, plan for outputs being identifiable as AI-made and check platform disclosure rules. Our guide to [checking whether an image was made by AI](/blog/how-to-check-if-an-image-was-made-by-ai) explains what watermarks and content credentials can and cannot prove.
 
 ## What to watch before you rely on it
 
 Google's claims — "best," "most precise," edits that leave the rest of a scene untouched — are Google's own characterisations, supported by its demos and evaluations rather than independent testing here. Features vary by product, so a capability shown for the API or Flow may not appear in the free Gemini app. Rollout is gradual, so not seeing the new experience yet does not necessarily mean your account is excluded. Subscription limits also apply, so heavy users should expect caps that differ between free and paid plans.
 
-Still, the direction is useful: the biggest gains are about control. Try a low-stakes project first, such as a sticker or simple poster, and judge results yourself before client or commercial work.
+Still, the direction is useful: the biggest gains are about control. Try a low-stakes project first, such as a sticker or simple poster, and judge results yourself before client or commercial work. When you export, [choosing between JPG, PNG and WebP](/blog/jpg-vs-png-vs-webp-which-image-format) keeps files small without visible quality loss.
 
 ## Frequently Asked Questions
 
