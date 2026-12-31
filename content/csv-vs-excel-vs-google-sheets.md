@@ -102,7 +102,7 @@ Code,Item,Restock date,Price
 00456,"Pen set, black",2026-04-10,5.00
 ```
 
-Opened carelessly, three things can change at once: `00123` becomes `123`, `03/04/2026` may be read as 4 March instead of 3 April, and the price may gain a currency symbol or a different decimal separator. Note the quoted field `"Notebook, A5 dotted"`: the quotes mark the comma inside the name as text, not a column boundary. Imported with the workflow above — Code as Text, dates checked in the preview, price converted only once you know its currency — every value survives as sent. Add any total in your workbook copy with a formula rather than trusting one typed into the CSV; see [spreadsheet formulas beginners should learn](/blog/spreadsheet-formulas-beginners-should-learn).
+Opened carelessly, three things can change at once: `00123` becomes `123`, `03/04/2026` may be read as 4 March instead of 3 April, and the price may gain a currency symbol or a different decimal separator. Note the quoted field `"Notebook, A5 dotted"`: the quotes mark the comma inside the name as text, not a column boundary. Imported with the workflow above — Code as Text, dates checked in the preview, price converted only once you know its currency — every value survives as sent. Add any total in your workbook copy with a formula rather than trusting one typed into the CSV; see the spreadsheet formulas guide linked above.
 
 ## Delimiters, commas inside fields and encoding
 

@@ -10,7 +10,7 @@ updated: "2026-12-31"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 10
 excerpt: "Every website visit starts with a lookup you never see. Follow one DNS query from browser cache to authoritative server, and learn what the common record types do."
-tags: "DNS, domain names, IP addresses, internet basics, beginners guide"
+tags: "DNS, domain names, IP addresses, internet basics, home network, beginners guide"
 featured: false
 ---
 

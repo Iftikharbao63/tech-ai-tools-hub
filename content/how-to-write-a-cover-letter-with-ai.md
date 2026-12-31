@@ -98,7 +98,7 @@ If your CV needs the same treatment, see [best AI resume builders compared](/blo
 - **Letting the tool upgrade your job.** "Helped with" becoming "led" is misrepresentation, not editing.
 - **Repeating the CV, or sending one letter everywhere.** The letter selects evidence for this job; tailoring is the point.
 - **Basic errors:** wrong company or job title, greeting mismatched with sign-off, or a font clashing with the CV. AI will not catch a wrong name you pasted in.
-- [**Pasting sensitive data** such as referee numbers or salary history.
+- **Pasting sensitive data** such as referee numbers or salary history into an AI prompt.
 
 ## When Not to Use AI at All
 
