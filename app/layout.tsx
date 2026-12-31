@@ -156,6 +156,7 @@ const FOOTER_EXPLORE = [
   { href: "/", label: "Home" },
   { href: "/blog", label: "All articles" },
   { href: "/saved", label: "Saved articles" },
+  { href: "/feed.xml", label: "RSS feed" },
   { href: "/tools", label: "The Lab" },
   { href: "/author", label: "Author" },
 ];
@@ -357,12 +358,18 @@ function Footer({ articleCount }: { articleCount: number }) {
             </p>
             <div className="mt-6 max-w-sm rounded-2xl bg-white/[0.04] p-5 ring-1 ring-inset ring-white/10">
               <p className="font-mono text-[13px] font-bold uppercase tracking-[0.16em] text-blue-300">
-                The Weekly Signal — coming soon
+                Follow new guides
               </p>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                We are working on a short weekly roundup of our newest
-                guides. It is not available yet, so we are not collecting
-                email addresses for it.
+                A newsletter is in the works and is not collecting email
+                addresses yet. Until then, the{" "}
+                <a
+                  href="/feed.xml"
+                  className="font-bold text-white underline decoration-blue-400 decoration-2 underline-offset-4 transition hover:text-blue-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                >
+                  RSS feed
+                </a>{" "}
+                carries every new guide as it publishes.
               </p>
             </div>
           </div>

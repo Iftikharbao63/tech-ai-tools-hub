@@ -958,7 +958,7 @@ export default function HomePage() {
           />
           <div className="relative flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
             <div>
-              <Kicker>Start here</Kicker>
+              <Kicker>Pick by task</Kicker>
               <h2 className="font-display mt-3 text-3xl font-black tracking-tight text-[#111827] sm:text-4xl">
                 What should AI do for you today?
               </h2>
@@ -1031,7 +1031,7 @@ export default function HomePage() {
         >
           <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
             <div>
-              <Kicker>Start here · Evergreen essentials</Kicker>
+              <Kicker>Evergreen essentials</Kicker>
               <h2 className="font-display mt-3 text-3xl font-black tracking-tight text-[#111827] sm:text-4xl">
                 {evergreenPins.length} essentials to start with
               </h2>
@@ -1277,7 +1277,7 @@ export default function HomePage() {
             title="Head to head"
             subhead="Comparisons, settled plainly — no hype, just the differences that matter."
             href="/blog?category=Reviews"
-            linkLabel="All comparisons"
+            linkLabel="All reviews"
           />
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {versus.map((a, i) => (
@@ -1307,7 +1307,7 @@ export default function HomePage() {
             index="04"
             eyebrow="Fresh off the press"
             title="The newest guides"
-            subhead="The newest guides, in order — newest first."
+            subhead="The latest guides, newest first."
             href="/blog"
             linkLabel="View all articles"
           />
