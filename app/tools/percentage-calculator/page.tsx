@@ -143,7 +143,7 @@ export default function PercentageCalculatorPage() {
           Every result shows its formula, so you can check the maths rather than trust a black box, and the
           copy button puts a plain-text version on your clipboard. Quick chips cover the percentages people
           reach for most — 10, 15, 20, 25, and 50%. Results are rounded to at most four decimal places for
-          display; the underlying calculation is exact. If a question has no meaningful answer — like a
+          display; the calculation itself is carried at full precision, so individually rounded formula terms may appear not to sum exactly. If a question has no meaningful answer — like a
           percentage of zero — the calculator says so instead of showing an error code.
         </p>
         <p>
