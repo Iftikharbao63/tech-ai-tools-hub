@@ -50,7 +50,7 @@ The National Careers Service advises tailoring your CV, keeping it to two pages 
 
 > Give me an outline, not a finished letter, for [job title] at [organisation]. I found the role through [source]. My honest reason for applying is: [two or three sentences]. Use only this evidence: [two or three examples]. Structure it as introduction, evidence matched to the advert, why this organisation, and a short close. Flag claims needing a fact from me.
 
-Write from the outline, or rewrite any draft until it sounds like you. The National Careers Service describes a cover letter as usually three to five paragraphs, tailored afresh per job, with statements backed by facts and a named reader where possible.
+Write from the outline, or rewrite any draft until it sounds like you. For the letter's structure and an AI-as-editor workflow, see [how to write a cover letter with AI](/blog/how-to-write-a-cover-letter-with-ai). The National Careers Service describes a cover letter as usually three to five paragraphs, tailored afresh per job, with statements backed by facts and a named reader where possible.
 
 ### 5. Answer form questions with STAR
 

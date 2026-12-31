@@ -67,7 +67,7 @@ For the wider search routine, pair the builder with our guide to [using ChatGPT 
 
 ## Who should use which — and who should skip paying
 
-Choose Canva if design control and matching documents matter most. Choose Kickresume if you want unlimited free downloads and a matching cover letter within a small template set. Choose Rezi if AI drafting and keyword feedback are the priority for one base document. Choose Teal if you will maintain several versions and track applications.
+Whichever builder you pick, the letter still needs your own evidence: see [how to write a cover letter with AI](/blog/how-to-write-a-cover-letter-with-ai) before sending. Choose Canva if design control and matching documents matter most. Choose Kickresume if you want unlimited free downloads and a matching cover letter within a small template set. Choose Rezi if AI drafting and keyword feedback are the priority for one base document. Choose Teal if you will maintain several versions and track applications.
 
 ## Common mistakes that weaken an AI-assisted resume
 

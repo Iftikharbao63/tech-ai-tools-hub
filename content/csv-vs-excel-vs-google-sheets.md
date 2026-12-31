@@ -6,9 +6,9 @@ imageAlt: "Original illustration of the same spreadsheet data shown as a CSV fil
 description: "CSV, Excel and Google Sheets compared with one dataset: formatting, formulas, multiple sheets, compatibility, and which format to send in each situation."
 category: "Software & Apps"
 date: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-31"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 7
+readingTime: 10
 excerpt: "The same table can travel as a plain CSV, an Excel workbook or a shared Google Sheet. Here is what each choice keeps, loses and risks, with worked examples."
 tags: "CSV, Excel, Google Sheets, spreadsheets, file formats, data"
 featured: false
@@ -82,6 +82,38 @@ Fix it by importing, not double-clicking: in Excel use **Data → From Text/CSV*
 
 **Dates get reinterpreted.** `03/04/2026` is 3 April in UK order but 4 March in US order; different regional settings may swap day and month. Year-month-day (`2026-04-03`) is clearer, and importing as text preserves what was sent. Treat long ID numbers as text too: arithmetic is for quantities, labels stay labels. New to formulas? See [spreadsheet formulas beginners should learn](/blog/spreadsheet-formulas-beginners-should-learn).
 
+## A safe-import workflow that keeps the original untouched
+
+Most CSV damage happens in the first ten seconds, when a program guesses types before you have seen the data. This workflow avoids that, whichever program you use:
+
+1. **Keep the received file untouched** and work on an imported copy. If anything goes wrong you can start again — once `00123` has become `123`, the zeros are not hiding somewhere waiting to be restored.
+2. **Import, do not double-click.** In Excel use **Data → From Text/CSV**; in Sheets use **File → Import**, landing the data in a new spreadsheet or sheet rather than replacing something you still need.
+3. **Check the preview before loading:** columns split in the right places, headings in their own cells, accented characters correct. A preview that looks wrong will not improve after import.
+4. **Set label columns to Text.** Codes, membership and phone numbers and long IDs are labels, not quantities. In Excel set those columns to Text during import; in Sheets untick converting text to numbers, dates and formulas if values must stay exactly as written.
+5. **Convert deliberately afterwards,** column by column, then save your working copy as a workbook or Sheet — never over the original CSV.
+
+### Illustrative example: codes, dates and currency in one file
+
+This example is illustrative — invented to show the failure modes, not taken from a real shop:
+
+```csv
+Code,Item,Restock date,Price
+00123,"Notebook, A5 dotted",03/04/2026,6.50
+00456,"Pen set, black",2026-04-10,5.00
+```
+
+Opened carelessly, three things can change at once: `00123` becomes `123`, `03/04/2026` may be read as 4 March instead of 3 April, and the price may gain a currency symbol or a different decimal separator. Note the quoted field `"Notebook, A5 dotted"`: the quotes mark the comma inside the name as text, not a column boundary. Imported with the workflow above — Code as Text, dates checked in the preview, price converted only once you know its currency — every value survives as sent. Add any total in your workbook copy with a formula rather than trusting one typed into the CSV; see [spreadsheet formulas beginners should learn](/blog/spreadsheet-formulas-beginners-should-learn).
+
+## Delimiters, commas inside fields and encoding
+
+The **delimiter** separates fields. Comma is usual but not universal: in many European locales the comma is the decimal separator, so programs there often export semicolon-separated files — `00123;Notebook;6,50`. Open that with comma settings and each row lands in one cell; import it, choose semicolon, and the columns appear. Both Sheets' import dialogue and Excel's preview let you pick the separator; tabs are another common choice.
+
+**Encoding** is how characters are stored. UTF-8 is the modern default and handles accents, currency symbols and non-Latin scripts. Read a UTF-8 file with an older encoding and text garbles — `café` becomes `cafÃ©`. Do not retype it: import again and choose UTF-8 (in Excel, file origin `65001: Unicode (UTF-8)`). When sending, prefer "CSV UTF-8" if offered, especially with accents or symbols such as £ or €.
+
+## Sharing and permissions: decide who can do what
+
+An attached file is a fixed copy: your original never changes, but you cannot take the copy back. A shared Sheet stays live, so set the access level first: **Viewer** to read, **Commenter** for feedback, **Editor** only for people who must alter data — editors can usually reshare, so the audience can grow beyond those you chose. "Anyone with the link" means anyone who obtains it. For a fixed record, download and send a file copy; see [how to share files safely online](/blog/how-to-share-files-safely-online).
+
 ## Where JSON fits, briefly
 
 JSON, with named fields and nested lists, suits app data better than flat tables. Our [beginner’s guide to JSON](/blog/what-is-json-beginners-guide) explains it, and the [JSON Formatter](/tools/json-formatter) indents cramped files. For rows and columns, CSV is simpler.
@@ -101,6 +133,8 @@ If you run a small shop, club or household budget, you will probably use all thr
 **Sharing a Sheets link unchecked, or live when a fixed record was needed.** Check permissions; send a file copy for fixed figures.
 
 **Assuming Excel and Sheets are identical.** After converting, check totals and formulas.
+
+**Editing the only CSV and saving over it; fixing garbled accents or one-column rows by hand; giving Editor access by default.** Keep the original as your way back, re-import with the correct delimiter and UTF-8 instead of retyping, and grant Editor only deliberately — most recipients need Viewer or Commenter.
 
 ## The bottom line
 
@@ -134,11 +168,19 @@ Usually CSV with the exact specified headings. Check for stripped zeros and swap
 
 Yes, but conversions can lose features, so verify totals, dates and codes afterwards.
 
+### Why did my CSV open with everything in one column?
+
+The delimiter does not match your settings — often a semicolon-separated file from a locale where commas are decimal separators. Import the file and choose the correct separator instead of double-clicking it.
+
+### Why are accented characters garbled in my CSV?
+
+The file was probably saved as UTF-8 but read with an older encoding, so `café` becomes `cafÃ©`. Re-import and select UTF-8; when sending, choose the CSV UTF-8 option if offered.
+
 ## Sources
 
 - [Save a workbook to text format (.txt or .csv) — Microsoft Support](https://support.microsoft.com/en-gb/excel/save-a-workbook-to-text-format-txt-or-csv)
-- [Excel formatting and features not transferred to other file formats — Microsoft Support](https://support.microsoft.com/excel/excel-formatting-and-features-that-are-not-transferred-to-other-file-formats)
-- [Import or export text (.txt or .csv) files in Excel — Microsoft Support](https://support.microsoft.com/en-au/excel/get-started/import-or-export-text-txt-or-csv-files)
+- [Excel formatting and features that are not transferred to other file formats — Microsoft Support](https://support.microsoft.com/excel/excel-formatting-and-features-that-are-not-transferred-to-other-file-formats)
+- [Import data from a CSV, HTML, or text file — Microsoft Support](https://support.microsoft.com/en-us/excel/import-data-from-a-csv-html-or-text-file)
+- [Text Import Wizard — Microsoft Support](https://support.microsoft.com/en-us/excel/text-import-wizard)
 - [Import data sets and spreadsheets into Google Sheets — Google Docs Editors Help](https://support.google.com/docs/answer/40608)
-- [How to use Google Sheets and work with file formats — Google Docs Editors Help](https://support.google.com/docs/answer/6000292?hl=en)
-- [RFC 4180: Common Format and MIME Type for CSV Files — IETF](https://www.rfc-editor.org/rfc/rfc4180.txt)
+- [Document sharing basics in Google Docs — Google Workspace Learning Center](https://support.google.com/a/users/answer/9305685)

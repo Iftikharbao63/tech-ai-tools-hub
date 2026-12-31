@@ -58,7 +58,7 @@ Two rules keep this honest. First, only add a skill you genuinely have — claim
 
 ## Step 3: Write Cover Letters That Sound Like You
 
-Cover letters are where ChatGPT is both most useful and most dangerous. Useful, because starting from a blank page is hard. Dangerous, because its default letter sounds like every other AI-written one.
+Cover letters are where ChatGPT is both most useful and most dangerous. Useful, because starting from a blank page is hard. Dangerous, because its default letter sounds like every other AI-written one. Our dedicated guide to [writing a cover letter with AI](/blog/how-to-write-a-cover-letter-with-ai) covers the paragraph structure and editing workflow in detail.
 
 Give it something personal — tell it why you want this job, in your own words:
 

@@ -6,9 +6,9 @@ imageAlt: "Original illustration of a domain name being looked up and matched to
 description: "DNS explained: how a domain name becomes an IP address, the lookup steps, A, AAAA, CNAME, MX and TXT records, caching, and privacy limits."
 category: "Tech Guides"
 date: "2026-12-19"
-updated: "2026-12-19"
+updated: "2026-12-31"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 7
+readingTime: 10
 excerpt: "Every website visit starts with a lookup you never see. Follow one DNS query from browser cache to authoritative server, and learn what the common record types do."
 tags: "DNS, domain names, IP addresses, internet basics, beginners guide"
 featured: false
@@ -40,7 +40,7 @@ Each step gives a referral, not a guess, and caching along the way lets resolver
 
 ## The records you are most likely to meet
 
-A domain's answers are stored as records, each with a type. Five types explain most of what beginners encounter.
+A domain's answers are stored as records, each with a type. Six types explain most of what beginners encounter.
 
 | Record | What it holds | Typical use |
 |---|---|---|
@@ -49,6 +49,7 @@ A domain's answers are stored as records, each with a type. Five types explain m
 | CNAME | Another domain name | Making one name an alias of another |
 | MX | A mail server name, with a priority number | Telling senders where email for the domain goes |
 | TXT | Text | Verification codes and email policy information |
+| NS | The names of the authoritative nameservers | Delegating the domain to the servers that hold its records |
 
 An **A record** maps a name to an IPv4 address; an **AAAA record** does the same for IPv6, the longer format. A name can have both.
 
@@ -58,7 +59,15 @@ A **CNAME record** says "this name is another name for that one", so the lookup 
 
 **TXT records** hold text other systems read, such as verification strings and email authentication policies. They are public by design, so never put anything private in one.
 
+**NS records** name the authoritative nameservers for the domain — the delegation step in the lookup above. Changing nameservers moves where *all* records are managed, a much bigger change than editing one A or MX record. If you move DNS providers, copy every record across and check the copies before changing the nameservers.
+
 Each record carries a time to live (TTL): how long resolvers may reuse the answer. Longer TTLs mean fewer lookups but slower visible changes; much of "DNS propagation" is simply caches expiring at different times. Those records sit on the domain side of a common mix-up, explained in [domain name versus web hosting](/blog/domain-name-vs-web-hosting).
+
+### TTL with a worked example
+
+TTL values are shown in seconds: 300 is five minutes, 3,600 is one hour, 86,400 is one day. In this illustrative example (invented times, not a real site), a record has a TTL of 3,600 seconds and your resolver fetched the old answer at 10:00. You change the record at 10:10, but your resolver may keep its cached copy until about 11:00, when its hour runs out. A neighbour whose resolver fetched the record at 10:20 already has the new answer. Neither of you is seeing a mistake; your caches started their clocks at different moments.
+
+So plan ahead: lowering the TTL in advance — say, from one hour to five minutes a day before a move, where your provider allows it — means caches hold the old answer for less time once you switch. You cannot recall answers already cached; editing a record changes what the authoritative server says next.
 
 ## DNS and IP addresses are not the same thing
 
@@ -66,9 +75,27 @@ An IP address identifies where to connect; DNS finds that address from a name. T
 
 The same pattern appears whenever software talks to software. An app asking a service for data still begins by resolving a name, which is part of the background to [what an API is](/blog/what-is-an-api-beginners-guide). If the address side is still fuzzy, [IP addresses explained, including IPv4 versus IPv6](/blog/ip-address-explained-ipv4-vs-ipv6), fills in that half of the picture.
 
-## A note on privacy
+## A note on privacy: DNSSEC, DoH and DoT are different jobs
 
-Traditional DNS queries were sent unencrypted, which means the network carrying them could see which names you looked up, even when the website connection itself was encrypted. DNS over HTTPS, usually shortened to DoH, sends the query inside an encrypted HTTPS connection to a chosen resolver, so the local network cannot read it in transit. That is a real improvement, but be honest about its limits. The resolver you choose can still see your queries, because it has to answer them; you are moving trust, not removing it. DoH also does not hide the IP address you then connect to, and it does not make a website itself private or trustworthy. Treat it as protecting one step of the journey, not the whole trip.
+Traditional DNS queries were sent unencrypted, so the network carrying them could see which names you looked up. Three names come up in discussions of fixing that, and they solve different problems.
+
+| Technology | What it does | What it does not do |
+|---|---|---|
+| DNSSEC | Digitally signs DNS records so a validating resolver can check the answer was not forged or altered | Encrypt queries, so it does not hide which names you looked up |
+| DNS over HTTPS (DoH) | Sends the query inside an encrypted HTTPS connection to a chosen resolver | Hide your queries from that resolver, or hide the address you connect to next |
+| DNS over TLS (DoT) | Sends the query over an encrypted TLS connection to a chosen resolver | Hide your queries from that resolver, or make the website itself trustworthy |
+
+**DNSSEC** (Domain Name System Security Extensions) is about authenticity: records are digitally signed, and a validating resolver can check the answer matches what the domain owner published rather than a forged answer inserted on the way. But DNSSEC does not encrypt queries, so it is not a privacy tool.
+
+**DoH and DoT** encrypt the journey between your device and the resolver — DoH inside HTTPS, DoT over TLS on its own connection — so the local network cannot read the names you look up in transit. Be honest about the limits, though. The resolver still sees your queries, because it has to answer them; you are moving trust, not removing it. Encrypted DNS does not hide the IP address you connect to next, make a website trustworthy, or make you anonymous. It protects one step of the journey, not the whole trip.
+
+## Troubleshooting checklist
+
+**The site loads for other people but not for you.** This usually points at caching, as the TTL example shows. Try a different network, such as mobile data instead of home Wi-Fi, to see whether the problem follows your device or your connection. Clearing ordinary browsing data is a separate matter — our guide to [browser cache and cookies](/blog/browser-cache-and-cookies-explained) explains what that does and does not reset — so do not expect it to force a fresh DNS answer everywhere.
+
+**Email broke after a DNS change.** Check the MX records first: still present, still naming the mail provider's servers with the right priorities? Then check whether TXT records for email authentication or verification were deleted in the same tidy-up. A website can look healthy while mail fails, because the two follow different records.
+
+**Check records safely before editing.** Screenshot the existing records, including TTL values, so you can put things back exactly. Change one thing at a time, at the provider your NS records point to. Finally, allow for the old TTL before declaring a change broken.
 
 ## Common mistakes to avoid
 
@@ -112,10 +139,19 @@ No. It encrypts the lookup between your device and the resolver, but the resolve
 
 Whoever manages the authoritative nameservers for that domain, which may be the registrar, a hosting company or a separate DNS provider. The domain owner decides where the nameservers point.
 
+### What is the difference between DNSSEC and DNS over HTTPS?
+
+DNSSEC signs records so a validating resolver can check an answer is genuine; it does not encrypt your queries. DNS over HTTPS encrypts the query between your device and the resolver; it does not by itself prove the answer is genuine. They address different problems and can be used together.
+
+### How long should I wait after changing a DNS record?
+
+At least as long as the record's previous TTL, because resolvers may keep the old answer until that time expires. If the old TTL was 3,600 seconds, some visitors may need up to an hour to see the change.
+
 ## Sources
 
 - [What is a DNS server? — Cloudflare Learning Center](https://www.cloudflare.com/en-gb/learning/dns/what-is-a-dns-server/)
-- [DNS concepts — Cloudflare DNS documentation](https://developers.cloudflare.com/dns/concepts)
 - [DNS record types — Cloudflare DNS documentation](https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types)
-- [How the web works — MDN Web Docs](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works)
+- [DNSSEC: Securing the DNS — ICANN](https://www.icann.org/octo-006-en.pdf)
+- [Firefox DNS over HTTPS — Mozilla Support](https://support.mozilla.org/en-US/kb/firefox-dns-over-https)
 - [RFC 8484: DNS Queries over HTTPS — IETF](https://datatracker.ietf.org/doc/html/rfc8484.html)
+- [RFC 7858: Specification for DNS over Transport Layer Security (TLS) — IETF](https://datatracker.ietf.org/doc/html/rfc7858)
