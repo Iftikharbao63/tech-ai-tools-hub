@@ -149,7 +149,7 @@ export default async function ArticlePage({
   const showLimitsTracker =
     article.category === "AI Tools" ||
     article.category === "Reviews" ||
-    article.tags.some((t) => /free|ai tools|chatgpt|claude|gemini/i.test(t));
+    article.tags.some((t) => /free|ai tools|limits/i.test(t));
   const previous = idx >= 0 && idx < all.length - 1 ? all[idx + 1] : undefined;
   const next = idx > 0 ? all[idx - 1] : undefined;
 
