@@ -95,7 +95,7 @@ export function ContactForm() {
   if (draftReady) {
     return (
       <div>
-        <p ref={statusRef} tabIndex={-1} role="status" className="rounded-2xl border border-blue-100 bg-blue-50 px-5 py-4 text-sm font-semibold text-blue-900 outline-none">
+        <p ref={statusRef} tabIndex={-1} role="status" className="rounded-2xl border border-blue-100 bg-blue-50 px-5 py-4 text-sm font-semibold text-blue-900 outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2">
           Your message is ready as a draft in your email app. Please send it
           from there — nothing has been sent yet, and this site has not
           received or stored your message.
@@ -111,7 +111,7 @@ export function ContactForm() {
           <button
             type="button"
             onClick={copyMessage}
-            className="rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#1d4ed8]"
+            className="inline-flex min-h-[44px] items-center rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#1d4ed8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             {copied ? "Copied" : "Copy message"}
           </button>
@@ -124,7 +124,7 @@ export function ContactForm() {
               setError("");
               setMessage("");
             }}
-            className="rounded-xl border border-[#E5E7EB] bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:bg-[#F1F5F9]"
+            className="inline-flex min-h-[44px] items-center rounded-xl border border-[#E5E7EB] bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:bg-[#F1F5F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             Write another message
           </button>
@@ -163,10 +163,10 @@ export function ContactForm() {
         <textarea id="contact-message" rows={6} maxLength={5000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="How can we help?" className={inputCls} aria-invalid={invalidField === "message"} aria-describedby={invalidField === "message" ? "contact-error" : undefined} />
       </div>
       {error && <p id="contact-error" role="alert" className="text-sm font-medium text-red-600">{error}</p>}
-      <button type="submit" className="rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1d4ed8]">
+      <button type="submit" className="inline-flex min-h-[44px] items-center rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1d4ed8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
         Open in my email app
       </button>
-      <p className="text-[13px] leading-relaxed text-slate-500">
+      <p className="text-[13px] leading-relaxed text-slate-600">
         This form does not send your message itself. It prepares a draft in
         your email app, and you send it from your own email account. We do
         not receive or store anything you type here until you send the email
