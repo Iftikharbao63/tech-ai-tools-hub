@@ -404,9 +404,21 @@ export function relevantTools(
   // 3+, drop the score-1 picks rather than padding the row with
   // barely-related cards (e.g. a VPN guide's lone "wi-fi"/"review"
   // hits next to a 3-point password/security match).
-  const strong = scored.filter((x) => x.score >= 2);
-  const dropWeak = strong.length >= 2 || scored.some((x) => x.score >= 3);
-  const picked = (dropWeak ? strong : scored).map((x) => x.tool);
+  // A brand-only token-counter hit (score 1, no token/prompt intent)
+  // is padding when any other tool genuinely matches — e.g. a cover
+  // letter guide already matching word counter / reading time via
+  // "writing". Keep it only when nothing else matches.
+  const visible = scored.filter(
+    (x) =>
+      !(
+        x.tool.href === "/tools/ai-token-counter" &&
+        tokenStrong === 0 &&
+        scored.some((y) => y !== x && y.score > 0)
+      ),
+  );
+  const strong = visible.filter((x) => x.score >= 2);
+  const dropWeak = strong.length >= 2 || visible.some((x) => x.score >= 3);
+  const picked = (dropWeak ? strong : visible).map((x) => x.tool);
   // No generic fallback: when nothing genuinely matches (CPU, DNS,
   // RAM explainers), an empty row is more honest than padding with
   // irrelevant cards. ArticleBody hides the strip when this is empty.
