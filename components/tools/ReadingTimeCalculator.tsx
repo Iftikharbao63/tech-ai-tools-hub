@@ -258,7 +258,7 @@ export default function ReadingTimeCalculator() {
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border border-blue-200 bg-blue-50/60 p-5">
-          <p className="text-[13px] font-bold uppercase tracking-widest text-blue-600">Reading time · 200 wpm</p>
+          <p className="text-[13px] font-bold uppercase tracking-widest text-blue-700">Reading time · 200 wpm</p>
           <p className="mt-2 text-4xl font-black tracking-tight text-[#111827]">
             {stats.words === 0 ? "—" : formatMinutes(stats.at200)}
           </p>
@@ -317,7 +317,8 @@ export default function ReadingTimeCalculator() {
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 The Flesch score is calibrated for English prose, so it is
                 not shown for this text. The reading-time figures above
-                still apply.
+                are still shown, but those speeds are calibrated for
+                English and are rougher for this text.
               </p>
             )}
             {stats.fleschApplicable && (<>

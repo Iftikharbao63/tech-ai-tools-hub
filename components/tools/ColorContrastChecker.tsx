@@ -401,7 +401,7 @@ export default function ColorContrastChecker() {
         <div className="mt-6 rounded-2xl border border-violet-200 bg-violet-50/60 p-5 sm:p-6">
           <p className="text-[13px] font-bold uppercase tracking-widest text-violet-700">Nearest passing shade</p>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            This pair fails AA for normal text. Keeping the same hue, the closest text colour that passes is{" "}
+            This pair fails AA for normal text. Keeping the same hue family, a nearby text colour that passes is{" "}
             <strong className="font-mono text-[#111827]">{rgbToHex(suggestion.colour)}</strong> ({suggestion.direction}),
             at <strong className="text-[#111827]">{suggestion.ratio.toFixed(2)} : 1</strong> against {bgHex}.
           </p>

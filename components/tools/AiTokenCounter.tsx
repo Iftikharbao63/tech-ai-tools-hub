@@ -98,8 +98,27 @@ export default function AiTokenCounter() {
       hasText,
       mostlyNonAscii,
       estimate,
-      low: estimate === 0 ? 0 : Math.max(1, Math.min(estimate - 1, Math.round(estimate * 0.85)) || 1),
-      high: estimate === 0 ? 0 : Math.max(estimate + 1, Math.round(Math.max(estimate * 1.15, nonAscii))),
+      // Mostly-non-English text gets a genuinely wider range, as the
+      // copy below states: the English-based estimate is weakest there.
+      low:
+        estimate === 0
+          ? 0
+          : Math.max(
+              1,
+              Math.min(
+                estimate - 1,
+                Math.round(estimate * (mostlyNonAscii ? 0.75 : 0.85)),
+              ) || 1,
+            ),
+      high:
+        estimate === 0
+          ? 0
+          : Math.max(
+              estimate + 1,
+              Math.round(
+                Math.max(estimate * (mostlyNonAscii ? 1.3 : 1.15), nonAscii),
+              ),
+            ),
       perWord: words > 0 ? estimate / words : 0,
       perChar: chars > 0 ? estimate / chars : 0,
     };
@@ -247,7 +266,7 @@ export default function AiTokenCounter() {
                     <div
                       className="mt-1 h-3 overflow-hidden rounded-full bg-slate-100"
                       role="img"
-                      aria-label={`About ${pct.toFixed(1)} percent of a ${size.label} context window`}
+                      aria-label={`About ${pct < 0.1 ? pct.toFixed(2) : pct.toFixed(1)} percent of a ${size.label} context window`}
                     >
                       <div
                         className={`h-full rounded-full ${over ? "bg-red-500" : "bg-gradient-to-r from-[#2563EB] to-violet-500"}`}

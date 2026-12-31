@@ -402,7 +402,7 @@ export default function WordCounter() {
             setCapNotice("");
             setStatus("Sample text loaded. Paste your own text over it whenever you are ready.");
           }}
-          className="min-h-10 rounded-xl border border-[#e5e7eb] bg-white inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          className="min-h-10 rounded-xl border border-[#e5e7eb] bg-white inline-flex items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           Load sample text
         </button>
@@ -410,7 +410,7 @@ export default function WordCounter() {
           type="button"
           onClick={copySummary}
           disabled={stats.wordCount === 0 || countsUpdating}
-          className="min-h-10 rounded-xl border border-[#e5e7eb] bg-white inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition enabled:hover:border-blue-300 enabled:hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          className="min-h-10 rounded-xl border border-[#e5e7eb] bg-white inline-flex items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition enabled:hover:border-blue-300 enabled:hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           Copy stats summary
         </button>
@@ -424,7 +424,7 @@ export default function WordCounter() {
             textRef.current?.focus();
           }}
           disabled={!text}
-          className="min-h-10 rounded-xl border border-[#e5e7eb] bg-white inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition enabled:hover:border-blue-300 enabled:hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          className="min-h-10 rounded-xl border border-[#e5e7eb] bg-white inline-flex items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition enabled:hover:border-blue-300 enabled:hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
         >
           Clear text
         </button>
@@ -485,7 +485,7 @@ export default function WordCounter() {
               type="button"
               onClick={() => applyPreset(preset)}
               aria-pressed={hasTarget && target === preset.target && limitMode === preset.mode}
-              className="min-h-10 rounded-full border border-[#e5e7eb] bg-white inline-flex min-h-10 items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 aria-pressed:border-blue-600 aria-pressed:bg-blue-600 aria-pressed:text-white"
+              className="min-h-10 rounded-full border border-[#e5e7eb] bg-white inline-flex items-center px-4 py-2 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-300 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 aria-pressed:border-blue-600 aria-pressed:bg-blue-600 aria-pressed:text-white"
             >
               {preset.label}
             </button>
