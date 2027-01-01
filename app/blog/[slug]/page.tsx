@@ -95,7 +95,7 @@ export default async function ArticlePage({
   const articleTags = new Set(article.tags.map((t) => t.toLowerCase()));
   // Generic brand/topic tags appear on many guides; they signal less
   // topical closeness than a specific shared tag, so they score less.
-  const STOP_TAGS = new Set(["chatgpt", "claude", "gemini", "free ai tools", "ai tools", "ai", "free tools", "beginners guide", "beginners", "how-to", "tech guides"]);
+  const STOP_TAGS = new Set(["chatgpt", "claude", "gemini", "free ai tools", "ai tools", "ai", "free tools", "beginners guide", "beginners", "how-to", "tech guides", "windows", "mac", "productivity", "online safety"]);
   const latestSlugs = new Set(all.slice(0, 10).map((a) => a.slug));
   const scoredRelated = all
     .map((a, index) => {
