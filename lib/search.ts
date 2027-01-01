@@ -102,14 +102,19 @@ function termScore(item: SearchItem, term: string): number {
   const group = normalize(item.group);
   const excerpt = normalize(item.excerpt);
   const tags = item.tags.map(normalize);
+  // Token-prefix matching only: substring matching made "ai" hit
+  // "available" and "vs" hit inside unrelated words.
+  const hasToken = (text: string) =>
+    text
+      .split(/[^a-z0-9]+/)
+      .some((w) => w === term || (term.length >= 3 && w.startsWith(term)));
   if (title === term) return 100;
   if (title.startsWith(term)) return 60;
-  if (title.split(/[^a-z0-9]+/).some((w) => w.startsWith(term))) return 45;
-  if (title.includes(term)) return 35;
+  if (hasToken(title)) return 45;
   if (tags.some((t) => t === term)) return 30;
-  if (tags.some((t) => t.includes(term))) return 20;
-  if (group.includes(term)) return 15;
-  if (excerpt.includes(term)) return 10;
+  if (tags.some((t) => hasToken(t))) return 20;
+  if (hasToken(group)) return 15;
+  if (hasToken(excerpt)) return 10;
   // Typo tolerance for longer terms: one edit away from a title/tag word.
   if (term.length >= 5) {
     const words = [...title.split(/[^a-z0-9]+/), ...tags];
