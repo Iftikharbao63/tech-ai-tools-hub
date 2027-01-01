@@ -68,6 +68,7 @@ export async function generateMetadata({
     page?: string;
     sort?: string;
     length?: string;
+    type?: string;
   }>;
 }): Promise<Metadata> {
   const params = await searchParams;
@@ -78,7 +79,8 @@ export async function generateMetadata({
       (SORT_OPTIONS.some((o) => o.value === params.sort) &&
         params.sort !== "newest") ||
       (LENGTH_OPTIONS.some((o) => o.value === params.length) &&
-        params.length),
+        params.length) ||
+      params.type === "comparisons",
   );
   const requestedPage = parseInt(params.page || "1", 10);
   const totalPages = Math.max(
@@ -98,8 +100,11 @@ export async function generateMetadata({
   )
     ? (params.category as string)
     : "";
-  const title = category
-    ? category.endsWith("Guides")
+  const title =
+    params.type === "comparisons" && !category
+      ? "Comparisons"
+      : category
+        ? category.endsWith("Guides")
       ? category
       : `${category} Guides`
     : page > 1
@@ -174,6 +179,8 @@ type Filters = {
   category: string;
   sort: SortKey;
   length: LengthKey;
+  /** "comparisons" = head-to-head guides only (title contains " vs "). */
+  type: "" | "comparisons";
 };
 
 /** Build a /blog URL from filter state. Page 1 is omitted (canonical). */
@@ -183,6 +190,7 @@ function blogHref(filters: Filters, page = 1): string {
   if (filters.category) params.set("category", filters.category);
   if (filters.sort !== "newest") params.set("sort", filters.sort);
   if (filters.length) params.set("length", filters.length);
+  if (filters.type) params.set("type", filters.type);
   if (page > 1) params.set("page", String(page));
   const query = params.toString();
   return query ? `/blog?${query}` : "/blog";
@@ -204,8 +212,21 @@ function matchesQuery(article: Article, terms: string[]): boolean {
     article.content,
   ]
     .join("\n");
-  const haystack = normalizeSearchText(joined);
-  return terms.every((term) => haystack.includes(term));
+  const tokens = normalizeSearchText(joined).split(/[^a-z0-9]+/).filter(Boolean);
+  const tokenSet = new Set(tokens);
+  // Token-prefix matching, not substring: "ai" must not match
+  // "available", "vs" must not match inside words. Short terms
+  // (under 3 chars) need an exact token; longer terms may prefix
+  // a token ("safe" -> "safely"). Hyphenated terms split into parts.
+  return terms.every((term) => {
+    const parts = term.split(/[^a-z0-9]+/).filter(Boolean);
+    if (parts.length === 0) return true;
+    return parts.every(
+      (part) =>
+        tokenSet.has(part) ||
+        (part.length >= 3 && tokens.some((tok) => tok.startsWith(part))),
+    );
+  });
 }
 
 /**
@@ -373,6 +394,7 @@ export default async function BlogPage({
     page?: string;
     sort?: string;
     length?: string;
+    type?: string;
   }>;
 }) {
   const params = await searchParams;
@@ -392,15 +414,21 @@ export default async function BlogPage({
     ? ((params.length || "") as LengthKey)
     : "";
 
-  const filters: Filters = { q: rawQuery, category, sort, length };
-  const hasFilters = Boolean(rawQuery || category || length || sort !== "newest");
+  const type = params.type === "comparisons" ? "comparisons" : "";
+  const filters: Filters = { q: rawQuery, category, sort, length, type };
+  const hasFilters = Boolean(
+    rawQuery || category || length || type || sort !== "newest",
+  );
 
   const all = getAllArticles();
 
   // Facet base: search + length applied, category not yet — so category
   // chip counts stay accurate under the current search.
   const facetBase = all.filter(
-    (a) => matchesQuery(a, terms) && matchesLength(a, length),
+    (a) =>
+      matchesQuery(a, terms) &&
+      matchesLength(a, length) &&
+      (type !== "comparisons" || /\s+vs\s+/i.test(a.title)),
   );
   const categoryCounts = new Map(
     CATEGORIES.map((c) => [
@@ -412,7 +440,9 @@ export default async function BlogPage({
   // Length chip counts under the current search + category.
   const lengthBase = all.filter(
     (a) =>
-      matchesQuery(a, terms) && (!category || a.category === category),
+      matchesQuery(a, terms) &&
+      (!category || a.category === category) &&
+      (type !== "comparisons" || /\s+vs\s+/i.test(a.title)),
   );
   const lengthCounts = new Map(
     LENGTH_OPTIONS.map((o) => [
@@ -516,12 +546,20 @@ export default async function BlogPage({
           <span className="text-[13px] text-slate-600">{all.length} articles · {CATEGORIES.length} topics</span>
         </p>
         <h1 className="font-display mt-5 text-5xl font-black leading-[1.02] tracking-tight text-[#111827] sm:text-6xl">
-          {category ? (category.endsWith("Guides") ? category : `${category} guides`) : "All articles"}
+          {category
+            ? category.endsWith("Guides")
+              ? category
+              : `${category} guides`
+            : type === "comparisons"
+              ? "Comparisons"
+              : "All articles"}
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg sm:leading-relaxed">
           {categoryIntro
             ? categoryIntro.intro
-            : `Practical guides, honest reviews and simple explanations — every article on ${SITE_NAME}, in one place.`}
+            : type === "comparisons"
+              ? "Every head-to-head guide in one place — options compared plainly, with the trade-offs stated and no winner declared by hype."
+              : `Practical guides, honest reviews and simple explanations — every article on ${SITE_NAME}, in one place.`}
         </p>
         {categoryIntro && (
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
@@ -564,6 +602,7 @@ export default async function BlogPage({
         {/* Preserve the length filter when searching/sorting via the form.
             No page field: submitting always returns to page 1. */}
         {length && <input type="hidden" name="length" value={length} />}
+        {type && <input type="hidden" name="type" value={type} />}
         <div className="relative min-w-[220px] flex-1">
           <label htmlFor="blog-search" className="sr-only">Search articles</label>
           <span aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 hidden -translate-y-1/2 text-slate-500 sm:block">
@@ -707,7 +746,7 @@ export default async function BlogPage({
             <nav aria-label="Suggested topics" className="mt-6 flex flex-wrap items-center gap-2">
               <span className="font-mono text-[13px] font-bold uppercase tracking-[0.18em] text-slate-600">Suggested topics:</span>
               {popularTags.map(([tag, count]) => (
-                <Link key={tag} href={blogHref({ q: tag, category: "", sort: "newest", length: "" })} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[13px] font-bold text-slate-700 ring-1 ring-slate-200 transition hover:text-blue-700 hover:ring-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+                <Link key={tag} href={blogHref({ q: tag, category: "", sort: "newest", length: "", type: "" })} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[13px] font-bold text-slate-700 ring-1 ring-slate-200 transition hover:text-blue-700 hover:ring-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
                   {tag}
                   <span className="rounded-full bg-slate-100 px-1.5 py-0.5 font-mono text-[13px] leading-none text-slate-600">{count}</span>
                 </Link>
@@ -893,7 +932,7 @@ export default async function BlogPage({
             <p className="mt-4 text-base text-slate-600">
               Did you mean{" "}
               <Link
-                href={blogHref({ q: suggestion, category: "", sort: "newest", length: "" })}
+                href={blogHref({ q: suggestion, category: "", sort: "newest", length: "", type: "" })}
                 className="-my-2 inline-flex min-h-[44px] items-center font-bold text-blue-700 underline decoration-blue-300 decoration-2 underline-offset-4 transition hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 {suggestion}
@@ -909,7 +948,7 @@ export default async function BlogPage({
               {suggestions.map((term) => (
                 <Link
                   key={term}
-                  href={blogHref({ q: term, category: "", sort: "newest", length: "" })}
+                  href={blogHref({ q: term, category: "", sort: "newest", length: "", type: "" })}
                   className="inline-flex min-h-[44px] items-center rounded-full bg-[#f1f5f9] px-4 py-2 text-[13px] font-bold capitalize text-slate-700 transition duration-300 hover:-translate-y-0.5 hover:bg-blue-50 hover:text-blue-700 hover:shadow active:scale-95 motion-reduce:hover:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                 >
                   {term}
