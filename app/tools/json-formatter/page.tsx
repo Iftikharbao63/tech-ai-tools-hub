@@ -139,6 +139,11 @@ export default function JsonFormatterPage() {
           depth, and shows the input size.
         </p>
         <p>
+          New to the format itself? Our guide to{" "}
+          <Link href="/blog/what-is-json-beginners-guide">
+            what JSON is, in plain English
+          </Link>{" "}
+          explains objects, arrays, and the mistakes that break a file.
           Working with structured data and AI? Our guide to{" "}
           <Link href="/blog/what-is-a-prompt-ai-beginners-guide-2026">
             what a prompt is
