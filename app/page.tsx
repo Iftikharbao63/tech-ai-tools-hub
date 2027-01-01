@@ -4,6 +4,7 @@ import { CATEGORIES, SITE_TAGLINE, formatDate, getAllArticles, resolveFeaturedIm
 import { DateLine } from "@/components/DateLine";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { SearchBox } from "@/components/SearchBox";
+import { SpotlightBadge } from "@/components/SpotlightBadge";
 
 /**
  * Original editorial concept for an AI tools publication — not a
@@ -158,15 +159,6 @@ function Byline({ article }: { article: Article }) {
  * section has picked, so the disjoint-sections rule still holds. */
 function Spotlight({ article, related }: { article: Article; related: Article[] }) {
   const image = resolveFeaturedImage(article);
-  // "New today" only when the spotlight really is dated today (PKT,
-  // the site's publishing timezone) — never a stale claim.
-  const todayPkt = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Karachi",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date());
-  const isNewToday = article.date === todayPkt;
   return (
     <article className="group relative grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
       {/* Soft ambient glow behind the feature — atmosphere, not decoration. */}
@@ -175,15 +167,7 @@ function Spotlight({ article, related }: { article: Article; related: Article[] 
         className="pointer-events-none absolute -left-24 top-1/2 -z-10 h-72 w-72 -translate-y-1/2 rounded-full bg-blue-500/10 blur-3xl"
       />
       <div className="animate-fade-up">
-        <p className="inline-flex items-center gap-2.5 rounded-full bg-[#111827] py-1.5 pl-3 pr-4 font-mono text-[13px] font-bold uppercase tracking-[0.22em] text-blue-300 shadow-[0_10px_24px_-12px_rgba(17,24,39,0.6)]">
-          <span aria-hidden="true" className="relative flex h-2 w-2">
-            {isNewToday && (
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-60" />
-            )}
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-400" />
-          </span>
-          {isNewToday ? "Spotlight · New today" : "Spotlight"}
-        </p>
+        <SpotlightBadge date={article.date} />
         <h2 className="font-display mt-6 text-[2.75rem] font-black leading-[1.02] tracking-tight text-[#111827] sm:text-6xl">
           <Link
             href={`/blog/${article.slug}`}
@@ -1276,8 +1260,8 @@ export default function HomePage() {
             eyebrow="Versus"
             title="Head to head"
             subhead="Comparisons, settled plainly — no hype, just the differences that matter."
-            href="/blog?category=Reviews"
-            linkLabel="All reviews"
+            href="/blog?type=comparisons"
+            linkLabel="All comparisons"
           />
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {versus.map((a, i) => (
@@ -1307,7 +1291,7 @@ export default function HomePage() {
             index="04"
             eyebrow="Fresh off the press"
             title="The newest guides"
-            subhead="The latest guides, newest first."
+            subhead="More of the latest guides, newest first — today's Spotlight and the picks above aren't repeated here."
             href="/blog"
             linkLabel="View all articles"
           />
@@ -1387,7 +1371,7 @@ export default function HomePage() {
               step: "Compare",
               title: "Settle a head-to-head",
               blurb: "Side-by-side comparisons with the trade-offs stated plainly, not just a winner.",
-              href: "/blog?category=Reviews",
+              href: "/blog?type=comparisons",
               cta: "Read the comparisons",
             },
             {
