@@ -58,8 +58,8 @@ export default function SavedPage() {
         Your saved articles
       </h1>
       <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">
-        Guides you bookmarked with <strong>Save for later</strong>, newest
-        first. They live only in this browser — no account, no tracking,
+        Guides you bookmarked with <strong>Save for later</strong>, most
+        recently saved first. They live only in this browser — no account, no tracking,
         nothing sent to a server.
       </p>
       <SavedArticles articles={articles} />
