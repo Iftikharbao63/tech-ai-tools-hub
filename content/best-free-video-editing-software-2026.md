@@ -122,7 +122,7 @@ The best editor is the one that matches your projects, not the one with the long
 
 ### Work Smarter, Not Longer
 
-- **Record clean source footage.** If your clips are screen recordings, [record your screen with the built-in tools](/blog/how-to-record-your-screen-windows-mac-phone) in the tightest frame that shows the job — cropping later cannot recover detail you never captured.
+- **Record clean source footage.** If your clips are screen recordings, [record your screen with the built-in tools](/blog/how-to-record-your-screen-windows-mac-phone) — or set up scenes and a webcam overlay in [OBS Studio](/blog/obs-studio-for-beginners) — in the tightest frame that shows the job — cropping later cannot recover detail you never captured.
 - **Organise your media before you start.** Create folders for footage, music, and graphics so you are not hunting for files mid-edit.
 - **Use keyboard shortcuts.** Learning a handful of shortcuts for cutting, trimming, and playback can speed up your editing considerably.
 - **Learn one editor deeply.** Pick one, learn it well, and only switch when you hit a real limit.

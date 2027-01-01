@@ -3,12 +3,12 @@ title: "What Is JSON? A Beginner's Guide"
 slug: "what-is-json-beginners-guide"
 image: "/images/what-is-json-beginners-guide.jpg"
 imageAlt: "Original illustration of structured JSON data with keys and values shown on a computer screen"
-description: "JSON explained for beginners: objects, arrays, data types, valid and invalid examples, common errors, and how JSON compares with XML and CSV."
+description: "JSON explained for beginners: objects, arrays, data types, a worked nested example, common syntax errors, privacy checks, and JSON vs XML, CSV and YAML."
 category: "Tech Guides"
 date: "2026-12-16"
-updated: "2026-12-16"
+updated: "2027-01-01"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 7
+readingTime: 10
 excerpt: "JSON is the plain-text format apps use to exchange structured data. Learn to read objects, arrays and values, spot common errors, and check a file safely."
 tags: "JSON, data formats, APIs, beginners guide, web basics"
 featured: false
@@ -81,6 +81,28 @@ To find the email address, follow the labels: open `contact`, then read `email`.
 
 When a file arrives as one long line, it can be valid but hard to inspect. Paste it into our free [JSON Formatter](/tools/json-formatter) to indent it and make nested sections easier to follow. Formatting changes spacing for readability; it should not change the values.
 
+## Worked example: building and reading nested JSON
+
+This illustrative example describes an invented community workshop booking; it is not real data. Build it in three steps. First, start with the outer object and simple fields: `"workshop": "Beginner photography"` and `"places": 2`. Secondly, group the venue details in a nested object, because the venue has fields of its own. Thirdly, add the attendees as an array, since they form an ordered list and each person needs more than one detail:
+
+```json
+{
+  "workshop": "Beginner photography",
+  "places": 2,
+  "venue": {
+    "name": "Riverside Hall",
+    "stepFreeAccess": true
+  },
+  "attendees": [
+    { "name": "Alex", "needsLoanCamera": true },
+    { "name": "Jordan", "needsLoanCamera": false }
+  ],
+  "notes": null
+}
+```
+
+Now read it back by following the labels. The title is the value of `"workshop"`. To check access, open `"venue"`, then read `"stepFreeAccess"`: `true`. To see whether the second attendee needs a camera, open `"attendees"`, take the second item, then read `"needsLoanCamera"`: `false`. The `"notes": null` field shows that no note has been recorded, rather than the field being absent. Larger files repeat this same pattern at greater depth, so tracing a path such as venue → stepFreeAccess is the core skill.
+
 ## Valid and invalid: small marks matter
 
 JSON parsers are strict. One misplaced character can make the whole file unreadable, even if a person can guess the intention. This is valid:
@@ -109,23 +131,45 @@ Unquoted names and capitalised values fail too. JSON recognises only lowercase `
 
 Other faults include missing commas, unclosed brackets, comments, and curly quotes pasted from a word processor. If an error gives a line and column, check just before that point too.
 
-## JSON compared with XML and CSV
+### Common syntax errors and their fixes
 
-| Feature | JSON | XML | CSV |
-|---|---|---|---|
-| Basic shape | Objects and arrays | Nested tagged elements | Rows and columns |
-| Readability | Usually compact and clear | More verbose, with opening and closing tags | Very clear for simple tables |
-| Nested data | Natural | Natural | Awkward |
-| Data types | Strings, numbers, booleans, null, objects, arrays | Mainly text unless a schema adds types | Mainly text; types inferred by the reader |
-| Typical uses | Web APIs, app data, configuration | Documents, feeds, older business systems | Spreadsheets and simple exports |
+Most beginner errors come from habits borrowed from other languages or word processors:
 
-CSV suits flat columns such as names and scores, but struggles with nested lists. XML handles complex documents, though repeated tags make files longer. JSON suits many web services because objects and arrays map closely to common data structures. No format makes information true or safe by itself.
+| Error | Invalid example | Fix |
+|---|---|---|
+| Trailing comma | `{ "name": "Sam", }` | Remove the comma after the last field: `{ "name": "Sam" }` |
+| Single quotes | `{ 'name': 'Sam' }` | Use double quotes for names and text: `{ "name": "Sam" }` |
+| Unquoted keys | `{ name: "Sam" }` | Quote every field name: `{ "name": "Sam" }` |
+| Comments | `{ "name": "Sam" } // attendee` | Delete the comment; standard JSON has no comment syntax |
+| Capitalised literals | `{ "member": True }` | Use lowercase `true`, `false` or `null` |
+| Missing comma | `{ "name": "Sam" "age": 31 }` | Add a comma between fields: `{ "name": "Sam", "age": 31 }` |
+
+Fix one reported error at a time, starting from the first position given; an early mistake can make later, correct lines look wrong.
+
+## JSON compared with XML, CSV and YAML
+
+| Feature | JSON | XML | CSV | YAML |
+|---|---|---|---|---|
+| Basic shape | Objects and arrays | Nested tagged elements | Rows and columns | Indented mappings and lists |
+| Readability | Usually compact and clear | More verbose, with opening and closing tags | Very clear for simple tables | Clean to read, but indentation is significant |
+| Nested data | Natural | Natural | Awkward | Natural |
+| Data types | Strings, numbers, booleans, null, objects, arrays | Mainly text unless a schema adds types | Mainly text; types inferred by the reader | Richer types, and comments are allowed |
+| Typical uses | Web APIs, app data, configuration | Documents, feeds, older business systems | Spreadsheets and simple exports | Human-edited configuration files |
+
+CSV suits flat columns such as names and scores, but struggles with nested lists; our guide to [CSV versus Excel and Google Sheets](/blog/csv-vs-excel-vs-google-sheets) explains where a spreadsheet format fits better. XML handles complex documents, though repeated tags make files longer. YAML is often chosen for configuration that people edit by hand, because it allows comments and needs fewer brackets, but its indentation rules can surprise beginners and a stray space can change the structure. JSON suits many web services because objects and arrays map closely to common data structures. No format makes information true or safe by itself.
 
 ## Where you will meet JSON, and how to handle it safely
 
 You might see JSON in app exports, API responses, configuration files, or automation and AI tools that import settings. Files usually end in `.json`.
 
-Treat unfamiliar JSON as data to inspect, not something to run. Exports can contain email addresses, identifiers or access tokens, so remove private values before sharing. Check the source before importing a settings file, keep a backup, and change one value at a time.
+Treat unfamiliar JSON as data to inspect, not something to run. Check the source before importing a settings file, keep a backup, and change one value at a time.
+
+### Before you paste JSON into an online formatter
+
+Unless a formatter page clearly explains that processing happens locally in your browser, assume pasted text could leave your device. That matters because JSON exports often contain email addresses, identifiers or access tokens and keys — security tokens, unrelated to the text units in [what a token is in AI](/blog/what-is-a-token-in-ai-explained).
+
+So scan for fields named `token`, `key`, `password`, `email` or `address`, and replace private values with `"REDACTED"` before pasting into any tool you do not control, keeping the structure intact so syntax errors still show. For genuinely sensitive files, use a local or offline formatter. Our [JSON Formatter](/tools/json-formatter) suits ordinary, non-sensitive blocks; redaction protects you whichever tool you choose.
+
 
 ## Who this is for, and who can skip it
 
@@ -175,9 +219,15 @@ Reading it as plain text is the cautious approach, but importing it can change s
 
 Spacing between symbols is for readability and does not change values. Spaces inside a quoted string do matter, because they are part of the text.
 
+### Is it safe to paste JSON into an online formatter?
+
+Only if the content is not sensitive, or you have redacted private values first. Check whether the tool processes text locally in your browser, and replace tokens, keys, email addresses and similar fields with placeholders before pasting. For genuinely private files, prefer a local or offline tool.
+
 ## Sources & Further Reading
 
 - [Introducing JSON — json.org](https://www.json.org/json-en.html)
-- [RFC 8259: The JSON Data Interchange Format — IETF](https://www.rfc-editor.org/rfc/inline-errata/rfc8259.html)
+- [RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format — IETF](https://www.rfc-editor.org/info/rfc8259/)
 - [ECMA-404: The JSON Data Interchange Syntax — Ecma International](https://tc39.es/ecma404/)
 - [JSON.parse() reference — MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse)
+- [JSON.stringify() reference — MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify)
+- [YAML 1.2 specification — yaml.org](https://yaml.org/spec/1.2/spec.html)

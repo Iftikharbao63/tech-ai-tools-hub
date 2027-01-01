@@ -30,7 +30,7 @@ A good screen recorder is one of the most useful tools on your computer. Use it 
 
 OBS Studio is free and open source software for video recording and live streaming, and it works on Windows, Mac, and Linux. It is the most capable free recorder here: no watermark, no time limit, and no cost.
 
-You can capture your full screen, a window, or a selected area, and combine sources into scenes — for example, your screen with your webcam in a corner. The trade-off is complexity: OBS Studio has many settings and can feel overwhelming at first. But if you record regularly or make tutorials, it is hard to beat.
+You can capture your full screen, a window, or a selected area, and combine sources into scenes — for example, your screen with your webcam in a corner. The trade-off is complexity: OBS Studio has many settings and can feel overwhelming at first. But if you record regularly or make tutorials, it is hard to beat. New to it? Start with our [OBS Studio for beginners guide](/blog/obs-studio-for-beginners) for the wizard, first scene and a safe test recording.
 
 **Best for:** tutorials, streaming, and anyone who records often and wants full control.
 

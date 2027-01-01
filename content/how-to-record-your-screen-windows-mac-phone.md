@@ -16,7 +16,7 @@ featured: true
 
 You probably do not need to install anything to record your screen. Windows, macOS, iPhone and Android all ship with a recorder, and for a tutorial, bug report or clip for a colleague, the built-in tool is usually fastest. Here are the steps, voice options, file locations and fixes for silent results.
 
-If you record often and want scenes, webcam overlays or streaming, a dedicated app earns its place — our comparison of the [best free screen recorders](/blog/best-free-screen-recording-software-2026) covers those. Here the point is the recorder you already own.
+If you record often and want scenes, webcam overlays or streaming, a dedicated app earns its place — our comparison of the [best free screen recorders](/blog/best-free-screen-recording-software-2026) covers those, and our [OBS Studio beginners guide](/blog/obs-studio-for-beginners) walks through your first scene, audio check and test recording. Here the point is the recorder you already own.
 
 ## Which built-in recorder should you use?
 
