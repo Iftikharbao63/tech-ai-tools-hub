@@ -153,6 +153,10 @@ export default function ColorContrastCheckerPage() {
           judge the live preview at real text sizes too.
         </p>
         <p>
+          For the plain-English version — what the ratios mean, which
+          thresholds apply to your text, and how to fix a failing pair —
+          read our guide to{" "}
+          <Link href="/blog/what-is-colour-contrast-readable-text-guide">colour contrast and readable text</Link>.
           Colour choices sit alongside the rest of your visual toolkit. If you are editing images for a page, our
           guide to the{" "}
           <Link href="/blog/best-free-photo-editing-apps-beginners-2026">best free photo editing apps for beginners</Link>{" "}
