@@ -93,9 +93,15 @@ function countSentences(text: string): number {
   if (!trimmed) return 0;
   const protectedText = trimmed
     .replace(/(\d)\.(\d)/g, "$1\u0001$2")
-    .replace(/\b(?:Dr|Mr|Mrs|Ms|Prof|Sr|Jr|St|vs|etc|approx|fig|no)\./gi, (m) =>
+    .replace(/\b(?:Dr|Mr|Mrs|Ms|Prof|Sr|Jr|St|vs|approx|fig|no)\./gi, (m) =>
       m.replace(".", "\u0001"),
     )
+    // "etc." mid-sentence ("pens, paper, etc. and more") is not a
+    // sentence end, but "It ended etc. Next sentence." is.
+    .replace(/\b[Ee]tc\.(?=\s+[a-z,])/g, (m) => m.replace(".", "\u0001"))
+    // Domains and filenames ("example.com", "notes.txt") contain a
+    // dot that is not a sentence end.
+    .replace(/([a-z0-9-])\.([a-z]{2,})(?=[\s,;:!?)\]]|$)/g, "$1\u0001$2")
     .replace(/\b(?:e\.g|i\.e|U\.S|U\.K|a\.m|p\.m)\./gi, (m) =>
       m.replace(/\./g, "\u0001"),
     )

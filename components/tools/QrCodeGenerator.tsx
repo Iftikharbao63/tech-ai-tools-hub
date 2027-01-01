@@ -154,7 +154,7 @@ export default function QrCodeGenerator() {
     (setter: (value: string) => void, cap: number, label: string) =>
     (value: string) => {
       if (value.length > cap) {
-        setter(value.slice(0, cap));
+        setter(value.slice(0, cap).replace(/[\uD800-\uDBFF]$/, ""));
         setCapNotice(
           `${label} is limited to ${cap.toLocaleString()} characters here — a QR code cannot hold more — so the extra text was not kept.`,
         );
@@ -242,7 +242,7 @@ export default function QrCodeGenerator() {
    *  real password is still inside the QR code itself, which is
    *  how phones join the network. */
   const displayPayload =
-    tab === "wifi" && wifiPassword
+    tab === "wifi" && wifiSecurity !== "nopass" && wifiPassword
       ? payload.replace(`P:${escapeWifi(wifiPassword)}`, "P:••••••••")
       : payload;
 
@@ -302,7 +302,7 @@ export default function QrCodeGenerator() {
     try {
       await navigator.clipboard.writeText(payload);
       setStatus(
-        tab === "wifi"
+        tab === "wifi" && wifiSecurity !== "nopass"
           ? "QR content copied — it includes your Wi-Fi password, so paste it carefully."
           : "QR content copied to your clipboard.",
       );
@@ -365,10 +365,15 @@ export default function QrCodeGenerator() {
               <div>
                 <label htmlFor="qr-ssid" className={labelClass}>Network name (SSID)</label>
                 <input id="qr-ssid" type="text" value={ssid} onChange={(e) => capped(setSsid, FIELD_CAPS.ssid, "Network name")(e.target.value)} autoComplete="off" spellCheck={false} placeholder="Your Wi-Fi network name" className={inputClass} />
+                {new TextEncoder().encode(ssid).length > 32 && (
+                  <p role="alert" className="mt-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900">
+                    Network names (SSIDs) are at most 32 bytes — emoji and accented letters count as several bytes each — so this name is longer than a real network can have. Check it before printing.
+                  </p>
+                )}
               </div>
               <div>
                 <label htmlFor="qr-wifi-security" className={labelClass}>Security</label>
-                <select id="qr-wifi-security" value={wifiSecurity} onChange={(e) => setWifiSecurity(e.target.value as WifiSecurity)} className={selectClass}>
+                <select id="qr-wifi-security" value={wifiSecurity} onChange={(e) => { const next = e.target.value as WifiSecurity; setWifiSecurity(next); if (next === "nopass") { setWifiPassword(""); setShowWifiPassword(false); } }} className={selectClass}>
                   <option value="WPA">WPA / WPA2 / WPA3 (most networks)</option>
                   <option value="WEP">WEP (old networks)</option>
                   <option value="nopass">No password (open network)</option>
@@ -391,6 +396,11 @@ export default function QrCodeGenerator() {
                   <p className="mt-2 text-[13px] leading-relaxed text-slate-500">
                     Masked on this page and in the summary below. The real password is still inside the QR code itself — that is how phones join the network.
                   </p>
+                  {wifiSecurity === "WPA" && wifiPassword.length > 0 && (wifiPassword.length < 8 || wifiPassword.length > 63) && (
+                    <p role="alert" className="mt-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900">
+                      WPA passwords are 8–63 characters. This one is {wifiPassword.length}, so phones will likely reject the code when joining — check for a typo.
+                    </p>
+                  )}
                 </div>
               )}
               <label className="flex min-h-10 cursor-pointer items-center gap-3 text-sm font-semibold text-slate-700">
@@ -556,7 +566,7 @@ export default function QrCodeGenerator() {
         <div className="mt-6 rounded-2xl border border-[#e5e7eb] bg-[#FAFBFD] p-4 sm:p-5">
           <p className="text-[13px] font-bold uppercase tracking-widest text-slate-500">Exactly what the code contains</p>
           <p className="mt-2 break-all font-mono text-[13px] leading-relaxed text-slate-700">{displayPayload}</p>
-          {tab === "wifi" && wifiPassword && (
+          {tab === "wifi" && wifiSecurity !== "nopass" && wifiPassword && (
             <p className="mt-2 text-[13px] leading-relaxed text-slate-500">
               Your Wi-Fi password is masked here so it is not readable on screen, but it is inside the QR code itself — anyone who scans the code can join the network.
             </p>

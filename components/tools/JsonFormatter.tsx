@@ -103,10 +103,19 @@ function fidelityWarnings(input: string): string[] {
   const numbers = withoutStrings.match(/-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g) ?? [];
   let unsafe = false;
   let overflow = false;
+  let underflow = false;
+  let precision = false;
   for (const n of numbers) {
     const v = Number(n);
     if (!Number.isFinite(v)) overflow = true;
+    else if (v === 0 && /[1-9]/.test(n)) underflow = true;
     else if (Number.isInteger(v) && !Number.isSafeInteger(v)) unsafe = true;
+    else if (
+      n.includes(".") &&
+      n.replace(/[^0-9]/g, "").replace(/^0+/, "").length > 15 &&
+      String(v) !== n.replace(/\.0+$/, "")
+    )
+      precision = true;
   }
   if (unsafe) {
     warnings.push(
@@ -116,6 +125,16 @@ function fidelityWarnings(input: string): string[] {
   if (overflow) {
     warnings.push(
       "A number here is too large to represent and becomes null in the output.",
+    );
+  }
+  if (underflow) {
+    warnings.push(
+      "A very small number here (like 1e-999) is too tiny to represent and becomes 0 in the output.",
+    );
+  }
+  if (precision) {
+    warnings.push(
+      "A decimal here has more digits than JavaScript can store exactly, so its last digits may have changed in the output. Quote exact decimals as strings to keep them precise.",
     );
   }
   return warnings;
@@ -259,7 +278,7 @@ export default function JsonFormatter() {
 
   const handleInputChange = (value: string) => {
     if (value.length > MAX_INPUT_LENGTH) {
-      setInput(value.slice(0, MAX_INPUT_LENGTH));
+      setInput(value.slice(0, MAX_INPUT_LENGTH).replace(/[\uD800-\uDBFF]$/, ""));
       setCapNotice(
         `That was over the ${MAX_INPUT_LENGTH.toLocaleString()}-character limit for this formatter, so only the first ${MAX_INPUT_LENGTH.toLocaleString()} characters were kept. The rest was not included — if the JSON now looks incomplete, that is why.`,
       );
@@ -339,12 +358,12 @@ export default function JsonFormatter() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "formatted.json";
+    a.download = mode === "minify" ? "minified.json" : "formatted.json";
     a.click();
     // Defer revocation — Safari can cancel the download if the URL is
     // revoked synchronously after the click.
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setStatus("Downloaded formatted.json.");
+    setStatus(`Downloaded ${mode === "minify" ? "minified" : "formatted"}.json.`);
   }
 
   function escapeInput() {
@@ -434,7 +453,7 @@ export default function JsonFormatter() {
         spellCheck={false}
         placeholder='{"paste": "your JSON here"}'
         aria-describedby="json-status json-cap-notice"
-        className="mt-3 w-full rounded-2xl bg-[#FAFBFD] px-4 py-3 font-mono text-sm leading-relaxed text-slate-800 ring-1 ring-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600"
+        className="mt-3 w-full rounded-2xl bg-[#FAFBFD] px-4 py-3 font-mono text-base leading-relaxed text-slate-800 ring-1 ring-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600"
       />
 
       <div id="json-cap-notice" aria-live="polite">

@@ -69,9 +69,15 @@ function countSentences(text: string): number {
   if (!trimmed) return 0;
   const protectedText = trimmed
     .replace(/(\d)\.(\d)/g, "$1\u0001$2")
-    .replace(/\b(?:Dr|Mr|Mrs|Ms|Prof|Sr|Jr|St|vs|etc|approx|fig|no)\./gi, (m) =>
+    .replace(/\b(?:Dr|Mr|Mrs|Ms|Prof|Sr|Jr|St|vs|approx|fig|no)\./gi, (m) =>
       m.replace(".", "\u0001"),
     )
+    // "etc." mid-sentence ("pens, paper, etc. and more") is not a
+    // sentence end, but "It ended etc. Next sentence." is.
+    .replace(/\b[Ee]tc\.(?=\s+[a-z,])/g, (m) => m.replace(".", "\u0001"))
+    // Domains and filenames ("example.com", "notes.txt") contain a
+    // dot that is not a sentence end.
+    .replace(/([a-z0-9-])\.([a-z]{2,})(?=[\s,;:!?)\]]|$)/g, "$1\u0001$2")
     .replace(/\b(?:e\.g|i\.e|U\.S|U\.K|a\.m|p\.m)\./gi, (m) =>
       m.replace(/\./g, "\u0001"),
     )
@@ -184,7 +190,7 @@ export default function WordCounter() {
 
   const handleTextChange = (value: string) => {
     if (value.length > MAX_TEXT_LENGTH) {
-      setText(value.slice(0, MAX_TEXT_LENGTH));
+      setText(value.slice(0, MAX_TEXT_LENGTH).replace(/[\uD800-\uDBFF]$/, ""));
       setCapNotice(
         `That was over the ${MAX_TEXT_LENGTH.toLocaleString()}-character limit for this counter, so only the first ${MAX_TEXT_LENGTH.toLocaleString()} characters were kept and counted. The rest was not included.`,
       );
@@ -210,7 +216,15 @@ export default function WordCounter() {
 
     // Graphemes, not UTF-16 code units, so emoji and accented
     // characters do not inflate the average.
-    const totalWordChars = words.reduce((sum, word) => sum + graphemeCount(word), 0);
+    const graphemeCache = new Map<string, number>();
+    const totalWordChars = words.reduce((sum, word) => {
+      let n = graphemeCache.get(word);
+      if (n === undefined) {
+        n = graphemeCount(word);
+        graphemeCache.set(word, n);
+      }
+      return sum + n;
+    }, 0);
     const avgWordLength = wordCount > 0 ? totalWordChars / wordCount : 0;
     const avgSentenceLength = sentences > 0 ? wordCount / sentences : 0;
 
@@ -389,10 +403,10 @@ export default function WordCounter() {
             {capNotice}
           </p>
         )}
-        {countsUpdating && !capNotice && (
-          <p className="mt-2 text-[13px] font-medium text-slate-500">Updating counts…</p>
-        )}
       </div>
+      {countsUpdating && !capNotice && (
+        <p className="mt-2 text-[13px] font-medium text-slate-500">Updating counts…</p>
+      )}
 
       <div className="mt-4 flex flex-wrap gap-2">
         <button
