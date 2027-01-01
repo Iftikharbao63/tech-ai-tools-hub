@@ -144,11 +144,11 @@ export function ContactForm() {
     <form onSubmit={submit} noValidate className="space-y-5">
       <div>
         <label htmlFor="contact-name" className="mb-1.5 block text-sm font-semibold text-[#111827]">Your name</label>
-        <input id="contact-name" autoComplete="name" maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className={inputCls} aria-invalid={invalidField === "name"} aria-describedby={invalidField === "name" ? "contact-error" : undefined} />
+        <input id="contact-name" autoComplete="name" maxLength={100} value={name} onChange={(e) => { setName(e.target.value); if (invalidField === "name") { setInvalidField(null); setError(""); } }} placeholder="Your name" className={inputCls} aria-invalid={invalidField === "name"} aria-describedby={invalidField === "name" ? "contact-error" : undefined} />
       </div>
       <div>
         <label htmlFor="contact-email" className="mb-1.5 block text-sm font-semibold text-[#111827]">Email address</label>
-        <input id="contact-email" type="email" autoComplete="email" maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={inputCls} aria-invalid={invalidField === "email"} aria-describedby={invalidField === "email" ? "contact-error" : undefined} />
+        <input id="contact-email" type="email" autoComplete="email" maxLength={254} value={email} onChange={(e) => { setEmail(e.target.value); if (invalidField === "email") { setInvalidField(null); setError(""); } }} placeholder="you@example.com" className={inputCls} aria-invalid={invalidField === "email"} aria-describedby={invalidField === "email" ? "contact-error" : undefined} />
       </div>
       <div>
         <label htmlFor="contact-topic" className="mb-1.5 block text-sm font-semibold text-[#111827]">Topic</label>
@@ -160,7 +160,7 @@ export function ContactForm() {
       </div>
       <div>
         <label htmlFor="contact-message" className="mb-1.5 block text-sm font-semibold text-[#111827]">Message</label>
-        <textarea id="contact-message" rows={6} maxLength={5000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="How can we help?" className={inputCls} aria-invalid={invalidField === "message"} aria-describedby={invalidField === "message" ? "contact-error" : undefined} />
+        <textarea id="contact-message" rows={6} maxLength={5000} value={message} onChange={(e) => { setMessage(e.target.value); if (invalidField === "message") { setInvalidField(null); setError(""); } }} placeholder="How can we help?" className={inputCls} aria-invalid={invalidField === "message"} aria-describedby={invalidField === "message" ? "contact-error" : undefined} />
       </div>
       {error && <p id="contact-error" role="alert" className="text-sm font-medium text-red-600">{error}</p>}
       <button type="submit" className="inline-flex min-h-[44px] items-center rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1d4ed8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
