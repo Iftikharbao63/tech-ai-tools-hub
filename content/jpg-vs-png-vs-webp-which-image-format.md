@@ -10,7 +10,7 @@ date: "2026-12-18"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 8
 excerpt: "The right image format depends on what is in the picture, not on habit. Here is how JPG, PNG and WebP differ, and a simple rule for choosing between them."
-tags: "JPG, PNG, WebP, image formats, image compression, file size"
+tags: "JPG, PNG, WebP, image formats, image compression, file size, design"
 featured: false
 ---
 

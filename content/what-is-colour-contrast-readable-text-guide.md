@@ -10,7 +10,7 @@ updated: "2027-01-01"
 author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 10
 excerpt: "Colour contrast decides whether text is easy or exhausting to read. Learn the WCAG ratios, see worked examples, and check your own colour pairs in minutes."
-tags: "colour contrast, accessibility, WCAG, web design, readable text"
+tags: "colour contrast, accessibility, WCAG, web design, readable text, design"
 featured: false
 ---
 

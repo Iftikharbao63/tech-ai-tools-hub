@@ -168,7 +168,7 @@ Treat unfamiliar JSON as data to inspect, not something to run. Check the source
 
 Unless a formatter page clearly explains that processing happens locally in your browser, assume pasted text could leave your device. That matters because JSON exports often contain email addresses, identifiers or access tokens and keys — security tokens, unrelated to the text units in [what a token is in AI](/blog/what-is-a-token-in-ai-explained).
 
-So scan for fields named `token`, `key`, `password`, `email` or `address`, and replace private values with `"REDACTED"` before pasting into any tool you do not control, keeping the structure intact so syntax errors still show. For genuinely sensitive files, use a local or offline formatter. Our [JSON Formatter](/tools/json-formatter) suits ordinary, non-sensitive blocks; redaction protects you whichever tool you choose.
+So scan for fields named `token`, `key`, `password`, `email` or `address`, and replace private values with `"REDACTED"` before pasting into any tool you do not control, keeping the structure intact so syntax errors still show. For genuinely sensitive files, use a local or offline formatter. Our [JSON Formatter](/tools/json-formatter) processes text only in your browser — nothing is uploaded or stored — but redaction is still the safer habit for any tool, including ours, and genuinely sensitive files belong in an offline formatter.
 
 
 ## Who this is for, and who can skip it
