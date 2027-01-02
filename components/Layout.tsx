@@ -480,6 +480,9 @@ export function FloatingBackToTop() {
       onClick={() => {
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+        // This button hides itself at the top; don't leave keyboard
+        // focus on an invisible control.
+        document.getElementById("main-content")?.focus({ preventScroll: true });
       }}
       className={`group fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#111827] text-white shadow-[0_18px_36px_-14px_rgba(17,24,39,0.65)] transition-all duration-300 ease-out hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:bg-[#1f2937] active:scale-95 motion-reduce:active:scale-100 print:hidden ${FOCUS_RING} ${
         visible ? "visible translate-y-0 scale-100 opacity-100" : "invisible pointer-events-none translate-y-3 scale-90 opacity-0"

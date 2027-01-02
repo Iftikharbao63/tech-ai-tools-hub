@@ -162,7 +162,9 @@ export function ArticleBody({
       // Do not claim "Saved" if the write failed — the article would
       // not be on /saved.
       setSaveStatus(
-        "Saving is unavailable in this browser session, so this article was not saved.",
+        isSaved
+          ? "Saving is unavailable in this browser session, so this article could not be removed from your saved list."
+          : "Saving is unavailable in this browser session, so this article was not saved.",
       );
       return;
     }
