@@ -88,7 +88,7 @@ Most ruined recordings fail on preparation, not software:
 
 **The recording shows your whole desktop, including private windows.** You recorded the entire screen when an area or single window would have done. Re-record tighter, or trim and crop in an editor; our [free video editors comparison](/blog/best-free-video-editing-software-2026) covers trimming options.
 
-**Nobody can open or receive the file.** Long, high-resolution recordings are too big for many email and chat limits. Shorten the take, record a smaller area, or share a link instead of the file — and if the content is sensitive, read [how to share files safely online](/blog/how-to-share-files-safely-online) first.
+**Nobody can open or receive the file.** Long, high-resolution recordings are too big for many email and chat limits. Shorten the take, record a smaller area, [compress the video without losing visible quality](/blog/how-to-compress-a-video-without-losing-quality), or share a link instead of the file — and if the content is sensitive, read [how to share files safely online](/blog/how-to-share-files-safely-online) first.
 
 **You cannot find the recording.** Check Screen Recordings or Videos/Captures on Windows, your chosen save location on Mac, Photos on iPhone/iPad, and gallery/Photos on Android.
 

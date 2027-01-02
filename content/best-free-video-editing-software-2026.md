@@ -128,6 +128,7 @@ The best editor is the one that matches your projects, not the one with the long
 - **Learn one editor deeply.** Pick one, learn it well, and only switch when you hit a real limit.
 - **Match export to the platform.** Export horizontal video for YouTube and a vertical version for Shorts, Reels, or TikTok, rather than cropping one export for both.
 - **Check audio before you export.** Listen once with headphones, and keep background music below the voice track so speech stays clear.
+- **Shrink the export, not the quality.** If the finished file is too large to upload or send, [compress the video without losing visible quality](/blog/how-to-compress-a-video-without-losing-quality) instead of re-exporting at a much lower resolution.
 
 ## How We Compare
 

@@ -103,7 +103,7 @@ OBS suits regular tutorials, webcam insets, layouts, game capture and streaming;
 
 ## The bottom line
 
-OBS Studio is free, open-source and watermark-free, and a first recording needs four habits: download from the official site, let the wizard set a baseline, build one scene from a screen source and your microphone, and prove it with a one-minute test. Add complexity only once the simple setup works every time.
+OBS Studio is free, open-source and watermark-free, and a first recording needs four habits: download from the official site, let the wizard set a baseline, build one scene from a screen source and your microphone, and prove it with a one-minute test. Add complexity only once the simple setup works every time. If the finished recording is too large to send, [compress the video without losing visible quality](/blog/how-to-compress-a-video-without-losing-quality) rather than recording again at a lower setting.
 
 ## Frequently Asked Questions
 

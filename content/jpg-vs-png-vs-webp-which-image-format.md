@@ -5,12 +5,12 @@ image: "/images/jpg-vs-png-vs-webp-which-image-format.jpg"
 imageAlt: "Original illustration of the same photo saved as JPG, PNG and WebP files"
 description: "JPG, PNG or WebP? A plain-English guide to lossy and lossless compression, transparency, screenshots, photos and file size, with a decision table."
 category: "How-To"
-updated: "2026-12-18"
+updated: "2027-01-02"
 date: "2026-12-18"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 8
+readingTime: 11
 excerpt: "The right image format depends on what is in the picture, not on habit. Here is how JPG, PNG and WebP differ, and a simple rule for choosing between them."
-tags: "JPG, PNG, WebP, image formats, image compression, file size, design"
+tags: "JPG, PNG, WebP, AVIF, HEIC, image formats, image compression, file size, design"
 featured: false
 ---
 
@@ -48,6 +48,12 @@ WebP, developed by Google for the web, tries to do both jobs: a **lossy mode** f
 
 All current major browsers display WebP, so for your own website it is often the sensible default. The caveat is the wider world: some older software, print shops and upload forms still expect JPG or PNG.
 
+## AVIF and HEIC: Two Formats You May Also Meet
+
+**AVIF** is the newer web option: MDN lists support in Chrome, Edge, Firefox, Opera and Safari, lossy and lossless modes, transparency, HDR and wide colour gamut, and lossy files around 50% smaller than JPEG in its example comparison — not a promise for your file. MDN still advises a WebP, JPEG or PNG fallback, and AVIF does not render progressively. Use it on sites you control, not in email to unknown software.
+
+**HEIC/HEIF** is the phone option. Apple says HEIF offers better compression than JPEG, using less storage at the same visual quality, and iPhone 7 or later can capture it — hence .heic files. Sharing to an unsupported device *might* convert automatically to JPEG, Apple says, so check what arrived. To capture JPEG instead: Settings, Camera, Formats, Most Compatible. For websites, convert HEIC to JPG, WebP or AVIF.
+
 ## A Worked Example (Illustrative Sizes)
 
 Sizes vary with content and settings, so treat these as illustrations of typical relationships, not measured results. Imagine a 1600 × 1200 garden photograph:
@@ -72,6 +78,28 @@ Now a 1200 × 800 screenshot: PNG might be about 180 KB with sharp letters, loss
 | Form specifying a format | Whatever it specifies | Acceptance beats optimisation | Renaming a file does not convert it |
 | Master you will edit again | Original or lossless | No detail thrown away | Lossy copies degrade on re-saving |
 
+
+## Which Format for Which Destination?
+
+| Destination | Sensible export | Why |
+|---|---|---|
+| Your own website | AVIF/lossy WebP photos with fallback; lossless WebP/PNG graphics | Smaller files, you control fallback |
+| Email or a form | JPG for photos, PNG for screenshots or logos | Acceptance beats the last kilobytes |
+| Social upload | JPG or PNG unless asked otherwise | It may recompress anyway |
+| Print | Whatever the printer asks for, at the size requested | Print needs enough pixels for the physical size |
+| Archive or re-editing | The original, untouched | Lossy detail cannot be restored |
+
+Keep one master, export per destination, and follow any format a destination names exactly.
+
+
+## Colour Depth, Animation and Metadata
+
+**Bit depth** is bits per colour component: MDN lists JPEG/WebP at 8, PNG at 8 or 16, AVIF at 8, 10 or 12 with HDR and wide gamut. It rarely matters for sharing, but exporting an HDR source to fewer bits discards that range.
+
+**Animation:** GIF supports only 8-bit indexed colour, MDN notes; APNG is lossless with varied colour depths, and WebP/AVIF support animated frames with transparency (animated AVIF from Firefox 113). Short loops on your site suit animated WebP/AVIF; GIF wins on acceptance. With sound or length, it is video — see [how to compress a video without losing quality](/blog/how-to-compress-a-video-without-losing-quality).
+
+**Metadata** inside the file can include date, device and recorded location. Apple warns recipients may learn where a shared photo was taken; Photos sharing options let you turn Location off. Converting format does not reliably strip it. See [protecting your privacy on social media](/blog/how-to-protect-privacy-social-media-2026) and [sharing files safely online](/blog/how-to-share-files-safely-online).
+
 ## How to Convert Without Making Things Worse
 
 1. **Keep the original** and convert a copy, so you can start again.
@@ -80,6 +108,15 @@ Now a 1200 × 800 screenshot: PNG might be about 180 KB with sharp letters, loss
 4. **Set quality sensibly.** Around 75–85 is a common starting point for JPG and lossy WebP; compare visually rather than chasing the smallest number.
 5. **Check at 100% zoom**, especially around text and edges, and confirm the file actually shrank.
 6. **Convert properly.** Changing an extension from .png to .jpg does not convert the contents.
+
+
+### Test One Image Before Converting a Folder
+
+1. **Pick a representative image** — detailed photo or small-text screenshot, not the easiest file.
+2. **Export it two or three ways** at the size you will use, such as JPG quality 80, similar lossy WebP, and PNG.
+3. **Compare sizes, then quality at 100% zoom**: text edges, faces, skies, gradients and transparent edges on dark and light backgrounds.
+4. **Open the winner where it will be used** — the actual browser, email client or form — before batch-converting.
+5. **Note the winning settings** so the next batch starts from evidence, not memory.
 
 ## Who This Is For — and Who Can Skip It
 
@@ -96,7 +133,7 @@ This matters if you publish online, email photos, or keep hitting upload limits.
 
 ## The Bottom Line
 
-Photographs belong in JPG for compatibility, or lossy WebP when you control the website. Screenshots, diagrams, text and anything transparent belong in PNG, or lossless WebP for a smaller equivalent. Keep originals, resize to what you need, and let the image's content — not habit — decide.
+Photographs belong in JPG for compatibility, or lossy WebP when you control the website. Screenshots, diagrams, text and anything transparent belong in PNG, or lossless WebP for a smaller equivalent. Test AVIF with a fallback on sites you control, and export JPG copies of HEIC phone photos for people who cannot open them. Keep originals, resize to what you need, and let content and destination decide.
 
 ## Frequently Asked Questions
 
@@ -120,11 +157,20 @@ Around 75–85 is a reasonable starting point for web and email. Export once, vi
 
 Keep the camera or phone original as your master and export JPG or WebP copies for sharing; PNG archives of photos mostly multiply storage.
 
+
+### Should I use AVIF instead of WebP on my website?
+
+If you can serve a fallback, test it: MDN reports stronger compression than JPEG and generally better than WebP, across current Chrome, Edge, Firefox, Opera and Safari. If your test saving is small, WebP's wider historical support may be simpler.
+
+### Why can't someone open my iPhone photo?
+
+It may be HEIC/HEIF, Apple's space-saving format, which some older software and forms do not accept. Send that recipient a JPG export — Apple notes sharing may convert automatically, but not always — and keep the HEIC original as your master.
+
 ## Sources & Further Reading
 
 - [MDN Web Docs: image file type and format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types) — browser support and recommended uses for each format.
 - [Google Developers: WebP compression techniques](https://developers.google.com/speed/webp/docs/compression) — how lossy, lossless and transparent WebP work.
 - [Google Developers: WebP frequently asked questions](https://developers.google.com/speed/webp/faq) — Google's reported size comparisons for lossy and lossless WebP.
-- [web.dev: choose the right image format](https://web.dev/articles/choose-the-right-image-format) — matching format to image content.
-- [W3C: Portable Network Graphics (PNG) overview](https://www.w3.org/Graphics/PNG/) — the standards body's introduction to PNG.
-- [Adobe Help: image file formats supported in Photoshop](https://helpx.adobe.com/photoshop/desktop/save-and-export/export-files-to-different-formats/image-file-formats-supported-in-photoshop.html) — what JPEG, PNG and other formats support.
+- [web.dev: using AVIF to compress images on your site](https://web.dev/articles/compress-images-avif) — AVIF compression gains and encoding.
+- [Apple Support: manage location metadata in Photos](https://support.apple.com/en-lb/guide/personal-safety/ips0d7a5df82/web) — sharing without location, and removing location metadata.
+- [Apple Support: using HEIF or HEVC media on Apple devices](https://support.apple.com/en-qa/116944) — HEIF capture, sharing conversion and Most Compatible.

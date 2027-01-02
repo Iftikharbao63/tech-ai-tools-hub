@@ -5,10 +5,10 @@ image: "/images/word-count-vs-character-count-explained.jpg"
 imageAlt: "Original illustration of a paragraph with its words and characters being counted"
 description: "Word count and character count measure different things. Learn how spaces, hyphens and numbers are counted, with worked examples for essays and posts."
 category: "How-To"
-updated: "2026-12-18"
+updated: "2027-01-02"
 date: "2026-12-18"
 author: "Tech & AI Tools Hub Editorial Team"
-readingTime: 8
+readingTime: 11
 excerpt: "An essay limit and a social post limit are not measuring the same thing. This guide shows exactly how words, characters and spaces are counted."
 tags: "word count, character count, writing, essays, character limit"
 featured: false
@@ -60,13 +60,25 @@ Same word count, a 500-character difference. Never convert by rule of thumb when
 | Best tool | Your word processor | The platform's own counter |
 | Common trap | Headings and references may be excluded | Links, emoji and line breaks may count oddly |
 
+## Sentences, Paragraphs and Average Sentence Length
+
+Counters also report sentences and paragraphs, a useful picture of the writing's shape:
+
+> Clear headings help readers. Short paragraphs help too. One idea per paragraph keeps the page easy to scan.
+>
+> Check the limit before you submit.
+
+That is **4 sentences** in **2 paragraphs**, with 4 + 4 + 10 + 6 = **24 words**. Average sentence length is 24 ÷ 4 = **6 words**; the average paragraph is 24 ÷ 2 = **12 words**. The arithmetic is the point, not a target.
+
+Sentence counts are approximate — abbreviations and decimals can confuse punctuation-based counters — but the average helps find clause-heavy sentences worth splitting.
+
 ## Essay and Assignment Limits
 
 Academic limits are almost always word counts, and the traps concern *what is included*. Depending on the brief, the count may or may not cover the title, headings, captions, footnotes, quotations, tables and reference list. Two students can submit identical essays and honestly report different counts if one included references and the other did not.
 
 Three habits prevent trouble: read the brief's inclusion rule early; use the selection count in Word or Google Docs to measure exactly the included parts (Google Docs excludes headers, footers and footnotes by default); and leave a small margin, since the marker's counter may treat hyphenated terms differently.
 
-If you use AI help while drafting, the same discipline applies to the final text; our round-up of [free AI writing tools for students](/blog/best-free-ai-writing-tools-students-2026) is a starting point, but the count that matters is in your submitted document.
+If you use AI help while drafting, the same discipline applies to the final text; our round-up of [free AI writing tools for students](/blog/best-free-ai-writing-tools-students-2026) is a starting point, but the count that matters is in your submitted document. Applications need the same check before drafting — see [writing a cover letter with AI](/blog/how-to-write-a-cover-letter-with-ai).
 
 ## Social Posts and Form Fields
 
@@ -74,17 +86,39 @@ Short-form limits are character counts, and the platform's own counter is the on
 
 Links are sometimes counted at a fixed length, line breaks usually count, and emoji may consist of several code points, so third-party counters can disagree with the platform. Do the final trim inside the actual composer.
 
+## Trimming: Different Edits for Each Ruler
+
+Trim with edits that move the number you are judged by:
+
+| Edit | Words | Characters |
+|---|---|---|
+| Delete a sentence | Falls by its words | Falls by its characters and spaces |
+| Swap a long word for a short synonym | No change | Falls by the length difference |
+| Remove double spaces and blank lines | No change | Falls by one per space or break |
+| Shorten "in order to" to "to" | Falls by two | Falls by nine |
+| Spell out "ten" instead of "10" | No change | Rises by one |
+
+Row four: "in" (2) + space + "order" (5) + space + "to" (2) is 11 characters; "to" is 2, saving 9. For a word limit, cut sentences and filler first; for a character limit, start with spaces, breaks and long-word swaps, which cost no meaning — useful for tight fields such as email subject lines (see [writing better emails with AI tools](/blog/ai-tools-write-better-emails)).
+
 ## Edge Cases That Make Counters Disagree
 
-**Hyphenated words.** In "Well-known tools save 10 minutes", most counters report 5 words: "Well-known" counts as one. Characters total 33 including spaces (10 + 1 + 5 + 1 + 4 + 1 + 2 + 1 + 8) and 29 excluding. Not every tool agrees, though — LibreOffice's help states that visibly hyphenated words such as "plug-in" count as one, and that dashes and line breaks act as separators; other counters may split compounds.
+**Hyphenated words.** In "Well-known tools save 10 minutes", most counters report 5 words: "Well-known" counts as one. Characters total 32 including spaces (10 + 1 + 5 + 1 + 4 + 1 + 2 + 1 + 7) and 28 excluding. Not every tool agrees, though — LibreOffice's help states that visibly hyphenated words such as "plug-in" count as one, and that dashes and line breaks act as separators; other counters may split compounds.
 
-**Numbers.** "10" is one word and two characters; "ten" is one word and three. Dates, percentages and decimals are each typically one word, however many characters they contain.
+**Numbers, dates and currency.** "10" is one word and two characters; "ten" is one word and three. Formatted figures take more room than their word count suggests: "£1,250.50" is one word but 9 characters; "02/01/2027" is one word and 10 characters; "50%" is one word and 3 characters. "£10 million" is two words and 11 characters including the space. "2027-01-02" is 10 characters, but may not stay one word where hyphens act as separators. Count figures as formatted, not as spoken.
 
 **Apostrophes and slashes.** "Don't" is normally one word. "And/or" may count as one or two depending on the tool, so avoid ambiguous constructions when a limit is tight.
 
 **Extra spaces and blank lines.** Double spaces after full stops and blank lines between paragraphs add characters without adding words. Removing them is the cheapest way to save characters.
 
 **Headings and references.** Inclusion varies, as above — and in a character-limited field, everything you paste counts, including a heading left in the selection.
+
+## When Words Have No Spaces
+
+Chinese and Japanese are written without spaces between words, as are Thai and Lao, so a space-splitting counter would see a whole Chinese sentence as one "word". The Unicode text segmentation annex (UAX #29) states that reliable word boundaries in Thai, Lao, Chinese or Japanese require dictionary lookup: software must know the language, not just look for gaps. Character count is the natural ruler here; do not trust an English counter's word figure for such text.
+
+## Emoji, Accents and What a "Character" Is
+
+Unicode distinguishes code points from *grapheme clusters*, what a reader perceives as one character. An accented letter may be one code point or a base letter plus combining accent; a flag emoji is a pair of regional indicators; a skin-tone emoji is a base plus modifier. Each displays as one symbol, so counters counting code points disagree legitimately with counters counting user-perceived characters, and platforms may weight emoji their own way. For emoji-heavy text, trust the platform's counter.
 
 ## How to Check a Limit Properly
 
@@ -106,6 +140,16 @@ Students, applicants and bloggers will use this regularly. If you write without 
 - **Converting by rule of thumb** instead of counting the real text.
 - **Trusting a third-party counter** over the platform's own.
 - **Landing exactly on the maximum**, leaving no room for another counter's edge-case rules.
+
+## Pre-Submission Checklist
+
+- [ ] Limit type known: words, characters, or characters excluding spaces.
+- [ ] Included parts known: title, headings, captions, references, links.
+- [ ] Exact submitted text counted, in final formatted form.
+- [ ] Judging tool used where possible; cross-checked when close.
+- [ ] Hyphens, figures, dates, emoji and blank lines checked.
+- [ ] Small margin left, not exactly on the maximum.
+- [ ] Counter re-read after pasting into the form, before sending.
 
 ## The Bottom Line
 
@@ -133,6 +177,14 @@ It depends on average word length, so there is no fixed answer. Illustratively, 
 
 Only your institution or brief can say, and policies differ. Check the brief, then use your word processor's selection count to measure exactly the included parts before submitting.
 
+### Why does one emoji sometimes count as more than one character?
+
+One symbol may be several Unicode code points: a flag is a pair of regional indicators; a skin-tone emoji is a base plus modifier. Code-point counters therefore report more than grapheme-cluster counters, and platforms may weight emoji their own way.
+
+### How do you count words in Chinese or Japanese text?
+
+Not by spaces, since those languages are written without spaces between words. Reliable counting needs dictionary-based segmentation, per the Unicode annex; character count is usually the practical measure. Check whether punctuation is included.
+
 ## Sources & Further Reading
 
 - [Microsoft Support: show word count in Word](https://support.microsoft.com/en-au/word/training/show-word-count) — where Word displays word, character and paragraph counts.
@@ -140,3 +192,4 @@ Only your institution or brief can say, and policies differ. Check the brief, th
 - [Google Docs Editors Help: count the words in a document](https://support.google.com/docs/answer/39003?hl=en-GB) — counts and what is excluded by default.
 - [LibreOffice Help: word count](https://help.libreoffice.org/6.4/en-US/text/swriter/01/06040000.html) — explicit rules for hyphens and separators.
 - [Apple Support: word count in Pages](https://support.apple.com/en-sg/guide/pages-iphone/tand47165437/ios) — word and character counts with or without spaces.
+- [Unicode Standard Annex #29: Unicode Text Segmentation](https://www.unicode.org/reports/tr29/tr29-23.html) — grapheme clusters and dictionary-based word boundaries.
