@@ -392,6 +392,18 @@ export function relevantTools(
           (hasToken("ai") || brands > 0)
           ? 2
           : 0;
+      case "/tools/image-compressor":
+        // "compress a video" is not image intent: the tool cannot
+        // compress video, so a bare "compress" hit on a video guide
+        // must not surface it unless image terms are also present.
+        return hasToken("video") &&
+          count(["image", "photo", "jpg", "png", "webp", "screenshot"]) === 0
+          ? 0
+          : count(TOOL_KEYWORDS[href] ?? []);
+      case "/tools/qr-code-generator":
+        // Exact tool intent ("qr" in slug/title/context) outranks an
+        // incidental single-keyword hit on another tool.
+        return count(TOOL_KEYWORDS[href] ?? []) + (hasToken("qr") ? 2 : 0);
       default:
         return count(TOOL_KEYWORDS[href] ?? []);
     }
