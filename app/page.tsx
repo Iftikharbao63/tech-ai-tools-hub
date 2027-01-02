@@ -5,6 +5,7 @@ import { DateLine } from "@/components/DateLine";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { SearchBox } from "@/components/SearchBox";
 import { SpotlightBadge } from "@/components/SpotlightBadge";
+import { normalizeSearchText } from "@/lib/search";
 
 /**
  * Original editorial concept for an AI tools publication — not a
@@ -954,7 +955,15 @@ export default function HomePage() {
           <div className="relative mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {TASKS.map((t, i) => {
               const start = intentPicks[i];
-              const count = taskMatches(t, articles).length;
+              // Count what the tile's /blog?q= destination will show
+              // (same token-prefix predicate as app/blog matchesQuery),
+              // not the narrower task-keyword match used for picks.
+              const count = articles.filter((a) => {
+                const tokens = normalizeSearchText(
+                  [a.title, a.excerpt, a.description, a.category, a.tags.join(" "), a.content].join("\n"),
+                ).split(/[^a-z0-9]+/).filter(Boolean);
+                return tokens.includes(t.query) || tokens.some((tok) => tok.startsWith(t.query));
+              }).length;
               return (
                 <div
                   key={t.label}
