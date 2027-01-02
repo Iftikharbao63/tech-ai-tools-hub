@@ -177,6 +177,10 @@ export default function ImageCompressor() {
       return;
     }
     const seq = ++loadSeq.current;
+    // Clear the previous image now, not on load: while a large new
+    // file decodes, a settings change must not re-encode (and offer
+    // for download) the old image.
+    clearPreview();
     setError("");
     setProcessing(true);
     const url = URL.createObjectURL(file);
@@ -212,7 +216,7 @@ export default function ImageCompressor() {
 
   const saving =
     originalSize > 0 && resultSize > 0
-      ? Math.round((1 - resultSize / originalSize) * 100)
+      ? Math.round((1 - resultSize / originalSize) * 1000) / 10
       : null;
   const downloadName = fileName
     ? `${fileName.replace(/\.[^.]+$/, "")}-compressed.${
@@ -369,7 +373,7 @@ export default function ImageCompressor() {
                     : resultUrl
                       ? <>— {formatBytes(resultSize)} · {resultDims}
                           {saving !== null &&
-                            (saving > 0
+                            (resultSize < originalSize
                               ? ` · ${saving}% smaller`
                               : " · no saving at these settings — try lower quality or width")}
                         </>

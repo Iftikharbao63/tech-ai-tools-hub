@@ -21,7 +21,7 @@ type AiTool = {
   blurb: string;
   source: string;
   /** False when the vendor offers no annual billing (annual = 12 monthly payments). */
-  hasAnnual?: boolean;
+  hasAnnual: boolean;
 };
 
 const TOOLS: AiTool[] = [
@@ -43,6 +43,7 @@ const TOOLS: AiTool[] = [
     annual: 200,
     blurb: "Anthropic's paid assistant, including Claude Code. Annual billing is $200 up front.",
     source: "Anthropic / claude.com/pricing",
+    hasAnnual: true,
   },
   {
     id: "google-ai-pro",
@@ -52,6 +53,7 @@ const TOOLS: AiTool[] = [
     annual: 199.99,
     blurb: "Google's paid Gemini plan, including 5 TB of storage. Annual billing is $199.99.",
     source: "Google / gemini.google/subscriptions",
+    hasAnnual: true,
   },
   {
     id: "perplexity-pro",
@@ -61,6 +63,7 @@ const TOOLS: AiTool[] = [
     annual: 200,
     blurb: "Perplexity's paid research plan. Annual billing is $200 up front.",
     source: "Perplexity / perplexity.ai pricing",
+    hasAnnual: true,
   },
   {
     id: "midjourney-basic",
@@ -70,6 +73,7 @@ const TOOLS: AiTool[] = [
     annual: 96,
     blurb: "Midjourney's entry image plan. Annual billing is $96 up front.",
     source: "Midjourney / midjourney.com/pricing",
+    hasAnnual: true,
   },
 ];
 
@@ -305,7 +309,7 @@ export default function AiCostCalculator() {
           </div>
 
           <div className="mt-4 border-t border-blue-200 pt-4">
-            <p className="text-[13px] font-bold uppercase tracking-widest text-slate-500">How this is calculated</p>
+            <p className="text-[13px] font-bold uppercase tracking-widest text-slate-600">How this is calculated</p>
             {billing === "monthly" ? (
               <p className="mt-1 font-mono text-sm leading-relaxed text-slate-700">
                 Total = ({picked.map((t) => money(t.monthly)).join(" + ")}) × {months} months

@@ -108,8 +108,9 @@ function formatDuration(seconds: number): string {
   if (days < 364.5) return plural(Math.round(days), "day");
   const years = days / 365;
   if (years < 99.5) return plural(Math.round(years), "year");
-  if (years < 100000) return `${Math.round(years).toLocaleString()} years`;
+  if (years < 1000000) return `${Math.round(years).toLocaleString()} years`;
   if (years < 1000000000) return "millions of years";
+  if (years < 13800000000) return "billions of years";
   return "far longer than the age of the universe";
 }
 
@@ -128,13 +129,15 @@ export default function PasswordStrengthChecker() {
     // characters (password.length would say 16 and double the estimate).
     const chars = [...password];
     const length = chars.length;
-    const hasLower = /[a-z]/.test(password);
-    const hasUpper = /[A-Z]/.test(password);
+    const hasLower = /\p{Ll}/u.test(password);
+    const hasUpper = /\p{Lu}/u.test(password);
     const hasDigit = /[0-9]/.test(password);
     const hasAsciiSymbol = /[!-/:-@\[-`{-~]/.test(password);
     const hasNonAscii = /[^\x00-\x7F]/.test(password);
     const hasSpace = password.includes(" ");
-    const hasSymbol = hasAsciiSymbol || hasNonAscii;
+    // Non-ASCII letters are letters, not symbols; only punctuation /
+    // symbol characters (any script) count toward the symbol check.
+    const hasSymbol = hasAsciiSymbol || /[\p{P}\p{S}]/u.test(password);
     const variety = [hasLower, hasUpper, hasDigit, hasSymbol].filter(Boolean).length;
 
     // Also catch decorated variants like "Password1!" by stripping trailing
@@ -163,8 +166,8 @@ export default function PasswordStrengthChecker() {
     const checks: Check[] = [
       { label: "At least 12 characters", passed: length >= 12, hint: "Longer passwords are much harder to guess." },
       { label: "At least 16 characters", passed: length >= 16, hint: "16+ characters is a good target for important accounts." },
-      { label: "Lowercase letters (a–z)", passed: hasLower, hint: "Mixing character types grows the search space." },
-      { label: "Uppercase letters (A–Z)", passed: hasUpper, hint: "Mixing character types grows the search space." },
+      { label: "Lowercase letters", passed: hasLower, hint: "Mixing character types grows the search space." },
+      { label: "Uppercase letters", passed: hasUpper, hint: "Mixing character types grows the search space." },
       { label: "Numbers (0–9)", passed: hasDigit, hint: "Mixing character types grows the search space." },
       { label: "Symbols (!, @, #, …)", passed: hasSymbol, hint: "Mixing character types grows the search space." },
       { label: "Not a common password", passed: !isCommon, hint: "Common passwords like “password” or “123456” are tried first." },
@@ -274,7 +277,7 @@ export default function PasswordStrengthChecker() {
       />
       <p className="mt-2 flex items-center gap-2 text-[13px] leading-relaxed text-slate-500">
         <span aria-hidden="true" className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-green-100 text-green-700">✓</span>
-        Checked only in your browser. Nothing is sent, stored, or logged.
+        Checked only in your browser. Nothing is sent, stored, or logged. Only the first 256 characters are checked.
       </p>
 
       {analysis && (
@@ -338,7 +341,7 @@ export default function PasswordStrengthChecker() {
           </ul>
 
           <p className="mt-4 text-[13px] leading-relaxed text-slate-500">
-            The crack-time figure is a rough estimate only. It assumes an offline attack trying 10 billion guesses per second against every possible combination of the character types you used. Real attacks are usually smarter — they try common passwords and patterns first, which is why avoiding those matters more than the raw number. A strong password still needs a second factor: turn on two-factor authentication wherever it is offered.
+            The crack-time figure is a rough estimate only. It assumes an offline attack trying 10 billion guesses per second through, on average, half of every possible combination of the character types you used. Real attacks are usually smarter — they try common passwords and patterns first, which is why avoiding those matters more than the raw number. A strong password still needs a second factor: turn on two-factor authentication wherever it is offered.
           </p>
 
           {password && (

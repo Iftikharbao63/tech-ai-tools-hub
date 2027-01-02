@@ -141,9 +141,9 @@ function ResultPanel({
       {detail && <p className="mt-2 text-sm leading-relaxed text-slate-600">{detail}</p>}
       {children}
       <div className="mt-4 border-t border-blue-200 pt-4">
-        <p className="text-[13px] font-bold uppercase tracking-widest text-slate-500">How this is calculated</p>
+        <p className="text-[13px] font-bold uppercase tracking-widest text-slate-600">How this is calculated</p>
         <p className="mt-1 font-mono text-sm leading-relaxed text-slate-700">{formula}</p>
-        <p className="mt-2 min-h-5 text-[13px] font-medium text-slate-500" aria-live="polite">
+        <p className="mt-2 min-h-5 text-[13px] font-medium text-slate-600" aria-live="polite">
           {copyStatus}
         </p>
       </div>
