@@ -125,7 +125,7 @@ Format column C as a percentage. Copy C2 down and the row numbers shift with it 
 | £450 | £540 | 20% |
 | £600 | £510 | −15% |
 
-The exception is comparing every row against one fixed base, such as January's figure in A2. Then lock that reference with dollar signs — `=(B3-$A$2)/$A$2` — so copying down does not drift the base. Forgetting the lock is a classic source of quietly wrong columns. Our guide to [tracking expenses in a spreadsheet](/blog/track-expenses-in-a-spreadsheet) shows the same copy-down habit applied to monthly spending, and the [percentage calculator](/tools/percentage-calculator) remains handy for checking a single row by hand.
+The exception is comparing every row against one fixed base, such as January's figure in A2. Then lock that reference with dollar signs — `=(B3-$A$2)/$A$2` — so copying down does not drift the base. Forgetting the lock is a classic source of quietly wrong columns. Our guide to [tracking expenses in a spreadsheet](/blog/track-expenses-in-a-spreadsheet) shows the same copy-down habit applied to monthly spending, and the percentage calculator remains handy for checking a single row by hand.
 
 ## Which measure should you use?
 

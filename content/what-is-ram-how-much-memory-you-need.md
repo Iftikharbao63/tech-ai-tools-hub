@@ -111,7 +111,7 @@ Before buying, run through this checklist:
 
 For a new computer, 16GB is the comfortable default for most people, 8GB remains workable for light use on a tight budget, and 32GB suits gaming, creative work and heavy multitasking. Check what you have and how hard it works before spending: if your machine rarely swaps and memory pressure stays green, more RAM will not transform it. And if the machine you are buying has fixed memory, treat the RAM choice as permanent — because it is.
 
-If storage is your squeeze instead, [SSD vs HDD](/blog/ssd-vs-hdd-explained-2026) is the place to start.
+If storage is your squeeze instead, SSD vs HDD is the place to start.
 
 ## Frequently Asked Questions
 

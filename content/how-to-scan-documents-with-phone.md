@@ -140,7 +140,7 @@ Yes, both routes let you add pages before finishing. Check the page count before
 
 ### Should I send a scan as PDF or JPG?
 
-PDF for forms, letters and multi-page documents; JPG can suit a single receipt in a chat, unless the recipient specified PDF.
+PDF for forms, letters and multi-page documents; JPG can suit a single receipt in a chat, unless the recipient specified PDF. Our [JPG versus PNG versus WebP guide](/blog/jpg-vs-png-vs-webp-which-image-format) explains the image-format trade-offs, and [organising your downloads folder](/blog/organise-your-downloads-folder) helps once scans start piling up.
 
 ### Is a phone scan acceptable for official documents?
 

@@ -11,7 +11,7 @@ author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 11
 excerpt: "The right image format depends on what is in the picture, not on habit. Here is how JPG, PNG and WebP differ, and a simple rule for choosing between them."
 tags: "JPG, PNG, WebP, AVIF, HEIC, image formats, image compression, file size, design"
-featured: false
+featured: true
 ---
 
 Save a photograph as a PNG and it may balloon to several megabytes. Save a screenshot as a JPG and the text can turn fuzzy. Save a logo as a JPG and its transparent background becomes a solid white box. None of these is a software fault — each format was designed for a different job.

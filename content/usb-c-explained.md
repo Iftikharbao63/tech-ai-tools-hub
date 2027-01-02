@@ -11,7 +11,7 @@ author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 10
 excerpt: "Two identical-looking USB-C cables can differ hugely in speed, charging and video. This guide shows how to tell what a port or cable really supports."
 tags: "USB-C, USB4, Thunderbolt, charging, cables, tech guides"
-featured: false
+featured: true
 ---
 
 A USB-C plug fits phones, laptops and monitors, either way up. Yet two identical-looking cables can differ completely: one charges quickly, moves files fast and drives a display; another only charges and copies slowly. **USB-C names the connector; separate standards decide data speed, charging power and video.** Separate those three questions and cable labels become easy to read.

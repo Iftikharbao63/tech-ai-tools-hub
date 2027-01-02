@@ -100,6 +100,8 @@ Skip precise estimates for problem-solving, translation or checking figures: rea
 
 Reading time is words divided by speed, so the estimate is only as good as the speed you feed in. For adults reading English silently, research supports planning around 238 wpm for non-fiction and 260 wpm for fiction, with reading aloud nearer 183 wpm and a wide normal range around each. Measure your own pace on material like the material you actually read, allow extra time for notes and breaks, and match the mode (skim, scan, read or study) to the job.
 
+If you are estimating for an essay or script, pair this with [how to use AI to plan your week](/blog/use-ai-to-plan-your-week) so the reading block sits in a realistic schedule.
+
 ## Frequently Asked Questions
 
 ### How long does it take to read 1,000 words?

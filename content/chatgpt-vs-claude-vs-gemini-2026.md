@@ -11,7 +11,7 @@ author: "Tech & AI Tools Hub Editorial Team"
 readingTime: 10
 excerpt: "ChatGPT, Claude, and Gemini are all excellent — but they are not the same. This honest comparison shows where each one wins, so you can pick the right assistant for your work."
 tags: "ChatGPT, Claude, Gemini, AI chatbots, comparison, free AI tools"
-featured: true
+featured: false
 ---
 
 ChatGPT, Claude, and Gemini are the three AI assistants most people use in 2026. All three write, answer questions, summarise documents, and help with code, and all three have capable free plans — but there is no single winner. The best choice depends on what you do all day, so this comparison looks at writing, coding, research, long documents, and everyday use to help you pick, or use two together.

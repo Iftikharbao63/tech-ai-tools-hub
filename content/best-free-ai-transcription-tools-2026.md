@@ -44,7 +44,7 @@ The catch is shape, not volume: a 45-minute recording does not fit in one piece,
 
 ## Otter.ai: best free fit for short meetings
 
-Otter.ai is built around live meetings. Its pricing page, checked on 25 December 2026, lists free Basic at 300 minutes a month with a 30-minute cap per conversation, as a shared pool across meeting, recording and imported-file transcription. It transcribes in 17 named languages, joins Zoom, Google Meet and Microsoft Teams, and keeps the 25 most recent conversations. Our guide to [AI assistants that capture live meetings](/blog/best-free-ai-meeting-assistants-2026) compares that category in depth.
+Otter.ai is built around live meetings. Its pricing page, checked on 25 December 2026, lists free Basic at 300 minutes a month with a 30-minute cap per conversation, as a shared pool across meeting, recording and imported-file transcription. It transcribes in 17 named languages, joins Zoom, Google Meet and Microsoft Teams, and keeps the 25 most recent conversations. Our guide to AI assistants that capture live meetings compares that category in depth.
 
 Two quieter limits matter as much. Imported pre-recorded files are capped at 3 in total over the life of a free account, so Basic is not a bulk file transcriber. And free export is MP3 and TXT only; PDF, DOCX and SRT sit on paid plans. Pro is $8.33 per user per month billed annually, with 1,200 minutes a month and conversations up to 90 minutes. Treat free Otter as an option for stand-ups and short interviews, not long workshops or an archive of old recordings.
 
